@@ -3,7 +3,7 @@
 # It also ensures all files are read and written with UTF-8 encoding.
 
 $wikiDir = $PSScriptRoot
-$consolidatedPath = Join-Path $PSScriptRoot "Engineering_Wiki_Consolidated.md"
+$consolidatedPath = Join-Path $PSScriptRoot "..\_export\Engineering_Wiki_Consolidated.md"
 
 Write-Output "Starting wiki consolidation..."
 
