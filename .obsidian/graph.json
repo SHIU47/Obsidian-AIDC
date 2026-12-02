@@ -1,6 +1,6 @@
 {
   "collapse-filter": false,
-  "search": "",
+  "search": "-path:天氣統計 -file:index.md -file:log.md -file:Home.md",
   "showTags": false,
   "showAttachments": false,
   "hideUnresolved": false,
@@ -57,7 +57,7 @@
       }
     },
     {
-      "query": "path:wiki/concepts/08_racks_platforms  ",
+      "query": "path:wiki/concepts/08_racks_platforms",
       "color": {
         "a": 1,
         "rgb": 16740518
@@ -78,10 +78,24 @@
       }
     },
     {
-      "query": "path:wiki/concepts/09_chips_packaging  ",
+      "query": "path:wiki/concepts/09_chips_packaging",
       "color": {
         "a": 1,
         "rgb": 874803
+      }
+    },
+    {
+      "query": "path:DSX",
+      "color": {
+        "a": 1,
+        "rgb": 46296
+      }
+    },
+    {
+      "query": "path:wiki/sources",
+      "color": {
+        "a": 1,
+        "rgb": 7107965
       }
     }
   ],
