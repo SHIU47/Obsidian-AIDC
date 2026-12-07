@@ -1,5 +1,5 @@
 /* 模組：MAU 外氣空調箱 */
-HV.mod({id:'mau',links:['coil','process','chiller'],concepts:['dewctl','reheat','adp','adiab'],group:'air',order:40,name:'MAU 外氣空調箱',short:'MAU',desc:'夏季露點控制再熱、冬季預熱加濕、功能段剖面',
+HV.mod({id:'mau',links:['coil','process','chiller'],concepts:['dewctl','reheat','adp','adiab'],sys:'air',dom:['cr','dc'],order:40,name:'MAU 外氣空調箱',short:'MAU',desc:'夏季露點控制再熱、冬季預熱加濕、功能段剖面',
 html:`<div class="band">
 <div class="intro">
 <div><h2>MAU 外氣空調箱：夏季露點控制、冬季預熱加濕</h2>

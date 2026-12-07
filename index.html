@@ -3,30 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HVAC 設備互動學習專案</title>
+<title>空調液冷工程知識庫</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/layout.css">
 <link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/doc.css">
 <link rel="stylesheet" href="css/graph.css">
 <link rel="stylesheet" href="css/quiz.css">
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>try{const t=localStorage.getItem('hv-theme');if(t&&t!=='auto')document.documentElement.dataset.theme=t}catch(e){}
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <div class="app">
 <aside class="side" id="side" aria-label="章節">
-  <a class="brand" href="#home"><span class="lg"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="5" cy="6" r="2"/><circle cx="15" cy="5" r="2"/><circle cx="10" cy="15" r="2.4"/><path d="M6.6 7.4l2.4 5.4M13.6 6.6l-2.6 6.3M7 5.8l6-.6"/></svg></span><span><b>HVAC 設備學習專案</b><small>空氣側 · 冷熱源 · 水側</small></span></a>
-  <input class="find" id="find" type="search" placeholder="搜尋章節或觀念" aria-label="搜尋章節或觀念">
+  <a class="brand" href="#home"><span class="lg"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="5" cy="6" r="2"/><circle cx="15" cy="5" r="2"/><circle cx="10" cy="15" r="2.4"/><path d="M6.6 7.4l2.4 5.4M13.6 6.6l-2.6 6.3M7 5.8l6-.6"/></svg></span><span><b>空調液冷工程知識庫</b><small>資料中心 · 無塵室</small></span></a>
+  <div class="findw"><input class="find" id="find" type="search" placeholder="全文搜尋" aria-label="全文搜尋"><kbd>/</kbd></div>
+  <div class="seg dseg" id="domseg" role="group" aria-label="領域"><button data-dom="all">全部</button><button data-dom="dc">資料中心</button><button data-dom="cr">無塵室</button></div>
+  <nav class="toplinks">
+    <a href="#home" data-id="home"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="6" r="2.2"/><circle cx="15" cy="5" r="2.2"/><circle cx="10" cy="15" r="2.6"/><path d="M6.8 7.2l2.3 5.6M13.4 6.6l-2.4 6.3M7.2 5.8l5.6-.6"/></svg><span>總覽</span></a>
+    <a href="#cx" data-id="cx"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="12" height="15" rx="2"/><path d="M7 8l1.5 1.5L11.5 6.5M7 13h6"/></svg><span>試車總表</span></a>
+    <a href="#sub" data-id="sub"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h7l3 3v11H5z"/><path d="M8 9h5M8 12h5M8 15h3"/></svg><span>送審總表</span></a>
+  </nav>
   <nav class="tree" id="tree"></nav>
   <div class="prog" id="prog"></div>
+  <button class="themebtn" id="theme" type="button">主題</button>
 </aside>
 <div class="scrim" id="scrim"></div>
 <div class="main">
-  <div class="topm"><button id="menu" aria-label="開啟章節選單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><b>HVAC 設備學習專案</b></div>
+  <div class="topm"><button id="menu" aria-label="開啟章節選單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><b>空調液冷工程知識庫</b></div>
   <main id="views"><div class="band">載入中…</div></main>
-  <footer class="foot"><div class="band" style="padding-block:18px;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px">
-  <span>濕空氣性質依 ASHRAE Fundamentals 計算；泵浦、冰水機、冷卻水塔為示意模型，選型以原廠資料為準。</span><span>ASHRAE · AHRI 550/590 · ANSI/HI 9.6.1 · CTI</span></div></footer>
+  <footer class="foot"><div class="band">
+  <span>濕空氣性質依 ASHRAE Fundamentals 計算；設備模型為示意，選型以原廠資料與案場規範為準。</span><span>ASHRAE · AHRI · CTI · HI · ISO 14644 · IEST</span></div></footer>
 </div>
 </div>
 
@@ -39,15 +48,17 @@
 <!-- 資料 -->
 <script src="js/data/concepts.js"></script>
 <script src="js/data/planned.js"></script>
-<!-- 頁面與章節：新增章節時在這裡加一行 -->
+<script src="js/data/quiz_builtin.js"></script>
+<!-- AUTO:BEGIN 由 tools/build.js 產生，請勿手改 -->
 <script src="js/pages/home.js"></script>
-<script src="js/chapters/read.js"></script>
-<script src="js/chapters/process.js"></script>
+<script src="js/chapters/chiller.js"></script>
 <script src="js/chapters/coil.js"></script>
 <script src="js/chapters/mau.js"></script>
-<script src="js/chapters/chiller.js"></script>
-<script src="js/chapters/tower.js"></script>
+<script src="js/chapters/process.js"></script>
 <script src="js/chapters/pump.js"></script>
+<script src="js/chapters/read.js"></script>
+<script src="js/chapters/tower.js"></script>
+<!-- AUTO:END -->
 <!-- 外殼 -->
 <script src="js/app.js"></script>
 </body>

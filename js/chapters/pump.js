@@ -1,5 +1,5 @@
 /* 模組：泵浦與 NPSH */
-HV.mod({id:'pump',links:['chiller','tower'],concepts:['npsh','affinity','sysc'],group:'plant',order:70,name:'泵浦與 NPSH',short:'泵浦',desc:'泵浦曲線、系統曲線、相似定律、NPSHa 計算',
+HV.mod({id:'pump',links:['chiller','tower'],concepts:['npsh','affinity','sysc'],sys:'water',dom:['dc','cr'],order:70,name:'泵浦與 NPSH',short:'泵浦',desc:'泵浦曲線、系統曲線、相似定律、NPSHa 計算',
 html:`<div class="band">
 <div class="intro">
 <div><h2>操作點 = 泵浦曲線與系統曲線的交點</h2>

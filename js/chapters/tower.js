@@ -1,5 +1,5 @@
 /* 模組：冷卻水塔（開放式 / 密閉式）— Merkel 熱交換、Range/Approach、水量平衡 */
-HV.mod({id:'tower',links:['chiller','pump'],concepts:['approach','range','coc','merkel','wb','ecwt'],group:'plant',order:60,name:'冷卻水塔（開放式 / 密閉式）',short:'冷卻水塔',desc:'Merkel 焓差驅動力、Range 與 Approach、開放式與密閉式比較、補水與排放',
+HV.mod({id:'tower',links:['chiller','pump'],concepts:['approach','range','coc','merkel','wb','ecwt'],sys:'reject',dom:['dc','cr'],order:60,name:'冷卻水塔（開放式 / 密閉式）',short:'冷卻水塔',desc:'Merkel 焓差驅動力、Range 與 Approach、開放式與密閉式比較、補水與排放',
 html:`<div class="band">
 <div class="intro">
 <div><h2>冷卻水塔：靠蒸發把熱排掉，極限是濕球溫度</h2>

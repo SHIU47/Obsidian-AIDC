@@ -1,5 +1,5 @@
 /* 模組：空氣處理過程線 */
-HV.mod({id:'process',links:['read','mau','coil'],concepts:['adiab','wb','h','sat'],group:'air',order:20,name:'空氣處理過程線',short:'處理過程',desc:'加熱、冷卻除濕、絕熱加濕、蒸汽加濕、轉輪、IEC、混合、噴水室',
+HV.mod({id:'process',links:['read','mau','coil'],concepts:['adiab','wb','h','sat'],sys:'basic',dom:['dc','cr'],order:20,name:'空氣處理過程線',short:'處理過程',desc:'加熱、冷卻除濕、絕熱加濕、蒸汽加濕、轉輪、IEC、混合、噴水室',
 html:`<div class="band">
 <div class="intro">
 <div><h2>每一種空調設備，在線圖上都是一個方向</h2>

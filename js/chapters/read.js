@@ -1,5 +1,5 @@
 /* 模組：讀懂空氣線圖 */
-HV.mod({id:'read',links:['process','coil'],concepts:['wb','dp','h','rh','v'],group:'air',order:10,name:'讀懂空氣線圖',short:'空氣線圖',desc:'八族線、任兩性質定一點、可拖曳狀態點與海拔修正',
+HV.mod({id:'read',links:['process','coil'],concepts:['wb','dp','h','rh','v'],sys:'basic',dom:['dc','cr'],order:10,name:'讀懂空氣線圖',short:'空氣線圖',desc:'八族線、任兩性質定一點、可拖曳狀態點與海拔修正',
 html:`<div class="band">
 <div class="intro">
 <div><h2>任兩個獨立性質，就能把空氣定在圖上一點</h2>

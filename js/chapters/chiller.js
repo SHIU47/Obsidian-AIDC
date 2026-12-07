@@ -1,5 +1,5 @@
 /* 模組：冰水機 · 水溫 · 跳機 */
-HV.mod({id:'chiller',links:['tower','pump','coil','mau'],concepts:['lift','surge','cop','ecwt','lowdt'],group:'plant',order:50,name:'冰水機 · 水溫 · 跳機',short:'冰水機',desc:'水溫決定高低壓、保護與跳機模擬、排查表、喘振',
+HV.mod({id:'chiller',links:['tower','pump','coil','mau'],concepts:['lift','surge','cop','ecwt','lowdt'],sys:'source',dom:['dc','cr'],order:50,name:'冰水機 · 水溫 · 跳機',short:'冰水機',desc:'水溫決定高低壓、保護與跳機模擬、排查表、喘振',
 html:`<div class="band">
 <div class="intro">
 <div><h2>冰水機：水溫怎麼決定高低壓，什麼情況會跳機</h2>

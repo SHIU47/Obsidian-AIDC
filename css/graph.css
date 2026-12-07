@@ -8,9 +8,14 @@
 .gn circle{stroke:#16191d;stroke-width:1.5;transition:fill .15s}
 .gn text{fill:#b7c0ca;font:500 12.5px Inter,"Noto Sans TC",sans-serif;paint-order:stroke;stroke:#16191d;stroke-width:4px;pointer-events:none}
 .gn.k-chapter text{fill:#e6edf3;font-weight:600;font-size:14px}
-.gn.g-air circle{fill:#6ea8fe}.gn.g-plant circle{fill:#f0a35a}
+.gn.k-chapter circle{fill:var(--c,#6ea8fe)}
+.gn.k-sys circle{fill:color-mix(in srgb,var(--c) 22%,#16191d);stroke:var(--c);stroke-width:2.5}
+.gn.k-sys.open circle{fill:var(--c);stroke:#16191d}
+.gn.k-sys text{fill:#f0f4f8;font-weight:700;font-size:15px}
+.gn.k-sys text.cnt{font-size:11px;font-weight:600;fill:#e6edf3;stroke:none}
+.ge.t-m{stroke:#2c333b;stroke-dasharray:2 3}.ge.t-s{stroke:#4a535d;stroke-width:2.2}
 .gn.k-concept circle{fill:#8b949e}.gn.k-concept text{font-size:11.5px;opacity:.45;transition:opacity .15s}
-.gn.k-plan circle{fill:#16191d;stroke:#8b949e;stroke-width:1.6;stroke-dasharray:3 2.5}.gn.k-plan text{fill:#8b949e}
+.gn.k-plan circle{fill:#16191d;stroke:var(--c,#8b949e);stroke-width:1.6;stroke-dasharray:3 2.5}.gn.k-plan text{fill:#8b949e}
 .zin .gn.k-concept text,.gr-sm .gn.k-concept text{opacity:1}
 .hov .gn{opacity:.18}.hov .gn.hov-on{opacity:1}.hov .gn.hov-on text{opacity:1}
 .hov .ge{opacity:.08}.hov .ge.hov-on{opacity:1;stroke:#a78bfa;stroke-width:1.8}
@@ -29,7 +34,7 @@
 .gopen{display:inline-block;background:#a78bfa;color:#16191d;font-weight:600;font-size:14px;text-decoration:none;border-radius:8px;padding:8px 14px;min-height:38px}
 .gchips{display:flex;flex-wrap:wrap;gap:6px}
 .gchips>*{font:inherit;font-size:13px;border-radius:999px;padding:5px 11px;border:1px solid #30363d;background:#16191d;color:#c9d1d9;text-decoration:none;cursor:pointer;min-height:32px;display:inline-flex;align-items:center}
-.gchips .g-air{border-color:#6ea8fe66}.gchips .g-plant{border-color:#f0a35a66}.gchips .k-plan{border-style:dashed;color:#8b949e}
+.gchips>[style*="--c:#"]{border-color:color-mix(in srgb,var(--c) 55%,transparent)}.gchips .k-plan{border-style:dashed;color:#8b949e}
 .gchips a:hover,.gchips button:hover{border-color:#a78bfa;color:#fff}
 .rel{}.rel h3{font-size:22px;margin-bottom:6px}.rel .lead{color:var(--mute)}.rel .lead a{color:var(--brand)}
 .relwrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:14px}

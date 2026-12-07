@@ -1,0 +1,92 @@
+/* 檢查：node tools/check.js [章節id…]
+   語法、章節欄位、links / concepts 是否存在、工程分頁 HTML 標籤是否成對、題庫格式、完成度矩陣。
+   有 ❌ 時結束碼為 1。agent 交件前必跑。 */
+const fs=require('fs'),path=require('path'),vm=require('vm'),cp=require('child_process');
+const root=path.resolve(__dirname,'..');
+const only=process.argv.slice(2);
+let bad=0,warn=0;
+const E=m=>{bad++;console.log('❌ '+m)},W=m=>{warn++;console.log('⚠ '+m)};
+
+// 1. 語法
+const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):e.name.endsWith('.js')?[path.join(d,e.name)]:[]);
+for(const f of walk(path.join(root,'js'))){try{cp.execFileSync(process.execPath,['--check',f],{stdio:'pipe'})}catch(e){E('語法錯誤 '+path.relative(root,f)+'\n'+String(e.stderr))}}
+if(bad){process.exit(1)}
+
+// 2. 在沙盒載入 index.html 列出的所有 script（不執行 init）
+const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const srcs=[...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1]).filter(s=>!/app\.js$|graph\.js$/.test(s));
+const noop=()=>{},el=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>'':el,apply:()=>el,construct:()=>el});
+const ctx={console,Math,JSON,Date,Number,String,Array,Object,Set,Map,Promise,RegExp,Error,isFinite,parseFloat,parseInt,
+  document:el,window:{},localStorage:{getItem:()=>null,setItem:noop},matchMedia:()=>({matches:false,addEventListener:noop}),
+  ResizeObserver:class{observe(){}},MutationObserver:class{observe(){}},addEventListener:noop,dispatchEvent:noop,
+  requestAnimationFrame:noop,getComputedStyle:()=>({getPropertyValue:()=>''}),CustomEvent:class{},Event:class{},location:{hash:''}};
+ctx.window=ctx;vm.createContext(ctx);
+for(const s of srcs){const p=path.join(root,s);if(!fs.existsSync(p)){E('index.html 引用不存在的檔案 '+s);continue}
+  try{vm.runInContext(fs.readFileSync(p,'utf8')+'\n;globalThis.HV=HV;',ctx,{filename:s})}catch(e){E('載入失敗 '+s+'：'+e.message)}}
+// 未列入 index.html 的檔案
+for(const d of ['js/chapters','js/eng','js/pages'])if(fs.existsSync(path.join(root,d)))
+  for(const f of fs.readdirSync(path.join(root,d)))if(f.endsWith('.js')&&!srcs.includes(d+'/'+f))E(`${d}/${f} 沒有列在 index.html（請執行 node tools/build.js）`);
+const HV=ctx.HV;if(!HV){console.log('❌ HV 未載入');process.exit(1)}
+
+// 3. 章節欄位與交叉參照
+const sysIds=new Set(HV.systems.map(s=>s.id));
+const chapters=HV.mods.filter(m=>m.sys!=='home');
+const modIds=new Set(chapters.map(m=>m.id)),planIds=new Set(HV.planned.map(p=>p.id)),cIds=new Set(HV.concepts.map(c=>c.id));
+const nodeIds=new Set([...modIds,...planIds]);
+for(const m of chapters){
+  const t='章節 '+m.id+'：';
+  if(!/^[a-z][a-z0-9]*$/.test(m.id))E(t+'id 只能用英文小寫與數字');
+  if(!sysIds.has(m.sys))E(t+'sys 不存在：'+m.sys);
+  if(!Array.isArray(m.dom)||!m.dom.length||m.dom.some(d=>!['dc','cr'].includes(d)))E(t+"dom 必須是 ['dc'] / ['cr'] / ['dc','cr']");
+  for(const k of ['name','short','desc','html'])if(!m[k])E(t+'缺少 '+k);
+  if(typeof m.order!=='number')E(t+'缺少 order');
+  (m.links||[]).forEach(x=>{if(!nodeIds.has(x))E(t+'links 裡的 '+x+' 不是章節也不是規劃中章節')});
+  (m.concepts||[]).forEach(x=>{if(!cIds.has(x))E(t+'concepts 裡的 '+x+' 不存在（請用 HV.concept 新增）')});
+}
+for(const c of HV.concepts)if(!modIds.has(c.home)&&!planIds.has(c.home))E('觀念 '+c.id+' 的 home 章節不存在：'+c.home);
+for(const id of Object.keys(HV.engTabs)){
+  if(!modIds.has(id))E('js/eng/'+id+'.js 沒有對應的章節 js/chapters/'+id+'.js');
+  for(const k of Object.keys(HV.engTabs[id]))if(!HV.ENG_PANES.includes(k))E('js/eng/'+id+'.js 的分頁 key 錯誤：'+k+'（只能用 '+HV.ENG_PANES.join(' / ')+'）');
+}
+
+// 4. HTML 標籤成對檢查
+const VOID=new Set(['br','hr','img','input','meta','link','col','wbr','source','circle','rect','line','path','polyline','polygon','ellipse','use','stop']);
+function tags(s,where){
+  s=s.replace(/<!--[\s\S]*?-->/g,'').replace(/\$\{[^}]*\}/g,'');
+  const st=[];for(const m of s.matchAll(/<(\/?)([a-zA-Z][a-zA-Z0-9-]*)\b[^>]*?(\/?)>/g)){
+    const [,cl,n0,self]=m,n=n0.toLowerCase();if(self||VOID.has(n))continue;
+    if(!cl){st.push(n);continue}
+    if(st[st.length-1]===n){st.pop();continue}
+    const i=st.lastIndexOf(n);if(i<0){E(where+'：多出的 </'+n+'>');return}
+    E(where+'：<'+st.slice(i+1).join('>, <')+'> 沒有關閉（在 </'+n+'> 之前）');st.length=i}
+  if(st.length)E(where+'：未關閉的標籤 <'+st.join('>, <')+'>')}
+for(const m of chapters){if(only.length&&!only.includes(m.id))continue;
+  if(m.html)tags(m.html,m.id+' 原理');
+  const T=HV.engTabs[m.id]||{};for(const k of Object.keys(T))tags(T[k],m.id+' '+k);
+  for(const k of Object.keys(T)){const h=T[k];
+    if(!/<h3[\s>]/.test(h))W(m.id+' '+k+'：沒有 <h3> 小節標題，搜尋與目錄無法定位');
+    if((k==='test'||k==='review')&&!/class="chk"/.test(h))W(m.id+' '+k+'：沒有 <ul class="chk"> 檢查清單，彙整頁抓不到');
+    if(!/class="src"/.test(h))W(m.id+' '+k+'：沒有 <p class="src"> 出處');}
+}
+
+// 5. 題庫
+const raw=HV.quizRaw||{};
+for(const m of chapters){if(only.length&&!only.includes(m.id))continue;
+  if(!raw[m.id]){E('章節 '+m.id+' 沒有題庫 quiz/'+m.id+'.md（或未執行 build）');continue}
+  const b=HV.parseQuiz(raw[m.id]);
+  if(b.qs.length<6)W(m.id+' 題庫只有 '+b.qs.length+' 題（建議 6–10 題，完整章節 10–15 題）');
+  b.qs.forEach((q,i)=>{if(q.type==='choice'){const n=q.opts.filter(o=>o.ok).length;if(n!==1)E(m.id+' 第 '+(i+1)+' 題正確選項數 = '+n);if(q.opts.length<3)W(m.id+' 第 '+(i+1)+' 題選項少於 3 個')}
+    if(!q.exp)W(m.id+' 第 '+(i+1)+' 題沒有解析')});
+}
+for(const id of Object.keys(raw))if(!modIds.has(id))W('quiz/'+id+'.md 沒有對應章節');
+
+// 6. 完成度矩陣
+const P=['learn',...HV.ENG_PANES];
+console.log('\n完成度（● 已寫 · ○ 未寫）  '+P.map(p=>HV.PANES.find(x=>x[0]===p)[1]).join(' / ')+' / 題數');
+for(const s of HV.systems){const ms=chapters.filter(m=>m.sys===s.id).sort((a,b)=>a.order-b.order);const ps=HV.planned.filter(p=>p.sys===s.id&&!modIds.has(p.id));
+  if(!ms.length&&!ps.length)continue;console.log('['+s.name+']');
+  for(const m of ms){const T=HV.engTabs[m.id]||{};const q=raw[m.id]?HV.parseQuiz(raw[m.id]).qs.length:0;
+    console.log('  '+P.map(p=>p==='learn'||T[p]?'●':'○').join('')+'  '+String(q).padStart(2)+'  '+m.id+' '+m.short)}
+  for(const p of ps)console.log('  ······  --  '+p.id+' '+p.name+'（規劃中）')}
+console.log(`\n${bad?'❌ '+bad+' 個錯誤':'✅ 無錯誤'}，⚠ ${warn} 個提醒`);
+process.exit(bad?1:0);

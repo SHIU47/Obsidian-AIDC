@@ -1,5 +1,5 @@
 /* 模組：盤管 SHF · ADP · BF */
-HV.mod({id:'coil',links:['read','process','mau','chiller'],concepts:['shf','adp','bf','dp'],group:'air',order:30,name:'盤管 SHF · ADP · BF',short:'盤管',desc:'室內負荷推回盤管：RSHF 線、送風點、ADP 與旁通因數',
+HV.mod({id:'coil',links:['read','process','mau','chiller'],concepts:['shf','adp','bf','dp'],sys:'air',dom:['dc','cr'],order:30,name:'盤管 SHF · ADP · BF',short:'盤管',desc:'室內負荷推回盤管：RSHF 線、送風點、ADP 與旁通因數',
 html:`<div class="band">
 <div class="intro">
 <div><h2>從室內負荷推回盤管：RSHF 線、送風點、ADP 與 BF</h2>
