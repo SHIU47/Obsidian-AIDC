@@ -8,6 +8,8 @@ html:`<div class="band hero">
 <div id="home-stats" class="hstats"></div>
 </div>
 <div class="band" style="padding-top:0">
+<div class="sech" style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap"><div><h2>學習路線</h2><p>不知道從哪裡開始？依職務與目前學習進度挑一條路線，直奔該讀的關鍵分頁。</p></div><a href="#paths" style="font-size:14px;font-weight:600;color:var(--brand);text-decoration:none">開啟完整學習追蹤 →</a></div>
+<div id="home-paths" class="hpaths" style="margin-bottom:40px"></div>
 <div class="sech"><h2>系統地圖</h2><p>依熱量流向排列：IT / 製程的熱 → 末端 → 水系統 → 冷源 → 散熱設備排到大氣。實線卡片是已有內容的章節，點點是六個分頁的完成度。</p></div>
 <div id="home-map" class="smap"></div>
 <div class="sech" style="margin-top:44px"><h2>關係圖</h2><p>預設只顯示系統；<b>點系統展開</b>它的設備，點設備看說明、雙擊進入章節。可拖曳、滾輪縮放。</p></div>
@@ -31,6 +33,16 @@ function stats(){
   $('home-stats').innerHTML=[['章節',ch.length,'/ '+(ch.length+pl.length)],['分頁完成',tabs,'/ '+tot],['題庫',qn,'題'],['觀念',HV.concepts.length,'個']]
     .map(([l,v,u])=>`<div><span>${l}</span><b>${v}<small>${u}</small></b></div>`).join('')}
 function map(){
+  const dm=(()=>{try{return JSON.parse(localStorage.getItem('hv-path-done')||'{}')}catch(e){return{}}})();
+  const hp=$('home-paths');
+  if(hp&&HV.paths){
+    hp.innerHTML=HV.paths.map(p=>{
+      let d=0;p.steps.forEach(s=>{const sc=HV.score(s.id);if(dm[p.id+':'+s.id]||(sc&&sc.n&&sc.best/sc.n>=.7))d++});
+      const pct=Math.round(d/p.steps.length*100);
+      return `<a href="#paths" class="hp-c" data-pid="${p.id}" style="--c:${p.color}"><div class="hp-t"><span>${p.level}</span><b>${d}/${p.steps.length}</b></div><h4>${p.name}</h4><p>${p.role}</p><i class="bar"><i style="width:${pct}%;background:${p.color}"></i></i></a>`;
+    }).join('');
+    hp.onclick=e=>{const a=e.target.closest('[data-pid]');if(a)try{localStorage.setItem('hv-path-sel',JSON.stringify(a.dataset.pid))}catch(x){}};
+  }
   $('home-map').innerHTML=flow.map(id=>HV.systems.find(s=>s.id===id)).filter(Boolean).map(sy=>{
     const ms=HV.chapters.filter(m=>m.sys===sy.id&&HV.inDom(m)),ps=HV.planned.filter(p=>p.sys===sy.id&&HV.inDom(p));
     if(!ms.length&&!ps.length)return '';
@@ -57,5 +69,6 @@ function boot(){
   g.domain(HV.dom);stats();map()}
 addEventListener('hv-ready',boot);
 addEventListener('hv-dom',()=>{if(g)g.domain(HV.dom);stats();map()});
-addEventListener('hv-score',stats);
+addEventListener('hv-score',()=>{stats();map()});
+addEventListener('hv-visit',()=>{stats();map()});
 }});

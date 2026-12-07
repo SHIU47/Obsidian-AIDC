@@ -23,6 +23,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
   <div class="seg dseg" id="domseg" role="group" aria-label="領域"><button data-dom="all">全部</button><button data-dom="dc">資料中心</button><button data-dom="cr">無塵室</button></div>
   <nav class="toplinks">
     <a href="#home" data-id="home"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="6" r="2.2"/><circle cx="15" cy="5" r="2.2"/><circle cx="10" cy="15" r="2.6"/><path d="M6.8 7.2l2.3 5.6M13.4 6.6l-2.4 6.3M7.2 5.8l5.6-.6"/></svg><span>總覽</span></a>
+    <a href="#paths" data-id="paths"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4.5" cy="15" r="2"/><circle cx="10" cy="5" r="2"/><circle cx="15.5" cy="14" r="2"/><path d="M5.6 13.3L9 6.7M11 6.7l3.5 5.6"/></svg><span>學習路線</span></a>
     <a href="#cx" data-id="cx"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="12" height="15" rx="2"/><path d="M7 8l1.5 1.5L11.5 6.5M7 13h6"/></svg><span>試車總表</span></a>
     <a href="#sub" data-id="sub"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h7l3 3v11H5z"/><path d="M8 9h5M8 12h5M8 15h3"/></svg><span>送審總表</span></a>
   </nav>
@@ -48,9 +49,11 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 <!-- 資料 -->
 <script src="js/data/concepts.js"></script>
 <script src="js/data/planned.js"></script>
+<script src="js/data/paths.js"></script>
 <script src="js/data/quiz_builtin.js"></script>
 <!-- AUTO:BEGIN 由 tools/build.js 產生，請勿手改 -->
 <script src="js/pages/home.js"></script>
+<script src="js/pages/paths.js"></script>
 <script src="js/chapters/adiabatic.js"></script>
 <script src="js/chapters/amc.js"></script>
 <script src="js/chapters/bms.js"></script>

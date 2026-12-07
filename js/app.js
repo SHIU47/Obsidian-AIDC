@@ -14,8 +14,10 @@ HV.paneDone=(m,p)=>p==='learn'?!!m.html:p==='quiz'?!!HV.quizBank[m.id]:p==='link
 HV.chDone=m=>DOC.filter(p=>HV.paneDone(m,p)).length;
 HV.chapters=chapters;
 const GD=HV.graphData();HV.GD=GD;
-/* 領域篩選 */
+/* 領域篩選與閱讀紀錄 */
 const store={get:(k,d)=>{try{return localStorage.getItem('hv-'+k)??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem('hv-'+k,v)}catch(e){}}};
+HV.visited=(()=>{try{return JSON.parse(localStorage.getItem('hv-visited')||'{}')}catch(e){return{}}})();
+function markVisit(id,p){if(!DOC.includes(p))return;const a=HV.visited[id]||(HV.visited[id]=[]);if(!a.includes(p)){a.push(p);try{localStorage.setItem('hv-visited',JSON.stringify(HV.visited))}catch(e){}dispatchEvent(new CustomEvent('hv-visit',{detail:{id,p}}))}}
 HV.dom=store.get('dom','all');
 HV.inDom=x=>HV.dom==='all'||!x.dom||x.dom.includes(HV.dom);
 const domTag=x=>(x.dom||[]).length===2?'<span class="dt both">共通</span>':(x.dom||[]).map(d=>`<span class="dt ${d}">${HV.DOMAINS[d]}</span>`).join('');
@@ -156,6 +158,7 @@ function planView(id){const p=HV.planned.find(x=>x.id===id),sy=SYS.get(p.sys);
 const localG={},quizRun={};
 function parse(){let h=decodeURIComponent(location.hash.slice(1));let [id,p,k]=h.split('/');
   const mm=(id||'').match(/^(.*)-(quiz|links)$/);if(mm){id=mm[1];p=mm[2]}
+  if(id==='paths')return['paths'];
   if(id==='search')return['search',null,null,h.slice(7)];
   if(specials[id]&&id!=='plan')return[id];
   if(HV.planned.some(x=>x.id===id))return['plan',id];
@@ -176,13 +179,14 @@ function route(){
     $$('.tabs a',sec).forEach(a=>{a.classList.toggle('on',a.dataset.p===p);if(a.dataset.p===p)a.scrollIntoView({block:'nearest',inline:'nearest'})});
     if(p==='quiz'&&!quizRun[v]){quizRun[v]=1;const el=$('qz-'+v);HV.quizBank[v]?HV.quiz(el,v):el.innerHTML='<div class="alert mid">這一章還沒有題庫。</div>'}
     if(p==='links'&&!localG[v])localG[v]=HV.graph($('lg-'+v),HV.subgraph(GD,v),{focus:v,local:true,onOpen:n=>{const t=n.kind==='chapter'?n.id:n.kind==='concept'?n.home:null;if(t&&t!==v)location.hash=t}});
+    markVisit(v,p);
     dispatchEvent(new CustomEvent('hv-pane',{detail:{id:v,pane:p}}));
   }
   mark();side.classList.remove('open');document.body.classList.remove('nav-open');
   const key=v+'/'+p+'/'+(k??'');
   if(key!==last){last=key;const t=k!=null&&document.getElementById(`${v}~${p}~${k}`);
     if(t){requestAnimationFrame(()=>{t.scrollIntoView({block:'start'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')})}else if(v!=='search'||!q)window.scrollTo(0,0)}
-  document.title=(v==='home'?'':(chIds.has(v)?chapters.find(m=>m.id===v).short+' · '+PL[p]:v==='plan'?HV.planned.find(x=>x.id===p).name:specials[v])+' — ')+'空調液冷工程知識庫';
+  document.title=(v==='home'?'':(v==='paths'?'學習路線':chIds.has(v)?chapters.find(m=>m.id===v).short+' · '+PL[p]:v==='plan'?HV.planned.find(x=>x.id===p).name:specials[v])+' — ')+'空調液冷工程知識庫';
 }
 addEventListener('hashchange',route);
 addEventListener('hv-score',()=>{drawTree();prog()});
