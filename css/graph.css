@@ -1,0 +1,38 @@
+/* 關係圖（Obsidian 風格） */
+.gr{position:relative;background:#16191d;border:1px solid #262b31;border-radius:14px;overflow:hidden;color:#c9d1d9}
+.gr svg{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none}
+.gr svg:active{cursor:grabbing}
+.gr-main{height:clamp(460px,72vh,780px)}.gr-sm{height:340px}
+.ge{stroke:#3b434c;stroke-width:1.1;transition:opacity .15s,stroke .15s}
+.gn{cursor:pointer;transition:opacity .15s}
+.gn circle{stroke:#16191d;stroke-width:1.5;transition:fill .15s}
+.gn text{fill:#b7c0ca;font:500 12.5px Inter,"Noto Sans TC",sans-serif;paint-order:stroke;stroke:#16191d;stroke-width:4px;pointer-events:none}
+.gn.k-chapter text{fill:#e6edf3;font-weight:600;font-size:14px}
+.gn.g-air circle{fill:#6ea8fe}.gn.g-plant circle{fill:#f0a35a}
+.gn.k-concept circle{fill:#8b949e}.gn.k-concept text{font-size:11.5px;opacity:.45;transition:opacity .15s}
+.gn.k-plan circle{fill:#16191d;stroke:#8b949e;stroke-width:1.6;stroke-dasharray:3 2.5}.gn.k-plan text{fill:#8b949e}
+.zin .gn.k-concept text,.gr-sm .gn.k-concept text{opacity:1}
+.hov .gn{opacity:.18}.hov .gn.hov-on{opacity:1}.hov .gn.hov-on text{opacity:1}
+.hov .ge{opacity:.08}.hov .ge.hov-on{opacity:1;stroke:#a78bfa;stroke-width:1.8}
+.gn.sel circle,.gn.focus circle{stroke:#a78bfa;stroke-width:3}
+.q .gn:not(.qm){opacity:.15}.q .gn.qm text{opacity:1;fill:#fff}.q .ge{opacity:.1}
+.gtool{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:8px;max-width:calc(100% - 24px)}
+.gtool input{font:inherit;font-size:16px;background:#1f242a;color:#e6edf3;border:1px solid #30363d;border-radius:10px;padding:8px 12px;width:min(260px,70vw);min-height:40px}
+.gtg{display:flex;gap:4px;background:#1f242a;border:1px solid #30363d;border-radius:10px;padding:3px}
+.gtg button{font:inherit;font-size:13px;background:transparent;color:#8b949e;border:0;border-radius:7px;padding:6px 10px;min-height:34px;cursor:pointer}
+.gtg button[aria-pressed=true]{background:#30363d;color:#e6edf3}
+.gpanel{position:absolute;right:12px;top:12px;width:min(320px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:#1f242a;border:1px solid #30363d;border-radius:12px;padding:16px;color:#c9d1d9;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.gpanel h4{font-size:19px;color:#e6edf3;margin:4px 0 6px}.gpanel p{font-size:14px;line-height:1.65;margin:0 0 12px}
+.gpanel h5{font-size:12.5px;color:#8b949e;font-weight:600;margin:14px 0 6px}
+.gk{font-size:12.5px;color:#8b949e}
+.gx{position:absolute;right:8px;top:6px;background:none;border:0;color:#8b949e;font-size:22px;width:36px;height:36px;cursor:pointer}
+.gopen{display:inline-block;background:#a78bfa;color:#16191d;font-weight:600;font-size:14px;text-decoration:none;border-radius:8px;padding:8px 14px;min-height:38px}
+.gchips{display:flex;flex-wrap:wrap;gap:6px}
+.gchips>*{font:inherit;font-size:13px;border-radius:999px;padding:5px 11px;border:1px solid #30363d;background:#16191d;color:#c9d1d9;text-decoration:none;cursor:pointer;min-height:32px;display:inline-flex;align-items:center}
+.gchips .g-air{border-color:#6ea8fe66}.gchips .g-plant{border-color:#f0a35a66}.gchips .k-plan{border-style:dashed;color:#8b949e}
+.gchips a:hover,.gchips button:hover{border-color:#a78bfa;color:#fff}
+.rel{}.rel h3{font-size:22px;margin-bottom:6px}.rel .lead{color:var(--mute)}.rel .lead a{color:var(--brand)}
+.relwrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:14px}
+.gpanel.static{position:static;width:auto;max-height:none;box-shadow:none}
+@media(max-width:760px){.relwrap{grid-template-columns:1fr}.gpanel:not(.static){top:auto;bottom:12px;max-height:55%}.gtool input{width:100%}}
+

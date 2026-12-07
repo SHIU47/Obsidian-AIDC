@@ -1,0 +1,28 @@
+/* 關係圖上的「觀念」小節點：id、名稱、主要說明章節 home、一句話說明
+   新增觀念：加一行 HV.concept({...})，再在相關章節的 concepts:[...] 裡寫上 id */
+[
+ ['wb','濕球溫度 WB','read','蒸發冷卻的極限；冷卻水塔只看濕球'],
+ ['dp','露點 DP','read','W 不變下開始結露的溫度；盤管能否除濕的判斷'],
+ ['h','比焓 h','read','總熱含量；盤管總負荷 = ṁ·Δh'],
+ ['rh','相對濕度 RH','read','隨溫度變動，再熱會讓 RH 下降'],
+ ['v','比容 v','read','CMH 與質量流量的換算'],
+ ['sat','飽和線','process','DB = WB = DP；混合點越線會起霧'],
+ ['adiab','絕熱加濕 / DEC','process','沿等濕球線，焓不變、降溫增濕'],
+ ['shf','顯熱比 SHF','coil','RSHF / GSHF / ESHF，決定過程線斜率'],
+ ['adp','裝置露點 ADP','coil','盤管過程線延伸交飽和線'],
+ ['bf','旁通因數 BF','coil','排數與面風速決定，BF = (Ts−Tadp)/(Tm−Tadp)'],
+ ['dewctl','露點控制','mau','以盤管出口露點鎖定送風含濕量'],
+ ['reheat','再熱','mau','等 W 加熱降 RH；熱回收優先'],
+ ['lift','揚程 Lift / 壓縮比','chiller','冷凝與蒸發溫度差，越大越耗電'],
+ ['surge','喘振 Surge','chiller','離心機低負載 + 高揚程時冷媒倒流'],
+ ['cop','COP · kW/RT · IPLV','chiller','主機能效與部分負載效率'],
+ ['ecwt','冷卻水進水溫度','chiller','決定冷凝壓力；太高高壓跳機、太低壓差不足'],
+ ['lowdt','低 ΔT 症候群','chiller','冰水溫差太小，開多台卻各自低載'],
+ ['approach','Approach 逼近溫度','tower','出水溫度 − 濕球；代表塔或熱交換器的大小'],
+ ['range','Range 冷卻溫差','tower','進水 − 出水，由排熱量與水量決定'],
+ ['coc','濃縮倍數 COC','tower','決定排放與補水量，太高易結垢'],
+ ['merkel','Merkel 焓差','tower','冷卻水塔傳熱驅動力 hs − ha'],
+ ['npsh','NPSH / 氣蝕','pump','NPSHa 必須大於 NPSHr 加餘裕'],
+ ['affinity','相似定律','pump','Q ∝ N、H ∝ N²、P ∝ N³'],
+ ['sysc','系統曲線','pump','H = Hs + kQ²；與泵浦曲線交點為操作點'],
+].forEach(([id,name,home,desc])=>HV.concept({id,name,home,desc}));

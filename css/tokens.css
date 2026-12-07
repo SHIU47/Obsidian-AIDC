@@ -1,0 +1,15 @@
+/* 設計變數與基礎排版（亮 / 暗主題） */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1215);--side:light-dark(#f6f7f8,#0a0d10);--panel:light-dark(#f5f7f8,#151b20);--hover:light-dark(#eceff1,#182027);--sel:light-dark(#e3eef2,#13303b);
+--ink:light-dark(#16202a,#e6ecf0);--mute:light-dark(#5d6b76,#93a1ab);--line:light-dark(#e2e6e9,#232c33);--grid:light-dark(#eef1f3,#182027);--grid2:light-dark(#e0e6ea,#222c34);
+--brand:light-dark(#0b6582,#5fb6d3);--head:#0b2733;--shadow:0 1px 2px rgb(16 24 32/.05),0 10px 30px -18px rgb(16 24 32/.25);
+--rh:light-dark(#2563eb,#76a6ff);--wb:light-dark(#0b8f62,#3fd39a);--h:light-dark(#c96a12,#f0a85a);--v:light-dark(#7c4ddb,#b79bff);
+--dp:light-dark(#0b8c98,#4fd1db);--hot:light-dark(#d7322a,#ff6e62);--cold:light-dark(#1765c9,#5aa2ff);--mix:light-dark(#a1349a,#e48ade);--ok:light-dark(#0b7d4f,#45d199);--warn:light-dark(#b45309,#fbbf24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+h1,h2,h3,h4{line-height:1.2;margin:0;text-wrap:balance}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1320px;margin:0 auto}
+.fig{position:relative}.fig>svg{width:100%;height:auto;display:block}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

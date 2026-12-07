@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HVAC 設備互動學習專案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/graph.css">
+<link rel="stylesheet" href="css/quiz.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="app">
+<aside class="side" id="side" aria-label="章節">
+  <a class="brand" href="#home"><span class="lg"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="5" cy="6" r="2"/><circle cx="15" cy="5" r="2"/><circle cx="10" cy="15" r="2.4"/><path d="M6.6 7.4l2.4 5.4M13.6 6.6l-2.6 6.3M7 5.8l6-.6"/></svg></span><span><b>HVAC 設備學習專案</b><small>空氣側 · 冷熱源 · 水側</small></span></a>
+  <input class="find" id="find" type="search" placeholder="搜尋章節或觀念" aria-label="搜尋章節或觀念">
+  <nav class="tree" id="tree"></nav>
+  <div class="prog" id="prog"></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="main">
+  <div class="topm"><button id="menu" aria-label="開啟章節選單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><b>HVAC 設備學習專案</b></div>
+  <main id="views"><div class="band">載入中…</div></main>
+  <footer class="foot"><div class="band" style="padding-block:18px;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px">
+  <span>濕空氣性質依 ASHRAE Fundamentals 計算；泵浦、冰水機、冷卻水塔為示意模型，選型以原廠資料為準。</span><span>ASHRAE · AHRI 550/590 · ANSI/HI 9.6.1 · CTI</span></div></footer>
+</div>
+</div>
+
+<!-- 核心 -->
+<script src="js/core/registry.js"></script>
+<script src="js/core/psychro.js"></script>
+<script src="js/core/chart.js"></script>
+<script src="js/core/graph.js"></script>
+<script src="js/core/quiz.js"></script>
+<!-- 資料 -->
+<script src="js/data/concepts.js"></script>
+<script src="js/data/planned.js"></script>
+<!-- 頁面與章節：新增章節時在這裡加一行 -->
+<script src="js/pages/home.js"></script>
+<script src="js/chapters/read.js"></script>
+<script src="js/chapters/process.js"></script>
+<script src="js/chapters/coil.js"></script>
+<script src="js/chapters/mau.js"></script>
+<script src="js/chapters/chiller.js"></script>
+<script src="js/chapters/tower.js"></script>
+<script src="js/chapters/pump.js"></script>
+<!-- 外殼 -->
+<script src="js/app.js"></script>
+</body>
+</html>
