@@ -36,7 +36,7 @@ function map(){
     if(!ms.length&&!ps.length)return '';
     return `<div class="sc" style="--c:${sy.color}"><div class="sch"><b>${sy.name}</b><small>${ms.length} / ${ms.length+ps.length}</small></div><p>${sy.desc}</p><div class="scl">`+
       ms.map(m=>`<a href="#${m.id}"><span>${m.short}</span><span class="pips">${['learn',...HV.ENG_PANES].map(p=>`<i class="${HV.paneDone(m,p)?'on':''}"></i>`).join('')}</span></a>`).join('')+
-      ps.map(p=>`<span class="pl" title="${p.desc}">${p.name}</span>`).join('')+`</div></div>`}).join('')}
+      ps.map(p=>`<a class="pl" href="#${p.id}" title="${p.desc}"><span>${p.name}</span></a>`).join('')+`</div></div>`}).join('')}
 function show(n){const panel=$('g-panel');
   if(!n){panel.hidden=true;return}
   const nb=D.edges.filter(e=>e.s===n.id||e.t===n.id).map(e=>D.N.get(e.s===n.id?e.t:e.s));

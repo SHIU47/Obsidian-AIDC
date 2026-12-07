@@ -35,7 +35,7 @@ function drawTree(){
     if(!ms.length&&!ps.length)continue;
     s+=`<details class="sg" data-sys="${sy.id}" ${closed.has(sy.id)?'':'open'}><summary style="--c:${sy.color}"><i></i><span>${sy.name}</span><small>${ms.length}/${ms.length+ps.length}</small></summary>`+
       ms.map(m=>`<a href="#${m.id}" data-id="${m.id}"><span>${m.short}</span>${pips(m)}</a>`).join('')+
-      ps.map(p=>`<span class="plan" title="${esc(p.desc)}">${p.name}</span>`).join('')+`</details>`}
+      ps.map(p=>`<a class="plan" href="#${p.id}" data-id="${p.id}" title="${esc(p.desc)}">${p.name}</a>`).join('')+`</details>`}
   tree.innerHTML=s;
   $$('.sg',tree).forEach(d=>d.addEventListener('toggle',()=>{const c=$$('.sg',tree).filter(x=>!x.open).map(x=>x.dataset.sys);store.set('closed',c.join(','))}));
   mark()}
@@ -56,7 +56,7 @@ function theme(t){t=t||store.get('theme','auto');if(t==='auto')delete document.d
 $('theme').addEventListener('click',()=>{const t=store.get('theme','auto'),i=TH.findIndex(x=>x[0]===t);theme(TH[(i+1)%3][0])});theme();
 
 /* ---------- 章節 ---------- */
-const specials={search:'全文搜尋',cx:'試車總表',sub:'送審總表'};
+const specials={search:'全文搜尋',cx:'試車總表',sub:'送審總表',plan:'規劃中章節'};
 app.innerHTML=HV.mods.filter(m=>m.sys==='home').map(m=>`<section class="view" id="v-${m.id}">${m.html}</section>`).join('')+
   Object.keys(specials).map(id=>`<section class="view" id="v-${id}"></section>`).join('')+
   chapters.map(m=>`<section class="view" id="v-${m.id}"></section>`).join('');
@@ -145,15 +145,23 @@ function summary(v){
   el.innerHTML=`<div class="band"><div class="intro"><div><h2>${intro[0]}</h2><p>${intro[1]}</p></div><div class="key"><button class="btn" onclick="print()">列印 / 存 PDF</button></div></div>
   ${n?'':'<div class="alert mid">目前還沒有章節寫好這個分頁。</div>'}${body}</div>`}
 
+/* ---------- 規劃中章節 ---------- */
+function planView(id){const p=HV.planned.find(x=>x.id===id),sy=SYS.get(p.sys);
+  const rel=(p.links||[]).map(x=>chapters.find(m=>m.id===x)||HV.planned.find(m=>m.id===x)).filter(Boolean);
+  $('v-plan').innerHTML=`<div class="cbar" style="--c:${sy.color}"><div class="in"><div class="ct"><div class="crumb"><a href="#home">總覽</a><span>/</span><span class="sy"><i></i>${sy.name}</span>${domTag(p)}</div><b>${p.name}</b></div></div></div>
+  <div class="band"><div class="todo"><b>${p.name}・規劃中</b><p>${esc(p.desc)}</p><p style="margin-top:10px">完成後會有原理、設計選型、送審審查、施工安裝、測試試車、維運故障六個分頁。</p></div>
+  ${rel.length?`<h4 style="margin:24px 0 8px">相關章節</h4><div class="scl" style="--c:${sy.color};max-width:520px">${rel.map(r=>chIds.has(r.id)?`<a href="#${r.id}"><span>${r.name}</span></a>`:`<a href="#${r.id}" class="pl"><span>${r.name}</span></a>`).join('')}</div>`:''}</div>`}
+
 /* ---------- 路由 ---------- */
 const localG={},quizRun={};
 function parse(){let h=decodeURIComponent(location.hash.slice(1));let [id,p,k]=h.split('/');
   const mm=(id||'').match(/^(.*)-(quiz|links)$/);if(mm){id=mm[1];p=mm[2]}
   if(id==='search')return['search',null,null,h.slice(7)];
-  if(specials[id])return[id];
+  if(specials[id]&&id!=='plan')return[id];
+  if(HV.planned.some(x=>x.id===id))return['plan',id];
   if(!chIds.has(id))return['home'];
   return[id,PL[p]?p:'learn',k]}
-function mark(){const [v]=parse();$$('a[data-id]',side).forEach(a=>a.classList.toggle('on',a.dataset.id===v));
+function mark(){const [v]=parse();const cur=v==='plan'?parse()[1]:v;$$('a[data-id]',side).forEach(a=>a.classList.toggle('on',a.dataset.id===cur));
   const o=tree.querySelector('a.on');if(o){const d=o.closest('details');if(d&&!d.open)d.open=true}}
 let last='';
 function route(){
@@ -161,6 +169,7 @@ function route(){
   $$('.view',app).forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
   if(v==='search'){if(q!=null&&$('find').value.trim()!==q)$('find').value=q;search()}
   if(v==='cx'||v==='sub')summary(v);
+  if(v==='plan')planView(p);
   const sec=$('v-'+v);
   if(chIds.has(v)){
     $$('.pane',sec).forEach(x=>x.classList.toggle('on',x.dataset.pane===p));
@@ -173,7 +182,7 @@ function route(){
   const key=v+'/'+p+'/'+(k??'');
   if(key!==last){last=key;const t=k!=null&&document.getElementById(`${v}~${p}~${k}`);
     if(t){requestAnimationFrame(()=>{t.scrollIntoView({block:'start'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')})}else if(v!=='search'||!q)window.scrollTo(0,0)}
-  document.title=(v==='home'?'':(chIds.has(v)?chapters.find(m=>m.id===v).short+' · '+PL[p]:specials[v])+' — ')+'空調液冷工程知識庫';
+  document.title=(v==='home'?'':(chIds.has(v)?chapters.find(m=>m.id===v).short+' · '+PL[p]:v==='plan'?HV.planned.find(x=>x.id===p).name:specials[v])+' — ')+'空調液冷工程知識庫';
 }
 addEventListener('hashchange',route);
 addEventListener('hv-score',()=>{drawTree();prog()});
