@@ -115,7 +115,7 @@ Phase 1、2 必須我自己先做完，定好模板與規則，agent 才能照�
 | 2 UI＋冰水機範本 | ✅ 冰水機六分頁全寫、15 題 | 3da4d12 |
 | 3 既有 6 章補工程分頁 | ✅ read/process/tower/pump/coil/mau 六分頁全寫、各 14 題 | |
 | 4 資料中心 9 章 | ✅ cdu/tcs/rdhx/drycooler/fwu/containment/inrow/adiabatic/crah 全寫、各 14 題 | |
-| 5 無塵室 9 章 | 進行中（agent） | |
+| 5 無塵室 9 章 | ✅ mau（Phase 3）+ ffu/dcc/rcu/pressure/exhaust/scrubber/amc/pcw 全寫、各 14 題 | |
 | 6 共通＋工程流程 13 章 | 進行中（agent） | |
 | 7 全面檢查 | | |
 | 8 發佈 Claude 網頁版 | 發佈前再問使用者 | |
