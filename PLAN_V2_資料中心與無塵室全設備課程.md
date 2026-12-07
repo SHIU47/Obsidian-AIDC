@@ -117,7 +117,7 @@ Phase 1、2 必須我自己先做完，定好模板與規則，agent 才能照�
 | 4 資料中心 9 章 | ✅ cdu/tcs/rdhx/drycooler/fwu/containment/inrow/adiabatic/crah 全寫、各 14 題 | |
 | 5 無塵室 9 章 | ✅ mau（Phase 3）+ ffu/dcc/rcu/pressure/exhaust/scrubber/amc/pcw 全寫、各 14 題 | |
 | 6 共通＋工程流程 13 章 | ✅ hex/tank/watertreat/pressur/piping/vfd/bms + flow* 6 章全寫、各 14 題 | |
-| 7 全面檢查 | | |
+| 7 全面檢查 | ✅ 37 章／84 JS 語法 0 誤、check.js 0 誤 0 提醒、機密／重複觀念 0 筆、桌機＋390px 截圖抽查完成 | |
 | 8 發佈 Claude 網頁版 | 發佈前再問使用者 | |
 
 ### agent 分派（每組一個 agent；只改自己章節的三個檔）
