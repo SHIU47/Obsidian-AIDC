@@ -1,6 +1,6 @@
 # V2 計畫：資料中心＋無塵室 全設備課程（原理 → 設計 → 施工 → 試車 → 維運）
 
-> 狀態：**待使用者確認（§7）**。確認前不動程式。
+> 狀態：使用者已確認（2026-12-07）：Q1 照清單、Q2 選 A（六分頁全寫）、Q3 可讀本機參考資料（機密不引用原文）。進度見 §8。
 > 建立：2026-12-07（Claude Opus 5.5）。接手的 AI 先讀本檔、README.md、CLAUDE.md。
 
 ## 1. 目標
@@ -105,3 +105,25 @@ Phase 1、2 必須我自己先做完，定好模板與規則，agent 才能照�
 - **Q2 內容深度**：每章六分頁全寫（工作量大、品質高）／新章節先寫 原理＋施工＋試車，其餘後補？
 - **Q3 參考資料**：可否讓 agent 讀 `設備資訊`、`高科場規範`、`DSX 資料`？⚠ 若內容會放上雲端，客戶/廠商機密（例如美光規範、NVIDIA BOD、竣工圖）不可直接引用原文，只寫一般性工程要點並註「依業主規範」。
 - **Q4 雲端 AI 問答**：發佈到 Claude 網頁版後，頁面內嵌「問 Claude」面板（由 Claude 平台提供，用你的帳號額度）。發佈前我會再確認一次。
+
+## 8. 進度（接手者從這裡看）
+
+| Phase | 狀態 | commit |
+|:--|:--|:--|
+| 0 git init | ✅ | 111ea7c |
+| 1 架構改造 | ✅ 題庫內嵌（雙擊可用）、系統分類、八分頁、搜尋、彙整頁、分層圖、tools/build·check·shot | 9e20e09 |
+| 2 UI＋冰水機範本 | ✅ 冰水機六分頁全寫、15 題 | 3da4d12 |
+| 3 既有 6 章補工程分頁 | 進行中（agent） | |
+| 4 資料中心 9 章 | 進行中（agent） | |
+| 5 無塵室 9 章 | 待派 | |
+| 6 共通＋工程流程 13 章 | 待派 | |
+| 7 全面檢查 | | |
+| 8 發佈 Claude 網頁版 | 發佈前再問使用者 | |
+
+### agent 分派（每組一個 agent；只改自己章節的三個檔）
+- Phase 3：A1 tower+pump、A2 coil+mau、A3 read+process
+- Phase 4：B1 cdu、B2 tcs、B3 rdhx+inrow、B4 fwu+crah、B5 containment、B6 drycooler+adiabatic
+- Phase 5：C1 ffu、C2 dcc+rcu、C3 pressure、C4 exhaust、C5 scrubber+amc、C6 pcw
+- Phase 6：D1 hex、D2 tank+pressur、D3 watertreat、D4 piping、D5 vfd+bms、D6 flowsub+flowhand、D7 flowcon、D8 flowtab、D9 flowcx、D10 flowcert
+
+修正：§2 原寫「手機 390px 溢出」為誤判（headless 最小視窗寬度造成），真 390px 版面正常。
