@@ -15,7 +15,7 @@ html:`<div class="band hero">
 <svg></svg>
 <div class="gtool">
 <input type="search" id="g-q" placeholder="搜尋節點，例如 CDU、濕球" aria-label="搜尋節點">
-<div class="gtg"><button data-f="all">全部展開</button><button data-f="none">全部收合</button><button aria-pressed="false" data-f="concept">觀念</button><button aria-pressed="true" data-f="plan">規劃中</button></div>
+<div class="gtg"><button data-f="all">全部展開</button><button data-f="none">全部收合</button><button aria-pressed="false" data-f="concept">觀念</button></div>
 </div>
 <aside class="gpanel" id="g-panel" hidden></aside>
 </div>
