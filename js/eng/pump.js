@@ -135,7 +135,7 @@ review:`
 
 <section><h3>圖面與界面檢查</h3>
 <ul class="chk">
-<li>泵浦吸入側配管：直管段長度、偏心異徑管方向（水平管平頂朝上）、過濾器位置與網目</li>
+<li>泵浦吸入側配管：直管段長度（≥ 5D）、異徑管方向（<b>水平管偏心頂平</b>、<b>上方來水偏心底平</b>）、雙吸泵彎頭平面（須垂直泵軸）、過濾器位置與網目</li>
 <li>壓力錶 / 壓差傳訊器取壓點位於泵浦法蘭附近直管段，非彎頭或異徑管處</li>
 <li>膨脹水箱 / 定壓裝置接點位於泵浦吸入側，與補水點位置一致</li>
 <li>最小流量旁通管路與閥件尺寸（VPF 系統）</li>
@@ -219,12 +219,75 @@ build:`
 <tr><td><b>獨立支撐</b></td><td>泵浦前後第一組支吊架須落地或獨立承重，法蘭螺栓可無應力自由穿入</td><td>泵殼變形、對心破壞、軸封漏水</td></tr>
 <tr><td><b>吸入直管段</b></td><td>吸入口前留足直管段，常見 ≥ 5D <span class="tag">經驗值</span>，詳 ANSI/HI 9.6.6；空間不足時用吸入口擴散器（suction diffuser）</td><td>入流偏流，葉輪單側氣蝕、振動</td></tr>
 <tr><td><b>彎頭方向</b></td><td>雙吸泵吸入口前的彎頭平面須與泵軸垂直，否則兩側進水不均</td><td>軸向力不平衡、軸承過熱</td></tr>
-<tr><td><b>偏心異徑管</b></td><td>水平吸入管縮管用偏心異徑管，<b>平頂朝上</b></td><td>管頂積氣，氣縛（air binding）與間歇氣蝕</td></tr>
+<tr><td><b>偏心異徑管</b></td><td><b>水平吸入</b>一律「偏心頂平（Flat-on-Top）」；<b>上方來水</b>轉水平進入吸入口時改採「偏心底平（Flat-on-Bottom）」讓氣泡往回排向立管</td><td>水平管裝同心或底平會積聚頂部大氣囊，引發氣縛與劇烈氣蝕</td></tr>
 <tr><td><b>過濾器</b></td><td>吸入側 Y 型或籃式過濾器，網目依原廠；試車初期可加臨時細網，試車後換正式網；前後裝壓力錶或壓差錶</td><td>堵塞時 NPSHa 驟降</td></tr>
 <tr><td><b>可撓接頭</b></td><td>裝在泵浦與第一個固定點之間，依壓力加限位拉桿（tie-rod）；不可用來補償管路錯位</td><td>軟接頭拉長爆裂、振動傳遞</td></tr>
 <tr><td><b>止回閥與關斷閥</b></td><td>吐出口依序為可撓接頭 → 止回閥（靜音 / 緩閉型防水錘）→ 關斷閥</td><td>停泵水錘、並聯泵逆流倒轉</td></tr>
 <tr><td><b>儀表</b></td><td>進出口壓力錶（附隔離旋塞）、溫度計套管；取壓點在直管段</td><td>讀值受局部流場影響，無法反推流量</td></tr>
 </tbody></table></div>
+
+<div class="chartbox" style="margin-top:14px"><div class="scroll"><svg viewBox="0 0 740 310" style="width:100%;min-width:540px;height:auto" role="img" aria-label="泵浦吸入口異徑管四種安裝工況圖解">
+  <!-- 1. 水平吸入：偏心頂平 (正確) -->
+  <rect x="8" y="10" width="352" height="140" rx="10" fill="none" stroke="var(--ok)" stroke-width="1.8"/>
+  <text x="22" y="32" font-size="13" font-weight="700" fill="var(--ok)">✓ 1. 水平吸入：偏心「頂平」（Flat-on-Top）</text>
+  <path d="M30 62 L210 62 L210 100 L150 100 L70 116 L30 116 Z" fill="color-mix(in srgb,var(--cold) 14%,transparent)" stroke="var(--ink)" stroke-width="2"/>
+  <rect x="210" y="54" width="60" height="58" rx="6" fill="var(--bg)" stroke="var(--cold)" stroke-width="2.2"/><text x="240" y="87" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">泵浦</text>
+  <line x1="25" y1="62" x2="215" y2="62" stroke="var(--ok)" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <text x="120" y="53" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ok)">頂部齊平線（無死角，氣泡順利排出）</text>
+  <text x="140" y="136" text-anchor="middle" font-size="11" fill="var(--mute)">推薦標準配置：底部斜坡向上，絕不積氣</text>
+
+  <!-- 2. 水平吸入：同心異徑管 (錯誤) -->
+  <rect x="380" y="10" width="352" height="140" rx="10" fill="none" stroke="var(--bad)" stroke-width="1.8"/>
+  <text x="394" y="32" font-size="13" font-weight="700" fill="var(--bad)">✕ 2. 水平吸入：同心異徑管（易氣蝕）</text>
+  <path d="M402 58 L460 58 L525 68 L582 68 L582 106 L525 106 L460 116 L402 116 Z" fill="color-mix(in srgb,var(--cold) 14%,transparent)" stroke="var(--ink)" stroke-width="2"/>
+  <rect x="582" y="54" width="60" height="58" rx="6" fill="var(--bg)" stroke="var(--cold)" stroke-width="2.2"/><text x="612" y="87" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">泵浦</text>
+  <ellipse cx="472" cy="64" rx="22" ry="6" fill="var(--warn)" opacity=".85"/>
+  <text x="480" y="50" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--bad)">頂部形成氣袋！</text>
+  <text x="556" y="136" text-anchor="middle" font-size="11" fill="var(--bad)">氣泡被吸入葉輪潰滅 → 氣蝕與高頻噪音</text>
+
+  <!-- 3. 水平吸入：偏心底平 (嚴重錯誤) -->
+  <rect x="8" y="162" width="352" height="140" rx="10" fill="none" stroke="var(--bad)" stroke-width="1.8"/>
+  <text x="22" y="184" font-size="13" font-weight="700" fill="var(--bad)">✕ 3. 水平吸入：偏心「底平」（嚴重氣囊）</text>
+  <path d="M30 208 L90 208 L155 224 L210 224 L210 262 L30 262 Z" fill="color-mix(in srgb,var(--cold) 14%,transparent)" stroke="var(--ink)" stroke-width="2"/>
+  <rect x="210" y="210" width="60" height="58" rx="6" fill="var(--bg)" stroke="var(--cold)" stroke-width="2.2"/><text x="240" y="243" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">泵浦</text>
+  <ellipse cx="105" cy="217" rx="34" ry="8" fill="var(--bad)" opacity=".85"/>
+  <text x="112" y="202" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--bad)">巨大氣囊（Air Pocket）</text>
+  <text x="184" y="288" text-anchor="middle" font-size="11" fill="var(--bad)">嚴重錯誤：吸入口截面積縮減、泵浦氣縛失流</text>
+
+  <!-- 4. 上方來水：偏心底平 (正確特殊配置) -->
+  <rect x="380" y="162" width="352" height="140" rx="10" fill="none" stroke="var(--ok)" stroke-width="1.8"/>
+  <text x="394" y="184" font-size="13" font-weight="700" fill="var(--ok)">✓ 4. 上方來水（Top-Down）：偏心「底平」</text>
+  <path d="M412 198 L412 264 L582 264 L582 228 L522 228 L462 212 L448 212 L448 198 Z" fill="color-mix(in srgb,var(--cold) 14%,transparent)" stroke="var(--ink)" stroke-width="2"/>
+  <rect x="582" y="214" width="60" height="58" rx="6" fill="var(--bg)" stroke="var(--cold)" stroke-width="2.2"/><text x="612" y="247" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">泵浦</text>
+  <text x="488" y="208" font-size="10.5" font-weight="600" fill="var(--ok)">↑ 氣泡沿頂斜坡回排至立管</text>
+  <text x="556" y="288" text-anchor="middle" font-size="11" fill="var(--mute)">上方垂直來水轉水平時，改用「底平」才不會卡氣</text>
+</svg></div><p class="hint">施工現場最常裝錯的第 3 與第 4 種：水平來水必用「頂平」，唯有上方立管向下轉彎進入吸入口時才改用「底平」，讓氣泡自然往上游排氣點浮升。</p></div>
+
+<div class="chartbox" style="margin-top:12px"><div class="scroll"><svg viewBox="0 0 740 205" style="width:100%;min-width:540px;height:auto" role="img" aria-label="泵浦進出水標準配管順序示意圖">
+  <rect x="8" y="10" width="724" height="185" rx="10" fill="none" stroke="var(--line)"/>
+  <text x="22" y="34" font-size="13.5" font-weight="700" fill="var(--ink)">泵浦標準進出水配管順序與支撐要點（由吸入側到吐出側）</text>
+  <!-- 吸入管線 -->
+  <line x1="24" y1="106" x2="340" y2="106" stroke="var(--cold)" stroke-width="4"/>
+  <rect x="44" y="88" width="54" height="36" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.8"/><text x="71" y="110" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink)">關斷閥</text>
+  <rect x="114" y="88" width="62" height="36" rx="5" fill="var(--bg)" stroke="var(--warn)" stroke-width="1.8"/><text x="145" y="110" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink)">Y型過濾</text>
+  <rect x="192" y="88" width="66" height="36" rx="5" fill="var(--bg)" stroke="var(--brand)" stroke-width="1.8"/><text x="225" y="104" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)">可撓接頭</text><text x="225" y="117" text-anchor="middle" font-size="9.5" fill="var(--brand)">+Tie-rod</text>
+  <polygon points="274,90 326,95 326,117 274,122" fill="var(--bg)" stroke="var(--ok)" stroke-width="2"/><text x="300" y="109" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ok)">偏心頂平</text>
+  <!-- 獨立落地支架 -->
+  <line x1="105" y1="112" x2="105" y2="154" stroke="var(--mute)" stroke-width="3"/><rect x="93" y="152" width="24" height="6" fill="var(--mute)"/>
+  <text x="105" y="172" text-anchor="middle" font-size="10" fill="var(--mute)">獨立支撐(不壓泵)</text>
+  <!-- 泵浦本體 -->
+  <rect x="340" y="76" width="84" height="60" rx="8" fill="color-mix(in srgb,var(--cold) 18%,transparent)" stroke="var(--cold)" stroke-width="2.5"/>
+  <text x="382" y="103" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">離心泵</text>
+  <text x="382" y="121" text-anchor="middle" font-size="10" fill="var(--mute)">≥5D直管段原則</text>
+  <!-- 吐出管線 -->
+  <line x1="424" y1="106" x2="716" y2="106" stroke="var(--hot)" stroke-width="4"/>
+  <polygon points="440,95 486,90 486,122 440,117" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.8"/><text x="463" y="109" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--ink)">擴徑管</text>
+  <rect x="500" y="88" width="66" height="36" rx="5" fill="var(--bg)" stroke="var(--brand)" stroke-width="1.8"/><text x="533" y="104" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)">可撓接頭</text><text x="533" y="117" text-anchor="middle" font-size="9.5" fill="var(--brand)">+Tie-rod</text>
+  <rect x="580" y="88" width="58" height="36" rx="5" fill="var(--bg)" stroke="var(--hot)" stroke-width="1.8"/><text x="609" y="110" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--hot)">止回閥</text>
+  <rect x="652" y="88" width="54" height="36" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.8"/><text x="679" y="110" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink)">關斷閥</text>
+  <line x1="645" y1="112" x2="645" y2="154" stroke="var(--mute)" stroke-width="3"/><rect x="633" y="152" width="24" height="6" fill="var(--mute)"/>
+  <text x="645" y="172" text-anchor="middle" font-size="10" fill="var(--mute)">獨立支撐</text>
+</svg></div><p class="hint">注意吐出側順序為「可撓接頭 → 止回閥 → 關斷閥」，檢修止回閥時才可利用關斷閥隔離；膨脹水箱須接在吸入側零壓點。</p></div>
 </section>
 
 <section><h3>沖洗保護、轉向與常見施工缺失</h3>
