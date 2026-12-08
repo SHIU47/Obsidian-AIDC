@@ -3,6 +3,7 @@ HV.concept({id:'flowcert_nl',name:'最小採樣點數 N_L',home:'flowcert',desc:
 HV.concept({id:'flowcert_states',name:'無塵室三態',home:'flowcert',desc:'As-Built 空態、At-Rest 靜態、Operational 動態，驗證條件與責任歸屬不同'});
 
 HV.mod({id:'flowcert',links:['ffu','pressure','flowcx'],concepts:['flowcert_nl','flowcert_states'],sys:'flow',dom:['cr'],order:50,name:'無塵室驗證 ISO 14644',short:'無塵室驗證',desc:'ISO 14644-1 潔淨度等級、採樣點數計算、三態切換與 ISO 14644-3 測試方法',
+paneLabels:{learn:'驗證架構',design:'驗收基準與三態',review:'驗證計畫審查',build:'預測與條件確認',test:'六項核心實測',ops:'週期監測與異常'},
 html:`<div class="band">
 <div class="intro">
 <div><h2>無塵室驗證：ISO 14644-1 分級與 ISO 14644-3 測試</h2>

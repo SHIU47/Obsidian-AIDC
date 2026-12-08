@@ -63,8 +63,9 @@ app.innerHTML=HV.mods.filter(m=>m.sys==='home').map(m=>`<section class="view" id
   Object.keys(specials).map(id=>`<section class="view" id="v-${id}"></section>`).join('')+
   chapters.map(m=>`<section class="view" id="v-${m.id}"></section>`).join('');
 const docWrap=(m,p,h)=>`<div class="band doclay"><article class="doc">${h}</article><aside class="toc" aria-label="本頁目錄"></aside></div>`;
+const pLabel=(m,p)=>(m&&m.paneLabels&&m.paneLabels[p])||PL[p];
 const nextNav=(m,p)=>{const i=DOC.indexOf(p),pr=DOC[i-1],nx=DOC[i+1];
-  return `<div class="band pnav">${pr?`<a href="#${m.id}/${pr}" class="prev"><small>上一步</small>${PL[pr]}</a>`:'<span></span>'}${nx?`<a href="#${m.id}/${nx}" class="next"><small>下一步</small>${PL[nx]}</a>`:`<a href="#${m.id}/quiz" class="next"><small>學完了</small>做測驗</a>`}</div>`};
+  return `<div class="band pnav">${pr?`<a href="#${m.id}/${pr}" class="prev"><small>上一步</small>${pLabel(m,pr)}</a>`:'<span></span>'}${nx?`<a href="#${m.id}/${nx}" class="next"><small>下一步</small>${pLabel(m,nx)}</a>`:`<a href="#${m.id}/quiz" class="next"><small>學完了</small>做測驗</a>`}</div>`};
 for(const m of chapters){
   const sec=$('v-'+m.id),T=HV.engTabs[m.id]||{},sy=SYS.get(m.sys);
   const sub=HV.subgraph(GD,m.id),nbs=sub.nodes.filter(n=>n.id!==m.id&&n.kind!=='sys');
@@ -77,7 +78,7 @@ for(const m of chapters){
     <div class="relwrap"><div class="gr gr-sm" id="lg-${m.id}"><svg></svg></div><div class="gpanel static">${chips('chapter','相關設備')}${chips('plan','規劃中的相關章節')}${chips('concept','本章觀念')}</div></div></div>`};
   sec.innerHTML=`<div class="cbar" style="--c:${sy.color}"><div class="in">
   <div class="ct"><div class="crumb"><a href="#home">總覽</a><span>/</span><span class="sy"><i></i>${sy.name}</span>${domTag(m)}</div><b>${m.name}</b></div>
-  <nav class="tabs" aria-label="章節分頁">${HV.PANES.map(([p,l])=>`<a href="#${m.id}/${p}" data-p="${p}" class="${HV.paneDone(m,p)?'':'empty'}">${l}${p==='quiz'?`<em>${HV.quizBank[m.id]?.qs.length||''}</em>`:p==='links'?`<em>${nbs.length}</em>`:''}</a>`).join('')}</nav></div></div>
+  <nav class="tabs" aria-label="章節分頁">${HV.PANES.map(([p,l])=>`<a href="#${m.id}/${p}" data-p="${p}" class="${HV.paneDone(m,p)?'':'empty'}">${pLabel(m,p)}${p==='quiz'?`<em>${HV.quizBank[m.id]?.qs.length||''}</em>`:p==='links'?`<em>${nbs.length}</em>`:''}</a>`).join('')}</nav></div></div>
   ${HV.PANES.map(([p])=>`<div class="pane" data-pane="${p}">${pane(p)}</div>`).join('')}`;
   $$('.pane',sec).forEach(pn=>{const p=pn.dataset.pane;
     $$('h3',pn).forEach((h,k)=>h.id=`${m.id}~${p}~${k}`);
@@ -194,7 +195,7 @@ function route(){
   const key=v+'/'+p+'/'+(k??'');
   if(key!==last){last=key;const t=k!=null&&document.getElementById(`${v}~${p}~${k}`);
     if(t){requestAnimationFrame(()=>{t.scrollIntoView({block:'start'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')})}else if(v!=='search'||!q)window.scrollTo(0,0)}
-  document.title=(v==='home'?'':(v==='paths'?'學習路線':chIds.has(v)?chapters.find(m=>m.id===v).short+' · '+PL[p]:v==='plan'?HV.planned.find(x=>x.id===p).name:specials[v])+' — ')+'空調液冷工程知識庫';
+  document.title=(v==='home'?'':(v==='paths'?'學習路線':chIds.has(v)?(()=>{const m=chapters.find(x=>x.id===v);return m.short+' · '+pLabel(m,p)})():v==='plan'?HV.planned.find(x=>x.id===p).name:specials[v])+' — ')+'空調液冷工程知識庫';
 }
 addEventListener('hashchange',route);
 addEventListener('hv-score',()=>{drawTree();prog()});

@@ -130,8 +130,8 @@ init(){
       if(hideDone&&s.done)return '';
       const isNext=ps.nextStep&&ps.nextStep.st.id===st.id;
       const paneLinks=st.panes.map(pn=>{
-        const vis=isVisited(st.id,pn);
-        return `<a href="#${m.id}/${pn}" class="lp-ptag${vis?' read':''}" title="${vis?'已閱讀過':'點擊前往閱讀'}">${vis?'✓ ':''}${PL[pn]||pn}</a>`;
+        const vis=isVisited(st.id,pn),lbl=(m.paneLabels&&m.paneLabels[pn])||PL[pn]||pn;
+        return `<a href="#${m.id}/${pn}" class="lp-ptag${vis?' read':''}" title="${vis?'已閱讀過':'點擊前往閱讀'}">${vis?'✓ ':''}${lbl}</a>`;
       }).join('');
       const qBadge=s.pct!==null
         ?`<a href="#${m.id}/quiz" class="lp-qbadge ${s.pct>=70?'ok':'low'}">測驗 ${s.sc.best}/${s.sc.n}（${s.pct}%）</a>`

@@ -3,6 +3,7 @@ HV.concept({id:'flowtab_prop',name:'比例法平衡 Proportional Balancing',home
 HV.concept({id:'flowtab_trav',name:'等面積 Traverse 量測',home:'flowtab',desc:'矩形或圓形風管分區多點測速平均，降低速度分佈不均誤差'});
 
 HV.mod({id:'flowtab',links:['flowcon','flowcx','pump','fwu','pressure'],concepts:['affinity','sysc','flowtab_prop','flowtab_trav'],sys:'flow',dom:['dc','cr'],order:30,name:'TAB 測試調整平衡',short:'TAB',desc:'風量與水量比例法平衡、皮託管 Traverse 量測、風機與泵浦總量調校',
+paneLabels:{learn:'量測原理',design:'測孔與平衡設計',review:'TAB 計畫審查',build:'現場前置查核',test:'量測與比例平衡',ops:'季後再平衡與異常'},
 html:`<div class="band">
 <div class="intro">
 <div><h2>比例法先平衡相對比例，最後才調總量</h2>

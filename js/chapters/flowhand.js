@@ -3,6 +3,7 @@ HV.concept({id:'flowhand_turnover',name:'交機文件包 Turnover Package',home:
 HV.concept({id:'flowhand_om',name:'O&M 操作與維護手冊',home:'flowhand',desc:'包含系統操作順序、保養週期、故障排查、原廠型錄與零件清冊的現場維運聖經'});
 
 HV.mod({id:'flowhand',links:['flowcx','flowtab','flowcert'],concepts:['flowhand_turnover','flowhand_om'],sys:'flow',dom:['dc','cr'],order:60,name:'交機與維運文件',short:'交機文件',desc:'竣工圖、O&M 手冊、TAB/Cx 報告、備品與特殊工具、教育訓練、保固起算之交接管理',
+paneLabels:{learn:'交機總覽',design:'文件架構與分包',review:'竣工與 O&M 審查',build:'現場盤點與點交',test:'訓練與保固啟動',ops:'維運移轉與接管'},
 html:`<div class="band">
 <div class="intro">
 <div><h2>交機與維運文件：從工程完工到長期維運的最後一哩路</h2>

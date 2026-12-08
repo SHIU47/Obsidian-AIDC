@@ -3,6 +3,7 @@ HV.concept({id:'flowcx_hold',name:'Hold Point 停檢點',home:'flowcx',desc:'上
 HV.concept({id:'flowcx_ist',name:'IST 整合系統測試',home:'flowcx',desc:'L5 階段模擬斷電、故障切換與滿載工況，驗證跨專業系統真實韌性'});
 
 HV.mod({id:'flowcx',links:['flowtab','flowhand','bms','chiller','cdu'],concepts:['flowcx_hold','flowcx_ist','lowdt'],sys:'flow',dom:['dc','cr'],order:40,name:'Commissioning L1–L5',short:'Cx L1–L5',desc:'從 L1 工廠測試到 L5 整合系統測試（IST）的驗證架構、Hold Point 與假負載配置',
+paneLabels:{learn:'L1–L5 架構',design:'OPR/BOD 與計畫',review:'測試程序書審查',build:'L1–L3 預試連鎖',test:'L4–L5 功能與 IST',ops:'季後測試與結案'},
 html:`<div class="band">
 <div class="intro">
 <div><h2>分級把關、先單機後整合，用真實或模擬負載驗證設計意圖</h2>

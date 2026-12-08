@@ -1,5 +1,6 @@
 /* 模組：設備與材料送審流程 */
 HV.mod({id:'flowsub',links:['flowcon','flowcx'],concepts:['subabcd','sublonglead'],sys:'flow',dom:['dc','cr'],order:10,name:'設備與材料送審流程',short:'送審流程',desc:'送審文件分類、A/B/C/D 審查等級、業主審查重點與澄清追蹤',
+paneLabels:{learn:'總覽與分級',design:'計畫與排程',review:'業主審查要點',build:'送審與退補作業',test:'核定與廠驗銜接',ops:'變更與文件歸檔'},
 html:`<div class="band">
 <div class="intro">
 <div><h2>設備與材料送審：在訂貨前把規格與界面鎖死</h2>

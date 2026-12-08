@@ -1,5 +1,6 @@
 /* 模組：機電施工總流程 */
 HV.mod({id:'flowcon',links:['flowsub','flowtab','piping'],concepts:['conhold','concsd'],sys:'flow',dom:['dc','cr'],order:20,name:'機電施工總流程',short:'施工總流程',desc:'CSD/SEM 套繪、進場檢驗、配管試壓、化學沖洗與保溫復原管理',
+paneLabels:{learn:'總覽與界面',design:'施工前整合',review:'施工計畫審查',build:'管線與設備施作',test:'試壓沖洗與查驗',ops:'缺失收斂與防護'},
 html:`<div class="band">
 <div class="intro">
 <div><h2>機電施工總流程：工序不顛倒、Hold Point 不跳關</h2>
