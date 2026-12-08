@@ -192,6 +192,29 @@ build:`
 <li><b>排氣與洩水</b>：盤管高點設手動排氣閥、低點洩水閥；冬季可能結凍的盤管要能完全洩水（部分盤管需以壓縮空氣吹乾）。</li>
 <li><b>異種金屬</b>：銅與鋼管連接處用絕緣接頭或依規格處理，避免電化學腐蝕。</li>
 </ul>
+<div class="chartbox" style="margin-top:12px"><div class="scroll"><svg viewBox="0 0 740 205" style="width:100%;min-width:520px;height:auto" role="img" aria-label="盤管下進上出逆流與上進下出積氣對比圖">
+  <rect x="8" y="10" width="352" height="185" rx="10" fill="none" stroke="var(--ok)" stroke-width="1.8"/>
+  <text x="22" y="34" font-size="13" font-weight="700" fill="var(--ok)">✓ 正確：水側「下進上出」且與空氣「逆流」</text>
+  <rect x="148" y="56" width="84" height="92" rx="6" fill="color-mix(in srgb,var(--cold) 14%,transparent)" stroke="var(--ink)" stroke-width="2"/>
+  <text x="190" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">冰水盤管</text>
+  <!-- 氣流左往右 -->
+  <line x1="36" y1="102" x2="138" y2="102" stroke="var(--warn)" stroke-width="3"/><text x="84" y="92" text-anchor="middle" font-size="11" font-weight="600" fill="var(--warn)">熱進風 →</text>
+  <line x1="242" y1="102" x2="338" y2="102" stroke="var(--cold)" stroke-width="3"/><text x="292" y="92" text-anchor="middle" font-size="11" font-weight="600" fill="var(--cold)">冷出風 →</text>
+  <!-- 下進上出逆流 -->
+  <line x1="214" y1="170" x2="214" y2="148" stroke="var(--cold)" stroke-width="4"/><text x="266" y="168" font-size="10.5" font-weight="700" fill="var(--cold)">出風側下方進水</text>
+  <line x1="166" y1="56" x2="166" y2="40" stroke="var(--hot)" stroke-width="4"/><text x="104" y="52" font-size="10.5" font-weight="700" fill="var(--hot)">進風側上方出水(含排氣)</text>
+  <text x="184" y="186" text-anchor="middle" font-size="10.5" fill="var(--ok)">水流由下往上自然趕出氣泡，LMTD 最大</text>
+
+  <rect x="380" y="10" width="352" height="185" rx="10" fill="none" stroke="var(--bad)" stroke-width="1.8"/>
+  <text x="394" y="34" font-size="13" font-weight="700" fill="var(--bad)">✕ 錯誤：水側「上進下出」或與空氣「順流」</text>
+  <rect x="520" y="56" width="84" height="92" rx="6" fill="color-mix(in srgb,var(--hot) 10%,transparent)" stroke="var(--ink)" stroke-width="2"/>
+  <rect x="522" y="58" width="80" height="22" fill="var(--warn)" opacity=".55"/>
+  <text x="562" y="73" text-anchor="middle" font-size="10" font-weight="700" fill="var(--bad)">頂部積存氣囊!</text>
+  <text x="562" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">冰水盤管</text>
+  <line x1="538" y1="40" x2="538" y2="56" stroke="var(--cold)" stroke-width="4"/><text x="480" y="52" font-size="10.5" fill="var(--bad)">進風側上方進水</text>
+  <line x1="586" y1="148" x2="586" y2="170" stroke="var(--hot)" stroke-width="4"/><text x="642" y="168" font-size="10.5" fill="var(--bad)">下方出水</text>
+  <text x="556" y="186" text-anchor="middle" font-size="10.5" fill="var(--bad)">氣袋排不出損失 20% 面積，順流冷量亦大幅下降</text>
+</svg></div></div>
 <div class="call hold"><b>配管完成、保溫前</b>盤管連同閥組試壓合格並留紀錄；試壓壓力依規格，且不可超過盤管與閥件的設計壓力。</div>
 </section>
 

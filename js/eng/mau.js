@@ -237,6 +237,31 @@ build:`
 <li>水洗段：水槽溢流、排放、補水（純水）配管；循環泵入口過濾；除霧器方向正確。</li>
 <li>蒸汽加濕：蒸汽分配管坡度與凝水排放、吸收距離內不可有障礙物（濾網、盤管）。</li>
 </ul>
+<div class="chartbox" style="margin-top:12px"><div class="scroll"><svg viewBox="0 0 740 215" style="width:100%;min-width:520px;height:auto" role="img" aria-label="MAU 負壓段存水彎水封高度與獨立排水對比圖">
+  <rect x="8" y="10" width="352" height="195" rx="10" fill="none" stroke="var(--ok)" stroke-width="1.8"/>
+  <text x="22" y="34" font-size="13" font-weight="700" fill="var(--ok)">✓ 正確：負壓段水封高度計算與間接排水</text>
+  <rect x="30" y="54" width="120" height="54" rx="5" fill="var(--hover)" stroke="var(--ink)" stroke-width="1.8"/>
+  <text x="90" y="78" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">MAU 負壓段</text>
+  <text x="90" y="96" text-anchor="middle" font-size="10.5" fill="var(--mute)">例：−600 Pa (61 mmAq)</text>
+  <!-- U型存水彎 -->
+  <path d="M84 108 L84 166 Q84 176 96 176 L124 176 Q136 176 136 166 L136 144 L176 144 L176 164" fill="none" stroke="var(--cold)" stroke-width="5"/>
+  <rect x="162" y="166" width="28" height="18" fill="none" stroke="var(--mute)" stroke-width="1.8"/><text x="176" y="196" text-anchor="middle" font-size="10" fill="var(--mute)">間接排水漏斗</text>
+  <line x1="68" y1="144" x2="68" y2="176" stroke="var(--ok)" stroke-width="1.8"/>
+  <text x="210" y="128" font-size="10.5" font-weight="700" fill="var(--ok)">H₁ ≥ P_neg(mm) + 25 mm</text>
+  <text x="210" y="144" font-size="10" fill="var(--mute)">(本例 ≥ 86 mm，試車先注水)</text>
+  <text x="210" y="162" font-size="10" fill="var(--ink)">H₂ ≥ H₁ / 2（防運轉吸破水封）</text>
+
+  <rect x="380" y="10" width="352" height="195" rx="10" fill="none" stroke="var(--bad)" stroke-width="1.8"/>
+  <text x="394" y="34" font-size="13" font-weight="700" fill="var(--bad)">✕ 錯誤：水封太淺，或不同壓段共用存水彎</text>
+  <rect x="404" y="54" width="110" height="48" rx="5" fill="var(--hover)" stroke="var(--ink)" stroke-width="1.6"/>
+  <text x="459" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">冷卻段 (−600 Pa)</text>
+  <rect x="554" y="54" width="110" height="48" rx="5" fill="var(--hover)" stroke="var(--ink)" stroke-width="1.6"/>
+  <text x="609" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">正壓段 (+400 Pa)</text>
+  <!-- 錯誤共用一條管 -->
+  <path d="M459 102 L459 136 L609 136 L609 102 M534 136 L534 166" fill="none" stroke="var(--bad)" stroke-width="4"/>
+  <text x="534" y="126" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--bad)">← 空氣串流倒吸！</text>
+  <text x="556" y="186" text-anchor="middle" font-size="11" fill="var(--bad)">共用排水管導致水被吸回盤內積水淹溢、污染無塵室</text>
+</svg></div></div>
 </section>
 
 <section><h3>清潔與濾網安裝時機</h3>

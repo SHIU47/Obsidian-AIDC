@@ -259,6 +259,33 @@ build:`
 </li>
 <li><b>PICV 與平衡閥預留操作面</b>：壓差設定刻度盤、測壓孔（P/T Port）與排氣嘴須朝向走道或維修側，並確保保溫完成後測壓孔仍可無障礙接錶量測。</li>
 </ul>
+<div class="chartbox" style="margin-top:12px"><div class="scroll"><svg viewBox="0 0 740 205" style="width:100%;min-width:520px;height:auto" role="img" aria-label="Y型過濾器安裝方向與流向對比圖">
+  <rect x="8" y="10" width="352" height="185" rx="10" fill="none" stroke="var(--line)"/>
+  <text x="22" y="34" font-size="13" font-weight="700" fill="var(--ink)">水平管：Y 型過濾器網口朝向</text>
+  <!-- 正確朝下 -->
+  <line x1="28" y1="78" x2="170" y2="78" stroke="var(--cold)" stroke-width="4"/>
+  <path d="M90 78 L112 114 L126 105 L106 78" fill="color-mix(in srgb,var(--ok) 20%,transparent)" stroke="var(--ok)" stroke-width="2.5"/>
+  <text x="99" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ok)">✓ 網口朝下 / 側下</text>
+  <text x="99" y="148" text-anchor="middle" font-size="10" fill="var(--mute)">拆網清渣不掉回管內</text>
+  <!-- 錯誤朝上 -->
+  <line x1="196" y1="106" x2="340" y2="106" stroke="var(--cold)" stroke-width="4"/>
+  <path d="M258 106 L280 70 L294 79 L274 106" fill="color-mix(in srgb,var(--bad) 20%,transparent)" stroke="var(--bad)" stroke-width="2.5"/>
+  <text x="268" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="var(--bad)">✕ 網口朝正上方</text>
+  <text x="268" y="132" text-anchor="middle" font-size="10" fill="var(--bad)">積氣又難清渣，拆網全掉回管</text>
+
+  <rect x="380" y="10" width="352" height="185" rx="10" fill="none" stroke="var(--line)"/>
+  <text x="394" y="34" font-size="13" font-weight="700" fill="var(--ink)">垂直管：只可裝在「由上往下」流向</text>
+  <!-- 正確向下流 -->
+  <line x1="460" y1="54" x2="460" y2="160" stroke="var(--cold)" stroke-width="4"/>
+  <text x="442" y="76" font-size="13" font-weight="700" fill="var(--ok)">↓</text>
+  <path d="M460 100 L492 122 L482 135 L460 118" fill="color-mix(in srgb,var(--ok) 20%,transparent)" stroke="var(--ok)" stroke-width="2.5"/>
+  <text x="466" y="178" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ok)">✓ 向下流（渣留網袋）</text>
+  <!-- 錯誤向上流 -->
+  <line x1="628" y1="160" x2="628" y2="54" stroke="var(--hot)" stroke-width="4"/>
+  <text x="610" y="140" font-size="13" font-weight="700" fill="var(--bad)">↑</text>
+  <path d="M628 110 L660 88 L650 75 L628 92" fill="color-mix(in srgb,var(--bad) 20%,transparent)" stroke="var(--bad)" stroke-width="2.5"/>
+  <text x="634" y="178" text-anchor="middle" font-size="11" font-weight="700" fill="var(--bad)">✕ 向上流（雜質掉回管底）</text>
+</svg></div><p class="hint">過濾器若方向裝錯或裝於垂直向上流管段，停泵時焊渣砂石會掉回上游管底、永遠清不乾淨；且下方/側下方須預留抽網淨空。</p></div>
 </section>
 
 <section><h3>管路焊接、溝槽與清潔度控制</h3>

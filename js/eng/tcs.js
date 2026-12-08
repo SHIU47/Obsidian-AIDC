@@ -218,6 +218,26 @@ build:`
 <li>焊材與母材等級一致（316L 配 316L 系焊材）；異材接合依核可 WPS。</li>
 <li>焊後外表面清除氧化色、鈍化（依規格），不可用碳鋼鋼刷。</li>
 </ul>
+<div class="chartbox" style="margin-top:12px"><div class="scroll"><svg viewBox="0 0 740 195" style="width:100%;min-width:520px;height:auto" role="img" aria-label="TCS 不鏽鋼 TIG 焊背面充氬保護對比圖">
+  <rect x="8" y="10" width="352" height="175" rx="10" fill="none" stroke="var(--ok)" stroke-width="1.8"/>
+  <text x="22" y="34" font-size="13" font-weight="700" fill="var(--ok)">✓ 正確：管內背面充氬保護（Back Purging）</text>
+  <rect x="34" y="64" width="300" height="60" fill="color-mix(in srgb,var(--ok) 10%,transparent)" stroke="var(--ink)" stroke-width="3"/>
+  <!-- 充氬堵頭 -->
+  <rect x="44" y="67" width="14" height="54" fill="var(--mute)"/><rect x="310" y="67" width="14" height="54" fill="var(--mute)"/>
+  <text x="184" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">Ar 氬氣保護（純度 ≥99.99% 趕出氧氣）</text>
+  <line x1="184" y1="54" x2="184" y2="66" stroke="var(--brand)" stroke-width="5"/>
+  <text x="184" y="48" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--brand)">TIG 焊道內壁平滑光亮無氧化</text>
+  <text x="184" y="156" text-anchor="middle" font-size="11" fill="var(--ok)">內壁潔淨耐蝕，不產生粒子，保護冷板微流道</text>
+
+  <rect x="380" y="10" width="352" height="175" rx="10" fill="none" stroke="var(--bad)" stroke-width="1.8"/>
+  <text x="394" y="34" font-size="13" font-weight="700" fill="var(--bad)">✕ 錯誤：未充氬保護（內壁氧化焊瘤 Sugaring）</text>
+  <rect x="406" y="64" width="300" height="60" fill="color-mix(in srgb,var(--bad) 8%,transparent)" stroke="var(--ink)" stroke-width="3"/>
+  <text x="556" y="98" text-anchor="middle" font-size="12" font-weight="600" fill="var(--mute)">管內殘留空氣（含氧量高）</text>
+  <!-- 內部氧化焊瘤 -->
+  <path d="M542 64 Q556 80 570 64 Z" fill="var(--bad)"/><path d="M542 124 Q556 108 570 124 Z" fill="var(--bad)"/>
+  <text x="556" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">管外看似亮麗，內部已嚴重氧化發黑</text>
+  <text x="556" y="156" text-anchor="middle" font-size="11" fill="var(--bad)">氧化皮通水後剝落堵死冷板，業主必用內視鏡抽檢！</text>
+</svg></div></div>
 <div class="call warn"><b>壓接工法</b>不鏽鋼壓接接頭施工快、無熱影響，但每個接頭都多一個 O-ring：O-ring 材質要與冷卻液相容、插入深度要做記號確認、壓接工具要定期校驗，並保留壓接紀錄。</div>
 </section>
 

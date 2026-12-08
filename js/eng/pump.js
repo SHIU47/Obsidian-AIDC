@@ -288,6 +288,29 @@ build:`
   <line x1="645" y1="112" x2="645" y2="154" stroke="var(--mute)" stroke-width="3"/><rect x="633" y="152" width="24" height="6" fill="var(--mute)"/>
   <text x="645" y="172" text-anchor="middle" font-size="10" fill="var(--mute)">獨立支撐</text>
 </svg></div><p class="hint">注意吐出側順序為「可撓接頭 → 止回閥 → 關斷閥」，檢修止回閥時才可利用關斷閥隔離；膨脹水箱須接在吸入側零壓點。</p></div>
+
+<div class="chartbox" style="margin-top:12px"><div class="scroll"><svg viewBox="0 0 740 195" style="width:100%;min-width:520px;height:auto" role="img" aria-label="雙吸泵吸入口彎頭平面方向對比圖">
+  <rect x="8" y="10" width="352" height="175" rx="10" fill="none" stroke="var(--bad)" stroke-width="1.8"/>
+  <text x="22" y="34" font-size="13" font-weight="700" fill="var(--bad)">✕ 錯誤：雙吸泵前彎頭「平行」泵軸（上視圖）</text>
+  <!-- 雙吸泵＋平行軸彎頭 -->
+  <path d="M50 56 L50 105 Q50 120 65 120 L145 120" fill="none" stroke="var(--cold)" stroke-width="14"/>
+  <rect x="145" y="75" width="76" height="90" rx="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+  <line x1="125" y1="120" x2="265" y2="120" stroke="var(--brand)" stroke-width="4" stroke-dasharray="4 3"/>
+  <rect x="255" y="96" width="60" height="48" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.8"/><text x="285" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">馬達</text>
+  <text x="183" y="106" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--bad)">左側進水多</text>
+  <text x="183" y="144" text-anchor="middle" font-size="10.5" fill="var(--mute)">右側進水少</text>
+  <text x="184" y="172" text-anchor="middle" font-size="11" fill="var(--bad)">離心力偏流進單側葉輪 → 軸向力失衡燒軸承</text>
+
+  <rect x="380" y="10" width="352" height="175" rx="10" fill="none" stroke="var(--ok)" stroke-width="1.8"/>
+  <text x="394" y="34" font-size="13" font-weight="700" fill="var(--ok)">✓ 正確：雙吸泵前彎頭「垂直」泵軸（或 ≥5D直管）</text>
+  <path d="M480 54 L480 112 L525 112" fill="none" stroke="var(--cold)" stroke-width="14"/>
+  <rect x="525" y="75" width="76" height="90" rx="8" fill="var(--bg)" stroke="var(--ok)" stroke-width="2"/>
+  <line x1="505" y1="120" x2="645" y2="120" stroke="var(--brand)" stroke-width="4" stroke-dasharray="4 3"/>
+  <rect x="635" y="96" width="60" height="48" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.8"/><text x="665" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">馬達</text>
+  <text x="563" y="104" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">雙側均勻</text>
+  <text x="563" y="144" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">進入葉輪</text>
+  <text x="556" y="172" text-anchor="middle" font-size="11" fill="var(--ok)">垂直平面轉彎（或由上下直進）確保兩側流場對稱</text>
+</svg></div><p class="hint">雙吸泵（Split-case）葉輪兩側進水，若空間受限吸入口必須轉彎，彎頭轉彎平面須垂直泵軸，不可平行貼著吸入法蘭轉彎。</p></div>
 </section>
 
 <section><h3>沖洗保護、轉向與常見施工缺失</h3>
