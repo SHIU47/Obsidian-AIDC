@@ -3,7 +3,8 @@ HV.concept({id:'piping_darcy',name:'Darcy-Weisbach 沿程壓降',home:'piping',d
 HV.concept({id:'piping_condens',name:'表面防結露準則',home:'piping',desc:'保溫外表面溫度必須高於環境空氣露點溫度，否則水氣凝結導致滴水與腐蝕'});
 
 HV.mod({id:'piping',links:['pump','tcs','pcw'],concepts:['piping_darcy','piping_condens'],sys:'mep',dom:['dc','cr'],order:10,
-name:'管材 · 閥件 · 保溫',short:'管材閥件保溫',desc:'管材選用、Darcy-Weisbach 比摩阻、閥件特性、防結露保溫與支撐',
+name:'管路 · 閥件 · 保溫',short:'管路閥件保溫',desc:'管材選用、Darcy-Weisbach 比摩阻、Common Pipe、平衡閥與能量閥、防結露保溫',
+paneLabels:{learn:'水力原理',design:'設計選型',review:'送審審查',build:'施工安裝',test:'試壓與測試',ops:'維運故障'},
 html:`<div class="band">
 <div class="intro">
 <div><h2>管徑決定流速與壓降；保溫決定是否結露</h2>
@@ -46,6 +47,9 @@ html:`<div class="band">
   <tr><td>Darcy-Weisbach</td><td>ΔP/L = f × (ρ × v²) / (2 × D) [Pa/m]</td></tr>
   <tr><td>Swamee-Jain</td><td>f = 0.25 / [log<sub>10</sub>(ε/(3.7D) + 5.74/Re<sup>0.9</sup>)]²</td></tr>
   <tr><td>閥門權度 Authority</td><td>N = ΔP<sub>valve,open</sub> / (ΔP<sub>valve,open</sub> + ΔP<sub>branch</sub>)，建議 ≥ 0.3–0.5 以確保線性調節</td></tr>
+  <tr><td>流量係數 Cv / Kv</td><td>Cv = Q<sub>gpm</sub> / √(ΔP<sub>psi</sub> / SG)；Kv = Q<sub>m³/h</sub> / √(ΔP<sub>bar</sub> / SG)（Cv ≈ 1.156 × Kv）</td></tr>
+  <tr><td>Common Pipe 平衡</td><td>Q<sub>common</sub> = Q<sub>一次</sub> − Q<sub>二次</sub>（為負值代表二次流量大於一次，回水逆流混入供水）</td></tr>
+  <tr><td>能量閥熱功率</td><td>P<sub>th</sub> [kW] = 1.163 × V [m³/h] × (T<sub>r</sub> − T<sub>s</sub>)（純水），兼做 ΔT 下限管理</td></tr>
   <tr><td>圓管防結露條件</td><td>(T<sub>s</sub> − T<sub>i</sub>) / (T<sub>a</sub> − T<sub>s</sub>) = h<sub>o</sub> · r<sub>o</sub> · ln(r<sub>o</sub>/r<sub>i</sub>) / k（假設管壁熱阻可忽略）</td></tr>
   <tr><td>表面熱傳係數 ho</td><td>室內無風/微風常見取 8–10 W/(m²·K) <span class="tag">經驗值</span>；高風速或潮濕機房需另行核算</td></tr>
   </tbody></table>
