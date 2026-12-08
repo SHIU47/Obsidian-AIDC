@@ -108,17 +108,17 @@ design:`
 <thead><tr><th>閥件型式</th><th>工作原理</th><th>適用迴路</th><th>絕對禁忌 / 注意事項</th></tr></thead>
 <tbody>
 <tr><td><b>手動靜態平衡閥</b><br>（Manual Balancing）</td><td>固定孔口文氏管/節流閥瓣，靠調定開度並搭配壓差計讀數做比例法平衡</td><td>定流量支路、傳統三通閥迴路、各分支管基準設定</td><td>若系統全面為二通變流量且未設動態平衡，僅靠滿載時調一次，部分負載下各支路仍會因壓差改變而搶水</td></tr>
-<tr><td><b>動態定流量閥</b><br>（Auto-Flow / Dynamic）</td><td>內部不鏽鋼彈簧/膜片隨壓差自動改變過流面積，在一定壓差範圍（如 15–300 kPa）維持固定流量</td><td>不裝電動調節閥的<b>固定流量</b>末端（如部分定流量水冷設備、定風量小盤管）</td><td><b>嚴禁串接在「電動二通比例控制閥」支路上</b>：末端關小想降流量時，定流量閥會全開死撐流量，兩閥打架導致控制失靈</td></tr>
+<tr><td><b>動態定流量閥</b><br>（Dynamic）</td><td>內部不鏽鋼彈簧/膜片隨壓差自動改變過流面積，在一定壓差範圍（如 15–300 kPa）維持固定流量</td><td>不裝電動調節閥的<b>固定流量</b>末端（如部分定流量水冷設備、定風量小盤管）</td><td><b>嚴禁串接在「電動二通比例控制閥」支路上</b>：末端關小想降流量時，定流量閥會全開死撐流量，兩閥打架導致控制失靈</td></tr>
 <tr><td><b>壓差控制閥（DPCV）</b></td><td>自動維持某段支管／立管或二通控制閥前後「壓差恆定」，吸收主幹管壓力波動</td><td>大型多樓層或長距離變流量支管（穩定末端二通閥或風機盤管群壓差）</td><td>需接毛細取壓管至供水管（若裝於回水管）；注意最低啟動壓差要求（通常 15–30 kPa <span class="tag">依型錄</span>）</td></tr>
 <tr><td><b>壓差無關型控制閥（PICV）</b></td><td>將「壓差控制器＋等百分比二通調節閥」整合於同一閥體，開度僅對應目標流量，不受系統壓差波動影響</td><td><b>變流量末端（FWU、CRAH、AHU、CDU）首選</b></td><td>免再加裝手動平衡閥；但閥體自身需有一定最低啟動壓差（常見 15–35 kPa <span class="tag">依型錄</span>），須計入最不利迴路水泵揚程</td></tr>
 </tbody></table></div>
 </section>
 
-<section><h3>能量閥（Energy Valve）與低 ΔT 症候群防護</h3>
-<p>在現代高密度資料中心與大型空調箱（MAU / FWU）中，常採用整合感測與演算法的<b>能量閥（Energy Valve）</b>，直接解決傳統二通閥與 PICV 看不到水側熱交換效率的盲點：</p>
+<section><h3>能量閥與低 ΔT 症候群防護</h3>
+<p>在現代高密度資料中心與大型空調箱（MAU / FWU）中，常採用整合感測與演算法的<b>能量閥</b>，直接解決傳統二通閥與 PICV 看不到水側熱交換效率的盲點：</p>
 <ul>
 <li><b>硬體整合架構</b>：由<b>壓差無關電動調節閥（或高精度調節球閥）＋ 超音波流量計 ＋ 供／回水雙高精度溫度計 ＋ 內建微處理器</b>組成，透過 BACnet/Modbus 直接回傳即時流量、供回水溫、ΔT 與即時熱功率（<code>P = 1.163 × V × ΔT</code>）。</li>
-<li><b>Delta-T Manager（低 ΔT 強制管理）</b>：盤管或熱交換器在低負載或結垢時，若持續放行過大冰水量，會出現水流量大但 ΔT 只剩 1–2 K 的「流量溢流（Overflow）」，把冰水主機效率拖垮。能量閥可設定<b>最低允許 ΔT 下限</b>（例如設計 ΔT 6 K 時設下限 4 K），一旦實測 ΔT 低於下限且閥門過度開大，控制器自動限制最大流量，逼迫水在盤管內充分換熱，立竿見影消除低 ΔT 症候群。</li>
+<li><b>低 ΔT 管理功能（強制防低溫差）</b>：盤管或熱交換器在低負載或結垢時，若持續放行過大冰水量，會出現水流量大但 ΔT 只剩 1–2 K 的「流量溢流（Overflow）」，把冰水主機效率拖垮。能量閥可設定<b>最低允許 ΔT 下限</b>（例如設計 ΔT 6 K 時設下限 4 K），一旦實測 ΔT 低於下限且閥門過度開大，控制器自動限制最大流量，逼迫水在盤管內充分換熱，立竿見影消除低 ΔT 症候群。</li>
 <li><b>功率直控與氣泡／結垢診斷</b>：可直接以「目標熱負荷 kW」做線性控制（克服盤管低載非線性特性）；同時透過長期流量 vs 閥位與 ΔT 趨勢，及早偵測盤管結垢或氣泡夾帶。</li>
 <li><b>適用限制</b>：造價高且須留意超音波流量計對流體的最低雷諾數與前後直管段（依原廠一體化閥組規範），不建議用於含大量氣泡或懸浮固體的開式冷卻水迴路。</li>
 </ul>
@@ -135,7 +135,7 @@ design:`
   <text x="184" y="186" text-anchor="middle" font-size="11" fill="var(--mute)">變流量支路應改用「單顆 PICV」或「能量閥」</text>
 
   <rect x="380" y="10" width="352" height="214" rx="10" fill="none" stroke="var(--line)"/>
-  <text x="394" y="34" font-size="13.5" font-weight="700" fill="var(--ok)">✓ 能量閥（Energy Valve）裝設與控制架構</text>
+  <text x="394" y="34" font-size="13.5" font-weight="700" fill="var(--ok)">✓ 能量閥裝設與控制架構</text>
   <line x1="400" y1="74" x2="500" y2="74" stroke="var(--cold)" stroke-width="3"/>
   <circle cx="445" cy="74" r="7" fill="var(--cold)"/><text x="445" y="59" text-anchor="middle" font-size="10.5" fill="var(--cold)">供水感溫棒 Ts</text>
   <rect x="500" y="58" width="90" height="72" rx="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="545" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">盤管 / CDU</text>
@@ -147,7 +147,7 @@ design:`
   <text x="652" y="107" text-anchor="middle" font-size="10" fill="var(--mute)">超音波流量＋Tr＋電動閥</text>
   <text x="652" y="134" text-anchor="middle" font-size="10.5" fill="var(--mute)">需預留直管段 · 避開氣袋</text>
   <rect x="398" y="152" width="318" height="56" rx="7" fill="var(--hover)"/>
-  <text x="410" y="172" font-size="11.5" font-weight="600" fill="var(--ink)">Delta-T Manager 強制防低溫差：</text>
+  <text x="410" y="172" font-size="11.5" font-weight="600" fill="var(--ink)">低 ΔT 管理（強制防低溫差）：</text>
   <text x="410" y="190" font-size="11" fill="var(--mute)">當 (Tr − Ts) 低於設定下限 → 自動限制最大流量，逼迫充分換熱</text>
 </svg></div><p class="hint">左圖為設計常見禁忌（電動二通閥不可串接定流量閥）；右圖為能量閥整合流量、雙溫與 ΔT 管理，回水管避免裝於管頂積氣處。</p></div>
 </section>
@@ -193,7 +193,7 @@ review:`
 <li>管材與管件（彎頭、三通、法蘭）型錄、材質證明（Mill Certificate：ASTM/JIS/CNS 等級與壁厚 Sch）</li>
 <li>閥件完整清冊：隔離閥、止回閥、手動/動態平衡閥、DPCV、PICV、能量閥之規格書、Cv 表、耐壓等級與閥座洩漏等級（FCI 70-2）</li>
 <li>調節閥／PICV／能量閥選型計算書（含設計流量、Kv/Cv、閥權度、最低啟動壓差、故障安全位置 Fail-safe）</li>
-<li>能量閥通訊點表與控制說明（BACnet/Modbus 點表：即時流量、雙溫、熱功率、Delta-T Manager 下限鎖定邏輯）<small>弱電通訊點表請相關專業協審</small></li>
+<li>能量閥通訊點表與控制說明（BACnet/Modbus 點表：即時流量、雙溫、熱功率、低 ΔT 管理 下限鎖定邏輯）<small>弱電通訊點表請相關專業協審</small></li>
 <li>管路水力計算書（含 Darcy-Weisbach 壓降明細、最不利迴路、乙二醇修正）及系統圖（含 Common Pipe 與旁通管配置）</li>
 <li>保溫材型錄與防結露計算書（含 k 值、防火耐燃 ASTM E84 25/50 等級、各管徑最小厚度表）</li>
 <li>避震軟管、熱膨脹接頭型錄與管架／耐震支撐（Seismic Bracing）計算書<small>結構耐震計算請結構／相關專業協審</small></li>
@@ -227,7 +227,7 @@ review:`
 <tr><td>調節閥與管徑等徑，未附 Cv 與權度計算</td><td>請補充各空調箱／CDU 調節閥之設計流量、閥前壓差、Cv 值及閥權度計算表；所選 DN80 閥門疑似過大，請檢核開度與控制線性度。</td></tr>
 <tr><td>變流量二通閥支路誤串定流量閥</td><td>圖示 FWU 回水支路同時串接二通調節閥與動態定流量平衡閥，兩者控制特性衝突，請修正為 PICV 或確認設計架構。</td></tr>
 <tr><td>Common Pipe 裝設止回閥或距離過短</td><td>一次／二次側 Common Pipe 圖面誤設止回閥且兩接點距離不足 3D，將阻礙旁通解耦並導致冰機低流量風險，請依設計準則修正。</td></tr>
-<tr><td>能量閥未列 ΔT 管理設定與點表</td><td>請補充能量閥 BACnet 點表及 Delta-T Manager 最低溫差鎖定預設值說明，並確認乙二醇補償參數與直管段需求。</td></tr>
+<tr><td>能量閥未列 ΔT 管理設定與點表</td><td>請補充能量閥 BACnet 點表及 低 ΔT 管理 最低溫差鎖定預設值說明，並確認乙二醇補償參數與直管段需求。</td></tr>
 <tr><td>保溫計算環境條件過於樂觀</td><td>貴公司保溫計算書採用機房 24 °C / 60% RH 檢核，惟非空調管道間梅雨季濕度較高，請改以案場設計極端溫濕度重新核算最小保溫厚度。</td></tr>
 </tbody></table></div>
 <p class="src">出處：ASHRAE Standard 90.1；ASTM E84；FCI 70-2；ASHRAE Hydronic System 設計原則；業主方送審審查實務。</p>
@@ -330,7 +330,7 @@ test:`
 <ul class="chk">
 <li><b>手動與 PICV 驗證</b>：TAB 完成後以可調變壓差試驗（如關閉一半末端後，驗證已平衡之 PICV 支路流量仍維持在設計值 ±5% 內）</li>
 <li><b>能量閥雙重核對</b>：比對能量閥回傳流量與外部校正過之超音波流量計讀值；檢查供回水零負荷狀態下兩感溫棒溫差應 ≤ 0.1–0.2 K（配對精度）</li>
-<li><b>Delta-T Manager 動作測試</b>：人為模擬低 ΔT 工況（低於鎖定下限），確認能量閥自動限縮開度、限制過量流量，警報與回復正常</li>
+<li><b>低 ΔT 管理 動作測試</b>：人為模擬低 ΔT 工況（低於鎖定下限），確認能量閥自動限縮開度、限制過量流量，警報與回復正常</li>
 <li><b>Common Pipe 流向與溫度測試</b>：於二次側部分負載與滿載情境下，確認二次供水溫度等於一次供水溫度，無回水逆流升溫現象；模擬停一台一次泵時，BMS 能依流向警報正確加載</li>
 <li><b>關閉無內漏與水錘測試</b>：全壓差下關閉電動閥，確認流量歸零且無猛烈水錘撞擊聲</li>
 </ul>
