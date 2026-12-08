@@ -57,14 +57,36 @@ design:`
 </ul>
 </section>
 
-<section><h3>濾網與加濕器選型</h3>
+<section><h3>濾網分級全解析：MERV、ISO 16890、EN 779 與 HEPA 對照</h3>
+<p>工程現場常把 <b>MERV</b>（Minimum Efficiency Reporting Value，美規 ASHRAE 52.2 最小效率報告值）口誤念成「MARV」。審查 MAU 送審型錄時，常同時遇到<b>美規 MERV</b>、<b>歐規舊制 EN 779（G4/F8）</b>、<b>國際新制 ISO 16890（ePM）</b>與<b>高效濾網 EN 1822（HEPA/ULPA）</b>四套系統，業主必須會互相對照：</p>
+<ul>
+<li><b>ASHRAE 52.2（MERV 1–16）</b>：分別測三個粒徑區間（E1: 0.3–1 μm、E2: 1–3 μm、E3: 3–10 μm）的過濾效率，依各區間最低達標值分 1–16 級；數字越大，阻擋細微粒子能力越強。</li>
+<li><b>EN 779（G / M / F 級）</b>：舊歐規分 G1–G4（粗效）、M5–M6（中效）、F7–F9（高中效）；<b>已正式被 ISO 16890 取代</b>，但台灣工程界習慣口語仍常稱「G4＋F8」。</li>
+<li><b>ISO 16890（Coarse / ePM10 / ePM2.5 / ePM1）</b>：改以粒徑分類並標示實際去除百分比（例：<code>ISO ePM1 80%</code> 代表對 ≤ 1 μm 微粒至少可濾除 80%），最直觀反映實際阻塵能力。</li>
+<li><b>EN 1822 / ISO 29463（EPA / HEPA / ULPA）</b>：針對更微小的 <b>MPPS（最易穿透粒徑，約 0.1–0.2 μm）</b>測試，屬於絕對過濾等級，不可用 MERV 15/16 混充取代。</li>
+</ul>
+
 <div class="scroll"><table class="stack">
-<thead><tr><th>類別</th><th>標準與等級</th><th>說明</th></tr></thead>
+<thead><tr><th>MAU 常見位置</th><th>美規 ASHRAE 52.2</th><th>舊歐規 EN 779</th><th>新制 ISO 16890</th><th>高效 EN 1822</th><th>主要任務與常見初／終壓損 <span class="tag">經驗值</span></th></tr></thead>
 <tbody>
-<tr><td><b>一般濾網</b></td><td>ISO 16890：ISO Coarse、ePM10、ePM2.5、ePM1（以百分比效率表示）；美規 ASHRAE 52.2 MERV</td><td>EN 779（G4、F7、F8…）已被 ISO 16890 取代，舊規格書仍常見，送審要對照換算</td></tr>
-<tr><td><b>高效濾網</b></td><td>EN 1822 / ISO 29463：EPA E10–E12、HEPA H13（MPPS ≥ 99.95%）、H14（≥ 99.995%）、ULPA U15–U17</td><td>MAU 末端常見 H13；無塵室末端 FFU 另依潔淨度規劃，見 <a href="#ffu">FFU</a></td></tr>
-<tr><td><b>化學濾網</b></td><td>ISO 10121（氣相濾材 / 濾網測試）</td><td>依目標氣體（酸、鹼、O₃、有機物）選濾材；以出口濃度與壽命評估，見 <a href="#amc">化學濾網 AMC</a></td></tr>
+<tr><td><b>第一段：預濾（初效）</b></td><td><b>MERV 7–8</b></td><td><b>G4</b></td><td>ISO Coarse 60–75%</td><td>—</td><td>擋昆蟲、棉絮、粗砂塵，保護盤管與中效；板式／折疊式（初壓損 ~50–80 Pa，建議終壓損 150–250 Pa）</td></tr>
+<tr><td><b>進階預濾 / 初中效</b></td><td><b>MERV 10–11</b></td><td><b>M5–M6</b></td><td>ePM10 50–70%</td><td>—</td><td>過濾較大粉塵與花粉；較少單獨用於無塵室，常用於一般廠房空調箱</td></tr>
+<tr><td><b>第二段：中效（資料中心主力）</b></td><td><b>MERV 13</b></td><td><b>F7</b></td><td>ePM1 50–65%<br>ePM2.5 65–80%</td><td>—</td><td>資料中心機房外氣常見最低門檻，可阻擋大部分 PM2.5 與細塵（初壓損 ~70–110 Pa，終壓損 250–400 Pa）</td></tr>
+<tr><td><b>第二段：中效（無塵室主力）</b></td><td><b>MERV 14</b></td><td><b>F8</b></td><td>ePM1 70–85%</td><td>—</td><td>無塵室 MAU 最標準中效配置，保護後段化學濾網與 HEPA；常用袋式或 V-Bank（初壓損 ~90–130 Pa，終壓損 250–450 Pa）</td></tr>
+<tr><td><b>準高效前級</b></td><td><b>MERV 15–16</b></td><td><b>F9</b></td><td>ePM1 85–95%</td><td>—</td><td>重污染區或高階潔淨需求使用，極大延長後段 HEPA 壽命（初壓損 ~110–150 Pa，終壓損 300–450 Pa）</td></tr>
+<tr><td><b>第三段：氣相過濾（AMC）</b></td><td>—</td><td>—</td><td>—</td><td>ISO 10121</td><td>去除酸鹼氣體、O₃、有機物 VOC（活性碳/離子交換），<b>本身壓損隨風速決定且不會隨飽和上升</b>，見 <a href="#amc">化學濾網 AMC</a></td></tr>
+<tr><td><b>第四段：高效（MAU 末端）</b></td><td>—</td><td>—</td><td>—</td><td><b>E11–E12 / H13–H14</b></td><td>MAU 出風常見 <b>H13（≥ 99.95% MPPS）</b>或 <b>H14（≥ 99.995%）</b>，必須逐片密封與現場掃描測漏（初壓損 ~150–250 Pa，終壓損 450–600 Pa）</td></tr>
 </tbody></table></div>
+
+<div class="call tip"><b>業主實務把關：不能跳級，且注意「型式」與「旁通」</b>
+<ul style="margin:6px 0 0;padding-left:18px">
+<li><b>逐級保護</b>：嚴禁省去 G4（MERV 8）直接用 F8 或 HEPA，否則貴濾網數週內即被粗塵堵死。</li>
+<li><b>袋式 vs V-Bank（V 型密摺）</b>：傳統長袋式風壓高時易垂袋磨損或被吸破；大風量高靜壓 MAU 建議指定 <b>V-Bank 剛性濾網</b>（迎風面積大、初壓損低、壽命長）。</li>
+<li><b>H13 與 MERV 16 不可混為一談</b>：EN 1822 要求出廠逐片掃描檢漏與無旁通結構，MERV 僅為送檢樣品平均測試，無法保證單片零洩漏。</li>
+</ul></div>
+</section>
+
+<section><h3>加濕器選型與比較</h3>
 <div class="scroll"><table class="stack">
 <thead><tr><th>加濕型式</th><th>線圖過程</th><th>優點</th><th>注意</th></tr></thead>
 <tbody>
@@ -73,6 +95,7 @@ design:`
 <tr><td><b>高壓噴霧</b></td><td>等焓</td><td>耗電低、可調</td><td>必須純水 / RO 水，否則白粉；吸收距離不足會打濕下游</td></tr>
 <tr><td><b>蒸汽（電熱式 / 熱交換式潔淨蒸汽）</b></td><td>近乎等溫</td><td>衛生、控制精準</td><td>蒸汽本身是熱量，耗能高；電極式不可用純水（需導電度）</td></tr>
 </tbody></table></div>
+<p style="margin-top:10px">化學濾網選用細節見 <a href="#amc">化學濾網 AMC</a>；無塵室末端過濾與掃描驗證見 <a href="#ffu">FFU 與 HEPA / ULPA</a>。</p>
 </section>
 
 <section><h3>箱體性能：強度、洩漏與熱橋</h3>
