@@ -70,7 +70,7 @@ html:`<div class="band">
 <thead><tr><th>項目（約 40 °C）</th><th>去離子水</th><th>PG25（丙二醇約 25%）</th><th>工程影響</th></tr></thead>
 <tbody>
 <tr><td>密度 ρ</td><td>約 992 kg/m³</td><td>約 1,012 kg/m³ <span class="tag est">⚠ 推測</span></td><td>差異小</td></tr>
-<tr><td>比熱 c<sub>p</sub></td><td>約 4.18 kJ/kg·K</td><td>約 3.96 kJ/kg·K <span class="tag est">⚠ 推測</span></td><td>同熱量、同 ΔT 下 PG25 體積流量約多 3–4%</td></tr>
+<tr><td>比熱 c<sub>p</sub></td><td>約 4.18 kJ/kg·K</td><td>約 3.93 kJ/kg·K <span class="tag est">⚠ 推測</span></td><td>同熱量、同 ΔT 下 PG25 體積流量約多 4%</td></tr>
 <tr><td>黏度 μ</td><td>約 0.65 mPa·s</td><td>約 1.3 mPa·s <span class="tag est">⚠ 推測</span></td><td>約水的 2 倍：Re 減半，同流速下紊流管段壓降約增 10–15%；層流段（冷板微流道）壓降近乎與黏度成正比</td></tr>
 <tr><td>冰點</td><td>0 °C</td><td>約 −10 °C <span class="tag est">⚠ 推測</span></td><td>TCS 在室內，防凍不是主因；主要價值是<b>抑菌與防蝕添加劑</b>一起包在配方裡</td></tr>
 <tr><td>導熱係數</td><td>約 0.63 W/m·K</td><td>明顯較低（約水的 80% 左右）<span class="tag est">⚠ 推測</span></td><td>冷板對流係數下降，同流量下熱阻較高</td></tr>
@@ -129,7 +129,7 @@ html:`<div class="band">
 </div>`,
 init(){
 /* ---------- 冷卻液物性（溫度內插） ---------- */
-const PGT=[20,30,40,50,60],PGrho=[1021,1017,1012,1007,1001],PGcp=[3.92,3.94,3.96,3.98,4.00],PGmu=[2.2,1.65,1.3,1.05,0.86]; // ⚠ 推測：ASHRAE 丙二醇表約 25% 濃度估讀
+const PGT=[20,30,40,50,60],PGrho=[1021,1017,1012,1007,1001],PGcp=[3.89,3.91,3.93,3.95,3.97],PGmu=[2.2,1.65,1.3,1.05,0.86]; // ⚠ 推測：ASHRAE 丙二醇表約 25% 濃度估讀；全站統一基準 40 °C：ρ 1,012、cp 3.93、μ 1.3 mPa·s（見 CLAUDE.md §5）
 const lin=(xs,ys,x)=>{if(x<=xs[0])return ys[0]+(x-xs[0])*(ys[1]-ys[0])/(xs[1]-xs[0]);for(let i=1;i<xs.length;i++)if(x<=xs[i])return ys[i-1]+(x-xs[i-1])*(ys[i]-ys[i-1])/(xs[i]-xs[i-1]);const n=xs.length;return ys[n-1]+(x-xs[n-1])*(ys[n-1]-ys[n-2])/(xs[n-1]-xs[n-2])};
 const prop=(fl,T)=>fl==='w'?{rho:1000-0.0178*Math.abs(T-4)**1.7,cp:4.18,mu:2.414e-5*10**(247.8/(T+273.15-140))}
   :{rho:lin(PGT,PGrho,T),cp:lin(PGT,PGcp,T),mu:Math.max(0.6,lin(PGT,PGmu,T))/1000};

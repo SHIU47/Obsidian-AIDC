@@ -121,6 +121,14 @@ function search(){
   res.innerHTML=`<p class="cnt">${hits.length} 筆結果${hits.length>300?'（顯示前 300 筆）':''}</p>`+[...grp].map(([k,es])=>{const m=es[0].m,sy=m&&SYS.get(m.sys);
     return `<div class="sgrp" style="--c:${sy?sy.color:'var(--mute)'}"><h4>${m?`<a href="#${m.id}">${m.name}</a> ${domTag(m)}`:'規劃中章節'}</h4>${es.map(e=>`${e.href?`<a class="hit" href="${e.href}">`:'<div class="hit">'}<span class="pk p-${e.p}">${e.kind}</span><b>${snip(e.title,toks)}</b><span class="sn">${snip(e.text,toks)}</span>${e.href?'</a>':'</div>'}`).join('')}</div>`}).join('');
 }
+/* 給 AI 問答（js/ask.js）用：關鍵字找小節、讀小節、目前位置 */
+HV.kbFind=(q,n=8)=>{if(!IDX)buildIdx();const toks=String(q).toLowerCase().split(/\s+/).filter(Boolean);if(!toks.length)return[];
+  return IDX.filter(e=>e.m&&e.href).map(e=>{const T=e.title.toLowerCase(),X=e.text.toLowerCase();let s=0;for(const k of toks){const a=T.includes(k),b=X.includes(k);if(a)s+=3;else if(b)s+=1}return{e,s}})
+   .filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,n).map(({e})=>({ref:e.href,chapter:e.m.name,tab:e.kind,title:e.title,excerpt:e.text.slice(0,600)}))};
+HV.kbRead=ref=>{if(!IDX)buildIdx();const e=IDX.find(x=>x.href===ref);return e?{ref,chapter:e.m?e.m.name:'',tab:e.kind,title:e.title,text:e.text}:null};
+HV.kbHere=()=>{const [v,p,k]=parse();if(!chIds.has(v))return{view:v};const m=chapters.find(x=>x.id===v),pn=document.querySelector(`#v-${v} .pane[data-pane=${p}]`);
+  return{view:v,chapter:m.name,tab:PL[p],text:pn?pn.innerText.replace(/\s+/g,' ').slice(0,6000):''}};
+HV.kbRefs=()=>{if(!IDX)buildIdx();return new Set(IDX.filter(e=>e.href).map(e=>e.href))};
 let sT=0;
 function onFind(val){$('find').value=val;clearTimeout(sT);sT=setTimeout(()=>{if(parse()[0]!=='search')location.hash='search';else{history.replaceState(null,'','#search/'+encodeURIComponent(val));search()}},120)}
 $('find').addEventListener('input',e=>onFind(e.target.value));

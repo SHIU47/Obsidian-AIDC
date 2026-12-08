@@ -70,7 +70,7 @@ init(){
   const FLUIDS={
     w10:{name:'純水 10°C', rho:999.7, mu:0.001307},
     w25:{name:'純水 25°C', rho:997.0, mu:0.000890},
-    pg25:{name:'PG25 25°C', rho:1020.0, mu:0.00215} // 依 ASHRAE Fundamentals 近似值
+    pg25:{name:'PG25 25°C', rho:1019.0, mu:0.00193} // ⚠ 推測：與 tcs 章同一張 ASHRAE 丙二醇 25% 估讀表（25 °C 內插）
   };
   let fl='w10';
 

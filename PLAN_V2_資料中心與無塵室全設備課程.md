@@ -118,7 +118,8 @@ Phase 1、2 必須我自己先做完，定好模板與規則，agent 才能照�
 | 5 無塵室 9 章 | ✅ mau（Phase 3）+ ffu/dcc/rcu/pressure/exhaust/scrubber/amc/pcw 全寫、各 14 題 | |
 | 6 共通＋工程流程 13 章 | ✅ hex/tank/watertreat/pressur/piping/vfd/bms + flow* 6 章全寫、各 14 題 | |
 | 7 全面檢查 | ✅ 37 章／84 JS 語法 0 誤、check.js 0 誤 0 提醒、機密／重複觀念 0 筆、桌機＋390px 截圖抽查完成 | |
-| 8 發佈 Claude 網頁版 | 發佈前再問使用者 | |
+| 7b 補強＋PG25 統一 | ✅ flowsub/flowcon/flowhand/tank/pump/process 補到每分頁 5–7 h3（14→15/16 題）；PG25 物性全站統一（CLAUDE.md §5）；新增 AI 問答面板 js/ask.js＋css/ask.css（僅雲端 sample 能力時顯示，本機隱藏） | |
+| 8 發佈 Claude 網頁版 | 使用者已同意（2026-12-08）；多檔發佈 index.html＋css/＋js/，宣告 sample 能力 | |
 
 ### agent 分派（每組一個 agent；只改自己章節的三個檔）
 - Phase 3：A1 tower+pump、A2 coil+mau、A3 read+process

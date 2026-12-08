@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>空調液冷工程知識庫</title>
+<meta name="claude:search" content="資料中心與無塵室空調、液冷設備的工程知識庫，涵蓋冰水機、冷卻水塔、CDU、MAU、FFU 等設備的原理、設計選型、送審審查、施工、測試試車與維運。可全文搜尋、看設備關係圖、做章節測驗，並用 AI 問答詢問不懂的地方。介面為左側章節樹加右側分頁內容的技術手冊樣式。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tokens.css">
@@ -12,6 +13,7 @@
 <link rel="stylesheet" href="css/doc.css">
 <link rel="stylesheet" href="css/graph.css">
 <link rel="stylesheet" href="css/quiz.css">
+<link rel="stylesheet" href="css/ask.css">
 <script>try{const t=localStorage.getItem('hv-theme');if(t&&t!=='auto')document.documentElement.dataset.theme=t}catch(e){}
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -131,5 +133,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 <!-- AUTO:END -->
 <!-- 外殼 -->
 <script src="js/app.js"></script>
+<!-- AI 問答（僅雲端顯示） -->
+<script src="js/ask.js"></script>
 </body>
 </html>

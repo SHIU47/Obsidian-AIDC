@@ -14,7 +14,7 @@ design:`
 <dt>過濾與清潔度</dt><dd>過濾等級與清潔度驗收標準依 IT 廠商 / 業主規範 <span class="tag">依案場</span></dd>
 <dt>備援</dt><dd>CDU N+1、TCS 是否雙迴路（A/B）、row 是否可由相鄰 CDU 支援，寫明 N+1 是對 CDU 台數還是整條迴路</dd>
 </dl>
-<div class="call warn"><b>PG25 不能用水的公式</b>Q [kW] = 1.163 × V [m³/h] × ΔT 是水的係數。PG25 的 ρ·c<sub>p</sub> 約小 3–4%、黏度約為水的 2 倍（40 °C 附近，<span class="tag est">⚠ 推測</span> 依 ASHRAE Handbook—Fundamentals 二元醇表估讀），流量與壓降一律以冷卻液廠商在設計溫度下的物性計算。</div>
+<div class="call warn"><b>PG25 不能用水的公式</b>Q [kW] = 1.163 × V [m³/h] × ΔT 是水的係數。PG25 的 ρ·c<sub>p</sub> 約小 4%、黏度約為水的 2 倍（40 °C 附近，<span class="tag est">⚠ 推測</span> 依 ASHRAE Handbook—Fundamentals 二元醇表估讀），流量與壓降一律以冷卻液廠商在設計溫度下的物性計算。</div>
 </section>
 
 <section><h3>流量計算與算例</h3>
@@ -22,7 +22,7 @@ design:`
 <div class="scroll"><table class="stack">
 <thead><tr><th>條件</th><th>每櫃流量</th><th>row 總流量（10 櫃）</th></tr></thead>
 <tbody>
-<tr><td>每櫃 120 kW、PG25 平均 45 °C（ρ ≈ 1,010、c<sub>p</sub> ≈ 3.97 <span class="tag est">⚠ 推測</span>）、ΔT 10 K</td><td>約 180 L/min</td><td>約 1,800 L/min（108 m³/h）</td></tr>
+<tr><td>每櫃 120 kW、PG25 平均 45 °C（ρ ≈ 1,010、c<sub>p</sub> ≈ 3.94 <span class="tag est">⚠ 推測</span>）、ΔT 10 K</td><td>約 180 L/min</td><td>約 1,800 L/min（108 m³/h）</td></tr>
 <tr><td>同上、ΔT 改 5 K</td><td>約 360 L/min</td><td>約 3,600 L/min（216 m³/h）</td></tr>
 <tr><td>同上、改用水（ρ ≈ 990、c<sub>p</sub> ≈ 4.18）、ΔT 10 K</td><td>約 174 L/min</td><td>約 1,740 L/min</td></tr>
 </tbody></table></div>
@@ -103,7 +103,7 @@ design:`
 <div class="scroll"><table class="stack">
 <thead><tr><th>錯誤</th><th>後果</th><th>正確做法</th></tr></thead>
 <tbody>
-<tr><td>用水的 1.163 係數與水黏度算 PG25</td><td>流量少估 3–4%，壓降少估，CDU 揚程不足</td><td>用冷卻液廠商在設計溫度的物性</td></tr>
+<tr><td>用水的 1.163 係數與水黏度算 PG25</td><td>流量少估約 4%，壓降少估，CDU 揚程不足</td><td>用冷卻液廠商在設計溫度的物性</td></tr>
 <tr><td>CDU 壓差感測點放在 CDU 出口</td><td>遠端機櫃低流量，晶片過熱</td><td>放在最不利機櫃或 row 末端</td></tr>
 <tr><td>濕潤材料混用銅與鋁、或用碳鋼</td><td>電化腐蝕、顆粒堵冷板</td><td>列濕潤材料清單，逐項經 IT 與冷卻液廠商認可</td></tr>
 <tr><td>過濾器壓降只計乾淨值</td><td>濾網積污後流量下降</td><td>以更換前壓差計入預算</td></tr>
