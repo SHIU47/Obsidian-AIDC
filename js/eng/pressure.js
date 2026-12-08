@@ -3,8 +3,41 @@ HV.eng('pressure',{
 
 /* ============================== 設計選型 ============================== */
 design:`
-<section><h3>壓差梯度與氣閘室（Airlock）原則</h3>
-<p>潔淨室壓差設計的目的是防止低潔淨度或室外污染空氣經由門縫、傳遞窗、穿牆管線滲入高潔淨度區域。設計須先建立各區段之絕對壓差階梯：</p>
+<section><h3>壓差梯度與氣閘室（Airlock）原則：「幾 Pa」怎麼定出來？</h3>
+<p>許多人會問：「<b>10 Pa、15 Pa 是怎麼算出來的？</b>」其實「壓差設定值」是先由<b>物理防逆流風速</b>與<b>人體推門極限</b>定出合理級距，再由建築最外側往內<b>逐室疊加（級聯 Cascade）</b>得出各室的目標壓力，最後才用孔口公式反推「需要多少補風量（CMH）」來撐住這個壓差：</p>
+<ol class="flow">
+<li><b>為什麼至少要 10–15 Pa？</b>依孔口流速公式 <code>v = Cd × √(2·ΔP / ρ)</code>（Cd ≈ 0.65、ρ ≈ 1.2 kg/m³）：當 ΔP = 5 Pa 時門縫風速約 1.9 m/s；<b>ΔP = 10–15 Pa 時門縫外吹風速達 2.6–3.2 m/s</b>，足以抵抗人員走動尾流（約 0.5–1.5 m/s）、門縫熱對流及傳感器 ±1–2 Pa 誤差，確保微粒絕不倒灌。</li>
+<li><b>為什麼單門不能超過 30–35 Pa？</b>標準門扇面積約 2.0 m²，若兩側壓差達 50 Pa，作用在門扇的推力高達 <code>50 Pa × 2.0 m² = 100 N</code>（約 10 kgf），人員推門極吃力、關門撞擊聲大且門縫會發出高頻哨音。</li>
+<li><b>從外往內「級聯疊加」定出每間幾 Pa</b>：先以未受控室外／一般走道為 <b>0 Pa 基準</b>，沿「低潔淨 → 高潔淨」每過一道門加上 <b>+10～15 Pa</b>（同等級相鄰區可加 <b>+5 Pa</b>）。</li>
+</ol>
+<div class="chartbox" style="margin:12px 0"><div class="scroll"><svg viewBox="0 0 740 200" style="width:100%;min-width:520px;height:auto" role="img" aria-label="潔淨室壓差級聯疊加與開門風速示意圖">
+  <rect x="8" y="10" width="724" height="180" rx="10" fill="none" stroke="var(--line)"/>
+  <text x="22" y="34" font-size="13.5" font-weight="700" fill="var(--ink)">壓差級聯疊加法（0 Pa 基準往內逐道門 +15 Pa）與氣閘室防失壓</text>
+  <rect x="24" y="58" width="118" height="84" rx="7" fill="var(--hover)" stroke="var(--line)" stroke-width="2"/>
+  <text x="83" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">一般走道 / 室外</text>
+  <text x="83" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="var(--mute)">0 Pa (基準)</text>
+  <text x="83" y="128" text-anchor="middle" font-size="10.5" fill="var(--mute)">非潔淨區</text>
+
+  <path d="M174 100 L146 100" stroke="var(--ok)" stroke-width="3"/><text x="160" y="90" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">←15Pa</text>
+  <rect x="176" y="58" width="128" height="84" rx="7" fill="var(--bg)" stroke="var(--ok)" stroke-width="2"/>
+  <text x="240" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">更衣 / 氣閘室</text>
+  <text x="240" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ok)">+15 Pa</text>
+  <text x="240" y="128" text-anchor="middle" font-size="10.5" fill="var(--mute)">雙門互鎖 Interlock</text>
+
+  <path d="M336 100 L308 100" stroke="var(--brand)" stroke-width="3"/><text x="322" y="90" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--brand)">←15Pa</text>
+  <rect x="338" y="58" width="138" height="84" rx="7" fill="color-mix(in srgb,var(--brand) 10%,transparent)" stroke="var(--brand)" stroke-width="2"/>
+  <text x="407" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">一般製程區 ISO 7</text>
+  <text x="407" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="var(--brand)">+30 Pa</text>
+  <text x="407" y="128" text-anchor="middle" font-size="10.5" fill="var(--mute)">門縫風速 ~3.2 m/s</text>
+
+  <path d="M508 100 L480 100" stroke="var(--cold)" stroke-width="3"/><text x="494" y="90" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--cold)">←15Pa</text>
+  <rect x="510" y="58" width="204" height="84" rx="7" fill="color-mix(in srgb,var(--cold) 14%,transparent)" stroke="var(--cold)" stroke-width="2.2"/>
+  <text x="612" y="86" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">核心潔淨區 ISO 5/6</text>
+  <text x="612" y="108" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--cold)">+45 Pa</text>
+  <text x="612" y="128" text-anchor="middle" font-size="10.5" fill="var(--mute)">嚴防微粒倒灌 · 單門 ΔP 仍僅 15 Pa</text>
+
+  <text x="370" y="172" text-anchor="middle" font-size="11.5" fill="var(--ink)">重點：最核心區對室外雖達 +45 Pa，但因為有氣閘分級，每一道門承受的壓差都只有 15 Pa（好推門且不哨音）</text>
+</svg></div></div>
 <dl class="spec">
 <dt>級間壓差基準</dt><dd>ISO 14644-4 建議相鄰不同潔淨等級之間維持 <b>5–20 Pa</b> 壓差；半導體與電子無塵室實務常見設定為 <b>10–15 Pa</b> <span class="tag">經驗值</span></dd>
 <dt>同等級相鄰區</dt><dd>至少維持 5 Pa 壓差或透過明確氣流方向（Flow Direction）控制，避免交叉污染</dd>
@@ -14,12 +47,19 @@ design:`
 <div class="call tip"><b>負壓隔離 vs 正壓防塵</b>半導體／精密製造無塵室採<b>正壓</b>防止微粒進入；但若製程涉及有毒氣體、化學洩漏或生物安全（BSL）需求，特定小室會採<b>負壓包圍</b>或「正壓潔淨區 + 相對負壓排氣緩衝間（Sink/Bubble Airlock）」設計，以確保危害物質不外洩。</div>
 </section>
 
-<section><h3>空間風量平衡與門縫滲漏計算</h3>
-<p>任何潔淨區要維持穩定的正壓，其總補給外氣量必須等於「所有排氣量 + 結構滲漏量」：</p>
+<section><h3>空間風量平衡與門縫滲漏計算（完整算例）</h3>
+<p>定好每個房間「幾 Pa」之後，工程師要算的就是：<b>「要補多少 CMH 外氣（MAU），才能剛好把門縫漏掉的風補回來、撐住這 15 Pa？」</b></p>
 <ul>
 <li><b>總質量平衡</b>：<code>Q_MAU = Q_exhaust + Q_leakage + Q_margin</code>。注意：<b>FFU、RCU 的內部循環風量不影響此平衡式</b>（除非風機箱體漏風至室外或抽入未處理外氣）。</li>
-<li><b>門縫滲漏計算</b>：採用標準孔口公式 <code>Q_leak [CMH] = 3,600 × Cd × A × √(2·ΔP / ρ)</code>（其中 <code>Cd</code> 約 0.65、<code>ρ ≈ 1.2 kg/m³</code>、<code>A</code> 為門縫及結構等效滲漏面積 m²）。</li>
-<li><b>等效縫隙面積估算</b>：一般氣密潔淨門周長縫寬約 2–3 mm，單扇標準門（1.0 m × 2.1 m）縫面積約 0.012–0.02 m² <span class="tag">經驗值</span>；加上雙開門中縫、傳遞窗、庫板接縫與管線穿孔，需加計安全係數（只在一處加，如總滲漏量或 MAU 餘裕 10–15% <span class="tag">經驗值</span>）。</li>
+<li><b>門縫滲漏公式</b>：採用標準孔口公式 <code>Q_leak [CMH] = 3,600 × Cd × A × √(2·ΔP / ρ)</code>（簡化常溫空氣常數版為 <code>Q_leak [CMH] ≈ 3,020 × A [m²] × √ΔP [Pa]</code>，取 <code>Cd = 0.65</code>、<code>ρ = 1.2 kg/m³</code>）。</li>
+<li><b>實戰算例（以單一潔淨室為例）</b>：假設某 ISO 6 製程室設定 <b>+30 Pa</b>，與相鄰氣閘室（+15 Pa，隔 2 扇單開氣密門）、一般區（+15 Pa，隔 1 扇雙開門）相連，室內另有製程排氣 <code>Q_exhaust = 8,000 CMH</code>：
+  <ol style="margin:6px 0;padding-left:20px">
+  <li><b>計算門縫面積 A</b>：單開門縫隙周長約 6.2 m × 縫寬 2.5 mm ≈ 0.0155 m²（2 扇共 0.031 m²）；雙開門含中縫周長約 10.4 m × 2.5 mm ≈ 0.026 m²；傳遞窗＋庫板接縫估計加計約 0.023 m² <span class="tag">經驗值</span> → <b>總等效滲漏面積 A = 0.080 m²</b>。</li>
+  <li><b>算出維持 ΔP = 15 Pa 的漏風量</b>：<code>Q_leak = 3,020 × 0.080 × √15 ≈ 241.6 × 3.873 ≈ <b>936 CMH</b></code>（即「每差 15 Pa、這 3 扇門＋庫板一共會漏出 936 CMH 的風」）。</li>
+  <li><b>算出 MAU 總補風量</b>：<code>Q_MAU = 8,000（排氣） + 936（維持 15 Pa 滲漏） ≈ 8,936 CMH</code>；若在 MAU 選型加計 10% 風量裕度（只加一層），取約 <b>9,800–10,000 CMH</b>。</li>
+  </ol>
+</li>
+<li><b>那「門打開瞬間」怎麼辦？</b>門完全打開（<code>A ≈ 2.0 m²</code>）時壓差一定會掉到接近 0 Pa，此時改要求「門洞防倒灌斷面風速 ≥ 0.2–0.3 m/s」（約需 1,440–2,160 CMH），實務上是靠<b>氣閘室雙門互鎖</b>或「短時間開門補風（VAV 瞬間升頻追蹤）」撐住，而不是靠常態多補幾千 CMH 浪費空調。</li>
 </ul>
 </section>
 
