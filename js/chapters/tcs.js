@@ -129,7 +129,7 @@ html:`<div class="band">
 </div>`,
 init(){
 /* ---------- 冷卻液物性（溫度內插） ---------- */
-const PGT=[20,30,40,50,60],PGrho=[1021,1017,1012,1007,1001],PGcp=[3.89,3.91,3.93,3.95,3.97],PGmu=[2.2,1.65,1.3,1.05,0.86]; // ⚠ 推測：ASHRAE 丙二醇表約 25% 濃度估讀；全站統一基準 40 °C：ρ 1,012、cp 3.93、μ 1.3 mPa·s（見 CLAUDE.md §5）
+const PGT=[20,30,40,50,60],PGrho=[1021,1017,1012,1007,1001],PGcp=[3.89,3.91,3.93,3.95,3.97],PGmu=[2.2,1.65,1.3,1.05,0.86]; // ⚠ 推測：ASHRAE 丙二醇表約 25% 濃度估讀；全站統一基準 40 °C：ρ 1,012、cp 3.93、μ 1.3 mPa·s
 const lin=(xs,ys,x)=>{if(x<=xs[0])return ys[0]+(x-xs[0])*(ys[1]-ys[0])/(xs[1]-xs[0]);for(let i=1;i<xs.length;i++)if(x<=xs[i])return ys[i-1]+(x-xs[i-1])*(ys[i]-ys[i-1])/(xs[i]-xs[i-1]);const n=xs.length;return ys[n-1]+(x-xs[n-1])*(ys[n-1]-ys[n-2])/(xs[n-1]-xs[n-2])};
 const prop=(fl,T)=>fl==='w'?{rho:1000-0.0178*Math.abs(T-4)**1.7,cp:4.18,mu:2.414e-5*10**(247.8/(T+273.15-140))}
   :{rho:lin(PGT,PGrho,T),cp:lin(PGT,PGcp,T),mu:Math.max(0.6,lin(PGT,PGmu,T))/1000};

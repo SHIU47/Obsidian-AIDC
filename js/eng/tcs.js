@@ -282,7 +282,7 @@ test:`
 <tr><td><b>L4 系統功能</b></td><td>流量分配驗證、CDU 控制、洩漏偵測、警報與 BMS 點位</td><td>承包商 + 控制廠商，CxA 主持</td></tr>
 <tr><td><b>L5 整合</b></td><td>以負載組（load bank）或實機加熱測溫升、CDU 故障切換、斷電復電</td><td>全系統，業主見證</td></tr>
 </tbody></table></div>
-<p>L1–L5 的完整定義見 <a href="#flowcx">工程流程 · Commissioning L1–L5</a>（規劃中章節）。</p>
+<p>L1–L5 的完整定義見 <a href="#flowcx">工程流程 · Commissioning L1–L5</a>。</p>
 </section>
 
 <section><h3>清潔度與冷卻液檢測</h3>

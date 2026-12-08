@@ -34,7 +34,7 @@ design:`
 <tr><td><b>鍍鋅鋼板（GI）</b></td><td>GEX / HEX</td><td>不燃材料</td><td>成本低、施工快，不可用於酸鹼或高濕腐蝕氣體</td></tr>
 <tr><td><b>SUS304 / SUS316</b></td><td>VEX、部分 BEX/HEX</td><td>不燃材料、可連續滿焊氣密</td><td>VEX 須做好等電位接地防靜電；含氯離子酸氣會點蝕 304</td></tr>
 <tr><td><b>ETFE / PTFE 塗層 SUS</b></td><td>AEX、複合化學排氣</td><td>符合無塵室不燃或 FM 4910/4922 要求</td><td>內部塗層不可刮傷，法蘭焊接處須有完整防護</td></tr>
-<tr><td><b>FM 4910 認證 PP / PVC</b></td><td>AEX、BEX</td><td>低火焰傳播與低發煙特性（Cleanroom Materials）</td><td>熱膨脹係數大，長直管須設伸縮補償與較密支吊架</td></tr>
+<tr><td><b>FM 4910 認證 PP / PVC</b></td><td>AEX、BEX</td><td>低火焰傳播與低發煙特性（FM 4910 無塵室材料燃燒性測試）</td><td>熱膨脹係數大，長直管須設伸縮補償與較密支吊架</td></tr>
 <tr><td><b>FRP（耐蝕樹脂）</b></td><td>AEX、BEX 主管</td><td>須選用阻燃型樹脂（如符合 ASTM E84 或 FM 4922）</td><td>大管徑剛性佳、耐蝕強；需確認樹脂對 HF 等特定酸之耐受性</td></tr>
 </tbody></table></div>
 <p>依據半導體無塵室安全規範（如 NFPA 318、FM Global Property Loss Prevention Data Sheets），可燃性塑膠風管通常須具備認證阻燃等級或於管內加裝自動撒水頭（消防部分請相關專業另行審查）。</p>

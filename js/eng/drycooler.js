@@ -237,7 +237,7 @@ test:`
 <tr><td><b>L4 系統功能測試</b></td><td>供水溫度控制、風扇序控、故障警報、絕熱 / 補充冷源切換</td><td>承包商 + 控制廠商，CxA 主持</td></tr>
 <tr><td><b>L5 整合測試</b></td><td>假負載或實際 IT 負載下的供水溫度、斷電復電、備援</td><td>全系統，業主見證</td></tr>
 </tbody></table></div>
-<p>L1–L5 的完整定義見 <a href="#flowcx">工程流程 · Commissioning L1–L5</a>（規劃中章節）。</p>
+<p>L1–L5 的完整定義見 <a href="#flowcx">工程流程 · Commissioning L1–L5</a>。</p>
 </section>
 
 <section><h3>出廠測試（FAT）</h3>

@@ -287,7 +287,7 @@ test:`
 <li><b>加濕</b>水洗泵、噴嘴噴灑型態、補排水；或蒸汽加濕器產量與吸收距離（下游無濕點）</li>
 <li><b>模擬終阻力</b>以風門或遮擋模擬濾網終阻力，確認 VFD 可維持設計風量</li>
 </ol>
-<p>TAB 依 ASHRAE Standard 111 或 NEBB / AABC 程序；風量容許偏差依規格（無塵室 MAU 常要求只能多不能少）<span class="tag">依案場</span>。詳見 <a href="#flowtab">TAB</a>（規劃中）。</p>
+<p>TAB 依 ASHRAE Standard 111 或 NEBB / AABC 程序；風量容許偏差依規格（無塵室 MAU 常要求只能多不能少）<span class="tag">依案場</span>。詳見 <a href="#flowtab">TAB</a>。</p>
 </section>
 
 <section><h3>系統功能與控制邏輯測試</h3>

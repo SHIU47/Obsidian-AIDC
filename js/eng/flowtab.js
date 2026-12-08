@@ -166,7 +166,7 @@ test:`
 <thead><tr><th>量測項目</th><th>常用儀器與方法</th><th>常見誤差要求 <span class="tag">依案場</span></th></tr></thead>
 <tbody>
 <tr><td>主／支風管風量</td><td>皮託管 + 微壓差計（Traverse 等面積網格）</td><td>±5% 至 ±10%（總量通常要求較嚴）</td></tr>
-<tr><td>末端風口風量</td><td>風罩（Flow Hood / Balometer）或旋轉葉片風速計</td><td>±10%（無塵室層流風速依 ISO 14644-3 另有均勻度要求）</td></tr>
+<tr><td>末端風口風量</td><td>風罩（Flow Hood）或旋轉葉片風速計</td><td>±10%（無塵室層流風速依 ISO 14644-3 另有均勻度要求）</td></tr>
 <tr><td>水側支管與設備流量</td><td>平衡閥壓差計讀值換算（或文氏管／孔板）</td><td>±5% 至 ±10%（冰水機／CDU 主設備通常要求 ±5%）</td></tr>
 <tr><td>設備電氣與壓差</td><td>勾表／功率計量測電壓電流；壓差計量測過濾網／盤管壓降</td><td>運轉電流不得超過馬達銘牌 FLA</td></tr>
 </tbody></table></div>

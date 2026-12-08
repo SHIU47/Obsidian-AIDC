@@ -155,7 +155,7 @@ review:`
 <li>旁流過濾（砂濾或離心分離）處理量與接管位置</li>
 <li>集水盆可完全洩空、可進入清洗；熱水盆有遮光蓋</li>
 </ul>
-<p>藥劑方案與控制值屬水處理廠商範圍，見 <a href="#watertreat">水質處理</a>（規劃中章節）。</p>
+<p>藥劑方案與控制值屬水處理廠商範圍，見 <a href="#watertreat">水質處理</a>。</p>
 </section>
 
 <section><h3>常見缺漏與審查意見寫法</h3>
@@ -262,7 +262,7 @@ test:`
 <tr><td><b>L4 系統功能</b></td><td>出水溫度控制、台數與轉速控制、旁通、平衡、BMS 點位</td><td>承包商 + 控制廠商，CxA 主持</td></tr>
 <tr><td><b>L5 整合 / 性能</b></td><td>熱性能測試（CTI ATC-105）、斷電復電、備援切換</td><td>測試單位，業主見證</td></tr>
 </tbody></table></div>
-<p>L1–L5 定義見 <a href="#flowcx">工程流程 · Commissioning L1–L5</a>（規劃中章節）。</p>
+<p>L1–L5 定義見 <a href="#flowcx">工程流程 · Commissioning L1–L5</a>。</p>
 </section>
 
 <section><h3>試車前條件（Pre-start）</h3>

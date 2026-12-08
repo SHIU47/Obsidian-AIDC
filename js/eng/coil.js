@@ -78,7 +78,7 @@ design:`
 <tr><td>排數 / 片距</td><td>排數多、面積大、低面風速以降風機耗電</td><td>排數多、片距不宜過密（排水與清洗）</td></tr>
 <tr><td>凝水盤</td><td>仍須設置（啟動、除濕異常時可能結露）</td><td>必要，且水量大</td></tr>
 </tbody></table></div>
-<p>乾盤管的設計核心是「盤管外表面溫度高於進風露點」；只要冰水供水溫度低於進風露點，盤管前幾排就會結露，SHF 下降、出現凝水。相關設備見 <a href="#fwu">FWU 風牆</a>、<a href="#crah">CRAH</a>、<a href="#dcc">乾盤管 DCC</a>（規劃中）。</p>
+<p>乾盤管的設計核心是「盤管外表面溫度高於進風露點」；只要冰水供水溫度低於進風露點，盤管前幾排就會結露，SHF 下降、出現凝水。相關設備見 <a href="#fwu">FWU 風牆</a>、<a href="#crah">CRAH</a>、<a href="#dcc">乾盤管 DCC</a>。</p>
 </section>
 
 <section><h3>常見設計錯誤</h3>
@@ -245,7 +245,7 @@ test:`
 <tr><td><b>L4 系統功能測試</b></td><td>出風溫度 / 露點控制、防凍連鎖、TAB 水量與風量</td><td>承包商、TAB、CxA</td></tr>
 <tr><td><b>L5 整合測試</b></td><td>實際負載下的熱平衡、季節測試</td><td>CxA 主持，業主見證</td></tr>
 </tbody></table></div>
-<p>L1–L5 定義見 <a href="#flowcx">Commissioning L1–L5</a>；風量水量平衡見 <a href="#flowtab">TAB</a>（規劃中）。</p>
+<p>L1–L5 定義見 <a href="#flowcx">Commissioning L1–L5</a>；風量水量平衡見 <a href="#flowtab">TAB</a>。</p>
 </section>
 
 <section><h3>試車前條件</h3>

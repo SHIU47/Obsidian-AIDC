@@ -207,7 +207,7 @@ test:`
 <tr><td><b>L4 系統功能測試</b></td><td>CDU 露點追蹤、警報連鎖、BMS 點位、風扇故障模式</td><td>承包商 + 控制廠商，CxA 主持</td></tr>
 <tr><td><b>L5 整合測試</b></td><td>假負載（load bank）下的排熱比例、出風溫度、CDU 切換與斷電復電</td><td>全系統，業主見證</td></tr>
 </tbody></table></div>
-<p>L1–L5 的完整定義見 <a href="#flowcx">工程流程 · Commissioning L1–L5</a>（規劃中章節）。</p>
+<p>L1–L5 的完整定義見 <a href="#flowcx">工程流程 · Commissioning L1–L5</a>。</p>
 </section>
 
 <section><h3>試車前條件（Pre-start）</h3>

@@ -279,7 +279,7 @@ test:`
 <tr><td><b>L4 系統功能測試</b></td><td>以假負載或實際機櫃測溫度 / 壓差控制、泵浦與 CDU 切換、洩漏偵測、BMS 點位</td><td>承包商 + 控制廠商，CxA 主持</td></tr>
 <tr><td><b>L5 整合測試</b></td><td>斷電復電、冷源切換、FWS 擾動、與 IT 負載整合</td><td>全系統，業主見證</td></tr>
 </tbody></table></div>
-<p>L1–L5 的完整定義見 <a href="#flowcx">工程流程 · Commissioning L1–L5</a>（規劃中章節）。</p>
+<p>L1–L5 的完整定義見 <a href="#flowcx">工程流程 · Commissioning L1–L5</a>。</p>
 </section>
 
 <section><h3>出廠見證測試（FAT）</h3>

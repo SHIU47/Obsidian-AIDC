@@ -249,7 +249,7 @@ test:`
 <tr><td><b>L4 功能測試</b></td><td>以感測器為輸入的控制迴路（露點控制、外氣切換、加濕高限）</td><td>控制廠商 + 承包商，CxA 主持</td></tr>
 <tr><td><b>L5 整合測試</b></td><td>滿載或季節條件下的溫濕度驗收、長時間趨勢</td><td>全系統，業主見證</td></tr>
 </tbody></table></div>
-<p>完整流程見 <a href="#flowcx">Commissioning L1–L5</a>、<a href="#flowtab">TAB</a>（規劃中章節）。</p>
+<p>完整流程見 <a href="#flowcx">Commissioning L1–L5</a>、<a href="#flowtab">TAB</a>。</p>
 </section>
 
 <section><h3>量測儀器與精度</h3>
