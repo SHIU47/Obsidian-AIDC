@@ -184,6 +184,35 @@ build:`
 <li><b>絕熱管托防冷橋</b>：冰水與低溫液冷管路吊架處，必須採用高密度絕熱管托（如高密度 PU 或硬木管托），嚴禁裸管直接接觸鐵吊架造成冷橋結露滴水。</li>
 <li><b>連續防潮層與可拆盒</b>：保溫須於試壓簽認合格且表面除鏽上漆後施作；冷管防潮層（Vapor Barrier）必須 100% 連續密封，閥門、法蘭與 Y 型過濾器應採用「可拆式保溫盒」，保留日後拆洗維修便利性。</li>
 </ul>
+<div class="chartbox" style="margin-top:12px"><div class="scroll"><svg viewBox="0 0 740 220" style="width:100%;min-width:520px;height:auto" role="img" aria-label="冷水管吊架斷冷橋保溫管托剖面圖">
+  <rect x="8" y="10" width="352" height="200" rx="10" fill="none" stroke="var(--line)"/>
+  <text x="22" y="34" font-size="13.5" font-weight="700" fill="var(--bad)">❌ 錯誤施工：鐵抱鐵直接吊掛（冷橋結露）</text>
+  <line x1="184" y1="48" x2="184" y2="80" stroke="var(--mute)" stroke-width="4"/>
+  <rect x="130" y="76" width="108" height="10" rx="2" fill="var(--mute)"/>
+  <!-- 保溫層被壓扁 + 鐵箍直接接觸管壁 -->
+  <circle cx="184" cy="126" r="34" fill="none" stroke="var(--brand)" stroke-width="10" stroke-dasharray="4 2" opacity=".4"/>
+  <circle cx="184" cy="126" r="24" fill="var(--cold)" opacity=".2" stroke="var(--ink)" stroke-width="3"/>
+  <path d="M158 86 L158 126 A26 26 0 0 0 210 126 L210 86" fill="none" stroke="var(--bad)" stroke-width="4"/>
+  <text x="184" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">7°C 冰水管</text>
+  <text x="234" y="112" font-size="11" fill="var(--bad)">鋼製吊箍直貼管壁</text>
+  <text x="234" y="128" font-size="11" fill="var(--bad)">→ 熱橋結露滴水鏽蝕</text>
+  <text x="184" y="186" text-anchor="middle" font-size="11" fill="var(--mute)">保溫受壓扁平變薄，失去防結露作用</text>
+
+  <rect x="380" y="10" width="352" height="200" rx="10" fill="none" stroke="var(--line)"/>
+  <text x="394" y="34" font-size="13.5" font-weight="700" fill="var(--ok)">✓ 正確做法：高密度絕熱管托＋外包鐵皮</text>
+  <line x1="556" y1="48" x2="556" y2="70" stroke="var(--mute)" stroke-width="4"/>
+  <!-- 絕熱管托 (高密度發泡玻璃/PU) -->
+  <circle cx="556" cy="126" r="42" fill="color-mix(in srgb,var(--ok) 18%,transparent)" stroke="var(--ok)" stroke-width="2.5"/>
+  <!-- 外層防潮層與鍍鋅抱箍 -->
+  <path d="M510 126 A46 46 0 0 0 602 126" fill="none" stroke="var(--ink)" stroke-width="4"/>
+  <line x1="504" y1="126" x2="514" y2="126" stroke="var(--ink)" stroke-width="4"/>
+  <line x1="598" y1="126" x2="608" y2="126" stroke="var(--ink)" stroke-width="4"/>
+  <circle cx="556" cy="126" r="24" fill="var(--cold)" opacity=".2" stroke="var(--ink)" stroke-width="3"/>
+  <text x="556" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">7°C 冰水管</text>
+  <text x="615" y="104" font-size="11" fill="var(--ok)">高密度絕熱管托</text>
+  <text x="615" y="120" font-size="11" fill="var(--mute)">（高抗壓不斷冷橋）</text>
+  <text x="556" y="190" text-anchor="middle" font-size="11" fill="var(--ok)">防潮層 100% 連續密封，外部吊架永不結露</text>
+</svg></div></div>
 </section>
 
 <section><h3>無塵室與資料廳潔淨施工（Clean Build）分級管制</h3>
@@ -254,6 +283,32 @@ test:`
 <li>採用動態沖洗＋靜置取樣，依規範量測水樣濁度、總鐵/銅離子、導電度及粒徑分佈（Particle Count）</li>
 <li>TCS 迴路充注去離子水或 PG25 冷卻液前，確認管內殘水排盡並依規定濃度配比充注，同步完成微氣泡脫氣（見 <a href="#tcs">TCS</a> 與 <a href="#pressur">定壓脫氣</a>）</li>
 </ul>
+<div class="chartbox" style="margin-top:12px"><div class="scroll"><svg viewBox="0 0 740 220" style="width:100%;min-width:520px;height:auto" role="img" aria-label="管路沖洗設備隔離旁通與雙重隔離閥構造圖">
+  <rect x="8" y="10" width="420" height="200" rx="10" fill="none" stroke="var(--line)"/>
+  <text x="22" y="34" font-size="13.5" font-weight="700" fill="var(--ink)">管路高速沖洗：精密設備必須關閉隔離＋臨時跨接旁通</text>
+  <line x1="26" y1="86" x2="404" y2="86" stroke="var(--cold)" stroke-width="3.5"/>
+  <!-- 臨時旁通管 -->
+  <path d="M120 86 L120 156 L310 156 L310 86" fill="none" stroke="var(--ok)" stroke-width="3.5" stroke-dasharray="7 4"/>
+  <rect x="160" y="140" width="110" height="30" rx="6" fill="var(--bg)" stroke="var(--ok)" stroke-width="2"/>
+  <text x="215" y="159" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ok)">臨時旁通管（全開）</text>
+  <!-- 精密設備＋關閉隔離閥 -->
+  <rect x="172" y="62" width="88" height="48" rx="6" fill="var(--bg)" stroke="var(--bad)" stroke-width="2"/>
+  <text x="216" y="83" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--bad)">冰機 / CDU</text>
+  <text x="216" y="99" text-anchor="middle" font-size="10.5" fill="var(--mute)">板熱 / 能量閥</text>
+  <circle cx="148" cy="86" r="8" fill="var(--bad)"/><text x="148" y="69" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--bad)">關</text>
+  <circle cx="284" cy="86" r="8" fill="var(--bad)"/><text x="284" y="69" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--bad)">關</text>
+  <text x="216" y="196" text-anchor="middle" font-size="11" fill="var(--mute)">沖洗流速 ≥ 1.5–2.0 m/s 帶出焊渣，精細濾網濾淨後才開設備閥</text>
+
+  <rect x="442" y="10" width="290" height="200" rx="10" fill="none" stroke="var(--line)"/>
+  <text x="456" y="34" font-size="13.5" font-weight="700" fill="var(--ink)">雙重隔離（Double Block &amp; Bleed）</text>
+  <line x1="460" y1="100" x2="714" y2="100" stroke="var(--cold)" stroke-width="4"/>
+  <rect x="488" y="84" width="38" height="32" rx="5" fill="var(--bg)" stroke="var(--brand)" stroke-width="2"/><text x="507" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="var(--brand)">閥1 關</text>
+  <line x1="587" y1="100" x2="587" y2="148" stroke="var(--warn)" stroke-width="3"/>
+  <rect x="556" y="146" width="62" height="28" rx="5" fill="var(--bg)" stroke="var(--warn)" stroke-width="2"/><text x="587" y="164" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--warn)">中間洩水閥</text>
+  <rect x="646" y="84" width="38" height="32" rx="5" fill="var(--bg)" stroke="var(--brand)" stroke-width="2"/><text x="665" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="var(--brand)">閥2 關</text>
+  <text x="587" y="68" text-anchor="middle" font-size="11" fill="var(--mute)">運轉側（有壓）　｜　施工側（零壓）</text>
+  <text x="587" y="196" text-anchor="middle" font-size="11" fill="var(--ok)">中間洩水開著洩壓確認，保障帶壓擴充安全</text>
+</svg></div></div>
 </section>
 
 <section><h3>施工完成（MC）條件與系統移交（Turnover / LOTO）</h3>

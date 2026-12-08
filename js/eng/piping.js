@@ -23,6 +23,37 @@ design:`
 <dt>同程式 vs 異程式</dt><dd><b>同程式（Reverse Return）</b>各分支管路總長相近、先天較平衡，適合等壓降末端（如機櫃列、多台並聯機組），但多一支回水幹管佔空間；<b>異程式（Direct Return）</b>管材省但近端壓差大、遠端壓差小，必須搭配平衡閥／PICV 防止近端搶水</dd>
 <dt>雙重隔離（DBB）</dt><dd>資料中心不停機擴充介面、關鍵機櫃旁通或分期接頭，應採用 <b>Double Block and Bleed</b>（雙隔斷閥＋中間洩水/測壓閥），單閥關閉滲漏時仍可安全開管施工</dd>
 </dl>
+<div class="chartbox" style="margin-top:14px"><div class="scroll"><svg viewBox="0 0 740 230" style="width:100%;min-width:540px;height:auto" role="img" aria-label="異程式與同程式管路配置比較">
+  <defs><marker id="pp-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="currentColor"/></marker></defs>
+  <rect x="8" y="10" width="352" height="210" rx="10" fill="none" stroke="var(--line)"/>
+  <text x="22" y="34" font-size="14" font-weight="700" fill="var(--ink)">異程式（Direct Return）— 近端易搶水</text>
+  <line x1="30" y1="68" x2="310" y2="68" stroke="var(--cold)" stroke-width="3.5" marker-end="url(#pp-ar)"/>
+  <text x="30" y="58" font-size="11.5" fill="var(--cold)">供水總管（高壓）</text>
+  <line x1="310" y1="176" x2="30" y2="176" stroke="var(--hot)" stroke-width="3.5"/>
+  <text x="30" y="196" font-size="11.5" fill="var(--hot)">回水總管（近端壓損最小）</text>
+  <g stroke="var(--ink)" stroke-width="2">
+    <line x1="95" y1="68" x2="95" y2="176"/><line x1="195" y1="68" x2="195" y2="176"/><line x1="295" y1="68" x2="295" y2="176"/>
+  </g>
+  <rect x="75" y="102" width="40" height="34" rx="6" fill="var(--bg)" stroke="var(--cold)" stroke-width="2"/><text x="95" y="123" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">末端1</text>
+  <rect x="175" y="102" width="40" height="34" rx="6" fill="var(--bg)" stroke="var(--cold)" stroke-width="2"/><text x="195" y="123" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">末端2</text>
+  <rect x="275" y="102" width="40" height="34" rx="6" fill="var(--bg)" stroke="var(--cold)" stroke-width="2"/><text x="295" y="123" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">末端3</text>
+  <text x="95" y="156" text-anchor="middle" font-size="10.5" fill="var(--hot)">ΔP 大（短迴路）</text>
+  <text x="295" y="156" text-anchor="middle" font-size="10.5" fill="var(--warn)">ΔP 小（易欠流）</text>
+
+  <rect x="380" y="10" width="352" height="210" rx="10" fill="none" stroke="var(--line)"/>
+  <text x="394" y="34" font-size="14" font-weight="700" fill="var(--ink)">同程式（Reverse Return）— 各支路長度等長</text>
+  <line x1="402" y1="68" x2="670" y2="68" stroke="var(--cold)" stroke-width="3.5"/>
+  <text x="402" y="58" font-size="11.5" fill="var(--cold)">供水總管</text>
+  <path d="M465 176 L705 176 L705 202 L402 202" fill="none" stroke="var(--hot)" stroke-width="3.5"/>
+  <text x="402" y="196" font-size="11.5" fill="var(--hot)">回水總管（末端1先出先回，總長與末端3相等）</text>
+  <g stroke="var(--ink)" stroke-width="2">
+    <line x1="465" y1="68" x2="465" y2="176"/><line x1="565" y1="68" x2="565" y2="176"/><line x1="665" y1="68" x2="665" y2="176"/>
+  </g>
+  <rect x="445" y="102" width="40" height="34" rx="6" fill="var(--bg)" stroke="var(--ok)" stroke-width="2"/><text x="465" y="123" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">末端1</text>
+  <rect x="545" y="102" width="40" height="34" rx="6" fill="var(--bg)" stroke="var(--ok)" stroke-width="2"/><text x="565" y="123" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">末端2</text>
+  <rect x="645" y="102" width="40" height="34" rx="6" fill="var(--bg)" stroke="var(--ok)" stroke-width="2"/><text x="665" y="123" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">末端3</text>
+  <text x="565" y="156" text-anchor="middle" font-size="11" fill="var(--ok)">各支路供＋回水總管長相近，水力先天平衡</text>
+</svg></div><p class="hint">異程式近端壓差遠高於遠端，須靠 PICV 或平衡閥節流；同程式先天水力平衡，適合並聯等壓降設備。</p></div>
 </section>
 
 <section><h3>Common Pipe（一次／二次側解耦共管）設計準則</h3>
@@ -36,6 +67,38 @@ design:`
 <tr><td><b>流向與低 ΔT 判讀</b></td><td>正常運轉為<b>一次流量 &gt; 二次流量</b>（部分低溫供水直接走 Common Pipe 回一次側）；若<b>二次流量 &gt; 一次流量</b>，二次側高溫回水會逆流混入二次供水</td><td>二次側回水逆流會拉高末端冰水供水溫度，並誘發「低 ΔT 症候群」讓多台冰機被迫低載空轉</td></tr>
 <tr><td><b>監測點配置</b></td><td>須於 Common Pipe 上設置<b>水流開關／雙向流量計</b>及兩端溫度計（或壓差感測），作為 BMS 冰機加卸載依據</td><td>看到二次供水溫度高於一次冰水機出水時，即可立即判定發生 Common Pipe 逆流，應加開一台冰機與一次泵</td></tr>
 </tbody></table></div>
+<div class="chartbox" style="margin-bottom:14px"><div class="scroll"><svg viewBox="0 0 740 265" style="width:100%;min-width:540px;height:auto" role="img" aria-label="Common Pipe 一次側與二次側解耦共管流向圖">
+  <rect x="10" y="12" width="720" height="242" rx="10" fill="none" stroke="var(--line)"/>
+  <text x="26" y="36" font-size="14" font-weight="700" fill="var(--ink)">一次定流量 ＋ 二次變流量：Common Pipe（解耦共管）水力架構與逆流判讀</text>
+  <!-- 一次側冰機＋泵 -->
+  <rect x="30" y="64" width="120" height="122" rx="8" fill="var(--bg)" stroke="var(--cold)" stroke-width="2"/>
+  <text x="90" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">一次側冷源</text>
+  <text x="90" y="134" text-anchor="middle" font-size="11.5" fill="var(--mute)">冰水機 ＋ 一次泵</text>
+  <text x="90" y="152" text-anchor="middle" font-size="11.5" fill="var(--cold)">Q₁ 定流量</text>
+  <!-- 供水與回水主幹 -->
+  <line x1="150" y1="84" x2="555" y2="84" stroke="var(--cold)" stroke-width="4"/>
+  <line x1="555" y1="168" x2="150" y2="168" stroke="var(--hot)" stroke-width="4"/>
+  <text x="245" y="74" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--cold)">一次供水 T₁（例 7°C）→</text>
+  <text x="245" y="186" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--hot)">← 一次回水</text>
+  <!-- Common Pipe 本體 -->
+  <line x1="345" y1="84" x2="345" y2="168" stroke="var(--brand)" stroke-width="6"/>
+  <rect x="275" y="106" width="140" height="40" rx="6" fill="var(--bg)" stroke="var(--brand)" stroke-width="1.8"/>
+  <text x="345" y="123" text-anchor="middle" font-size="12" font-weight="700" fill="var(--brand)">Common Pipe</text>
+  <text x="345" y="139" text-anchor="middle" font-size="10.5" fill="var(--bad)">長 ≥ 3–5D · 嚴禁裝閥！</text>
+  <!-- 雙向流向標示 -->
+  <text x="435" y="116" font-size="11" font-weight="600" fill="var(--ok)">↓ 正常（Q₁ &gt; Q₂）：餘冰水旁通回一次側</text>
+  <text x="435" y="136" font-size="11" font-weight="600" fill="var(--bad)">↑ 逆流（Q₂ &gt; Q₁）：高溫回水混入二次供水！</text>
+  <!-- 二次側泵與負載 -->
+  <circle cx="485" cy="84" r="14" fill="var(--bg)" stroke="var(--cold)" stroke-width="2.5"/><text x="485" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">二次泵</text>
+  <text x="485" y="60" text-anchor="middle" font-size="11" fill="var(--cold)">Q₂ 變流量</text>
+  <rect x="555" y="64" width="150" height="122" rx="8" fill="var(--bg)" stroke="var(--hot)" stroke-width="2"/>
+  <text x="630" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">二次側末端負載</text>
+  <text x="630" y="134" text-anchor="middle" font-size="11.5" fill="var(--mute)">FWU / CRAH / CDU</text>
+  <text x="630" y="152" text-anchor="middle" font-size="11.5" fill="var(--hot)">二通閥 / PICV 調節</text>
+  <!-- 監測提示 -->
+  <rect x="30" y="202" width="675" height="36" rx="6" fill="var(--hover)"/>
+  <text x="44" y="224" font-size="11.5" fill="var(--ink)">業主查核重點：二次供水溫度 T₂ 若高於一次出水溫度 T₁（T₂ &gt; T₁），代表 Common Pipe 發生逆流，必須加開冰水機與一次泵。</text>
+</svg></div></div>
 <div class="call warn"><b>VPF（一次變流量）系統沒有 Common Pipe，改用「最小流量旁通閥」</b>VPF 架構省去二次泵與 Common Pipe，但必須在最遠端或冰機旁設兩通比例控制旁通閥（Minimum Flow Bypass Valve），依流量計控制維持運轉中冰機不低於最低允許流量，且旁通閥本身須依全壓差與冰機最小流量精算 Cv。</div>
 </section>
 
@@ -59,6 +122,34 @@ design:`
 <li><b>功率直控與氣泡／結垢診斷</b>：可直接以「目標熱負荷 kW」做線性控制（克服盤管低載非線性特性）；同時透過長期流量 vs 閥位與 ΔT 趨勢，及早偵測盤管結垢或氣泡夾帶。</li>
 <li><b>適用限制</b>：造價高且須留意超音波流量計對流體的最低雷諾數與前後直管段（依原廠一體化閥組規範），不建議用於含大量氣泡或懸浮固體的開式冷卻水迴路。</li>
 </ul>
+<div class="chartbox" style="margin-top:14px"><div class="scroll"><svg viewBox="0 0 740 235" style="width:100%;min-width:540px;height:auto" role="img" aria-label="平衡閥禁忌對比與能量閥裝設架構圖">
+  <rect x="8" y="10" width="352" height="214" rx="10" fill="none" stroke="var(--line)"/>
+  <text x="22" y="34" font-size="13.5" font-weight="700" fill="var(--bad)">❌ 錯誤禁忌：二通調節閥 ＋ 動態定流量閥</text>
+  <rect x="26" y="64" width="84" height="50" rx="7" fill="var(--bg)" stroke="var(--cold)" stroke-width="2"/><text x="68" y="93" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">空調盤管</text>
+  <line x1="110" y1="89" x2="340" y2="89" stroke="var(--hot)" stroke-width="3.5"/>
+  <rect x="136" y="71" width="70" height="36" rx="6" fill="var(--bg)" stroke="var(--brand)" stroke-width="2"/><text x="171" y="93" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">二通調節閥</text>
+  <rect x="234" y="71" width="82" height="36" rx="6" fill="var(--bg)" stroke="var(--bad)" stroke-width="2"/><text x="275" y="93" text-anchor="middle" font-size="11" font-weight="600" fill="var(--bad)">定流量閥</text>
+  <text x="171" y="132" text-anchor="middle" font-size="11" fill="var(--mute)">低載關小想降流量</text>
+  <text x="275" y="132" text-anchor="middle" font-size="11" fill="var(--bad)">強行全開撐住流量</text>
+  <text x="184" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bad)">兩閥互搶壓差打架 → 控溫完全失靈！</text>
+  <text x="184" y="186" text-anchor="middle" font-size="11" fill="var(--mute)">變流量支路應改用「單顆 PICV」或「能量閥」</text>
+
+  <rect x="380" y="10" width="352" height="214" rx="10" fill="none" stroke="var(--line)"/>
+  <text x="394" y="34" font-size="13.5" font-weight="700" fill="var(--ok)">✓ 能量閥（Energy Valve）裝設與控制架構</text>
+  <line x1="400" y1="74" x2="500" y2="74" stroke="var(--cold)" stroke-width="3"/>
+  <circle cx="445" cy="74" r="7" fill="var(--cold)"/><text x="445" y="59" text-anchor="middle" font-size="10.5" fill="var(--cold)">供水感溫棒 Ts</text>
+  <rect x="500" y="58" width="90" height="72" rx="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="545" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">盤管 / CDU</text>
+  <line x1="500" y1="116" x2="400" y2="116" stroke="var(--hot)" stroke-width="3"/>
+  <line x1="590" y1="94" x2="716" y2="94" stroke="var(--hot)" stroke-width="3"/>
+  <!-- 能量閥本體 -->
+  <rect x="606" y="72" width="92" height="44" rx="7" fill="var(--bg)" stroke="var(--ok)" stroke-width="2.2"/>
+  <text x="652" y="91" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ok)">能量閥本體</text>
+  <text x="652" y="107" text-anchor="middle" font-size="10" fill="var(--mute)">超音波流量＋Tr＋電動閥</text>
+  <text x="652" y="134" text-anchor="middle" font-size="10.5" fill="var(--mute)">需預留直管段 · 避開氣袋</text>
+  <rect x="398" y="152" width="318" height="56" rx="7" fill="var(--hover)"/>
+  <text x="410" y="172" font-size="11.5" font-weight="600" fill="var(--ink)">Delta-T Manager 強制防低溫差：</text>
+  <text x="410" y="190" font-size="11" fill="var(--mute)">當 (Tr − Ts) 低於設定下限 → 自動限制最大流量，逼迫充分換熱</text>
+</svg></div><p class="hint">左圖為設計常見禁忌（電動二通閥不可串接定流量閥）；右圖為能量閥整合流量、雙溫與 ΔT 管理，回水管避免裝於管頂積氣處。</p></div>
 </section>
 
 <section><h3>調節閥權度與 Cv 計算算例</h3>

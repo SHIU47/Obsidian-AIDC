@@ -213,6 +213,40 @@ test:`
 <li><b>氣流風速與換氣次數實測</b>：單向流區於 HEPA/FFU 下游規定距離（常見 150–300 mm <span class="tag">依規範</span>）以多點熱線風速計量測面風速，計算平均值與均勻度（常見 ±20%）；非單向流區以風罩（Capture Hood）量測各送風口風量，加總除以室體積得換氣次數（ACH）。</li>
 <li><b>氣流平行度與流線（Visualization）</b>：以超純水冷霧或中性氣膠煙霧發生器，於單向流工作面、設備上方、牆角與門縫釋放煙霧並錄影，確認單向流流線垂直平順（無明顯捲吸渦流）、門縫氣流穩定外吹。</li>
 </ul>
+<div class="chartbox" style="margin-top:12px"><div class="scroll"><svg viewBox="0 0 740 215" style="width:100%;min-width:520px;height:auto" role="img" aria-label="無塵室壓差階梯與 HEPA PAO 掃描檢漏示意圖">
+  <rect x="8" y="10" width="352" height="195" rx="10" fill="none" stroke="var(--line)"/>
+  <text x="22" y="34" font-size="13.5" font-weight="700" fill="var(--ink)">壓差階梯（高潔淨 → 低潔淨 正壓保護）</text>
+  <rect x="26" y="60" width="84" height="110" rx="6" fill="color-mix(in srgb,var(--brand) 16%,transparent)" stroke="var(--brand)" stroke-width="2"/>
+  <text x="68" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">核心潔淨區</text>
+  <text x="68" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="var(--brand)">+45 Pa</text>
+  <text x="68" y="138" text-anchor="middle" font-size="10.5" fill="var(--mute)">ISO 5</text>
+
+  <line x1="110" y1="115" x2="142" y2="115" stroke="var(--ok)" stroke-width="3"/><text x="126" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ok)">→</text>
+  <rect x="142" y="75" width="76" height="95" rx="6" fill="color-mix(in srgb,var(--ok) 12%,transparent)" stroke="var(--ok)" stroke-width="2"/>
+  <text x="180" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">製程區</text>
+  <text x="180" y="128" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ok)">+30 Pa</text>
+  <text x="180" y="146" text-anchor="middle" font-size="10.5" fill="var(--mute)">ISO 6–7</text>
+
+  <line x1="218" y1="122" x2="248" y2="122" stroke="var(--ok)" stroke-width="3"/><text x="233" y="111" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ok)">→</text>
+  <rect x="248" y="92" width="92" height="78" rx="6" fill="var(--hover)" stroke="var(--line)" stroke-width="2"/>
+  <text x="294" y="120" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">氣閘 / 更衣</text>
+  <text x="294" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="var(--mute)">+15 Pa → 0</text>
+  <text x="184" y="192" text-anchor="middle" font-size="11" fill="var(--mute)">相鄰區域維持 10–15 Pa 正壓差，門縫氣流絕不倒灌</text>
+
+  <rect x="380" y="10" width="352" height="195" rx="10" fill="none" stroke="var(--line)"/>
+  <text x="394" y="34" font-size="13.5" font-weight="700" fill="var(--ink)">PAO / DOP HEPA 掃描檢漏規範</text>
+  <!-- Plenum & HEPA -->
+  <rect x="404" y="54" width="304" height="36" rx="4" fill="var(--hover)" stroke="var(--line)"/>
+  <text x="556" y="76" text-anchor="middle" font-size="11.5" fill="var(--ink)">上游 Plenum（均勻注入 PAO 氣膠 ＝ 100% 基準）</text>
+  <rect x="404" y="90" width="304" height="20" fill="color-mix(in srgb,var(--brand) 25%,transparent)" stroke="var(--brand)" stroke-width="2"/>
+  <text x="556" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">HEPA / ULPA 濾網與刀口密封框</text>
+  <!-- 掃描探頭 -->
+  <path d="M430 135 L680 135" stroke="var(--hot)" stroke-width="2.5" stroke-dasharray="5 3"/>
+  <rect x="526" y="124" width="60" height="22" rx="4" fill="var(--bg)" stroke="var(--hot)" stroke-width="2"/>
+  <text x="556" y="139" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--hot)">光度計探頭</text>
+  <text x="556" y="164" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">距濾面 ~25 mm · 掃速 ≤ 5 cm/s · 洩漏限值 ≤ 0.01%</text>
+  <text x="556" y="186" text-anchor="middle" font-size="11" fill="var(--mute)">須完整重疊掃描「濾紙＋邊框密封膠條＋壓條接縫」</text>
+</svg></div></div>
 </section>
 
 <section><h3>核心實測（三）：PAO/DOP HEPA 掃描檢漏與修補上限判定</h3>

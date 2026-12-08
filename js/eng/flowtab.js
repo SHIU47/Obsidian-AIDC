@@ -337,6 +337,27 @@ test:`
   <b>VFD 降頻節電實戰算例</b>
   假設風機在 50 Hz 運轉時，最不利支管已全開且實測達 115%，其餘支管對齊至 115% 後，最終將 VFD 降頻至 $N_{new} = 50 \times (100 / 115) = 43.5\text{ Hz}$。依相似定律，風機軸功率下降為 $(43.5/50)^3 \approx 65.8\%$，單台風機直接省下約 34% 電力，這正是「先比例對齊、最後調 VFD」的節能價值。
 </div>
+<div class="chartbox" style="margin-top:12px"><div class="scroll"><svg viewBox="0 0 740 215" style="width:100%;min-width:520px;height:auto" role="img" aria-label="比例法平衡與 VFD 降頻節電步驟圖">
+  <rect x="8" y="10" width="230" height="195" rx="10" fill="none" stroke="var(--line)"/>
+  <text x="22" y="34" font-size="13" font-weight="700" fill="var(--ink)">① 初始全開（搶水狀態）</text>
+  <rect x="44" y="64" width="34" height="106" rx="4" fill="var(--hot)" opacity=".85"/><text x="61" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="var(--hot)">145%</text><text x="61" y="186" text-anchor="middle" font-size="11" fill="var(--mute)">支管A</text>
+  <rect x="106" y="76" width="34" height="94" rx="4" fill="var(--brand)" opacity=".85"/><text x="123" y="69" text-anchor="middle" font-size="11" font-weight="700" fill="var(--brand)">128%</text><text x="123" y="186" text-anchor="middle" font-size="11" fill="var(--mute)">支管B</text>
+  <rect x="168" y="88" width="34" height="82" rx="4" fill="var(--warn)"/><text x="185" y="81" text-anchor="middle" font-size="11" font-weight="700" fill="var(--warn)">115%</text><text x="185" y="186" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--warn)">Index(最不利)</text>
+
+  <rect x="255" y="10" width="230" height="195" rx="10" fill="none" stroke="var(--line)"/>
+  <text x="269" y="34" font-size="13" font-weight="700" fill="var(--ink)">② 比例對齊至 Index（115%）</text>
+  <line x1="274" y1="88" x2="466" y2="88" stroke="var(--warn)" stroke-dasharray="4 3"/>
+  <rect x="291" y="88" width="34" height="82" rx="4" fill="var(--brand)" opacity=".85"/><text x="308" y="81" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">115%</text><text x="308" y="186" text-anchor="middle" font-size="11" fill="var(--mute)">調小A</text>
+  <rect x="353" y="88" width="34" height="82" rx="4" fill="var(--brand)" opacity=".85"/><text x="370" y="81" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">115%</text><text x="370" y="186" text-anchor="middle" font-size="11" fill="var(--mute)">調小B</text>
+  <rect x="415" y="88" width="34" height="82" rx="4" fill="var(--warn)"/><text x="432" y="81" text-anchor="middle" font-size="11" font-weight="700" fill="var(--warn)">115%</text><text x="432" y="186" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--warn)">100%全開不動</text>
+
+  <rect x="502" y="10" width="230" height="195" rx="10" fill="none" stroke="var(--line)"/>
+  <text x="516" y="34" font-size="13" font-weight="700" fill="var(--ok)">③ VFD 降頻（50→43.5 Hz）</text>
+  <line x1="521" y1="100" x2="713" y2="100" stroke="var(--ok)" stroke-dasharray="4 3"/>
+  <rect x="538" y="100" width="34" height="70" rx="4" fill="var(--ok)"/><text x="555" y="93" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ok)">100%</text><text x="555" y="186" text-anchor="middle" font-size="11" fill="var(--mute)">支管A</text>
+  <rect x="600" y="100" width="34" height="70" rx="4" fill="var(--ok)"/><text x="617" y="93" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ok)">100%</text><text x="617" y="186" text-anchor="middle" font-size="11" fill="var(--mute)">支管B</text>
+  <rect x="662" y="100" width="34" height="70" rx="4" fill="var(--ok)"/><text x="679" y="93" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ok)">100%</text><text x="679" y="186" text-anchor="middle" font-size="11" fill="var(--ok)">功率↓34%</text>
+</svg></div><p class="hint">比例法精髓：保持最不利支管（Index）全開當基準，其餘支管對齊相同比例後，最後由主機 VFD 一次同步降頻至 100% 設計值。</p></div>
 </section>
 
 <section>
