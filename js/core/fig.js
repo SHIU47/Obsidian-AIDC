@@ -34,19 +34,20 @@ HV.fig=(()=>{
     return wrap(w,h,lbl,s);
   }
 
-  /* 2. 對比圖：left/right = {ok:bool, title, lines:[...]} */
+  /* 2. 對比圖：left/right = {ok:true|false|null, title, lines:[...]}（窄螢幕自動上下堆疊） */
   function compare(left,right,o={}){
-    const w=720,h=180,lbl=o.label||`${left.title} vs ${right.title}`;
-    const card=(x,d)=>{
-      const c=d.ok?'var(--ok)':'var(--hot)',mark=d.ok?'✓ ':'✕ ';
-      let s=`<rect x="${x}" y="10" width="342" height="160" rx="10" fill="var(--bg)" stroke="${c}" stroke-width="2"/>`;
-      s+=`<text x="${x+16}" y="36" font-size="14" font-weight="700" fill="${c}">${mark}${E(d.title)}</text>`;
+    const w=360,h=172;
+    const card=d=>{
+      const c=d.ok===true?'var(--ok)':d.ok===false?'var(--hot)':'var(--brand)';
+      const mark=d.ok===true?'✓ ':d.ok===false?'✕ ':'';
+      let s=`<rect x="6" y="6" width="348" height="160" rx="10" fill="var(--bg)" stroke="${c}" stroke-width="2"/>`;
+      s+=`<text x="20" y="34" font-size="14" font-weight="700" fill="${c}">${mark}${E(d.title)}</text>`;
       (d.lines||[]).slice(0,4).forEach((ln,i)=>{
-        s+=`<text x="${x+16}" y="${66+i*25}" font-size="12.5" fill="var(--ink)">• ${E(ln)}</text>`;
+        s+=`<text x="20" y="${64+i*25}" font-size="12.5" fill="var(--ink)">• ${E(ln)}</text>`;
       });
-      return s;
+      return wrap(w,h,(o.label?o.label+'：':'')+d.title,s);
     };
-    return wrap(w,h,lbl,card(10,left)+card(368,right));
+    return `<div class="fig-cmp">${card(left)}${card(right)}</div>`;
   }
 
   /* 3. 決策樹：node = {q, yes:{t,sub}|node, no:{t,sub}|node}（支援兩層） */

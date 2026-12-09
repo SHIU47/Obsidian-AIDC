@@ -64,7 +64,7 @@ for(const m of chapters){if(only.length&&!only.includes(m.id))continue;
   if(m.html)tags(m.html,m.id+' 原理');
   const T=HV.engTabs[m.id]||{};for(const k of Object.keys(T))tags(T[k],m.id+' '+k);
   const engAll=Object.values(T).join('\n'),isV4=/class\s*=\s*["'][^"']*\bgist\b/.test(engAll);
-  let v4Svg=0,v4Num=0,v4Trap=0;
+  let v4Svg=0,v4Num=0,v4Trap=0,v4Memo=0;
   for(const k of Object.keys(T)){const h=T[k];
     if(!/<h3[\s>]/.test(h))W(m.id+' '+k+'：沒有 <h3> 小節標題，搜尋與目錄無法定位');
     if((k==='test'||k==='review')&&!/class="chk"/.test(h))W(m.id+' '+k+'：沒有 <ul class="chk"> 檢查清單，彙整頁抓不到');
@@ -102,6 +102,14 @@ for(const m of chapters){if(only.length&&!only.includes(m.id))continue;
     if(isV4){
       v4Num+=(h.match(/class\s*=\s*["'][^"']*\bnum\b/g)||[]).length;
       v4Trap+=(h.match(/class\s*=\s*["'][^"']*\btrap\b/g)||[]).length;
+      v4Memo+=(h.match(/class\s*=\s*["'][^"']*\bcall\s+memo\b/g)||[]).length;
+      for(const nm of h.matchAll(/<div\b[^>]*class="[^"]*\bnum\b[^"]*"[^>]*>([\s\S]*?)<\/div>/gi)){
+        const sm=nm[1].match(/<small\b[^>]*>([\s\S]*?)<\/small>/i);
+        const st=sm?sm[1].replace(/<[^>]+>/g,'').trim():'';
+        if(!/(經驗值|依型錄|依案場|AHRI|ASHRAE|CTI|ISO|AMCA|NFPA|HI|常見規格|常見值|換算|試車|規範|手冊|IOM)/i.test(st)){
+          W(m.id+' '+k+'：數字卡 <small> 缺少來源標註（經驗值／依型錄／依案場／規範名）');
+        }
+      }
       if(!/class\s*=\s*["'][^"']*\brecap\b/.test(h))W(m.id+' '+k+'：缺少 <section class="recap"> 本頁要記住');
       for(const sec of h.matchAll(/<section\b([^>]*)>([\s\S]*?)<\/section>/gi)){
         if(/class\s*=\s*["'][^"']*\brecap\b/.test(sec[1]))continue;
@@ -122,6 +130,7 @@ for(const m of chapters){if(only.length&&!only.includes(m.id))continue;
     if(v4Svg<10)W(m.id+'：V4 工程分頁 SVG 僅 '+v4Svg+' 張（建議 ≥ 10 張）');
     if(v4Num<6)W(m.id+'：V4 關鍵數字卡僅 '+v4Num+' 張（建議 ≥ 6 張）');
     if(v4Trap<4)W(m.id+'：V4 踩雷卡僅 '+v4Trap+' 張（建議 ≥ 4 張）');
+    if(v4Memo<2)W(m.id+'：V4 口訣／類比卡（call memo）僅 '+v4Memo+' 張（建議 ≥ 2 張）');
   }
 }
 

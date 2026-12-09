@@ -11,10 +11,10 @@ design:`
 </div>
 
 <div class="nums">
-  <div class="num"><b>32 / 37 °C</b><span>台灣冷卻水設計</span><small>濕球 27–28.5 °C + Approach 3.5–5 K</small></div>
-  <div class="num"><b>605 m³/h</b><span>1,000 RT 冰水量</span><small>ΔT 5 K（Q = 1.163 × V × ΔT）</small></div>
-  <div class="num"><b>3.517</b><span>COP 與 kW/RT 換算</span><small>kW/RT = 3.517 / COP</small></div>
-  <div class="num"><b>10 %/min</b><span>VPF 流量變化上限</span><small>需設最小流量旁通防跳機</small></div>
+  <div class="num"><b>32 / 37 °C</b><span>台灣冷卻水設計</span><small>濕球 27–28.5 °C + Approach 3.5–5 K（經驗值）</small></div>
+  <div class="num"><b>605 m³/h</b><span>1,000 RT 冰水量</span><small>ΔT 5 K 換算（Q = 1.163 × V × ΔT）</small></div>
+  <div class="num"><b>3.517</b><span>COP 與 kW/RT 換算</span><small>kW/RT = 3.517 / COP（單位換算）</small></div>
+  <div class="num"><b>約 10 %/min</b><span>VPF 流量變化常見值</span><small>各廠不同，須設最小流量旁通（依型錄）</small></div>
 </div>
 
 <section><h3>設計條件：先把四個水溫與負載定死</h3>
@@ -182,9 +182,9 @@ review:`
 </div>
 
 <div class="nums">
-  <div class="num"><b>29.4 → 32 °C</b><span>冷卻水進水必查</span><small>AHRI 85 °F 常被誤套為案場條件</small></div>
-  <div class="num"><b>0.0001 / 0.00025</b><span>常見積垢係數</span><small>蒸發器 / 冷凝器 h·ft²·°F/Btu</small></div>
-  <div class="num"><b>~5 %</b><span>AHRI 滿載容許誤差</span><small>ΔT 10 °F、PL=1.0 時約 5%</small></div>
+  <div class="num"><b>29.4 → 32 °C</b><span>冷卻水進水必查</span><small>AHRI 85 °F 額定 vs 台灣條件（依案場）</small></div>
+  <div class="num"><b>0.0001 / 0.00025</b><span>常見積垢係數</span><small>蒸發 / 冷凝 h·ft²·°F/Btu（AHRI 550/590）</small></div>
+  <div class="num"><b>~5 %</b><span>AHRI 滿載容許誤差</span><small>ΔT 10 °F、PL=1.0 時（AHRI 550/590）</small></div>
 </div>
 
 <section><h3>送審文件清單</h3>
@@ -213,6 +213,7 @@ review:`
 <dt>噪音與振動資料核對</dt><dd>核對各頻帶聲功率級（dB）或距機 1 m 聲壓級是否符合規範上限，並確認機房吸音/隔振措施是否足以保護鄰近空間。</dd>
 <dt>備註與認證範圍核對</dt><dd>確認 AHRI 認證證書上的冷媒、電源頻率（60 Hz / 50 Hz）與認證型號完全對應，非認證範圍之客製規格應事先提出見證測試或替代驗證文件。</dd>
 <dt>出廠見證與儀器校正</dt><dd>出廠測試計畫須寫明見證項目（滿載及 75/50/25% 部分負載點）、水側流量與溫度量測儀器校正證書效期，以及不符合規格容許誤差時之重測或改善機制。</dd>
+<dt>備品與特殊工具清單</dt><dd>送審時須附原廠建議兩年運轉備品清單（如過濾網、軸封、溫度/壓力感測器）及專用維修工具清單，確認與合約及業主維運需求相符。</dd>
 </dl>
 </details>
 </section>
@@ -332,9 +333,8 @@ build:`
 </div>
 
 <div class="nums">
-  <div class="num"><b>8 步驟</b><span>冰水機施工順序</span><small>吊裝前、試壓前各有停留點</small></div>
-  <div class="num"><b>1× 殼長</b><span>抽管預留空間</span><small>後續管線與設備不可擋住</small></div>
-  <div class="num"><b>≤ 設計壓</b><span>管路試壓上限</span><small>主機隔離，嚴禁超壓水箱</small></div>
+  <div class="num"><b>1× 殼長</b><span>抽管預留空間</span><small>後續管線與設備不可擋住（依型錄）</small></div>
+  <div class="num"><b>主機隔離</b><span>管路試壓原則</span><small>主機承壓不得超過其設計工作壓力；管路試壓壓力較高時主機須隔離（依型錄）</small></div>
 </div>
 
 <section><h3>施工順序總覽</h3>
@@ -487,9 +487,9 @@ test:`
 </div>
 
 <div class="nums">
-  <div class="num"><b>12–24 hr</b><span>油加熱器提前通電</span><small>開機前依原廠型錄要求預熱</small></div>
-  <div class="num"><b>30 min+</b><span>穩態運轉紀錄</span><small>水溫穩定後每 15 分鐘抄表</small></div>
-  <div class="num"><b>±0.5 K</b><span>冰水出水穩態精度</span><small>穩定負載下常見規格要求</small></div>
+  <div class="num"><b>12–24 hr</b><span>油加熱器提前通電</span><small>開機前常見預熱時間（依型錄）</small></div>
+  <div class="num"><b>30 min+</b><span>穩態運轉紀錄</span><small>水溫穩定後每 15 分鐘抄表（試車紀錄）</small></div>
+  <div class="num"><b>±0.5 K</b><span>冰水出水穩態精度</span><small>穩定負載下出水控溫（常見規格）</small></div>
 </div>
 
 <section><h3>測試階段總覽（對應 Commissioning L1–L5）</h3>
@@ -663,18 +663,17 @@ ops:`
 </div>
 
 <div class="nums">
-  <div class="num"><b>0.5–2 K</b><span>新機 Approach 基準</span><small>高效主機常見範圍，以試車紀錄為準</small></div>
-  <div class="num"><b>7 大跳機</b><span>高頻故障排查</span><small>高壓 / 低壓 / 油壓差 / 喘振 / 過流</small></div>
-  <div class="num"><b>5 週期</b><span>定期保養分級</span><small>日 / 月 / 季 / 年 / 數年渦電流</small></div>
+  <div class="num"><b>0.5–2 K</b><span>新機 Approach 基準</span><small>高效主機常見範圍，以試車紀錄為準（經驗值）</small></div>
 </div>
 
 <section><h3>每日運轉紀錄：看趨勢，不只看數字</h3>
 <p class="gist">單一讀值意義有限，每日追蹤蒸發器與冷凝器 Approach 趨勢才能及早預警結垢與異常。</p>
 ${HV.fig.compare(
-  {ok:true, title:'蒸發器 Approach 上升', lines:['定義：冰水出水溫 − 冷媒蒸發飽和溫','主因：蒸發器結垢、冷媒不足或積油','對策：查油位與冷媒量，排程清洗']},
-  {ok:false, title:'冷凝器 Approach 上升', lines:['定義：冷媒冷凝飽和溫 − 冷卻水出水溫','主因：冷凝器結垢、不凝結氣體、冷媒過多','對策：決定清管時機、查抽氣與冷媒量']},
+  {ok:null, title:'蒸發器 Approach 上升', lines:['定義：冰水出水溫 − 冷媒蒸發飽和溫','主因：蒸發器結垢、冷媒不足或積油','對策：查油位與冷媒量，排程清洗']},
+  {ok:null, title:'冷凝器 Approach 上升', lines:['定義：冷媒冷凝飽和溫 − 冷卻水出水溫','主因：冷凝器結垢、不凝結氣體、冷媒過多','對策：決定清管時機、查抽氣與冷媒量']},
   {label:'兩端 Approach 定義與異常診斷對照'}
 )}
+<div class="call memo"><b>Approach 診斷口訣</b>「蒸發看冷媒與積油、冷凝看結垢與不凝氣；數字比試車基準高，就是換熱變差。」</div>
 <details class="more"><summary>展開：Approach 定義、基準與每日抄表項目</summary>
 <dl class="spec">
 <dt>蒸發器 approach</dt><dd>冰水出水溫度 − 冷媒蒸發飽和溫度。上升代表蒸發器結垢、冷媒不足或油積在蒸發器</dd>

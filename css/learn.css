@@ -36,11 +36,11 @@ details.more>.scroll{margin:10px 14px}
 /* 踩雷卡 */
 .trap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 16px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);font-size:13.5px;line-height:1.55}
 .trap>div{padding:8px 10px;border-radius:8px;background:var(--panel)}
-.trap>div:nth-child(1){border-left:3px solid var(--bad)}
+.trap>div:nth-child(1){border-left:3px solid var(--hot)}
 .trap>div:nth-child(2){border-left:3px solid var(--warn)}
 .trap>div:nth-child(3){border-left:3px solid var(--ok)}
 .trap b{display:block;font-size:12px;margin-bottom:3px}
-.trap>div:nth-child(1) b{color:var(--bad)}
+.trap>div:nth-child(1) b{color:var(--hot)}
 .trap>div:nth-child(2) b{color:var(--warn)}
 .trap>div:nth-child(3) b{color:var(--ok)}
 @media(max-width:720px){.trap{grid-template-columns:1fr}}
@@ -63,6 +63,9 @@ details.more>.scroll{margin:10px 14px}
 figure.fig{margin:14px 0 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:12px 12px 10px;text-align:center;cursor:zoom-in;overflow-x:auto;position:relative}
 figure.fig svg{display:block;max-width:100%;height:auto;margin:0 auto}
 figure.fig figcaption{font-size:12.5px;color:var(--mute);margin-top:8px;line-height:1.45}
+.fig-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 18px}
+.fig-cmp svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:4px}
+@media(max-width:720px){.fig-cmp{grid-template-columns:1fr}figure.fig svg{min-width:540px}}
 .fig-lb{display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.74);padding:20px;align-items:center;justify-content:center}
 .fig-lb.on{display:flex}
 .fig-lb-in{position:relative;width:min(980px,96vw);max-height:92vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:24px 20px 18px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
