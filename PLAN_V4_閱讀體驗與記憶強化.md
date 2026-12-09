@@ -173,7 +173,7 @@ node tools/shot.js <暫存資料夾> <id> <id>/design <id>/build <id>/ops <id>@3
 - 紀錄：新 key `localStorage['hv-srs']` = `{v:1, cards:{<cardKey>:{box,due,seen,last}}, day:{<YYYY-MM-DD>:n}}`；`cardKey` = `c:<chapter>:<題目文字雜湊>` 或 `q:<chapter>:<題目文字雜湊>`（用題目文字做穩定雜湊，題目順序變動不影響）。
 - `js/sync.js` 的 `SYNC` 正規式加入 `hv-srs$`；合併規則：同一張卡取 `last` 較新者，`day` 取聯集最大值（在 `mergeVal` 加一個分支）。
 - **schema 已定案（使用者 2026-12-09 確認）**：照本節 hv-srs 格式、Leitner 1/3/7/14/30 天、第 5 盒答對畢業、新卡每日上限 20（可調）、同步合併規則如上。Phase 5 直接實作，不必再問。
-- **順序**：須等 V3 Phase 2–5 完成後再做（共用 quiz.js、sync.js；錯題入盒接新測驗引擎）。
+- **順序**：V3 Phase 2–4 題庫完成後即可開始（V3 考試模式與模擬考已取消；錯題入盒只接練習模式）。
 
 ## 6. 實作檔案清單
 
@@ -210,7 +210,7 @@ node tools/shot.js <暫存資料夾> <id> <id>/design <id>/build <id>/ops <id>@3
 ## 9. 與 V3（測驗改版）的關係
 
 - V3 Phase 2–4 只改 `quiz/*.md`，V4 Phase 2–4 只改 `js/eng/`、`js/chapters/`：**可以並行**。
-- 共用檔案 **不可同時改**：`tools/check.js`、`tools/build.js`、`js/core/quiz.js`、`js/sync.js`、`css/*`、`CLAUDE.md`。順序：V3 Phase 1（已完成，722d54e）→ V4 Phase 1 → V3 Phase 5 → V4 Phase 5。
+- 共用檔案 **不可同時改**：`tools/check.js`、`tools/build.js`、`js/core/quiz.js`、`js/sync.js`、`css/*`、`CLAUDE.md`。順序：V3 Phase 1（已完成，722d54e）→ V4 Phase 1 → V3 Phase 2–4 題庫 → V4 Phase 5（V3 Phase 5 模擬考已取消）。
 - 題庫題目若因 V4 改寫而與章節內容不一致，記在回報，交 V3 處理。
 
 ## 9b. Phase 1 審查結果與 Phase 2 前必修（Claude Code 檢查，2026-12-09）
