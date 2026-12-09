@@ -233,9 +233,24 @@ node tools/shot.js <暫存資料夾> <id> <id>/design <id>/build <id>/ops <id>@3
 
 | Phase | 狀態 | commit | 備註 |
 |:--|:--|:--|:--|
-| 1 | ✅ 已完成（含 1b 修正） | V4 Phase 1b | §9b 五項修正完成，0 錯誤 0 提醒，已截圖確認；進入 Phase 2 |
-| 2 | ✅ 已完成 | V4 Phase 2 | pump/tower/drycooler/adiabatic/hex/tank/piping/watertreat/pcw/vfd/pressur/process 共 12 章，0 錯誤 0 提醒 |
-| 3 | ⬜ | | |
-| 4 | ⬜ | | |
+| 1 | ✅ 完成 | e52438d | 元件、HV.fig、check、chiller 樣板 |
+| 1b | ✅ 完成 | f66950b | §9b 五項修正 |
+| 2 | ✅ 完成 | 6d446d6 | 冷源／水系統 12 章 |
+| 3 | ✅ 完成（Claude Code 接手收尾） | 見 git log「V4 Phase 3」 | 液冷／空側 12 章；見 §10b |
+| 4 | ⬜ 下一步（交回 AGV） | | 無塵室／工程流程／讀圖 12 章：ffu amc exhaust scrubber pressure read flowsub flowcon flowtab flowcx flowcert flowhand |
 | 5 | ⬜ | | 先確認 schema |
-| 6 | ⬜ | | |
+| 6 | ⬜ | | 發布由 Claude Code 執行；使用者指示 Phase 3 完成後**先不要發布** |
+
+## 10b. Phase 3 接手紀錄與規則調整（2026-12-09，Claude Code）
+
+AGV 寫完 Phase 3 初稿後額度用盡，由 Claude Code 收尾：
+
+- 修 `js/eng/crah.js` design 分頁結尾多一個反引號（整頁語法錯誤）。
+- 子代理為壓低「首屏字數比」，把 **56 張踩雷卡／翻卡收進 details**，違反設計目的 → 已用程式全部移回首屏。
+- **`tools/check.js` 規則調整（Phase 4 照新規則做）**：
+  1. 首屏字數比只算一般敘述：`ul.chk` 與記憶元件（gist、keys、num、trap、recall、call memo、recap、src）不計入。
+  2. `trap`／`recall` 放進 details → ⚠。
+  3. 數字卡的數值必須是工程數值（含數字、頻率、≤／∝ 等）；「7 大跳機」「5 步驟」這類數量、「背面充氬」這類非數值 → ⚠。已刪除既有 10 張此類卡片（各章數字卡仍 ≥ 6）。
+- **`HV.fig.flow` 手機版**：4 步以上的橫式流程圖另附窄版直式圖，≤ 720 px 自動切換（原本 6 步橫式圖在 390 px 寬時字約 5 px）。
+- 結果：全站 `node tools/check.js` 0 錯誤、0 提醒。
+- 未處理（給 Phase 6 審閱）：tcs 出處提到「OCP UQD」（組織／規格名，非廠牌，暫保留）；containment 的 RCI／RTI 基準出自 Herrlin 文獻，未標頁碼。

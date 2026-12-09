@@ -106,6 +106,9 @@ for(const m of chapters){if(only.length&&!only.includes(m.id))continue;
       for(const nm of h.matchAll(/<div\b[^>]*class="[^"]*\bnum\b[^"]*"[^>]*>([\s\S]*?)<\/div>/gi)){
         const sm=nm[1].match(/<small\b[^>]*>([\s\S]*?)<\/small>/i);
         const st=sm?sm[1].replace(/<[^>]+>/g,'').trim():'';
+        const bv=(nm[1].match(/<b\b[^>]*>([\s\S]*?)<\/b>/i)||[])[1]||'';
+        if(!/[0-9]|[月季年週日]|[∝≤≥<>]|Pa\b/.test(bv.replace(/<[^>]+>/g,'')))W(m.id+' '+k+'：數字卡的數值「'+bv+'」不是工程數值（只放溫度、流量、壓力、比例、時間、頻率等）');
+        if(/^\s*\d+\s*(大|步驟|週期|項|階段|類|道|種)\s*$/.test(bv))W(m.id+' '+k+'：數字卡「'+bv+'」是數量不是工程數值，請改成重點卡');
         if(!/(經驗值|依型錄|依案場|AHRI|ASHRAE|CTI|ISO|AMCA|NFPA|HI|常見規格|常見值|換算|試車|規範|手冊|IOM)/i.test(st)){
           W(m.id+' '+k+'：數字卡 <small> 缺少來源標註（經驗值／依型錄／依案場／規範名）');
         }
@@ -120,8 +123,16 @@ for(const m of chapters){if(only.length&&!only.includes(m.id))continue;
         const pt=pm[1].replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
         if(pt.length>120)W(m.id+' '+k+'：單段 <p> 超過 120 字（目前 '+pt.length+' 字）');
       }
-      const allTxt=h.replace(/<svg\b[\s\S]*?<\/svg>/gi,'').replace(/<[^>]+>/g,'').replace(/\s+/g,'').length;
-      const visTxt=noDet.replace(/<svg\b[\s\S]*?<\/svg>/gi,'').replace(/<[^>]+>/g,'').replace(/\s+/g,'').length;
+      /* 首屏字數比只算「一般敘述」：檢查清單 ul.chk（不可收合）與記憶元件（gist、重點卡、數字卡、踩雷卡、翻卡、口訣、本頁要記住、出處）不計入，
+         避免為了壓比例把記憶元件藏進 details */
+      for(const d of h.matchAll(/<details\b[^>]*>[\s\S]*?<\/details>/gi))if(/class="(trap|recall)"/.test(d[0]))W(m.id+' '+k+'：踩雷卡／自我檢查翻卡不可放進 details（記憶元件要留在首屏）');
+      const strip=s=>{s=s.replace(/<svg\b[\s\S]*?<\/svg>/gi,'').replace(/<ul\b[^>]*class\s*=\s*["'][^"']*\bchk\b[^>]*>[\s\S]*?<\/ul>/gi,'')
+        .replace(/<section\b[^>]*class="recap"[^>]*>[\s\S]*?<\/section>/gi,'').replace(/<p\b[^>]*class="(gist|src)"[^>]*>[\s\S]*?<\/p>/gi,'');
+        for(const c of ['keys','nums','num','trap','recall','call memo']){const re=new RegExp('<div class="'+c+'">','g');let x;
+          while(x=re.exec(s)){const r=/<\/?div\b[^>]*>/g;r.lastIndex=x.index;let dd=0,y,e=-1;while(y=r.exec(s)){dd+=y[0][1]==='/'?-1:1;if(!dd){e=r.lastIndex;break}}if(e<0)break;s=s.slice(0,x.index)+s.slice(e);re.lastIndex=x.index}}
+        return s};
+      const txt=s=>strip(s).replace(/<[^>]+>/g,'').replace(/\s+/g,'').length;
+      const allTxt=txt(h),visTxt=txt(noDet);
       const ratio=allTxt?Math.round(visTxt/allTxt*100):0;
       if(ratio>40)W(m.id+' '+k+'：首屏可見字數比 '+ratio+'% > 40%（建議將長細節移入 details.more）');
     }

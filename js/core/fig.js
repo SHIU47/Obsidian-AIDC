@@ -1,22 +1,22 @@
 /* 共用 SVG 圖解模板 HV.fig：風格統一、CSS 變數配色、響應式 viewBox、無固定寬高 */
 HV.fig=(()=>{
   const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const wrap=(w,h,lbl,body)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${E(lbl)}">${body}</svg>`;
+  const wrap=(w,h,lbl,body,cls)=>`<svg${cls?` class="${cls}"`:""} viewBox="0 0 ${w} ${h}" role="img" aria-label="${E(lbl)}">${body}</svg>`;
 
   /* 1. 流程圖：steps=[{t,sub,hold}], opts={dir:'h'|'v', label} */
   function flow(steps,o={}){
     const dir=o.dir||'h',n=steps.length,lbl=o.label||'流程圖';
     if(dir==='v'){
-      const w=560,stepH=58,pad=14,h=pad*2+n*stepH-14;
+      const w=o.narrow?330:560,stepH=58,pad=14,h=pad*2+n*stepH-14;
       let s=`<defs><marker id="fv-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="var(--mute)"/></marker></defs>`;
       steps.forEach((st,i)=>{
         const y=pad+i*stepH,c=st.hold?'var(--warn)':'var(--brand)';
-        s+=`<rect x="20" y="${y}" width="520" height="44" rx="8" fill="var(--bg)" stroke="${c}" stroke-width="${st.hold?2.2:1.6}"/>`;
+        s+=`<rect x="20" y="${y}" width="${w-40}" height="44" rx="8" fill="var(--bg)" stroke="${c}" stroke-width="${st.hold?2.2:1.6}"/>`;
         s+=`<circle cx="44" cy="${y+22}" r="11" fill="${c}"/><text x="44" y="${y+26}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${i+1}</text>`;
         s+=`<text x="66" y="${y+20}" font-size="13" font-weight="700" fill="var(--ink)">${E(st.t)}</text>`;
         if(st.sub)s+=`<text x="66" y="${y+36}" font-size="12" fill="var(--mute)">${E(st.sub)}</text>`;
-        if(st.hold)s+=`<text x="526" y="${y+26}" text-anchor="end" font-size="12" font-weight="700" fill="var(--warn)">HOLD POINT</text>`;
-        if(i<n-1)s+=`<line x1="280" y1="${y+44}" x2="280" y2="${y+stepH}" stroke="var(--mute)" stroke-width="2" marker-end="url(#fv-ar)"/>`;
+        if(st.hold)s+=`<text x="${w-34}" y="${y+26}" text-anchor="end" font-size="12" font-weight="700" fill="var(--warn)">${o.narrow?"HOLD":"HOLD POINT"}</text>`;
+        if(i<n-1)s+=`<line x1="${w/2}" y1="${y+44}" x2="${w/2}" y2="${y+stepH}" stroke="var(--mute)" stroke-width="2" marker-end="url(#fv-ar)"/>`;
       });
       return wrap(w,h,lbl,s);
     }
@@ -31,7 +31,8 @@ HV.fig=(()=>{
       if(st.hold)s+=`<text x="${x+bw/2}" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">Hold Point</text>`;
       if(i<n-1)s+=`<line x1="${x+bw}" y1="53" x2="${x+bw+gap-2}" y2="53" stroke="var(--mute)" stroke-width="2" marker-end="url(#fh-ar)"/>`;
     });
-    return wrap(w,h,lbl,s);
+    /* 4 步以上：另附直式版本，窄螢幕（≤ 720 px）改顯示直式，避免字縮太小 */
+    return n>=4?wrap(w,h,lbl,s,"ff-h")+flow(steps,{...o,dir:"v",narrow:true}).replace("<svg ","<svg class=\"ff-v\" "):wrap(w,h,lbl,s);
   }
 
   /* 2. 對比圖：left/right = {ok:true|false|null, title, lines:[...]}（窄螢幕自動上下堆疊） */

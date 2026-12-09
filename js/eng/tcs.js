@@ -10,7 +10,7 @@ design:`
 </div>
 
 <div class="nums">
-  <div class="num"><b>180 L/min</b><span>120 kW 單櫃 PG25 流量</span><small>45 °C 物性、ΔT 10 K 估算（依物性表）</small></div>
+  <div class="num"><b>180 L/min</b><span>120 kW 單櫃 PG25 流量</span><small>45 °C 物性、ΔT 10 K 估算（ASHRAE Handbook 物性表）</small></div>
   <div class="num"><b>1.5–2.5 m/s</b><span>不鏽鋼主管流速</span><small>304L / 316L Sch 10S 常用參考（經驗值）</small></div>
   <div class="num"><b>100–400 Pa/m</b><span>主管單位壓降範圍</span><small>Darcy-Weisbach 計算（ASHRAE Handbook）</small></div>
 </div>
@@ -183,7 +183,10 @@ ${HV.fig.bars([
 <li>在設計階段即確立 CDU、Manifold 與機櫃間的快接頭歸屬、充液與定壓補水界面。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE TC 9.9《Liquid Cooling Guidelines for Datacom Equipment Centers》（ASHRAE Datacom Series）與 TC 9.9 液冷相關公開白皮書；ASHRAE Handbook—Fundamentals（管路壓降、二元醇水溶液物性）；ASTM A312（不鏽鋼管）；ASME B36.19M（不鏽鋼管尺寸）；OCP（Open Compute Project）UQD 公開規格。流速、粗糙度為經驗值；PG25 物性為估讀值，以冷卻液廠商資料為準。</p>`,
+<p class="src">出處：ASHRAE TC 9.9《Liquid Cooling Guidelines for Datacom Equipment Centers》（ASHRAE Datacom Series）與 TC 9.9 液冷相關公開白皮書。</p>
+<details class="more"><summary>展開：完整出處與適用說明</summary>
+<p class="src">ASHRAE Handbook—Fundamentals（管路壓降、二元醇水溶液物性）；ASTM A312（不鏽鋼管）；ASME B36.19M（不鏽鋼管尺寸）；OCP（Open Compute Project）UQD 公開規格。流速、粗糙度為經驗值；PG25 物性為估讀值，以冷卻液廠商資料為準。</p>
+</details>`,
 
 /* ============================== 送審審查 ============================== */
 review:`
@@ -296,12 +299,8 @@ ${HV.fig.compare(
   {ok:true, title:'業主端意見寫法重點', lines:['要求依設計溫度濃度重算流量壓降','要求補充最不利櫃流量不低於 IT 下限','要求列全濕潤材料並附冷卻液認可','漏液偵測配線標註「請相關專業另審」']},
   {label:'TCS 常見送審缺漏與業主意見對應'}
 )}
-<div class="trap">
-  <div><b>錯誤</b>沖洗計畫僅載明「循環沖洗 N 小時」即予核定，未定義取樣點與顆粒合格標準。</div>
-  <div><b>後果</b>現場沖洗時間到了但焊渣細屑仍在管內，接入機櫃後造成大批冷板堵塞。</div>
-  <div><b>正確</b>審查時要求補齊取樣位置、檢驗項目（如顆粒計數）、合格值與連續合格次數。</div>
-</div>
-<details class="more"><summary>展開：六大常見缺漏與業主口吻審查意見範例表</summary>
+<details class="more"><summary>展開：另一張踩雷卡與六大常見缺漏與業主口吻審查意見範例表</summary>
+
 <div class="scroll"><table class="stack">
 <thead><tr><th>常見缺漏</th><th>意見範例（業主口吻）</th></tr></thead>
 <tbody>
@@ -313,6 +312,11 @@ ${HV.fig.compare(
 <tr><td>漏液偵測配線</td><td>漏液偵測器配置原則同意；配線與電源部分請相關專業另行審查。</td></tr>
 </tbody></table></div>
 </details>
+<div class="trap">
+  <div><b>錯誤</b>沖洗計畫僅載明「循環沖洗 N 小時」即予核定，未定義取樣點與顆粒合格標準。</div>
+  <div><b>後果</b>現場沖洗時間到了但焊渣細屑仍在管內，接入機櫃後造成大批冷板堵塞。</div>
+  <div><b>正確</b>審查時要求補齊取樣位置、檢驗項目（如顆粒計數）、合格值與連續合格次數。</div>
+</div>
 </section>
 
 <div class="recall"><p>審查 TCS 濕潤材料清單時，除了管材與閥體外，還必須特別核對哪些容易遺漏的非金屬或小元件？</p><div>必須涵蓋 O-ring、壓接密封圈、軟管內層、快接頭閥芯、感測器接液部以及安裝用潤滑劑，且皆須取得冷卻液與 IT 廠商相容認可。</div></div>
@@ -327,7 +331,10 @@ ${HV.fig.compare(
 <li>圖面須確認壓差感測點位於最不利機櫃、Manifold 獨立承重，電氣配線交相關專業另審。</li>
 </ol>
 </section>
-<p class="src">出處：ASME B31.9（Building Services Piping）；ASTM A312、A380、A967；ISO 4406（顆粒污染度計數碼）；ASHRAE TC 9.9 液冷相關公開文件；OCP UQD 公開規格；業主方送審審查實務。合格值與試壓參數依案場規範。</p>`,
+<p class="src">出處：ASME B31.9（Building Services Piping）；ASTM A312、A380、A967。</p>
+<details class="more"><summary>展開：完整出處與適用說明</summary>
+<p class="src">ISO 4406（顆粒污染度計數碼）；ASHRAE TC 9.9 液冷相關公開文件；OCP UQD 公開規格；業主方送審審查實務。合格值與試壓參數依案場規範。</p>
+</details>`,
 
 /* ============================== 施工安裝 ============================== */
 build:`
@@ -339,7 +346,7 @@ build:`
 
 <div class="nums">
   <div class="num"><b>≥ 99.99%</b><span>背面充氬純度參考</span><small>TIG 焊趕出管內氧氣防氧化（依規範）</small></div>
-  <div class="num"><b>連續取樣</b><span>沖洗驗收合格準則</span><small>依顆粒計數標準非固定時數（依規範）</small></div>
+  
 </div>
 
 <section><h3>施工順序總覽</h3>
@@ -497,7 +504,10 @@ ${HV.fig.flow([
 <li>原裝預混液低點慢充高點排氣，完畢量測濃度與 pH 建檔，快接頭分色防誤插。</li>
 </ol>
 </section>
-<p class="src">出處：ASME B31.9（Building Services Piping）；ASME Boiler and Pressure Vessel Code Section IX（焊接程序與焊工資格）；ASTM A380、A967（不鏽鋼清潔與鈍化）；ASHRAE TC 9.9 液冷相關公開文件。試驗壓力、保壓時間、清潔度合格值依案場規範。</p>`,
+<p class="src">出處：ASME B31.9（Building Services Piping）。</p>
+<details class="more"><summary>展開：完整出處與適用說明</summary>
+<p class="src">ASME Boiler and Pressure Vessel Code Section IX（焊接程序與焊工資格）；ASTM A380、A967（不鏽鋼清潔與鈍化）；ASHRAE TC 9.9 液冷相關公開文件。試驗壓力、保壓時間、清潔度合格值依案場規範。</p>
+</details>`,
 
 /* ============================== 測試試車 ============================== */
 test:`
@@ -610,12 +620,8 @@ ${HV.fig.flow([
 
 <section><h3>驗收標準與文件</h3>
 <p class="gist">確認清潔度連續合格、最不利櫃達標、穩態控溫無滲漏，並收回試壓報告與竣工閥號圖。</p>
-<div class="trap">
-  <div><b>錯誤</b>L5 測試時使用一般機房氣冷式電熱假負載（Air Load Bank）測試 TCS 迴路。</div>
-  <div><b>後果</b>熱量排入空氣而非冷卻液，完全無法驗證 TCS 流量分配、ΔT 與 CDU 排熱能力。</div>
-  <div><b>正確</b>須採用可連接快接頭、將熱直接加至冷卻液且流阻與實機相近的液冷假負載。</div>
-</div>
-<details class="more"><summary>展開：五大驗收標準與移交竣工文件清單</summary>
+<details class="more"><summary>展開：另一張踩雷卡與五大驗收標準與移交竣工文件清單</summary>
+
 <dl class="spec">
 <dt>清潔度</dt><dd>依業主規範的顆粒與水質標準，連續取樣合格</dd>
 <dt>流量</dt><dd>每櫃流量不低於 IT 廠商最小流量；偏差範圍依案場規範</dd>
@@ -624,6 +630,11 @@ ${HV.fig.flow([
 <dt>文件</dt><dd>試壓與沖洗紀錄、清潔度報告、冷卻液基準水樣、流量分配表、感測器測試表、竣工圖（含閥號）</dd>
 </dl>
 </details>
+<div class="trap">
+  <div><b>錯誤</b>L5 測試時使用一般機房氣冷式電熱假負載（Air Load Bank）測試 TCS 迴路。</div>
+  <div><b>後果</b>熱量排入空氣而非冷卻液，完全無法驗證 TCS 流量分配、ΔT 與 CDU 排熱能力。</div>
+  <div><b>正確</b>須採用可連接快接頭、將熱直接加至冷卻液且流阻與實機相近的液冷假負載。</div>
+</div>
 </section>
 
 <div class="recall"><p>為什麼在進行 TCS 溫升驗證時，必須比對「CDU 流量計」與「外接校正超音波流量計」的讀值？</p><div>因為 PG25 物性與安裝直管段會影響內建流量計準確度，先行比對確認讀值可信，後續計算每櫃流量分配與熱平衡才不會產生系統性誤差。</div></div>
@@ -638,7 +649,10 @@ ${HV.fig.flow([
 <li>實液觸發全數漏液感測器並測斷線警報，實測機櫃閥開閉時 CDU 壓差恢復與復電時間。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE Guideline 0（The Commissioning Process）、Guideline 1.1；ASHRAE TC 9.9 液冷相關公開文件；ASME B31.9（試壓）；ISO 4406（顆粒計數碼）。合格值、偏差範圍與保壓時間依案場規範；24 小時觀察為經驗值。</p>`,
+<p class="src">出處：ASHRAE Guideline 0（The Commissioning Process）、Guideline 1.1。</p>
+<details class="more"><summary>展開：完整出處與適用說明</summary>
+<p class="src">ASHRAE TC 9.9 液冷相關公開文件；ASME B31.9（試壓）；ISO 4406（顆粒計數碼）。合格值、偏差範圍與保壓時間依案場規範；24 小時觀察為經驗值。</p>
+</details>`,
 
 /* ============================== 維運故障 ============================== */
 ops:`
@@ -650,7 +664,7 @@ ops:`
 
 <div class="nums">
   <div class="num"><b>每月 / 每季</b><span>冷卻液取樣頻率</span><small>初期每月、穩定後每季分析（經驗值）</small></div>
-  <div class="num"><b>5 步驟</b><span>標準機櫃上線程序</span><small>檢查→插接→緩開閥→排氣檢漏→建基準（依規範）</small></div>
+  
 </div>
 
 <section><h3>日常監視：趨勢比單點重要</h3>
@@ -732,12 +746,8 @@ ${HV.fig.flow([
 
 <section><h3>故障排查表</h3>
 <p class="gist">區分單櫃過熱、遠端機櫃偏熱、濾網壓差快升、頻繁補液、系統含氣與 pH 下降的排查順序。</p>
-<div class="trap">
-  <div><b>錯誤</b>冷卻液濃度偏低或補液頻繁時，直接補充純水或未經確認的其他品牌冷卻液。</div>
-  <div><b>後果</b>抑制劑被稀釋或發生化學沉澱，導致金屬離子腐蝕、細菌滋生與冷板堵塞。</div>
-  <div><b>正確</b>先排查接頭與排氣閥慢漏點並修復，僅以同品牌同配方預混液進行補充。</div>
-</div>
-<details class="more"><summary>展開：六大常見故障現象、可能原因與優先檢查表</summary>
+<details class="more"><summary>展開：另一張踩雷卡與六大常見故障現象、可能原因與優先檢查表</summary>
+
 <div class="scroll"><table class="stack">
 <thead><tr><th>現象</th><th>可能原因</th><th>先檢查</th></tr></thead>
 <tbody>
@@ -749,6 +759,11 @@ ${HV.fig.flow([
 <tr><td><b>pH 下降 / 冷卻液變色</b></td><td>二醇氧化、抑制劑耗盡、混入其他液體</td><td>補液紀錄、濃度與抑制劑濃度，依冷卻液廠商建議處理</td></tr>
 </tbody></table></div>
 </details>
+<div class="trap">
+  <div><b>錯誤</b>冷卻液濃度偏低或補液頻繁時，直接補充純水或未經確認的其他品牌冷卻液。</div>
+  <div><b>後果</b>抑制劑被稀釋或發生化學沉澱，導致金屬離子腐蝕、細菌滋生與冷板堵塞。</div>
+  <div><b>正確</b>先排查接頭與排氣閥慢漏點並修復，僅以同品牌同配方預混液進行補充。</div>
+</div>
 </section>
 
 <section><h3>洩漏處理</h3>
@@ -776,5 +791,8 @@ ${HV.fig.flow([
 <li>發生洩漏依分區定位通報 IT 與電氣值班並隔離分支，PG25 依 SDS 處置禁排雨水溝。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE TC 9.9《Liquid Cooling Guidelines for Datacom Equipment Centers》與 TC 9.9 液冷相關公開白皮書；ASHRAE/ACCA Standard 180（HVAC 系統檢查與保養）；冷卻液廠商技術資料與 SDS 通則。取樣與保養週期為經驗值，以廠商建議與業主規範為準。</p>`
+<p class="src">出處：ASHRAE TC 9.9《Liquid Cooling Guidelines for Datacom Equipment Centers》與 TC 9.9 液冷相關公開白皮書。</p>
+<details class="more"><summary>展開：完整出處與適用說明</summary>
+<p class="src">ASHRAE/ACCA Standard 180（HVAC 系統檢查與保養）；冷卻液廠商技術資料與 SDS 通則。取樣與保養週期為經驗值，以廠商建議與業主規範為準。</p>
+</details>`
 });

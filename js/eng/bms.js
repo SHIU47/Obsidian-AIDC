@@ -4,7 +4,7 @@ HV.eng('bms',{
 /* ============================== 設計選型 ============================== */
 design:`
 <div class="keys">
-  <div><b>關鍵迴路獨立執行</b>冰機群控、CDU 與壓差由區域 PLC 或獨立 DDC 執行，BMS 斷線時冷卻不中斷。</div>
+  <div><b>關鍵迴路獨立執行</b>冰機群控、CDU 與壓差由區域 PLC / 獨立 DDC 執行，BMS 斷線冷卻不中斷。</div>
   <div><b>安全連鎖走硬接點</b>急停、火警、氣體洩漏與流量開關保護必須硬接點直連，不可只靠通訊。</div>
   <div><b>各盤分算 IO 備用率</b>每面控制盤 AI / AO / DI / DO 各別預留 15–20% 以上備用空間。</div>
 </div>
@@ -112,6 +112,7 @@ ${HV.fig.flow([
 </details>
 </section>
 
+
 <div class="recall"><p>為什麼冰機群控、CDU 與無塵室壓差等關鍵迴路建議由區域 PLC 或獨立 DDC 執行，而非由 BMS 伺服器直接運算？</p><div>為了確保管理層 BMS 伺服器重開機或乙太網路斷線時，控制層仍能 Standalone 獨立運轉，維持冷卻與壓差不中斷。</div></div>
 <div class="recall"><p>計算 DDC 控制盤 IO 備用點率（如 20%）時，正確的統計方式是什麼？</p><div>必須針對「每一面控制盤」的 AI、AO、DI、DO 四種類型「分別」乘上備用率並無條件進位，不可把全廠點數混在一起平均計算。</div></div>
 
@@ -124,14 +125,16 @@ ${HV.fig.flow([
 <li>SOO 須逐項定義斷線與失電 Fail-safe 位置，關鍵點位 Trend Log 設 10–60 秒或 COV。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE Guideline 13（Specifying Building Automation Systems）；ASHRAE Guideline 36（High-Performance Sequences of Operation for HVAC Systems）；ASHRAE Standard 135（BACnet）。備用率與延遲時間為經驗值，依案場規範。</p>`,
+<p class="src">出處：ASHRAE Guideline 13（Specifying Building Automation Systems）</p>
+<p class="src">ASHRAE Guideline 36（High-Performance Sequences of Operation for HVAC Systems）</p>
+<p class="src">ASHRAE Standard 135（BACnet）。備用率與延遲時間為經驗值，依案場規範。</p>`,
 
 /* ============================== 送審審查 ============================== */
 review:`
 <div class="keys">
-  <div><b>關鍵保護必硬接點</b>審查點表時，優先確認急停、冷媒洩漏與流量開關皆為硬接點。</div>
-  <div><b>逐盤實算 IO 備用率</b>AI / AO / DI / DO 各類點數皆須達規範備用率（如 ≥ 20%），不可缺項。</div>
-  <div><b>SOO 必含斷線復電</b>控制說明書須寫明 4–20 mA 斷線、通訊中斷 Fail-safe 與復電序控。</div>
+  <div><b>關鍵保護必硬接點</b>急停、冷媒洩漏與流量開關須為硬接點。</div>
+  <div><b>逐盤實算 IO 備用率</b>AI / AO / DI / DO 各類皆須達備用率（如 ≥ 20%）。</div>
+  <div><b>SOO 必含斷線復電</b>須寫明 4–20 mA 斷線、通訊中斷 Fail-safe 與復電序控。</div>
 </div>
 
 <div class="nums">
@@ -204,6 +207,7 @@ ${HV.fig.compare(
   {ok:true, title:'業主端審查意見重點', lines:['要求明確區分並改為硬接點接入控制盤','要求擴充模組或重分配達 20% 備用率','要求補充斷線預設位置與復電序控','要求補附感測器型錄並註明電源電氣另審']},
   {label:'BMS 送審常見缺漏與業主意見對應'}
 )}
+
 <div class="trap">
   <div><b>錯誤</b>審查點表只看「全廠總備用點率達 20%」，未逐盤逐類（AI/AO/DI/DO）檢核。</div>
   <div><b>後果</b>某面機房控制盤 AO 只剩 8% 備用率，施工變更增設閥門時無點位可接被迫加櫃。</div>
@@ -220,6 +224,7 @@ ${HV.fig.compare(
 </tbody></table></div>
 </details>
 </section>
+
 
 <div class="recall"><p>審查 BMS IO 點表時，為什麼必須要求清楚區分「硬接點」與「通訊點（HLI）」？</p><div>因為急停、冷媒洩漏排風、水流開關與消防連動等安全保護必須走硬接點直連控制盤，不能依賴可能延遲或斷線的通訊訊號。</div></div>
 <div class="recall"><p>4–20 mA 類比訊號在控制邏輯中通常以多少電流作為「感測器斷線」的判斷基準？</p><div>低於 3.5 mA（超出正常 4–20 mA 下限範圍），觸發斷線警報並依預設安全機制處置，避免控制器誤判低值而暴衝輸出。</div></div>
@@ -307,6 +312,7 @@ ${HV.fig.compare(
   <div><b>後果</b>冰水管路結露或閥桿填料微漏水沿軸滲入執行器，直接燒毀電路板。</div>
   <div><b>正確</b>依原廠安裝姿態將執行器朝上或水平側裝，並配合管路保溫與防滴水保護。</div>
 </div>
+
 <div class="trap">
   <div><b>錯誤</b>圖省事將訊號線遮蔽層在控制盤與現場感測器「兩端皆接地」，或 RS-485 採星狀分接。</div>
   <div><b>後果</b>兩端電位差形成接地迴路使 4–20 mA 讀值漂移；星狀接線造成訊號反射頻繁離線。</div>
@@ -323,6 +329,7 @@ ${HV.fig.compare(
 </tbody></table></div>
 </details>
 </section>
+
 
 <div class="recall"><p>為什麼 4–20 mA 或通訊訊號線的遮蔽層（Shield）只能「單端接地」，不能兩端都接地？</p><div>若控制盤端與現場端同時接地，兩點之間的地電位差會在遮蔽層上產生電流（接地迴路 Ground Loop），反而感應雜訊導致讀值漂移或跳動。</div></div>
 <div class="recall"><p>RS-485 總線（BACnet MS/TP 或 Modbus RTU）在佈線拓樸上有哪兩項鐵則？</p><div>一、必須採菊花鏈（Daisy-chain）串接，不可星狀分接；二、匯流排最遠兩端須加裝終端電阻（通常 120 Ω）以消除訊號反射。</div></div>
@@ -341,9 +348,9 @@ ${HV.fig.compare(
 /* ============================== 測試試車 ============================== */
 test:`
 <div class="keys">
-  <div><b>P2P 必須 100% 通過</b>L3 逐點核對 AI / AO / DI / DO 實體動作與 BMS 畫面，無接反或錯單位。</div>
-  <div><b>安全連鎖先行測試</b>L4 調校 PID 前，務必先實測低流量、高壓與急停硬接點保護確實有效。</div>
-  <div><b>實測斷線與復電切換</b>L4/L5 須拔線驗證 Fail-safe 動作，並模擬跳機計時備援切換與假負載動態。</div>
+  <div><b>P2P 必須 100% 通過</b>L3 逐點核對實體動作與 BMS 畫面，無接反或錯單位。</div>
+  <div><b>安全連鎖先行測試</b>L4 調 PID 前先實測低流量、高壓與急停硬接點保護。</div>
+  <div><b>實測斷線與復電切換</b>L4/L5 拔線驗證 Fail-safe，並模擬跳機備援切換與假負載。</div>
 </div>
 
 <div class="nums">
@@ -421,6 +428,7 @@ ${HV.fig.flow([
 </dl>
 </details>
 </section>
+
 
 <div class="recall"><p>進行 L3 點對點（P2P）檢查時，為什麼 AO 控制閥不能只看 BMS 畫面的開度回授，還必須到現場目視閥桿？</p><div>因為若執行器正反作用接反或連桿脫落，BMS 回授訊號可能仍顯示正常，唯有現場目視閥桿實際行程才能確認無接反或卡滯。</div></div>
 <div class="recall"><p>BMS 系統驗收時，除了測試報告與 As-built IO 點表外，還必須要求廠商交付哪一項關鍵備份？</p><div>最終的「PID 參數清單」與「控制程式原始碼（Source Code）備份」，確保日後控制器故障更換或邏輯變更時有完整程式可還原。</div></div>
@@ -512,6 +520,7 @@ ${HV.fig.timeline([
 </details>
 </section>
 
+
 <div class="recall"><p>為什麼維運交班時必須每日盤點 BMS 上的「手動強制（Override）」點位？</p><div>因為維修時設定的強制開度或旁路警報若忘記切回自動，會使該迴路失去負載追蹤與安全保護，造成能耗暴增或設備損壞。</div></div>
 <div class="recall"><p>當某支溫度 AI 點位在 BMS 畫面上突然顯示極大或極小值（如 -999）時，第一步應如何快速區分是現場感測器還是 DDC 模組故障？</p><div>直接於控制盤內端子台以三用電錶量測 4–20 mA 電流或電阻值；若量測正常則屬 DDC 模組或設定問題，若開路或無電流則屬現場感測器或配線故障。</div></div>
 
@@ -524,5 +533,6 @@ ${HV.fig.timeline([
 <li>任何 PID 或邏輯調整皆須走變更管理（MOC）紀錄，修改後立即異地備份程式。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE/ACCA Standard 180；ASHRAE Handbook—HVAC Applications「Supervisory Control Strategies and Optimization」；ISA-18.2 警報管理原則。</p>`
+<p class="src">出處：ASHRAE/ACCA Standard 180</p>
+<p class="src">ASHRAE Handbook—HVAC Applications「Supervisory Control Strategies and Optimization」；ISA-18.2 警報管理原則。</p>`
 });

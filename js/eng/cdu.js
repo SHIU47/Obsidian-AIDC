@@ -179,7 +179,10 @@ ${HV.fig.tree({
 <li>CDU 泵浦與控制器須納入 UPS 不斷電保護，FWS 側則搭配蓄冷水槽維持冷源重啟。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》與液冷相關指引（W 等級）；ASHRAE Datacom Series《Liquid Cooling Guidelines for Datacom Equipment Centers》；ASHRAE Handbook—Fundamentals（二元醇水溶液物性、管路壓降）；ISO 4406（液體顆粒清潔度碼）。PG25 物性為依物性表量級之推測值，以冷卻液廠商資料為準；過濾精度、壓差、流量需求依 IT 廠與業主規範。</p>`,
+<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》與液冷指引（W 等級）。</p>
+<p class="src">ASHRAE Datacom Series《Liquid Cooling Guidelines for Datacom Equipment Centers》。</p>
+<p class="src">ASHRAE Handbook—Fundamentals（二元醇水溶液物性、管路壓降）；ISO 4406（液體顆粒清潔度碼）。</p>
+<p class="src">PG25 物性為依物性表量級之推測值，以冷卻液廠商資料為準；過濾精度、壓差、流量需求依 IT 廠與業主規範。</p>`,
 
 /* ============================== 送審審查 ============================== */
 review:`
@@ -190,7 +193,7 @@ review:`
 </div>
 
 <div class="nums">
-  <div class="num"><b>夏季最差 FWS</b><span>選型核對基準水溫</span><small>不得以全年平均水溫充當設計點（依案場）</small></div>
+  
   <div class="num"><b>100% 接液清單</b><span>相容性審查範圍</span><small>含板片、焊料、O-ring、軟管與感測器（依規範）</small></div>
 </div>
 
@@ -359,7 +362,7 @@ build:`
 
 <div class="nums">
   <div class="num"><b>100% 隔離</b><span>管路初期沖洗原則</span><small>CDU 與冷板旁通不參與初期沖洗（依規範）</small></div>
-  <div class="num"><b>背面充氬</b><span>不鏽鋼焊接防護</span><small>防止內壁氧化脫落堵塞冷板（經驗值）</small></div>
+  
 </div>
 
 <section><h3>施工順序總覽</h3>
@@ -468,12 +471,8 @@ ${HV.fig.compare(
   <div><b>後果</b>抑制劑配方遭破壞、濃度不足導致腐蝕與微生物滋生，損害冷板保固。</div>
   <div><b>正確</b>全程使用原廠指定配方與預混液，逐桶記錄批號並量測折射計濃度與 pH。</div>
 </div>
-<div class="trap">
-  <div><b>錯誤</b>未先進行管網旁通沖洗與顆粒驗收，便直接打開 CDU 與機櫃閥門充水循環。</div>
-  <div><b>後果</b>施工焊渣與碎屑直接堵死板式熱交換器及伺服器冷板微通道。</div>
-  <div><b>正確</b>嚴守接機前停留點，待旁通沖洗清潔度取樣合格並更換濾芯後再連通。</div>
-</div>
-<details class="more"><summary>展開：六大常見施工缺失與後果一覽表</summary>
+<details class="more"><summary>展開：另一張踩雷卡（未沖洗即連通）與六大常見施工缺失一覽表</summary>
+
 <div class="scroll"><table class="stack">
 <thead><tr><th>缺失</th><th>後果</th></tr></thead>
 <tbody>
@@ -485,6 +484,11 @@ ${HV.fig.compare(
 <tr><td>洩漏偵測線配置或接線錯誤</td><td>漏液時無警報，或頻繁誤報被關閉</td></tr>
 </tbody></table></div>
 </details>
+<div class="trap">
+  <div><b>錯誤</b>未先進行管網旁通沖洗與顆粒驗收，便直接打開 CDU 與機櫃閥門充水循環。</div>
+  <div><b>後果</b>施工焊渣與碎屑直接堵死板式熱交換器及伺服器冷板微通道。</div>
+  <div><b>正確</b>嚴守接機前停留點，待旁通沖洗清潔度取樣合格並更換濾芯後再連通。</div>
+</div>
 </section>
 
 <div class="recall"><p>為什麼 CDU 進場檢查時發現出廠保壓歸零或封蓋破損，不能直接進行配管？</p><div>代表內部可能已經受潮或進入環境粉塵雜質，必須由原廠技師檢查確認內部清潔度無虞後，才可接管。</div></div>
@@ -499,7 +503,10 @@ ${HV.fig.compare(
 <li>嚴禁以自來水稀釋冷卻液，由低點慢充高點排氣後取樣建立濃度與 pH 基準。</li>
 </ol>
 </section>
-<p class="src">出處：原廠安裝操作維護手冊（IOM）通則；ASME B31.9（Building Services Piping）/ B31.3（Process Piping）水壓試驗規定；ISO 4406；ASHRAE Datacom Series《Liquid Cooling Guidelines for Datacom Equipment Centers》。試壓值、清潔度等級、水平度依原廠與業主規範。</p>`,
+<p class="src">出處：原廠安裝操作維護手冊（IOM）通則；ASME B31.9 / B31.3 水壓試驗規定；ISO 4406。</p>
+<details class="more"><summary>展開：完整出處與適用說明</summary>
+<p class="src">ASME B31.9（Building Services Piping）/ B31.3（Process Piping）；ASHRAE Datacom Series《Liquid Cooling Guidelines for Datacom Equipment Centers》。試壓值、清潔度等級、水平度依原廠與業主規範。</p>
+</details>`,
 
 /* ============================== 測試試車 ============================== */
 test:`
@@ -510,8 +517,8 @@ test:`
 </div>
 
 <div class="nums">
-  <div class="num"><b>秒級</b><span>FAT 趨勢取樣間隔</span><small>捕捉切換跌落與超調量（試車規範）</small></div>
-  <div class="num"><b>25→75→100%</b><span>負載階躍測試點</span><small>驗證供液溫控超調與恢復時間（Cx L4/L5）</small></div>
+  <div class="num"><b>≤ 1 s</b><span>FAT 趨勢取樣間隔</span><small>秒級取樣才能捕捉切換跌落與超調量（經驗值，依案場試車規範）</small></div>
+  <div class="num"><b>25→75→100%</b><span>負載階躍測試點</span><small>驗證供液溫控超調與恢復時間（經驗值，Cx L4/L5）</small></div>
 </div>
 
 <section><h3>測試階段總覽（對應 Commissioning L1–L5）</h3>
@@ -667,7 +674,10 @@ ${HV.fig.flow([
 <li>驗收須收回冷卻液基準水樣分析（濃度、pH、導電度、顆粒）與完整試車文件。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE Guideline 0（The Commissioning Process）、Guideline 1.1（HVAC&amp;R Technical Requirements for the Commissioning Process）；ASHRAE TC 9.9 液冷相關指引；原廠 FAT 與 start-up 程序。各項允許波動與切換時間依業主規範。</p>`,
+<p class="src">出處：ASHRAE Guideline 0（The Commissioning Process）；ASHRAE TC 9.9 液冷相關指引。</p>
+<details class="more"><summary>展開：完整出處與適用說明</summary>
+<p class="src">ASHRAE Guideline 1.1（HVAC&amp;R Technical Requirements for the Commissioning Process）；原廠 FAT 與 start-up 程序。各項允許波動與切換時間依業主規範。</p>
+</details>`,
 
 /* ============================== 維運故障 ============================== */
 ops:`
@@ -804,5 +814,8 @@ ${HV.fig.timeline([
 <li>新增機櫃接入前須完成新管段沖洗與清潔度確認，停機期維持低速循環防滋菌。</li>
 </ol>
 </section>
-<p class="src">出處：原廠保養手冊通則；ASHRAE Datacom Series《Liquid Cooling Guidelines for Datacom Equipment Centers》；ASHRAE/ACCA Standard 180（Standard Practice for Inspection and Maintenance of Commercial Building HVAC Systems）。週期為經驗值，冷卻液分析項目與限值依冷卻液廠與業主規範。</p>`
+<p class="src">出處：原廠保養手冊通則；ASHRAE Datacom Series《Liquid Cooling Guidelines for Datacom Equipment Centers》。</p>
+<details class="more"><summary>展開：完整出處與適用說明</summary>
+<p class="src">ASHRAE/ACCA Standard 180（Standard Practice for Inspection and Maintenance of Commercial Building HVAC Systems）。週期為經驗值，冷卻液分析項目與限值依冷卻液廠與業主規範。</p>
+</details>`
 });

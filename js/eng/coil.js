@@ -160,7 +160,10 @@ ${HV.fig.compare(
 <li>每個凝水盤設 ≥ 1% 坡度與獨立存水彎，吸入段水封須大於濾網終阻力下的最大負壓。</li>
 </ol>
 </section>
-<p class="src">出處：AHRI Standard 410（Forced-Circulation Air-Cooling and Air-Heating Coils）；ASHRAE Standard 33（盤管測試方法）；ASHRAE Standard 62.1（凝水盤坡度、盤管壓降與可清洗性）；ASHRAE Handbook—HVAC Systems and Equipment「Air-Cooling and Dehumidifying Coils」「Air-Heating Coils」。面風速、排數、片距、管內流速為經驗值，以選型軟體與型錄為準。</p>`,
+<p class="src">出處：AHRI Standard 410（Forced-Circulation Air-Cooling and Air-Heating Coils）；ASHRAE Standard 33（盤管測試方法）</p>
+<p class="src">ASHRAE Standard 62.1（凝水盤坡度、盤管壓降與可清洗性）</p>
+<p class="src">ASHRAE Handbook—HVAC Systems and Equipment「Air-Cooling and Dehumidifying Coils」「Air-Heating Coils」。</p>
+<p class="src">面風速、排數、片距、管內流速為經驗值，以選型軟體與型錄為準。</p>`,
 
 /* ============================== 送審審查 ============================== */
 review:`
@@ -275,6 +278,7 @@ ${HV.fig.compare(
 </details>
 </section>
 
+
 <div class="recall"><p>審查選型軟體報告時，若報告出現「laminar flow」或「moisture carryover」警示應如何處置？</p><div>不得核可，應退回要求廠商調整迴路數（circuiting）或盤管斷面面積，直到所有警示消除且符合設計條件為止。</div></div>
 <div class="recall"><p>如何用選型軟體輸出的數據自行交叉驗算報告是否有誤？</p><div>分別計算空氣側熱量 <code>Q_air = m × (h_in − h_out)</code> 與水側熱量 <code>Q_water = 1.163 × V × ΔT</code>，兩者應一致。</div></div>
 
@@ -287,7 +291,9 @@ ${HV.fig.compare(
 <li>報告內須自行驗算氣水熱平衡，且任何 Warnings（層流、帶水、超速）皆不可核可。</li>
 </ol>
 </section>
-<p class="src">出處：AHRI Standard 410；ASHRAE Standard 33、Standard 62.1；ASHRAE Handbook—HVAC Systems and Equipment「Air-Cooling and Dehumidifying Coils」；業主方送審審查實務。面風速上限為常見規格值，依案場規範。</p>`,
+<p class="src">出處：AHRI Standard 410；ASHRAE Standard 33、Standard 62.1</p>
+<p class="src">ASHRAE Handbook—HVAC Systems and Equipment「Air-Cooling and Dehumidifying Coils」；業主方送審審查實務。</p>
+<p class="src">面風速上限為常見規格值，依案場規範。</p>`,
 
 /* ============================== 施工安裝 ============================== */
 build:`
@@ -434,6 +440,7 @@ ${HV.fig.compare(
 </details>
 </section>
 
+
 <div class="recall"><p>負壓吸入段之凝水盤存水彎水封深度應如何計算？</p><div>須大於該段最大負壓（含濾網終阻力時）換算之水柱高度（1 mm H₂O ≈ 9.81 Pa），再加約 25 mm 餘裕。</div></div>
 <div class="recall"><p>為什麼吸入段存水彎太淺造成的箱體積水，現場常被誤判為「盤管漏水」？</p><div>因為風機一運轉就把水封吸乾、空氣倒灌擋住排水，凝水持續積在盤內並滿溢漏到箱底與樓板，外觀看起來就像盤管漏水。</div></div>
 
@@ -441,12 +448,14 @@ ${HV.fig.compare(
 <ol>
 <li>盤管水側務必「下進上出」且與氣流逆流，高點設排氣閥、集管設獨立支撐與可拆段。</li>
 <li>吸入段存水彎水封須大於濾網終阻力最大負壓水柱 + 25 mm，各盤管獨立間接排水。</li>
-<li>管路試壓合格後，沖洗時必須關閉盤管閥走臨時旁通，清完過濾器才可開啟盤管閥。</li>
-<li>搬運不可抓鰭片或集管，少量倒伏以鰭片梳梳齊，試車前清除施工粉塵並灌水測排。</li>
-<li>凝水管嚴禁直接硬接污水管，乾工況盤管於乾燥季節仍須有補水機制防止水封蒸發。</li>
+<li>沖洗時關閉盤管閥走臨時旁通，清完過濾器才開閥。</li>
+<li>搬運不抓鰭片或集管，倒伏以鰭片梳梳齊，試車前清粉塵並灌水測排。</li>
+<li>凝水管嚴禁硬接污水管，乾工況盤管仍須補水機制防水封蒸發。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE Standard 62.1（凝水盤與排水）；ASHRAE Handbook—HVAC Systems and Equipment「Air-Cooling and Dehumidifying Coils」；原廠空調箱 IOM 通則。存水彎水封餘裕為常見做法，依原廠 IOM。</p>`,
+<p class="src">出處：ASHRAE Standard 62.1（凝水盤與排水）</p>
+<p class="src">ASHRAE Handbook—HVAC Systems and Equipment「Air-Cooling and Dehumidifying Coils」；原廠空調箱 IOM 通則。</p>
+<p class="src">存水彎水封餘裕為常見做法，依原廠 IOM。</p>`,
 
 /* ============================== 測試試車 ============================== */
 test:`
@@ -557,6 +566,7 @@ ${HV.fig.flow([
 </section>
 
 <div class="recall"><p>現場進行盤管熱平衡量測時，若空氣側與水側熱量差距超過 10%，應優先檢查什麼？</p><div>先懷疑現場量測誤差（如濕球溫度量測、溫度分層或風量皮托管量測不準），再懷疑盤管本身換熱問題。</div></div>
+
 <div class="recall"><p>為什麼驗收盤管空氣側壓降時，必須區分乾工況與濕工況？</p><div>因為盤管除濕運轉處於濕工況時，鰭片表面附著凝結水膜會縮減氣流通道，空氣側壓降會顯著高於乾工況。</div></div>
 
 <section class="recap"><h3>這頁要記住的 5 件事</h3>
@@ -568,7 +578,8 @@ ${HV.fig.flow([
 <li>驗收標準為控溫 ±0.5 K、濕工況壓降達標、滿載排水順暢無帶水且水封不吸乾。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE Standard 33（盤管測試方法與熱平衡）；AHRI Standard 410；ASHRAE Guideline 0（The Commissioning Process）；ASHRAE Standard 111（TAB 量測方法）。現場熱平衡容許差與控制精度為經驗值 / 常見規格。</p>`,
+<p class="src">出處：ASHRAE Standard 33（盤管測試方法與熱平衡）；AHRI Standard 410；ASHRAE Guideline 0（The Commissioning Process）</p>
+<p class="src">ASHRAE Standard 111（TAB 量測方法）。現場熱平衡容許差與控制精度為經驗值 / 常見規格。</p>`,
 
 /* ============================== 維運故障 ============================== */
 ops:`
@@ -664,6 +675,7 @@ ${HV.fig.timeline([
 </details>
 </section>
 
+
 <div class="recall"><p>為什麼盤管清洗一定要「從出風側往進風側」低壓沖洗？</p><div>因為灰塵多積在進風側前幾排，逆氣流方向沖洗才能把灰塵推出盤管；若從進風側順氣流沖洗，會把灰塵推進深排卡死。</div></div>
 <div class="recall"><p>資料中心乾工況盤管在長期沒有凝水的情況下，存水彎有什麼風險？</p><div>存水彎內的水封會因長期乾燥而蒸發見底，失去水封後空氣會倒灌進箱內，必須定期補水或設置補水機制。</div></div>
 
@@ -676,5 +688,7 @@ ${HV.fig.timeline([
 <li>冰水溫度向上重設節能前，務必確認所有除濕盤管的出風露點仍可達標。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE/ACCA Standard 180（Inspection and Maintenance of Commercial Building HVAC Systems）；ASHRAE Standard 62.1（凝水盤與可清洗性）；ASHRAE Handbook—HVAC Applications「Operation and Maintenance Management」。週期與清洗方法為經驗值，依原廠手冊。</p>`
+<p class="src">出處：ASHRAE/ACCA Standard 180（Inspection and Maintenance of Commercial Building HVAC Systems）</p>
+<p class="src">ASHRAE Standard 62.1（凝水盤與可清洗性）；ASHRAE Handbook—HVAC Applications「Operation and Maintenance Management」。</p>
+<p class="src">週期與清洗方法為經驗值，依原廠手冊。</p>`
 });

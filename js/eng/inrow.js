@@ -134,7 +134,10 @@ ${HV.fig.bars([
 <li>機房濕度交由 MAU 統一控制，集水盤高水位與漏液須連鎖關閉該台冰水控制閥。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」；ASHRAE Standard 15（DX 冷媒安全）。機體寬度與單台能力依各廠型錄，密度與溫度範圍為經驗值。</p>`,
+<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.。</p>
+<details class="more"><summary>展開：完整出處與適用說明</summary>
+<p class="src">ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」；ASHRAE Standard 15（DX 冷媒安全）。機體寬度與單台能力依各廠型錄，密度與溫度範圍為經驗值。</p>
+</details>`,
 
 /* ============================== 送審審查 ============================== */
 review:`
@@ -243,12 +246,8 @@ ${HV.fig.flow([
   {t:'核防滴與排水', sub:'托盤·逆止閥·關閥'},
   {t:'劃分另審界線', sub:'電氣與消防另審'}
 ],{label:'In-Row 送審常見缺漏五步把關'})}
-<div class="trap">
-  <div><b>錯誤</b>看到型錄冷量足夠即核可，未注意型錄是以 7/12 °C 低溫冰水而非案場 15–20 °C 計算。</div>
-  <div><b>後果</b>到場後在高溫冰水下淨顯冷量暴跌四至五成，夏季滿載時冷通道進風溫度全面超標。</div>
-  <div><b>正確</b>退回要求依案場設計冰水溫（如 15/21 °C）重新輸出淨顯冷量選型報告（扣風扇熱）。</div>
-</div>
-<details class="more"><summary>展開：六大常見缺漏與業主口吻審查意見範例表</summary>
+<details class="more"><summary>展開：另一張踩雷卡與六大常見缺漏與業主口吻審查意見範例表</summary>
+
 <div class="scroll"><table class="stack">
 <thead><tr><th>常見缺漏</th><th>意見範例（業主口吻）</th></tr></thead>
 <tbody>
@@ -260,6 +259,11 @@ ${HV.fig.flow([
 <tr><td>電氣雙電源資料缺</td><td>請補充雙電源切換時間及復電啟動電流資料，電氣部分請相關專業另行審查。</td></tr>
 </tbody></table></div>
 </details>
+<div class="trap">
+  <div><b>錯誤</b>看到型錄冷量足夠即核可，未注意型錄是以 7/12 °C 低溫冰水而非案場 15–20 °C 計算。</div>
+  <div><b>後果</b>到場後在高溫冰水下淨顯冷量暴跌四至五成，夏季滿載時冷通道進風溫度全面超標。</div>
+  <div><b>正確</b>退回要求依案場設計冰水溫（如 15/21 °C）重新輸出淨顯冷量選型報告（扣風扇熱）。</div>
+</div>
 </section>
 
 <div class="recall"><p>審查高溫冰水（15–20 °C）案場的 In-Row 選型報告時，型錄上的「標稱冷量」通常會發生什麼問題？</p><div>型錄標稱冷量常以 7/12 °C 低溫冰水測試且可能未扣除風扇散熱；改用 15–20 °C 高溫冰水時，實際淨顯冷量可能僅剩標稱值的五至六成，必須以案場條件重算。</div></div>
@@ -274,7 +278,10 @@ ${HV.fig.flow([
 <li>雙電源 ATS 切換與突入電流交電氣專業另審，DX 防火封堵與偵測交消防另審。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.；AHRI Standard 410；ASHRAE Standard 15；業主方送審審查實務。</p>`,
+<p class="src">出處：ASHRAE TC 9.9 Thermal Guidelines。</p>
+<details class="more"><summary>展開：完整出處與適用說明</summary>
+<p class="src">ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.；AHRI Standard 410；ASHRAE Standard 15；業主方送審審查實務。</p>
+</details>`,
 
 /* ============================== 施工安裝 ============================== */
 build:`
@@ -286,7 +293,7 @@ build:`
 
 <div class="nums">
   <div class="num"><b>100% 旁通</b><span>CW 型幹管沖洗原則</span><small>嚴禁焊渣雜質進入機內盤管與控制閥（依規範）</small></div>
-  <div class="num"><b>微正壓充氮</b><span>DX 銅管焊接保護</span><small>防止內壁生成氧化銅皮堵塞膨脹閥（依 IOM）</small></div>
+  
 </div>
 
 <section><h3>施工順序總覽</h3>
@@ -396,7 +403,10 @@ ${HV.fig.compare(
 <li>保溫與充水前須簽認試壓沖洗/真空及漏液帶測試，施工期包覆防塵膜禁開風扇。</li>
 </ol>
 </section>
-<p class="src">出處：原廠安裝操作維護手冊（IOM）通則；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」；SMACNA / ASHRAE 管路清潔與試壓實務。真空度、保壓與沖洗標準依原廠 IOM 與案場規範。</p>`,
+<p class="src">出處：原廠安裝操作維護手冊（IOM）通則。</p>
+<details class="more"><summary>展開：完整出處與適用說明</summary>
+<p class="src">ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」；SMACNA / ASHRAE 管路清潔與試壓實務。真空度、保壓與沖洗標準依原廠 IOM 與案場規範。</p>
+</details>`,
 
 /* ============================== 測試試車 ============================== */
 test:`
@@ -501,12 +511,8 @@ ${HV.fig.flow([
 
 <section><h3>驗收標準</h3>
 <p class="gist">正常與單台故障下機櫃進風須符合 ASHRAE TC 9.9 或 BOD 上限，穩態控溫達 ±0.5–1.0 K 且漏水關閥確實。</p>
-<div class="trap">
-  <div><b>錯誤</b>L5 測試只看同列「平均進風溫度」合格就簽收，未單獨關閉一台測試 N+1 補償。</div>
-  <div><b>後果</b>真實運行發生單台跳機時，相鄰機櫃或列端機櫃上層進風迅速超溫告警。</div>
-  <div><b>正確</b>假負載滿載下逐一關閉關鍵位置機台，巡測各櫃上中下三層進風溫度皆須達標。</div>
-</div>
-<details class="more"><summary>展開：五大驗收標準與竣工移交文件明細</summary>
+<details class="more"><summary>展開：另一張踩雷卡與五大驗收標準與竣工移交文件明細</summary>
+
 <dl class="spec">
 <dt>機櫃進風溫度</dt><dd>正常與 N+1 單台故障情境下，所有機櫃進風量測點皆符合 ASHRAE TC 9.9（建議 18–27 °C）或案場 BOD 上限 <span class="tag">依案場</span></dd>
 <dt>熱平衡</dt><dd>滿載時空氣側與水側計算冷量（CW 型）誤差在量測不確定度內；水流量符合 TAB 設計平衡範圍</dd>
@@ -515,6 +521,11 @@ ${HV.fig.flow([
 <dt>竣工文件</dt><dd>原廠 Start-up 報告、L3/L4/L5 測試紀錄、群組控制參數備份表、BMS 點位測試報告與 O&amp;M 手冊</dd>
 </dl>
 </details>
+<div class="trap">
+  <div><b>錯誤</b>L5 測試只看同列「平均進風溫度」合格就簽收，未單獨關閉一台測試 N+1 補償。</div>
+  <div><b>後果</b>真實運行發生單台跳機時，相鄰機櫃或列端機櫃上層進風迅速超溫告警。</div>
+  <div><b>正確</b>假負載滿載下逐一關閉關鍵位置機台，巡測各櫃上中下三層進風溫度皆須達標。</div>
+</div>
 </section>
 
 <div class="recall"><p>In-Row 單機試車（L3）測試冷凝水排水系統時，除了注水啟動一階排水泵外，還必須繼續注水測試什麼連鎖功能？</p><div>必須持續注水至高水位浮球開關觸發，確認能正確發出高水位警報並連鎖關閉該台冰水控制閥（防止集水盤滿溢至白空間）。</div></div>
@@ -529,7 +540,10 @@ ${HV.fig.flow([
 <li>驗收須達穩態控溫 ±0.5–1.0 K 且水流量符合 TAB，並收回群組參數備份表。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE Guideline 0、Guideline 1.1；ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.；原廠 Start-up 程序。溫度控制精度為常見規格經驗值，依案場規範。</p>`,
+<p class="src">出處：ASHRAE Guideline 0、Guideline 1.1。</p>
+<details class="more"><summary>展開：完整出處與適用說明</summary>
+<p class="src">ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.；原廠 Start-up 程序。溫度控制精度為常見規格經驗值，依案場規範。</p>
+</details>`,
 
 /* ============================== 維運故障 ============================== */
 ops:`
@@ -540,8 +554,8 @@ ops:`
 </div>
 
 <div class="nums">
-  <div class="num"><b>4 週期</b><span>定期保養分級</span><small>每日巡檢·每月濾網·每季排水網·年檢（經驗值）</small></div>
-  <div class="num"><b>8/9 轉速</b><span>群組低速分擔策略</span><small>9 台共擔 8 台風量降耗電免冷啟（相似定律）</small></div>
+  
+  <div class="num"><b>8/9 轉速</b><span>群組低速分擔策略</span><small>9 台共擔 8 台風量降耗電免冷啟（相似定律換算）</small></div>
 </div>
 
 <section><h3>日常監視與趨勢指標</h3>
@@ -581,12 +595,8 @@ ${HV.fig.timeline([
 
 <section><h3>故障排查表</h3>
 <p class="gist">依局部升溫、水閥全開冷量不足、集水盤積水、相鄰搶風、EC 扇故障及 DX 跳機六大現象排查。</p>
-<div class="trap">
-  <div><b>錯誤</b>在白空間清理 CW 型 In-Row 的 Y 型過濾器時，未先關閥洩壓或未在下方鋪設防水布與吸水墊。</div>
-  <div><b>後果</b>殘壓水花噴濺至相鄰高壓伺服器機櫃內，引發重大設備短路或停機事故。</div>
-  <div><b>正確</b>作業前務必關閉隔離閥、洩壓確認無壓，並在下方鋪設吸水墊與防水布防滴保護。</div>
-</div>
-<details class="more"><summary>展開：六大常見故障現象、可能原因與優先檢查表</summary>
+<details class="more"><summary>展開：另一張踩雷卡與六大常見故障現象、可能原因與優先檢查表</summary>
+
 <div class="scroll"><table class="stack">
 <thead><tr><th>現象</th><th>可能原因</th><th>先檢查</th></tr></thead>
 <tbody>
@@ -599,6 +609,11 @@ ${HV.fig.timeline([
 </tbody></table></div>
 <div class="call warn"><b>白空間內更換元件的防滴與靜電防護</b>In-Row 位於 IT 機櫃旁，清理水側 Y 型過濾器或進行盤管排氣前，務必先關閉隔離閥、洩壓並於下方鋪設吸水墊與防水布，防止水花噴濺至相鄰伺服器機櫃。</div>
 </details>
+<div class="trap">
+  <div><b>錯誤</b>在白空間清理 CW 型 In-Row 的 Y 型過濾器時，未先關閥洩壓或未在下方鋪設防水布與吸水墊。</div>
+  <div><b>後果</b>殘壓水花噴濺至相鄰高壓伺服器機櫃內，引發重大設備短路或停機事故。</div>
+  <div><b>正確</b>作業前務必關閉隔離閥、洩壓確認無壓，並在下方鋪設吸水墊與防水布防滴保護。</div>
+</div>
 </section>
 
 <section><h3>EC 風扇、水泵熱抽換與備品管理</h3>
@@ -640,5 +655,8 @@ ${HV.fig.compare(
 <li>善用 N+1 全台低速分擔省電，隨季節調高冰水溫，遇局部熱點先查盲板而非降送風設定。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.；ASHRAE/ACCA Standard 180；ASHRAE Handbook—HVAC Applications「Operation and Maintenance Management」；原廠保養手冊通則。保養週期與控制精度為經驗值。</p>`
+<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.。</p>
+<details class="more"><summary>展開：完整出處與適用說明</summary>
+<p class="src">ASHRAE/ACCA Standard 180；ASHRAE Handbook—HVAC Applications「Operation and Maintenance Management」；原廠保養手冊通則。保養週期與控制精度為經驗值。</p>
+</details>`
 });

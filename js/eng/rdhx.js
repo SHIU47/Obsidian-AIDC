@@ -134,7 +134,10 @@ ${HV.fig.tree({
 <li>須檢討門片重量對鉸鏈與高架地板載重、開門走道淨寬，以及與機房空調之協調。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.（進風溫度與露點建議範圍）；ASHRAE TC 9.9《Liquid Cooling Guidelines for Datacom Equipment Centers》；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」。能力、露點餘裕與進水溫度範圍為經驗值，依原廠型錄與案場條件。</p>`,
+<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.（進風溫度與露點建議範圍）。</p>
+<details class="more"><summary>展開：完整出處與適用說明</summary>
+<p class="src">ASHRAE TC 9.9《Liquid Cooling Guidelines for Datacom Equipment Centers》；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」。能力、露點餘裕與進水溫度範圍為經驗值，依原廠型錄與案場條件。</p>
+</details>`,
 
 /* ============================== 送審審查 ============================== */
 review:`
@@ -242,12 +245,8 @@ ${HV.fig.compare(
   {ok:true, title:'業主端意見寫法重點', lines:['要求依伺服器風量及排氣溫重跑選型','要求補齊露點感測佈點與最低水溫設定','要求附背壓並請伺服器廠確認可用','主動門電源資料標註「請相關專業另審」']},
   {label:'RDHx 常見送審缺漏與業主意見對應'}
 )}
-<div class="trap">
-  <div><b>錯誤</b>審查被動式 RDHx 時未要求空氣側壓降數據，或未請伺服器廠商確認背壓接受度。</div>
-  <div><b>後果</b>裝機後伺服器風扇因出口背壓過高全速狂轉，耗電激增且熱風從機櫃縫隙倒灌。</div>
-  <div><b>正確</b>審查時要求提供設計風量下之空氣側阻力曲線，並取得伺服器廠商書面確認。</div>
-</div>
-<details class="more"><summary>展開：五大常見缺漏與業主口吻審查意見範例表</summary>
+<details class="more"><summary>展開：另一張踩雷卡與五大常見缺漏與業主口吻審查意見範例表</summary>
+
 <div class="scroll"><table class="stack">
 <thead><tr><th>常見缺漏</th><th>意見範例（業主口吻）</th></tr></thead>
 <tbody>
@@ -258,6 +257,11 @@ ${HV.fig.compare(
 <tr><td>主動門故障模式</td><td>請說明單一風扇故障及風扇電源中斷時之剩餘排熱能力，電氣部分請相關專業另行審查。</td></tr>
 </tbody></table></div>
 </details>
+<div class="trap">
+  <div><b>錯誤</b>審查被動式 RDHx 時未要求空氣側壓降數據，或未請伺服器廠商確認背壓接受度。</div>
+  <div><b>後果</b>裝機後伺服器風扇因出口背壓過高全速狂轉，耗電激增且熱風從機櫃縫隙倒灌。</div>
+  <div><b>正確</b>審查時要求提供設計風量下之空氣側阻力曲線，並取得伺服器廠商書面確認。</div>
+</div>
 </section>
 
 <div class="recall"><p>審查 RDHx 的 CDU 露點追蹤控制邏輯時，當機房露點感測器發生故障或斷線，系統應執行什麼安全動作？</p><div>應發出感測器故障警報，並自動將二次側供水溫度設定提升至預設的安全高水溫上限，以確保在失去露點監測期間不發生結露。</div></div>
@@ -272,7 +276,10 @@ ${HV.fig.compare(
 <li>主動門電源及雙電源切換資料核對齊全後，於意見中標註請電氣專業另行審查。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.；ASHRAE TC 9.9《Liquid Cooling Guidelines for Datacom Equipment Centers》；業主方送審審查實務。餘裕與控制做法為經驗值，依案場規範。</p>`,
+<p class="src">出處：ASHRAE TC 9.9 Thermal Guidelines。</p>
+<details class="more"><summary>展開：完整出處與適用說明</summary>
+<p class="src">ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.；ASHRAE TC 9.9《Liquid Cooling Guidelines for Datacom Equipment Centers》；業主方送審審查實務。餘裕與控制做法為經驗值，依案場規範。</p>
+</details>`,
 
 /* ============================== 施工安裝 ============================== */
 build:`
@@ -284,7 +291,7 @@ build:`
 
 <div class="nums">
   <div class="num"><b>1.5×</b><span>管路常見試壓倍數</span><small>以設計壓力為準，不得超門盤管耐壓（依案場）</small></div>
-  <div class="num"><b>上中下</b><span>盤管排氣與出風檢核</span><small>確保頂部排氣完全無氣鎖（試車基準）</small></div>
+  
 </div>
 
 <section><h3>施工順序總覽</h3>
@@ -355,12 +362,8 @@ ${HV.fig.compare(
 
 <section><h3>常見施工缺失</h3>
 <p class="gist">常見施工缺失包含門參與沖洗、軟管開門拉扯、機櫃未封盲板、頂部未排氣及偵測線涵蓋不足。</p>
-<div class="trap">
-  <div><b>錯誤</b>軟管接妥後未測試開關門全行程，或將軟管重量直接掛在快接頭上。</div>
-  <div><b>後果</b>日後人員開門維修時拉扯快接頭與密封環，引發慢漏滴水損及機櫃。</div>
-  <div><b>正確</b>以適當固定夾承擔軟管重量，並實測開門至最大角度全程不拉扯不扭轉。</div>
-</div>
-<details class="more"><summary>展開：五大常見施工缺失、後果與預防對照表</summary>
+<details class="more"><summary>展開：另一張踩雷卡與五大常見施工缺失、後果與預防對照表</summary>
+
 <div class="scroll"><table class="stack">
 <thead><tr><th>缺失</th><th>後果</th><th>預防</th></tr></thead>
 <tbody>
@@ -371,6 +374,11 @@ ${HV.fig.compare(
 <tr><td>漏水偵測線範圍不足</td><td>漏水無法即時發現</td><td>依圖面逐段測試偵測線</td></tr>
 </tbody></table></div>
 </details>
+<div class="trap">
+  <div><b>錯誤</b>軟管接妥後未測試開關門全行程，或將軟管重量直接掛在快接頭上。</div>
+  <div><b>後果</b>日後人員開門維修時拉扯快接頭與密封環，引發慢漏滴水損及機櫃。</div>
+  <div><b>正確</b>以適當固定夾承擔軟管重量，並實測開門至最大角度全程不拉扯不扭轉。</div>
+</div>
 </section>
 
 <div class="recall"><p>為什麼 RDHx 在裝門之前，必須先把機櫃空 U 位的盲板、側封與刷毛封板安裝完成？</p><div>因為背門會產生一定空氣側阻力（背壓），若機櫃內部未封閉好，熱排氣就會順著縫隙被推回機櫃前方冷通道，造成伺服器進風溫度升高。</div></div>
@@ -385,7 +393,10 @@ ${HV.fig.compare(
 <li>接門後低流量充水並由盤管頂部徹底排氣，再沿機櫃底部與門下方測試漏液線。</li>
 </ol>
 </section>
-<p class="src">出處：原廠安裝操作維護手冊（IOM）通則；ASHRAE TC 9.9《Liquid Cooling Guidelines for Datacom Equipment Centers》（水質與清潔度觀念）；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」。試壓倍數、過濾網目依案場規範與原廠。</p>`,
+<p class="src">出處：原廠安裝操作維護手冊（IOM）通則。</p>
+<details class="more"><summary>展開：完整出處與適用說明</summary>
+<p class="src">ASHRAE TC 9.9《Liquid Cooling Guidelines for Datacom Equipment Centers》（水質與清潔度觀念）；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」。試壓倍數、過濾網目依案場規範與原廠。</p>
+</details>`,
 
 /* ============================== 測試試車 ============================== */
 test:`
@@ -484,12 +495,8 @@ ${HV.fig.flow([
 
 <section><h3>驗收標準</h3>
 <p class="gist">以水側流量溫差計算排熱能力，並確認室溫中性出風、水量 ±10% 平衡及全程無凝水。</p>
-<div class="trap">
-  <div><b>錯誤</b>試車驗收時僅靠背門後方少數幾點的空氣出風溫度來反算整扇門的排熱能力。</div>
-  <div><b>後果</b>背門出風高度與水平溫度分佈不均且風量難精測，算出的排熱能力誤差極大。</div>
-  <div><b>正確</b>以水側流量計與進出水溫度計算實際排熱量，空氣溫度僅作分佈與室溫中性確認。</div>
-</div>
-<details class="more"><summary>展開：五大驗收標準與水側計算優勢說明</summary>
+<details class="more"><summary>展開：另一張踩雷卡與五大驗收標準與水側計算優勢說明</summary>
+
 <dl class="spec">
 <dt>能力</dt><dd>假負載下排熱量（以水側 Q = 1.163 × V × ΔT 計算）≥ 選型報告值，容許誤差依規格</dd>
 <dt>出風溫度</dt><dd>≤ 機房設計進風溫度，或依規格之排熱比例 <span class="tag">依案場</span></dd>
@@ -499,6 +506,11 @@ ${HV.fig.flow([
 </dl>
 <div class="call tip"><b>用水側算能力，而不是空氣側</b>門出風溫度分佈不均，用少數點的空氣溫度算排熱誤差很大；水側流量計 + 進出水溫度的量測較準，空氣溫度作為分佈與室溫中性的確認。</div>
 </details>
+<div class="trap">
+  <div><b>錯誤</b>試車驗收時僅靠背門後方少數幾點的空氣出風溫度來反算整扇門的排熱能力。</div>
+  <div><b>後果</b>背門出風高度與水平溫度分佈不均且風量難精測，算出的排熱能力誤差極大。</div>
+  <div><b>正確</b>以水側流量計與進出水溫度計算實際排熱量，空氣溫度僅作分佈與室溫中性確認。</div>
+</div>
 </section>
 
 <div class="recall"><p>單機試車量測單扇背門的水側壓降時，若發現明顯高於選型報告值，代表什麼常見問題？</p><div>代表該門的隔離閥/平衡閥未全開、過濾器堵塞，或管路/盤管通道內仍有施工雜質堵塞。</div></div>
@@ -513,7 +525,10 @@ ${HV.fig.flow([
 <li>排熱能力驗收應以水側流量與進出水 ΔT 計算為準，空氣溫度僅作分佈與中性確認。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE Guideline 0（The Commissioning Process）、Guideline 1.1（HVAC&amp;R Technical Requirements for the Commissioning Process）；ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.；原廠試車程序。水量容許誤差為常見值，依規格。</p>`,
+<p class="src">出處：ASHRAE Guideline 0、1.1。</p>
+<details class="more"><summary>展開：完整出處與適用說明</summary>
+<p class="src">ASHRAE Guideline 0（The Commissioning Process）、Guideline 1.1（HVAC&amp;R Technical Requirements for the Commissioning Process）；ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.；原廠試車程序。水量容許誤差為常見值，依規格。</p>
+</details>`,
 
 /* ============================== 維運故障 ============================== */
 ops:`
@@ -525,11 +540,11 @@ ops:`
 
 <div class="nums">
   <div class="num"><b>≥ 1–2 K</b><span>運轉露點安全餘裕</span><small>二次側供水溫 − 機房露點應維持（經驗值）</small></div>
-  <div class="num"><b>4 週期</b><span>定期保養分級</span><small>每月測漏·每季清濾網·半年清鰭片·年檢（經驗值）</small></div>
+  
 </div>
 
 <section><h3>日常紀錄與趨勢指標</h3>
-<p class="gist">同步追蹤露點餘裕、水側 ΔT、出入風溫差、水側壓降及主動門風扇轉速趨勢，及早分辨髒污與氣鎖。</p>
+<p class="gist">追蹤露點餘裕、水側 ΔT、出入風溫差、壓降與風扇轉速趨勢，分辨髒污與氣鎖。</p>
 <div class="call memo"><b>水側 ΔT 診斷口訣</b>「出風高加上水 ΔT 大，就是缺水；出風高加上水 ΔT 小，就是氣鎖或髒污。」</div>
 <details class="more"><summary>展開：五大日常運轉趨勢指標與異常判讀表</summary>
 <div class="scroll"><table class="stack">
@@ -567,12 +582,8 @@ ${HV.fig.timeline([
 
 <section><h3>故障排查表</h3>
 <p class="gist">涵蓋門底積水、出風偏熱、上段氣鎖、伺服器進風升溫、風扇警報及整排能力下降之排查。</p>
-<div class="trap">
-  <div><b>錯誤</b>發現背門或機櫃底部有水時，未比對供水溫與露點便直接判定為接頭漏水或直接擦乾了事。</div>
-  <div><b>後果</b>若是露點追蹤失效導致全區結露，未調高水溫將會使更多機櫃表面持續凝水滴落。</div>
-  <div><b>正確</b>先比對二次側供水溫與機房露點區分結露或滲漏，並依結露處置程序提高水溫。</div>
-</div>
-<details class="more"><summary>展開：六大常見故障現象、可能原因與優先檢查表</summary>
+<details class="more"><summary>展開：另一張踩雷卡與六大常見故障現象、可能原因與優先檢查表</summary>
+
 <div class="scroll"><table class="stack">
 <thead><tr><th>現象</th><th>可能原因</th><th>先檢查</th></tr></thead>
 <tbody>
@@ -584,6 +595,11 @@ ${HV.fig.timeline([
 <tr><td><b>整排門能力同時下降</b></td><td>CDU 供水溫度上升（露點追蹤動作或一次側異常）</td><td>CDU 供水設定、一次側水溫與流量</td></tr>
 </tbody></table></div>
 </details>
+<div class="trap">
+  <div><b>錯誤</b>發現背門或機櫃底部有水時，未比對供水溫與露點便直接判定為接頭漏水或直接擦乾了事。</div>
+  <div><b>後果</b>若是露點追蹤失效導致全區結露，未調高水溫將會使更多機櫃表面持續凝水滴落。</div>
+  <div><b>正確</b>先比對二次側供水溫與機房露點區分結露或滲漏，並依結露處置程序提高水溫。</div>
+</div>
 </section>
 
 <section><h3>結露事件的處置</h3>
@@ -627,5 +643,8 @@ ${HV.fig.flow([
 <li>更換伺服器型號或導入 DLC 時，須重新檢核風量、背壓及空氣側殘熱負荷。</li>
 </ol>
 </section>
-<p class="src">出處：原廠保養手冊通則；ASHRAE TC 9.9《Liquid Cooling Guidelines for Datacom Equipment Centers》；ASHRAE/ACCA Standard 180（Standard Practice for Inspection and Maintenance of Commercial Building HVAC Systems）。週期為經驗值。</p>`
+<p class="src">出處：原廠保養手冊通則。</p>
+<details class="more"><summary>展開：完整出處與適用說明</summary>
+<p class="src">ASHRAE TC 9.9《Liquid Cooling Guidelines for Datacom Equipment Centers》；ASHRAE/ACCA Standard 180（Standard Practice for Inspection and Maintenance of Commercial Building HVAC Systems）。週期為經驗值。</p>
+</details>`
 });

@@ -334,7 +334,7 @@ build:`
 
 <div class="nums">
   <div class="num"><b>1× 殼長</b><span>抽管預留空間</span><small>後續管線與設備不可擋住（依型錄）</small></div>
-  <div class="num"><b>主機隔離</b><span>管路試壓原則</span><small>主機承壓不得超過其設計工作壓力；管路試壓壓力較高時主機須隔離（依型錄）</small></div>
+  
 </div>
 
 <section><h3>施工順序總覽</h3>

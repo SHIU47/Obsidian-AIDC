@@ -13,7 +13,7 @@ design:`
 <div class="nums">
   <div class="num"><b>0.4% / 1%</b><span>除濕露點設計點</span><small>濕熱氣候除濕能力檢核基準（ASHRAE Fundamentals）</small></div>
   <div class="num"><b>FEI ≥ 1.00</b><span>風機最高設計點能效</span><small>變風量風機要求 ≥ 0.95（ASHRAE 90.1 / AMCA 208）</small></div>
-  <div class="num"><b>L1 ≤ 0.15</b><span>最高箱體氣密等級</span><small>−400 Pa 下單位面積洩漏 L/(s·m²)（EN 1886）</small></div>
+  <div class="num"><b>L1 ≤ 0.15</b><span>最高箱體氣密等級</span><small>−400 Pa 下單位面積洩漏 L/(s·m²)（EN 1886 規範）</small></div>
 </div>
 
 <section><h3>設計條件：外氣設計點與外氣量</h3>
@@ -187,6 +187,7 @@ ${HV.fig.bars([
 </details>
 </section>
 
+
 <div class="recall"><p>為什麼台灣這類濕熱氣候，MAU 除濕盤管不能只用夏季 0.4% 乾球設計點選型？</p><div>因為「最熱」的時刻不一定是「最濕」的時刻；梅雨季或午後雷陣雨前的外氣露點常高於乾球設計點對應的露點，須以露點或焓值設計點檢核。</div></div>
 <div class="recall"><p>為什麼審查濾網時不能把 ASHRAE MERV 16 當作 EN 1822 H13 的替代品？</p><div>EN 1822 的 H13 針對最易穿透粒徑（MPPS）測試且要求出廠逐片掃描檢漏與無旁通結構；MERV 僅為送檢樣品平均測試，無法保證單片零洩漏。</div></div>
 
@@ -199,14 +200,16 @@ ${HV.fig.bars([
 <li>依 EN 1886 / AHRI 1350 規定箱體洩漏與熱橋等級，並標明為型式試驗或實機測試。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE Handbook—Fundamentals「Climatic Design Information」；ASHRAE Standard 62.1、Standard 90.1（FEI）；AMCA 208（FEI 計算）、AMCA 204；ISO 16890、EN 1822 / ISO 29463、ISO 10121；EN 1886（2007 版分級）、AHRI 1350；ASHRAE Handbook—HVAC Systems and Equipment「Humidifiers」「Air-Handling Units」。風機效率算例為示意，箱體分級依採用版本。</p>`,
+<p class="src">出處：ASHRAE Handbook—Fundamentals「Climatic Design Information」；ASHRAE Standard 62.1、Standard 90.1（FEI）</p>
+<p class="src">AMCA 208（FEI 計算）、AMCA 204；ISO 16890、EN 1822 / ISO 29463、ISO 10121；EN 1886（2007 版分級）、AHRI 1350</p>
+<p class="src">ASHRAE Handbook—HVAC Systems and Equipment「Humidifiers」「Air-Handling Units」。風機效率算例為示意，箱體分級依採用版本。</p>`,
 
 /* ============================== 送審審查 ============================== */
 review:`
 <div class="keys">
-  <div><b>三季狀態點必齊</b>須檢附夏、冬、過渡季各段狀態表，並以 Q = m × Δh 驗算盤管冷熱量。</div>
-  <div><b>風機看終阻力點</b>性能曲線必須同時標示濾網初阻力與終阻力運轉點，確認仍達設計風量。</div>
-  <div><b>箱體濾網對新制</b>舊制 EN 779 須換算 ISO 16890，箱體洩漏須附型式或實機試驗報告。</div>
+  <div><b>三季狀態點必齊</b>附三季狀態表，以 Q = m × Δh 驗算盤管。</div>
+  <div><b>風機看終阻力點</b>曲線須標初／終阻力點，確認仍達設計風量。</div>
+  <div><b>箱體濾網對新制</b>EN 779 須換算 ISO 16890，箱體洩漏附試驗報告。</div>
 </div>
 
 <div class="nums">
@@ -214,7 +217,7 @@ review:`
 </div>
 
 <section><h3>送審文件清單</h3>
-<p class="gist">送審文件須涵蓋總圖、三季各段空氣狀態表、盤管選型、風機 FEI 與箱體試驗報告。</p>
+<p class="gist">須涵蓋總圖、三季狀態表、盤管選型、風機 FEI 與箱體試驗報告。</p>
 <ul class="chk">
 <li>MAU 總圖與各功能段剖面：段落順序、尺寸、重量、檢修門、分段運輸方式</li>
 <li><b>各段空氣狀態表</b>：每一段進出口的乾球、濕球 / 露點、含濕量、焓值（夏季、冬季、過渡季）</li>
@@ -238,7 +241,7 @@ review:`
 </section>
 
 <section><h3>各段狀態與盤管核對</h3>
-<p class="gist">依序核對露點設計點、空氣線圖過程合理性、焓差熱量、冰水分段與再熱熱源。</p>
+<p class="gist">核對露點設計點、空氣線圖過程、焓差熱量、冰水分段與再熱熱源。</p>
 ${HV.fig.flow([
   {t:'外氣設計點', sub:'露點/焓值檢核除濕'},
   {t:'線圖狀態點', sub:'指向 ADP · 再熱水平'},
@@ -263,7 +266,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>風機、濾網與箱體核對</h3>
-<p class="gist">確認終阻力運轉點在風機穩定區、靜壓無重複裕度、濾網對應 ISO 16890 及箱體無結露。</p>
+<p class="gist">確認終阻力點在風機穩定區、靜壓無重複裕度、濾網對應 ISO 16890、箱體無結露。</p>
 <ul class="chk">
 <li>風機運轉點在曲線穩定區，濾網終阻力時仍可達設計風量</li>
 <li>FEI 符合能效法規或規格要求；風機牆的備援方式（單台故障時能否維持風量）</li>
@@ -281,7 +284,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>圖面與界面</h3>
-<p class="gist">核對檢修抽換空間、外氣口與水塔距離、獨立存水彎、水洗補排水及並聯壓差感測位置。</p>
+<p class="gist">核對檢修空間、外氣口與水塔距離、獨立存水彎、水洗補排水及並聯壓差感測。</p>
 <ul class="chk">
 <li>機房配置：檢修空間（盤管抽換、濾網更換、風機吊出）、吊裝路徑</li>
 <li>外氣口位置與排氣口、冷卻水塔的距離</li>
@@ -298,12 +301,13 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>常見缺漏與審查意見寫法</h3>
-<p class="gist">退件高頻缺漏包含缺冬季過渡季狀態表、以乾球算除濕、風機曲線缺終阻力點及無洩漏報告。</p>
+<p class="gist">退件高頻點：缺冬季過渡季狀態表、乾球算除濕、曲線缺終阻力點、無洩漏報告。</p>
 ${HV.fig.compare(
   {ok:false, title:'退件高頻缺漏', lines:['只附夏季狀態表，缺冬/過渡季','以乾球設計點算除濕盤管能力','風機曲線僅標濾網初阻力運轉點','箱體洩漏與濾網仍標舊制缺依據']},
   {ok:true, title:'業主端審查意見重點', lines:['要求補充冬/過渡季狀態與控制模式','要求以露點設計點檢核並算出口露點','要求曲線同時標示終阻力運轉點','要求附洩漏/熱橋報告並註明電氣另審']},
   {label:'MAU 送審常見缺漏與業主意見對應'}
 )}
+
 <div class="trap">
   <div><b>錯誤</b>風機靜壓計算已計入濾網終阻力，又另外加上 15–20% 靜壓安全裕度。</div>
   <div><b>後果</b>風機與馬達選型過大，日常運轉長期處於低頻低效率區且占用配電容量。</div>
@@ -323,25 +327,27 @@ ${HV.fig.compare(
 </details>
 </section>
 
+
 <div class="recall"><p>審查 MAU 送審文件時，為什麼必須要求同時附夏季、冬季與過渡季的各段空氣狀態表？</p><div>因為 MAU 須全年應對外氣變化，只有夏季無法檢核冬季預熱與加濕量，也無法確認過渡季切換時冷卻與再熱是否衝突。</div></div>
 <div class="recall"><p>為什麼風機性能曲線不能只標示「濾網初阻力」時的運轉點？</p><div>因為隨著濾網積塵阻力上升至終阻力，風機靜壓需求大幅增加，必須在曲線上確認終阻力點仍位於穩定區且能維持設計風量。</div></div>
 
 <section class="recap"><h3>這頁要記住的 5 件事</h3>
 <ol>
-<li>送審須齊備夏、冬、過渡季各段空氣狀態表，並以露點設計點與焓差公式驗算盤管。</li>
-<li>風機曲線必須同時標示濾網初阻力與終阻力運轉點，且靜壓表不可重複疊加裕度。</li>
-<li>濾網須對應 ISO 16890 / EN 1822 新制，並確認 HEPA 現場測漏與無塵室無矽不逸氣要求。</li>
-<li>箱體洩漏與熱橋須檢附 EN 1886 / AHRI 1350 試驗報告，並檢核外殼不結露。</li>
-<li>VFD 及控制盤電氣資料齊全後，於意見中標註「電氣部分請相關專業另行審查」。</li>
+<li>齊備三季各段狀態表，以焓差驗算盤管。</li>
+<li>風機曲線標初／終阻力點，靜壓不疊裕度。</li>
+<li>濾網對應 ISO 16890 / EN 1822，HEPA 須現場測漏、無矽不逸氣。</li>
+<li>箱體洩漏與熱橋附 EN 1886 / AHRI 1350 報告，外殼不結露。</li>
+<li>電氣部分於意見標註「請相關專業另行審查」。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE Handbook—Fundamentals「Climatic Design Information」；ASHRAE Standard 90.1、AMCA 208；ISO 16890、EN 1822 / ISO 29463、ISO 10121；EN 1886、AHRI 1350；業主方送審審查實務。</p>`,
+<p class="src">出處：ASHRAE Handbook—Fundamentals「Climatic Design Information」；ASHRAE Standard 90.1、AMCA 208</p>
+<p class="src">ISO 16890、EN 1822 / ISO 29463、ISO 10121；EN 1886、AHRI 1350；業主方送審審查實務。</p>`,
 
 /* ============================== 施工安裝 ============================== */
 build:`
 <div class="keys">
-  <div><b>組立完必測箱體氣密</b>分段組立後於保溫前實測氣密，確認洩漏率達標並封堵穿箱管線。</div>
-  <div><b>負壓段獨立存水彎</b>風機上游各盤管皆為負壓，存水彎須獨立設足深水封並間接排水。</div>
+  <div><b>組立完必測箱體氣密</b>保溫前實測氣密並封堵穿箱管線。</div>
+  <div><b>負壓段獨立存水彎</b>上游盤管皆負壓，存水彎須獨立足深並間接排水。</div>
   <div><b>清潔後再裝高效濾網</b>試車初期僅裝預濾與中效，待清潔完畢才裝化學濾網與 HEPA。</div>
 </div>
 
@@ -471,6 +477,7 @@ ${HV.fig.flow([
 </details>
 </section>
 
+
 <div class="recall"><p>MAU 分段組立完成後、保溫前必須執行哪一項關鍵 Hold Point 測試？</p><div>箱體氣密測試：封閉進出口加壓/減壓至規格壓力，換算單位面積洩漏率，不合格須以煙霧或偵漏補強後重測。</div></div>
 <div class="recall"><p>為什麼試車初期不能直接安裝 MAU 內的化學濾網與 HEPA？</p><div>避免施工粉塵與裝修殘留揮發物提早堵塞 HEPA 並消耗化學濾網吸附容量，須待清潔與初步運轉後才安裝。</div></div>
 
@@ -480,7 +487,7 @@ ${HV.fig.flow([
 <li>基礎須維持水平並預留足夠高度，讓各負壓段凝水盤設置獨立足深存水彎與間接排水。</li>
 <li>無塵室 MAU 密封材與塗料嚴禁現場擅自替換，以免造成逸氣或矽污染。</li>
 <li>試車初期僅裝預濾/中效，待風管與箱內清潔完成後再安裝化學濾網與 HEPA。</li>
-<li>HEPA 安裝後須確認壓條與密封墊密合，並隨即安排下游掃描測漏。</li>
+<li>HEPA 裝後確認壓條密封墊密合，隨即下游掃描測漏。</li>
 </ol>
 </section>
 <p class="src">出處：EN 1886（箱體洩漏試驗方法與分級）、AHRI 1350；ASHRAE Standard 62.1（凝水盤）；ISO 14644-4（無塵室設計、施工與啟用）；原廠空調箱 IOM 通則。</p>`,
@@ -488,9 +495,9 @@ ${HV.fig.flow([
 /* ============================== 測試試車 ============================== */
 test:`
 <div class="keys">
-  <div><b>模擬終阻力驗風量</b>TAB 時須以風門或遮擋模擬濾網終阻力，確認 VFD 仍可達設計風量。</div>
-  <div><b>切換模式穩住露點</b>實測夏冬季節與模式切換遲滯，確保出口露點穩態維持在 ±0.5 K 內。</div>
-  <div><b>HEPA 必做掃描測漏</b>安裝後依 ISO 14644-3 上游注入氣膠、下游掃描確認濾材與框架零洩漏。</div>
+  <div><b>模擬終阻力驗風量</b>TAB 以風門模擬終阻力，確認 VFD 仍達設計風量。</div>
+  <div><b>切換模式穩住露點</b>實測季節與模式切換遲滯，出口露點穩於 ±0.5 K。</div>
+  <div><b>HEPA 必做掃描測漏</b>依 ISO 14644-3 上游注氣膠、下游掃描，確認零洩漏。</div>
 </div>
 
 <div class="nums">
@@ -615,6 +622,7 @@ ${HV.fig.flow([
 </details>
 </section>
 
+
 <div class="recall"><p>在單機試車與 TAB 階段，為什麼要以風門或遮擋模擬「濾網終阻力」？</p><div>因為測試時濾網是乾淨的（初阻力），若不模擬終阻力就無法驗證風機與 VFD 在未來濾網變髒時是否還有足夠轉速餘裕維持設計風量。</div></div>
 <div class="recall"><p>MAU 系統功能測試在冬季模式下，為什麼必須確認「預熱閥與冷卻閥不同時開啟」？</p><div>同時開啟代表一邊加熱一邊冷卻互相抵消，不僅浪費能源還會造成控制邏輯打架與出口露點震盪。</div></div>
 
@@ -627,7 +635,8 @@ ${HV.fig.flow([
 <li>HEPA 安裝後依 ISO 14644-3 執行掃描測漏，並收回氣密、TAB 與初阻力紀錄驗收。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE Guideline 0、Guideline 1.1；ASHRAE Standard 111（TAB）；ISO 14644-3（無塵室測試方法，含濾網安裝測漏）；EN 1886；AMCA 204、ISO 14694。控制精度為常見規格值。</p>`,
+<p class="src">出處：ASHRAE Guideline 0、Guideline 1.1；ASHRAE Standard 111（TAB）；ISO 14644-3（無塵室測試方法，含濾網安裝測漏）；EN 1886</p>
+<p class="src">AMCA 204、ISO 14694。控制精度為常見規格值。</p>`,
 
 /* ============================== 維運故障 ============================== */
 ops:`
@@ -731,6 +740,7 @@ ${HV.fig.timeline([
 </details>
 </section>
 
+
 <div class="recall"><p>為什麼化學濾網不能像微粒濾網一樣，用「壓差上升」來判斷是否該更換？</p><div>因為化學濾網的壓差只隨風速決定，不會隨吸附氣體飽和而上升；必須靠出口 AMC 監測、腐蝕試片或抽樣分析判斷剩餘壽命。</div></div>
 <div class="recall"><p>當 MAU 某段微粒濾網的壓差讀值比平常異常偏低時，代表什麼警訊？</p><div>這比壓差過高更危險，通常代表濾網破損、脫落或框架旁通，未過濾空氣正直接流向下游。</div></div>
 
@@ -743,5 +753,7 @@ ${HV.fig.timeline([
 <li>過渡季控制邏輯須設死區與遲滯防冷熱打架，備援機須定期輪替運轉。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE/ACCA Standard 180；ASHRAE Handbook—HVAC Applications「Operation and Maintenance Management」「Clean Spaces」；ISA-71.04（電子設備環境腐蝕等級）；ASHRAE TC 9.9 資料中心氣體污染指引；ISO 16890。濾網終阻力倍數與週期為經驗值。</p>`
+<p class="src">出處：ASHRAE/ACCA Standard 180</p>
+<p class="src">ASHRAE Handbook—HVAC Applications「Operation and Maintenance Management」「Clean Spaces」</p>
+<p class="src">ISA-71.04（電子設備環境腐蝕等級）；ASHRAE TC 9.9 資料中心氣體污染指引；ISO 16890。濾網終阻力倍數與週期為經驗值。</p>`
 });

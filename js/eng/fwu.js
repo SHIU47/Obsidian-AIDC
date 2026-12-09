@@ -155,7 +155,7 @@ ${HV.fig.compare(
 <li>建築階段就須以盤管與風扇抽換空間決定設備廊道深度，BMS 須看單顆風扇狀態。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》；ASHRAE TC 9.9 粒狀物與氣狀污染物指引（Gaseous and Particulate Contamination Guidelines for Data Centers）；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」；AHRI Standard 410；ANSI/AMCA Standard 210（ASHRAE 51）；ISO 16890；ASHRAE Standard 52.2；ISO 14644-1；ANSI/ISA-71.04。面風速、approach、ΔT 範圍為經驗值，依原廠選型軟體與案場條件。</p>`,
+<details class="more"><summary>展開：完整出處與適用說明</summary><p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》；ASHRAE TC 9.9 粒狀物與氣狀污染物指引（Gaseous and Particulate Contamination Guidelines for Data Centers）；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」；AHRI Standard 410；ANSI/AMCA Standard 210（ASHRAE 51）；ISO 16890；ASHRAE Standard 52.2；ISO 14644-1；ANSI/ISA-71.04。面風速、approach、ΔT 範圍為經驗值，依原廠選型軟體與案場條件。</p></details>`,
 
 /* ============================== 送審審查 ============================== */
 review:`
@@ -255,12 +255,8 @@ ${HV.fig.compare(
   {ok:true, title:'業主端意見寫法重點', lines:['要求以「淨顯冷量」對照設計值','要求補充 N+1 工況與逆流防止措施','要求依「濾網終阻」重核選型點','EC 諧波漏電流請電氣專業另審']},
   {label:'風牆送審常見缺漏與業主意見對照'}
 )}
-<div class="trap">
-  <div><b>錯誤</b>看到型錄封面冷量符合設計值，就直接核可風牆選型送審。</div>
-  <div><b>後果</b>型錄標稱條件（如較低冰水溫或較高回風）與案場不同，實際冷量嚴重不足。</div>
-  <div><b>正確</b>要求原廠選型軟體依案場溫濕度與終阻條件輸出淨顯冷量報告。</div>
-</div>
-<details class="more"><summary>展開：六大常見缺漏與業主口吻審查意見範例表</summary>
+<details class="more"><summary>展開：踩雷案例與六大常見缺漏與業主口吻審查意見範例表</summary>
+
 <div class="scroll"><table class="stack">
 <thead><tr><th>常見缺漏</th><th>意見範例（業主口吻）</th></tr></thead>
 <tbody>
@@ -272,6 +268,11 @@ ${HV.fig.compare(
 <tr><td>電氣資料不全</td><td>請提供 EC 風扇驅動器之諧波與漏電流資料，電氣部分請相關專業另行審查。</td></tr>
 </tbody></table></div>
 </details>
+<div class="trap">
+  <div><b>錯誤</b>看到型錄封面冷量符合設計值，就直接核可風牆選型送審。</div>
+  <div><b>後果</b>型錄標稱條件（如較低冰水溫或較高回風）與案場不同，實際冷量嚴重不足。</div>
+  <div><b>正確</b>要求原廠選型軟體依案場溫濕度與終阻條件輸出淨顯冷量報告。</div>
+</div>
 </section>
 
 <div class="recall"><p>為什麼風牆送審時特別要求確認「盤管與風扇抽換空間」是否與建築圖相符？</p><div>若設備廊道深度不足，日後盤管漏水或風扇故障時將無法從廊道側抽換，只能整台停機拆解，嚴重影響機房營運。</div></div>
@@ -286,7 +287,7 @@ ${HV.fig.compare(
 <li>FAT 程序書須事先送審（含單顆故障模擬），電氣諧波漏電流請相關專業另審。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》；AHRI Standard 410；ANSI/AMCA Standard 210；ISO 16890、ASHRAE Standard 52.2；業主方送審審查實務。</p>`,
+<details class="more"><summary>展開：完整出處與適用說明</summary><p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》；AHRI Standard 410；ANSI/AMCA Standard 210；ISO 16890、ASHRAE Standard 52.2；業主方送審審查實務。</p></details>`,
 
 /* ============================== 施工安裝 ============================== */
 build:`
@@ -405,7 +406,7 @@ ${HV.fig.compare(
 <li>施工期嚴禁無濾網運轉，清潔達標（ISO 14644-1 Class 8 目標）後才裝正式濾網。</li>
 </ol>
 </section>
-<p class="src">出處：原廠安裝手冊（IOM）通則；ASHRAE TC 9.9 粒狀物與氣狀污染物指引；ISO 14644-1；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」。</p>`,
+<details class="more"><summary>展開：完整出處與適用說明</summary><p class="src">出處：原廠安裝手冊（IOM）通則；ASHRAE TC 9.9 粒狀物與氣狀污染物指引；ISO 14644-1；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」。</p></details>`,
 
 /* ============================== 測試試車 ============================== */
 test:`
@@ -509,12 +510,8 @@ ${HV.fig.flow([
 <li>假負載全載：冷區溫度分佈、熱通道溫度、空氣側與水側冷量平衡</li>
 <li>BMS 點位逐點測試：個別風扇狀態、功率、警報</li>
 </ul>
-<div class="trap">
-  <div><b>錯誤</b>試車時未比對空氣側與水側冷量平衡，僅看單側讀值達標就結案。</div>
-  <div><b>後果</b>潛在的氣流旁通混風或流量計量測偏差未被發現，正式上線後溫控失準。</div>
-  <div><b>正確</b>以 <code>1.21×V×ΔT</code> 與 <code>1.163×Vw×ΔTw</code> 交叉核對，差異過大即查旁通或儀表。</div>
-</div>
-<details class="more"><summary>展開：五大驗收標準與交付文件明細</summary>
+<details class="more"><summary>展開：踩雷案例與五大驗收標準與交付文件明細</summary>
+
 <dl class="spec">
 <dt>機櫃進風溫度</dt><dd>全部量測點落在設計範圍內（以 ASHRAE TC 9.9 與案場 BOD 為準），量測在機櫃前方進風面 <span class="tag">依案場</span></dd>
 <dt>風量</dt><dd>實測風量與設計值差距在規格允許範圍內（常見 ±10% <span class="tag">經驗值</span>）</dd>
@@ -523,6 +520,11 @@ ${HV.fig.flow([
 <dt>文件</dt><dd>FAT 報告、試車紀錄、感測器校正、控制參數清單、BMS 點位測試表、教育訓練紀錄</dd>
 </dl>
 </details>
+<div class="trap">
+  <div><b>錯誤</b>試車時未比對空氣側與水側冷量平衡，僅看單側讀值達標就結案。</div>
+  <div><b>後果</b>潛在的氣流旁通混風或流量計量測偏差未被發現，正式上線後溫控失準。</div>
+  <div><b>正確</b>以 <code>1.21×V×ΔT</code> 與 <code>1.163×Vw×ΔTw</code> 交叉核對，差異過大即查旁通或儀表。</div>
+</div>
 </section>
 
 <div class="recall"><p>單機試車時如何透過公式交叉檢核空氣側與水側冷量是否異常？</p><div>分別計算空氣側冷量（<code>1.21 × V × ΔT</code>）與水側冷量（<code>1.163 × Vw × ΔTw</code>），兩者應接近；若差異大代表量測失準或存在嚴重氣流旁通。</div></div>
@@ -537,7 +539,7 @@ ${HV.fig.flow([
 <li>驗收須確認全部機櫃前方進風溫度點位達標（TC 9.9），並收回完整試車與 BMS 文件。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE Guideline 0（The Commissioning Process）、Guideline 1.1；ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》；ANSI/AMCA Standard 210；原廠試車程序。風量容許誤差為常見規格值，依案場規範。</p>`,
+<details class="more"><summary>展開：完整出處與適用說明</summary><p class="src">出處：ASHRAE Guideline 0（The Commissioning Process）、Guideline 1.1；ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》；ANSI/AMCA Standard 210；原廠試車程序。風量容許誤差為常見規格值，依案場規範。</p></details>`,
 
 /* ============================== 維運故障 ============================== */
 ops:`
@@ -636,12 +638,12 @@ ${HV.fig.timeline([
 
 <section class="recap"><h3>這頁要記住的 5 件事</h3>
 <ol>
-<li>空氣 ΔT 下降代表旁通變大；盤管 Approach 上升代表積塵、結垢或水流量不足。</li>
-<li>濾網更換以「壓差達終阻」為準，定期比對感測器與測試漏水偵測功能。</li>
-<li>多台負載不均先查設定值、感測器偏差與平衡閥；盤管底有水查露點與閥件漏。</li>
-<li>更換故障 EC 風扇須依 LOTO 程序，換後確認轉向、地址與逆流擋板正常。</li>
-<li>節能三招：在露點餘裕下提高冰水溫、試調降低壓差設定、補齊盲板封堵縫隙。</li>
+<li>空氣 ΔT 下降代表旁通變大；盤管 Approach 上升代表積塵、結垢或水量不足。</li>
+<li>濾網以「壓差達終阻」更換，定期比對感測器並測試漏水偵測。</li>
+<li>負載不均先查設定值、感測器與平衡閥；盤管底有水查露點與閥件漏。</li>
+<li>更換 EC 風扇依 LOTO，換後確認轉向、地址與逆流擋板。</li>
+<li>節能三招：露點餘裕下提高冰水溫、試調降低壓差、補齊盲板封堵。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」；ASHRAE/ACCA Standard 180；原廠保養手冊通則。週期為經驗值。</p>`
+<details class="more"><summary>展開：完整出處與適用說明</summary><p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」；ASHRAE/ACCA Standard 180；原廠保養手冊通則。週期為經驗值。</p></details>`
 });

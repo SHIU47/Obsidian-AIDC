@@ -144,7 +144,7 @@ ${HV.fig.tree({
 <li>頂板防火、撒水、偵煙與氣體滅火連鎖須在設計階段請消防專業確認定案。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.；ASHRAE Datacom Series《Best Practices for Datacom Facility Energy Efficiency》；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」；ASHRAE Standard 90.4；NFPA 75、NFPA 13、NFPA 2001（僅作消防協調參考，請消防專業另行審查）；EU Code of Conduct on Data Centre Energy Efficiency（Best Practice Guidelines）。風量比為經驗值，壓差設定值為推測，依案場測試調整。</p>`,
+<details class="more"><summary>展開：完整出處與適用說明</summary><p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.；ASHRAE Datacom Series《Best Practices for Datacom Facility Energy Efficiency》；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」；ASHRAE Standard 90.4；NFPA 75、NFPA 13、NFPA 2001（僅作消防協調參考，請消防專業另行審查）；EU Code of Conduct on Data Centre Energy Efficiency（Best Practice Guidelines）。風量比為經驗值，壓差設定值為推測，依案場測試調整。</p></details>`,
 
 /* ============================== 送審審查 ============================== */
 review:`
@@ -156,7 +156,7 @@ review:`
 
 <div class="nums">
   <div class="num"><b>27 °C</b><span>進風溫升檢核上限</span><small>供風設定 + 混合溫升須低於設計上限（ASHRAE TC 9.9）</small></div>
-  <div class="num"><b>N 台運轉</b><span>風量比計算基準</span><small>扣除備援機後總風量 ≥ IT 風量 × 風量比（依案場）</small></div>
+  
 </div>
 
 <section><h3>送審文件清單</h3>
@@ -238,12 +238,8 @@ ${HV.fig.compare(
   {ok:true, title:'業主端意見寫法重點', lines:['要求改為獨立支撐並轉結構審','要求以 N 台運轉重新核算風量比','要求改以通道壓差控風扇轉速','防火及頂板釋放請消防專業另審']},
   {label:'通道封閉送審缺漏與業主意見對照'}
 )}
-<div class="trap">
-  <div><b>錯誤</b>審查時看到 CFD 進風溫度達標，卻沒發現模型是按「全數空調運轉（含備援）」跑的。</div>
-  <div><b>後果</b>實際單台空調故障或保養時風量比不足，通道遠端機櫃立刻發生回流超溫。</div>
-  <div><b>正確</b>要求計算書與 CFD 皆須以扣除備援機後的 N 台運轉及單台故障工況驗證。</div>
-</div>
-<details class="more"><summary>展開：六大常見缺漏與業主口吻審查意見範例表</summary>
+<details class="more"><summary>展開：踩雷案例（CFD 含備援機）與六大常見缺漏意見範例表</summary>
+
 <div class="scroll"><table class="stack">
 <thead><tr><th>常見缺漏</th><th>意見範例（業主口吻）</th></tr></thead>
 <tbody>
@@ -255,21 +251,26 @@ ${HV.fig.compare(
 <tr><td>頂板釋放未說明</td><td>未見頂板火警釋放之動作條件及復位方式說明，請補充，消防部分請相關專業另行審查。</td></tr>
 </tbody></table></div>
 </details>
+<div class="trap">
+  <div><b>錯誤</b>審查時看到 CFD 進風溫度達標，卻沒發現模型是按「全數空調運轉（含備援）」跑的。</div>
+  <div><b>後果</b>實際單台空調故障或保養時風量比不足，通道遠端機櫃立刻發生回流超溫。</div>
+  <div><b>正確</b>要求計算書與 CFD 皆須以扣除備援機後的 N 台運轉及單台故障工況驗證。</div>
+</div>
 </section>
 
-<div class="recall"><p>審查通道封閉的結構支撐圖說時，為什麼不建議將頂板框架直接依附在機櫃上？</p><div>因為日後機櫃異動、抽出或更換時，依附在機櫃上的封閉框架會跟著被拆除或變形，且耐震傳力路徑不明確，應採獨立落地或天花吊掛框架。</div></div>
-<div class="recall"><p>審查氣流與風量計算時，發現液冷機櫃用「機櫃總功率」去算空調風量，應如何提出審查意見？</p><div>應退請修正，要求液冷機櫃僅計入「殘餘風冷負載」，其風冷比例須與 IT 端 BOD 一致，避免空調選型過大與風扇耗電浪費。</div></div>
+<div class="recall"><p>審查通道封閉的結構支撐圖說時，為什麼不建議將頂板框架直接依附在機櫃上？</p><div>機櫃異動或更換時，依附其上的框架會被拆除或變形，耐震傳力路徑也不明確；應採獨立落地或天花吊掛。</div></div>
+<div class="recall"><p>審查氣流與風量計算時，發現液冷機櫃用「機櫃總功率」去算空調風量，應如何提出審查意見？</p><div>應退請修正：液冷機櫃僅計殘餘風冷負載，風冷比例須與 IT 端 BOD 一致，避免空調選型過大。</div></div>
 
 <section class="recap"><h3>這頁要記住的 5 件事</h3>
 <ol>
-<li>送審不可缺氣流計算（或 CFD）、材料防火證明、吊掛耐震與火警連鎖說明。</li>
-<li>IT 風量須寫明 ΔT<sub>IT</sub> 依據，風量比須以「扣除備援機」後的運轉台數核算。</li>
-<li>框架須獨立支撐不掛機櫃，端門須可自動閉合且內部可無鑰匙逃生開啟。</li>
-<li>控制說明須改以通道壓差控風扇，並明確列出盲板、封條與線孔毛刷供應範圍。</li>
-<li>消防、結構、電氣與門禁項目核對介面後，於意見中標註請相關專業另行審查。</li>
+<li>送審須有氣流計算（或 CFD）、防火證明、吊掛耐震與火警連鎖說明。</li>
+<li>IT 風量寫明 ΔT<sub>IT</sub> 依據，風量比以扣除備援機後的台數核算。</li>
+<li>框架獨立支撐不掛機櫃，端門自閉且內部可無鑰匙逃生。</li>
+<li>改以通道壓差控風扇，並列出盲板、封條、毛刷供應範圍。</li>
+<li>消防、結構、電氣、門禁項目標註請相關專業另行審查。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」；NFPA 75（消防部分僅作參考，請消防專業另行審查）；業主方送審審查實務。</p>`,
+<details class="more"><summary>展開：完整出處與適用說明</summary><p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」；NFPA 75（消防部分僅作參考，請消防專業另行審查）；業主方送審審查實務。</p></details>`,
 
 /* ============================== 施工安裝 ============================== */
 build:`
@@ -389,7 +390,7 @@ ${HV.fig.compare(
 <li>CAC 出風地板僅設於冷通道，封堵完成後先以煙霧棒抽查再申請正式測試。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE Datacom Series《Best Practices for Datacom Facility Energy Efficiency》；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」；EU Code of Conduct on Data Centre Energy Efficiency（Best Practice Guidelines，封堵與盲板項目）；原廠安裝手冊。耐震與消防依各專業規範。</p>`,
+<details class="more"><summary>展開：完整出處與適用說明</summary><p class="src">出處：ASHRAE Datacom Series《Best Practices for Datacom Facility Energy Efficiency》；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」；EU Code of Conduct on Data Centre Energy Efficiency（Best Practice Guidelines，封堵與盲板項目）；原廠安裝手冊。耐震與消防依各專業規範。</p></details>`,
 
 /* ============================== 測試試車 ============================== */
 test:`
@@ -400,8 +401,8 @@ test:`
 </div>
 
 <div class="nums">
-  <div class="num"><b>≥ 96 %</b><span>RCI<sub>HI</sub> 良好目標</span><small>高溫端機櫃冷卻指數判讀基準（Herrlin 2005）</small></div>
-  <div class="num"><b>~100 %</b><span>RTI 回流指數目標</span><small>低於 100% 旁通過多；高於 100% 回流（Herrlin 2008）</small></div>
+  <div class="num"><b>≥ 96 %</b><span>RCI<sub>HI</sub> 良好目標</span><small>高溫端機櫃冷卻指數判讀基準（ASHRAE Trans.，Herrlin 2005）</small></div>
+  <div class="num"><b>~100 %</b><span>RTI 回流指數目標</span><small>低於 100% 旁通過多；高於 100% 回流（ASHRAE Trans.，Herrlin 2008）</small></div>
 </div>
 
 <section><h3>L1–L5 測試階段與測試前條件</h3>
@@ -514,7 +515,7 @@ ${HV.fig.compare(
 <li>標出最高進風點（常在列端上層）列為日後巡檢重點，消防測試由消防專業簽認。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.（進風溫度範圍與量測方式）；M. K. Herrlin, “Rack Cooling Effectiveness in Data Centers and Telecom Central Offices: The Rack Cooling Index (RCI)”, ASHRAE Transactions 2005；M. K. Herrlin, “Airflow and Cooling Performance of Data Centers: Two Performance Metrics”, ASHRAE Transactions 2008（RCI、RTI）；ASHRAE Guideline 0（The Commissioning Process）。消防測試請消防專業另行審查。</p>`,
+<details class="more"><summary>展開：完整出處與適用說明</summary><p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.（進風溫度範圍與量測方式）；M. K. Herrlin, “Rack Cooling Effectiveness in Data Centers and Telecom Central Offices: The Rack Cooling Index (RCI)”, ASHRAE Transactions 2005；M. K. Herrlin, “Airflow and Cooling Performance of Data Centers: Two Performance Metrics”, ASHRAE Transactions 2008（RCI、RTI）；ASHRAE Guideline 0（The Commissioning Process）。消防測試請消防專業另行審查。</p></details>`,
 
 /* ============================== 維運故障 ============================== */
 ops:`
@@ -557,8 +558,8 @@ ${HV.fig.compare(
 <li>變更空調供風溫度設定或壓差設定</li>
 <li>液冷與風冷混合比例改變（殘餘風冷負載變化）</li>
 </ul>
+<details class="more"><summary>展開：拆頂板警示與盲板封堵日常管理作業規範</summary>
 <div class="call warn"><b>拆頂板就是破壞消防與氣流條件</b>拆頂板、開門施工要有工作許可，並通知消防與監控中心；施工完成當天恢復並複查。</div>
-<details class="more"><summary>展開：盲板與封堵日常管理作業規範</summary>
 <ul>
 <li>IT 設備下架時同時補盲板，列入 IT 異動作業程序（不是機電事後補）。</li>
 <li>盲板、毛刷、封條在機房內設備品點，數量定期盤點。</li>
@@ -593,12 +594,8 @@ ${HV.fig.compare(
   <div><b>後果</b>只壓住一時熱點，代價是全機房冰水與除濕能耗大增，未解決的回流依然存在。</div>
   <div><b>正確</b>先依序查門、盲板、封堵、通道風量與 IT 負載，找出並消除熱風回流路徑。</div>
 </div>
-<div class="trap">
-  <div><b>錯誤</b>拉線施工拆卸頂板或移動 CAC 出風地板後，未當天恢復且未開工作許可。</div>
-  <div><b>後果</b>同時破壞氣流壓差與消防撒水/偵煙條件，造成整條通道進風升溫或消防失靈。</div>
-  <div><b>正確</b>拆頂板與異動出風地板一律須經機電審核與消防通報，完工當天恢復複查。</div>
-</div>
-<details class="more"><summary>展開：六大常見故障現象、可能原因與優先檢查表</summary>
+<details class="more"><summary>展開：踩雷案例（拆頂板未復原）與六大常見故障現象、原因與優先檢查表</summary>
+
 <div class="scroll"><table class="stack">
 <thead><tr><th>現象</th><th>可能原因</th><th>先檢查</th></tr></thead>
 <tbody>
@@ -610,6 +607,11 @@ ${HV.fig.compare(
 <tr><td><b>壓差讀值跳動或異常</b></td><td>取壓管脫落或被物品擋住、感測器故障</td><td>取壓口與管路、與手持儀表比對</td></tr>
 </tbody></table></div>
 </details>
+<div class="trap">
+  <div><b>錯誤</b>拉線施工拆卸頂板或移動 CAC 出風地板後，未當天恢復且未開工作許可。</div>
+  <div><b>後果</b>同時破壞氣流壓差與消防撒水/偵煙條件，造成整條通道進風升溫或消防失靈。</div>
+  <div><b>正確</b>拆頂板與異動出風地板一律須經機電審核與消防通報，完工當天恢復複查。</div>
+</div>
 </section>
 
 <div class="recall"><p>發現機房「整個通道壓差維持不住，且空調風扇轉速持續偏高」時，應優先檢查什麼？</p><div>應優先巡檢封閉結構的完整性，檢查是否有頂板被拆未復原、端門常開或新增線纜開孔未加毛刷封堵，必要時以煙霧抽測抓漏。</div></div>
@@ -624,5 +626,5 @@ ${HV.fig.compare(
 <li>門保持隨手關閉，HAC 熱通道與 CAC 熱區人員長時間作業須有降溫與時間管制。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.；ASHRAE Datacom Series《Best Practices for Datacom Facility Energy Efficiency》；EU Code of Conduct on Data Centre Energy Efficiency（Best Practice Guidelines）；ASHRAE/ACCA Standard 180。巡檢週期為經驗值。</p>`
+<details class="more"><summary>展開：完整出處與適用說明</summary><p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.；ASHRAE Datacom Series《Best Practices for Datacom Facility Energy Efficiency》；EU Code of Conduct on Data Centre Energy Efficiency（Best Practice Guidelines）；ASHRAE/ACCA Standard 180。巡檢週期為經驗值。</p></details>`
 });

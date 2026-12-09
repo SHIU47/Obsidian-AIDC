@@ -24,8 +24,8 @@ ${HV.fig.layers([
   {t:'RCU 循環箱', sub:'中溫乾盤管 · 處理顯熱', color:'var(--brand)'},
   {t:'末端 HEPA / FFU', sub:'無塵室潔淨度與氣流', color:'var(--ok)'}
 ],{label:'無塵室 MAU 與 RCU / HEPA 分工架構'})}
+<details class="more"><summary>展開：RCU 與 DCC + FFU 選用提示、MAU/RCU 顯熱潛熱分工與循環風量依據</summary>
 <div class="call tip"><b>何時選 RCU vs DCC + FFU</b>ISO 6（Class 1,000）以下空間、樓高充裕且需集中管理濾網與盤管時，多用 RCU 直送末端 HEPA；ISO 5 以上大面積層流區因風量極大，改採天井滿布 <a href="#ffu">FFU</a> 搭配回風夾道 <a href="#dcc">DCC 乾盤管</a>，可大幅縮減風管空間與靜壓損耗。</div>
-<details class="more"><summary>展開：MAU/RCU 顯熱潛熱分工與循環風量依據</summary>
 <dl class="spec">
 <dt>顯熱與潛熱分工</dt><dd><a href="#mau">MAU 外氣空調箱</a> 以露點控制包辦外氣與室內人員潛熱；RCU 盤管僅做顯熱冷卻（乾盤管或中溫冰水），避免重複除濕再熱</dd>
 <dt>循環風量依據</dt><dd>非單向流（ISO 6–8）依換氣次數（ACH）計算；單向流（ISO 5 以上）依斷面風速（常見 0.35–0.45 m/s <span class="tag">經驗值</span>）計算</dd>
@@ -79,12 +79,8 @@ ${HV.fig.tree({
   <div><b>後果</b>新機試車風量勉強達標，運轉半年濾網微髒即風量不足、換氣次數失格。</div>
   <div><b>正確</b>以初/中效終阻及 HEPA 建議終阻（250–500 Pa）計算總全壓。</div>
 </div>
-<div class="trap">
-  <div><b>錯誤</b>將 7 °C 低溫冰水直接通入無擋水板的 RCU 乾盤管，或未加風機發熱量。</div>
-  <div><b>後果</b>盤管結露噴水浸濕中效濾網與 HEPA，或夏季滿載時室內溫度偏高。</div>
-  <div><b>正確</b>改採 13–15 °C 中溫冰水並設露點連鎖，盤管冷量明確加上風機功率。</div>
-</div>
-<details class="more"><summary>展開：四大常見設計錯誤與正確做法對照表</summary>
+<details class="more"><summary>展開：踩雷案例與四大常見設計錯誤與正確做法對照表</summary>
+
 <div class="scroll"><table class="stack">
 <thead><tr><th>錯誤</th><th>後果</th><th>正確做法</th></tr></thead>
 <tbody>
@@ -94,6 +90,11 @@ ${HV.fig.tree({
 <tr><td>使用皮帶傳動風機且無後段濾網</td><td>皮帶磨耗產生橡膠微粒進入潔淨室或加速堵塞 HEPA</td><td>優先選直驅 EC 風機；若用皮帶式則風機必須置於中效濾網之前（或後段加設二段濾網）</td></tr>
 </tbody></table></div>
 </details>
+<div class="trap">
+  <div><b>錯誤</b>將 7 °C 低溫冰水直接通入無擋水板的 RCU 乾盤管，或未加風機發熱量。</div>
+  <div><b>後果</b>盤管結露噴水浸濕中效濾網與 HEPA，或夏季滿載時室內溫度偏高。</div>
+  <div><b>正確</b>改採 13–15 °C 中溫冰水並設露點連鎖，盤管冷量明確加上風機功率。</div>
+</div>
 </section>
 
 <div class="recall"><p>為什麼 RCU 盤管的顯熱負荷計算一定要加上「風機發熱（P_fan）」？</p><div>因為風機消耗的電功率幾乎全數轉為氣流顯熱（大風量低溫差系統中佔總顯熱 15–35%），若漏計會導致夏季滿載時室溫偏高。</div></div>
@@ -108,14 +109,14 @@ ${HV.fig.tree({
 <li>優先選用多顆並聯直驅 EC 風機陣列（N+1），避免皮帶磨耗微粒污染潔淨室。</li>
 </ol>
 </section>
-<p class="src">出處：ISO 14644-4（Design, construction and start-up）；ASHRAE Handbook—HVAC Systems and Equipment「Clean Spaces」與「Air-Handling Units」；IEST-RP-CC012（Considerations in Cleanroom Design）。經驗值依各案場 BOD 與設備型錄調整。</p>`,
+<details class="more"><summary>展開：完整出處與適用說明</summary><p class="src">出處：ISO 14644-4（Design, construction and start-up）；ASHRAE Handbook—HVAC Systems and Equipment「Clean Spaces」與「Air-Handling Units」；IEST-RP-CC012（Considerations in Cleanroom Design）。經驗值依各案場 BOD 與設備型錄調整。</p></details>`,
 
 /* ============================== 送審審查 ============================== */
 review:`
 <div class="keys">
-  <div><b>曲線必標初終阻兩點</b>僅標終阻可能漏掉乾淨濾網低靜壓高風量時的馬達過載風險。</div>
-  <div><b>核對斷熱橋與漏風率</b>無塵室夾層溫濕度異於室內，箱體漏風等級與 TB 等級防結露必查。</div>
-  <div><b>確認冷量含風機發熱</b>選型書須明確列出風機軸功率熱負荷與盤管面風速 ≤ 2.5 m/s。</div>
+  <div><b>曲線必標初終阻兩點</b>僅標終阻會漏掉乾淨濾網時的馬達過載風險。</div>
+  <div><b>核對斷熱橋與漏風率</b>夾層溫濕度異於室內，漏風與 TB 等級須防結露。</div>
+  <div><b>確認冷量含風機發熱</b>選型書須列風機軸功率熱負荷與面風速 ≤ 2.5 m/s。</div>
 </div>
 
 <div class="nums">
@@ -174,18 +175,14 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>常見缺漏與審查意見範例</h3>
-<p class="gist">審查意見重點在於要求補齊初終阻曲線、風機熱負荷、抽換淨空與斷熱橋等級。</p>
+<p class="gist">意見重點：補齊初終阻曲線、風機熱負荷、抽換淨空與斷熱橋等級。</p>
 ${HV.fig.compare(
   {ok:false, title:'送審退件高頻缺漏', lines:['靜壓僅以濾網初阻計算','盤管冷量未列是否含風機熱','圖面缺盤管與濾網側向抽換淨空','未說明箱體斷熱橋與漏風標準']},
   {ok:true, title:'業主方意見寫法重點', lines:['要求曲線同時標出初阻與終阻點','要求補充風機軸功率換算熱負荷','要求圖面標註側向抽換淨空檢討','EC/VFD 諧波請電氣專業另行審查']},
   {label:'RCU 送審缺漏與審查意見對照'}
 )}
-<div class="trap">
-  <div><b>錯誤</b>風機性能曲線只標出「濾網終阻」這一個設計點就核可。</div>
-  <div><b>後果</b>新濾網剛裝上時阻力低、風量偏大，前傾葉輪風機在乾淨初阻下可能過電流跳機。</div>
-  <div><b>正確</b>要求風機性能曲線同時標出「乾淨初阻」與「濾網終阻」兩點，皆不超載。</div>
-</div>
-<details class="more"><summary>展開：五大常見缺漏與業主方口吻審查意見範例表</summary>
+<details class="more"><summary>展開：踩雷案例與五大常見缺漏與業主方口吻審查意見範例表</summary>
+
 <div class="scroll"><table class="stack">
 <thead><tr><th>常見缺漏</th><th>審查意見範例（業主方口吻）</th></tr></thead>
 <tbody>
@@ -196,21 +193,26 @@ ${HV.fig.compare(
 <tr><td>電氣諧波與啟動電流資料缺漏</td><td>請補充 EC 風機或 VFD 諧波抑制（THDi）資料，電氣部分請相關專業另行審查。</td></tr>
 </tbody></table></div>
 </details>
+<div class="trap">
+  <div><b>錯誤</b>風機性能曲線只標出「濾網終阻」這一個設計點就核可。</div>
+  <div><b>後果</b>新濾網剛裝上時阻力低、風量偏大，前傾葉輪風機在乾淨初阻下可能過電流跳機。</div>
+  <div><b>正確</b>要求風機性能曲線同時標出「乾淨初阻」與「濾網終阻」兩點，皆不超載。</div>
+</div>
 </section>
 
-<div class="recall"><p>為什麼 RCU 的風機性能曲線一定要同時標出「乾淨初阻」與「濾網終阻」兩個運轉點？</p><div>只看終阻會漏掉新濾網低靜壓高風量區的馬達過載風險（尤其前傾葉輪）；只看初阻則濾網積塵後風量不足，兩點皆須在安全範圍內。</div></div>
-<div class="recall"><p>審查 RCU 送審圖面時，凝結水盤排水口高度與坡度要特別核對什麼？</p><div>要核對是否預留足夠高度設置「U 型水封」，水封高度須依風機正壓或負壓段的最大靜壓計算，防止漏氣或積水溢流。</div></div>
+<div class="recall"><p>為什麼 RCU 風機曲線要同時標「乾淨初阻」與「濾網終阻」？</p><div>只看終阻漏掉新濾網高風量區的馬達過載；只看初阻則積塵後風量不足。</div></div>
+<div class="recall"><p>審查 RCU 圖面時，凝結水盤排水口高度與坡度要核對什麼？</p><div>核對「U 型水封」高度是否依風機正壓或負壓段最大靜壓計算。</div></div>
 
 <section class="recap"><h3>這頁要記住的 5 件事</h3>
 <ol>
-<li>風機性能曲線須同時標示「初阻」與「終阻」兩點，且皆不喘振、不過載。</li>
-<li>盤管總冷量須明確包含風機發熱量，且面風速 ≤ 2.5 m/s。</li>
-<li>箱體須查驗 EN 1886 漏風等級（L1/L2）與斷熱橋（TB）等級，防技術夾層結露。</li>
-<li>圖面核對盤管/濾網側向抽換淨空、冰水左右接管方向及 U 型水封高度。</li>
-<li>EC/VFD 諧波（THDi）與啟動電流資料齊全後，標註請電氣專業另行審查。</li>
+<li>風機曲線須標「初阻」與「終阻」兩點，皆不喘振、不過載。</li>
+<li>盤管冷量須含風機發熱，面風速 ≤ 2.5 m/s。</li>
+<li>查驗 EN 1886 漏風等級與斷熱橋（TB）等級，防夾層結露。</li>
+<li>圖面核對盤管/濾網抽換淨空、冰水接管方向及 U 型水封高度。</li>
+<li>EC/VFD 諧波與啟動電流資料標註請電氣專業另行審查。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE Handbook—HVAC Systems and Equipment；EN 1886（Air handling units — Mechanical performance）；業主方工程送審審查實務。</p>`,
+<details class="more"><summary>展開：完整出處與適用說明</summary><p class="src">出處：ASHRAE Handbook—HVAC Systems and Equipment；EN 1886（Air handling units — Mechanical performance）；業主方工程送審審查實務。</p></details>`,
 
 /* ============================== 施工安裝 ============================== */
 build:`
@@ -276,12 +278,8 @@ ${HV.fig.compare(
   <div><b>後果</b>避震器完全失效，風機振動直接傳導至無塵室結構，產生低頻噪音與微振干擾。</div>
   <div><b>正確</b>就位調平後立即拆除所有運輸固定螺栓，並列入 Pre-start 檢查表。</div>
 </div>
-<div class="trap">
-  <div><b>錯誤</b>在風管還沒清潔與試吹前，就先把正式中效濾網裝進 RCU 箱體裡試轉。</div>
-  <div><b>後果</b>施工粉塵瞬間塞滿正式濾網，大幅縮短濾網壽命並阻礙後續 TAB 測試。</div>
-  <div><b>正確</b>先裝臨時濾網試吹與清潔風管，合格後才換裝乾淨的正式濾網。</div>
-</div>
-<details class="more"><summary>展開：五大常見施工缺失與現場後果對照表</summary>
+<details class="more"><summary>展開：踩雷案例與五大常見施工缺失與現場後果對照表</summary>
+
 <div class="scroll"><table class="stack">
 <thead><tr><th>施工缺失</th><th>現場後果</th></tr></thead>
 <tbody>
@@ -292,6 +290,11 @@ ${HV.fig.compare(
 <tr><td>穿箱控制線管未封堵</td><td>成為未過濾旁通漏氣口，降低潔淨室正壓或污染送風品質</td></tr>
 </tbody></table></div>
 </details>
+<div class="trap">
+  <div><b>錯誤</b>在風管還沒清潔與試吹前，就先把正式中效濾網裝進 RCU 箱體裡試轉。</div>
+  <div><b>後果</b>施工粉塵瞬間塞滿正式濾網，大幅縮短濾網壽命並阻礙後續 TAB 測試。</div>
+  <div><b>正確</b>先裝臨時濾網試吹與清潔風管，合格後才換裝乾淨的正式濾網。</div>
+</div>
 </section>
 
 <div class="recall"><p>為什麼 RCU 冰水盤管配管時要注意「下進上出」的接法？</p><div>下進上出不僅符合空氣逆流換熱原則，也利於水流由下往上將管內空氣順利推往高點排氣閥排出，避免盤管積氣造成氣塞。</div></div>
@@ -306,14 +309,14 @@ ${HV.fig.compare(
 <li>待風管清潔與試吹完成後才裝入正式中效濾網，防止施工粉塵瞬間塞滿濾材。</li>
 </ol>
 </section>
-<p class="src">出處：SMACNA HVAC Duct Construction Standards；原廠安裝維護手冊（IOM）通則；無塵室潔淨施工管理實務。</p>`,
+<details class="more"><summary>展開：完整出處與適用說明</summary><p class="src">出處：SMACNA HVAC Duct Construction Standards；原廠安裝維護手冊（IOM）通則；無塵室潔淨施工管理實務。</p></details>`,
 
 /* ============================== 測試試車 ============================== */
 test:`
 <div class="keys">
-  <div><b>開機先記初始壓差</b>更換乾淨正式濾網並鎖緊檢修門後，記錄初始壓差作為日後換網基準。</div>
-  <div><b>點動先查三相轉向</b>三相馬達反轉時風量劇降且電流異常，升速前必先點動確認葉輪轉向。</div>
-  <div><b>實測 EC 陣列冗餘</b>L4 須手動模擬單顆 EC 風機停機，確認其餘風機自動升速維持總風量。</div>
+  <div><b>開機先記初始壓差</b>換裝正式濾網、鎖緊檢修門後記錄初始壓差。</div>
+  <div><b>點動先查三相轉向</b>反轉時風量劇降、電流異常；升速前先點動確認。</div>
+  <div><b>實測 EC 陣列冗餘</b>L4 手動停一顆 EC 風機，確認其餘自動升速補償。</div>
 </div>
 
 <div class="nums">
@@ -322,7 +325,7 @@ test:`
 </div>
 
 <section><h3>測試階段總覽（對應 L1–L5）</h3>
-<p class="gist">從 L1 箱體漏風試驗到 L5 與 MAU / FFU 壓差聯動及潔淨室恢復時間測試，逐層推進。</p>
+<p class="gist">從 L1 箱體漏風試驗到 L5 與 MAU / FFU 壓差聯動及恢復時間測試。</p>
 ${HV.fig.timeline([
   {t:'L1', d:'風機與漏風測'},
   {t:'L2', d:'盤管保壓核對'},
@@ -344,7 +347,7 @@ ${HV.fig.timeline([
 </section>
 
 <section><h3>試車前條件（Pre-start）</h3>
-<p class="gist">確認乾淨正式濾網就位、運輸螺栓已拆、排氣完成且箱內無人與工具才可送電啟動。</p>
+<p class="gist">正式濾網就位、運輸螺栓已拆、排氣完成、箱內無人無工具才可送電。</p>
 <ul class="chk">
 <li>風管系統與 RCU 箱體內部已完成無塵清潔，臨時過濾網已拆除並換裝乾淨之正式初/中效濾網</li>
 <li>冰水管路已完成沖洗、充水排氣，並確認盤管流量控制閥可正常開關</li>
@@ -358,7 +361,7 @@ ${HV.fig.timeline([
 </section>
 
 <section><h3>單機試車與 TAB 風量平衡</h3>
-<p class="gist">點動查轉向後逐段升速測電流振動，再以皮托管或風速矩陣配合 TAB 平衡風水流量。</p>
+<p class="gist">點動查轉向、逐段升速測電流振動，再配合 TAB 平衡風水流量。</p>
 ${HV.fig.flow([
   {t:'點動確認', sub:'查葉輪轉向正確'},
   {t:'電流振動', sub:'≤ FLA · 軸承振動'},
@@ -378,7 +381,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>系統功能測試與驗收標準</h3>
-<p class="gist">驗證溫控 PID、防結露混水保護、EC 風機陣列冗餘、濾網高壓差警報及消防連鎖停機。</p>
+<p class="gist">驗證溫控 PID、防結露保護、EC 陣列冗餘、濾網壓差警報與消防連鎖。</p>
 <ul class="chk">
 <li>溫度控制測試：模擬熱負載變化，驗證回風/送風溫度感測器與冰水比例閥 PID 控制穩定不震盪</li>
 <li>防結露連鎖測試：若冰水供水低於設定值或接近露點，確認混水閥或警報保護動作正確</li>
@@ -386,33 +389,34 @@ ${HV.fig.flow([
 <li>濾網壓差警報測試：模擬壓差超過設定值時，BMS 正確顯示高壓差警報</li>
 <li>與火警連鎖測試：接收消防訊號時 RCU 依程序停機並關閉相關防火/防煙風門（消防部分請相關專業另行審查）</li>
 </ul>
-<div class="trap">
-  <div><b>錯誤</b>風機還沒鎖緊檢修門、也沒先點動確認轉向，就直接全速啟動並進行 TAB。</div>
-  <div><b>後果</b>檢修門被負壓吸開或人員誤入危區，三相馬達反轉時風量劇減卻誤以為風門沒開。</div>
-  <div><b>正確</b>Pre-start 確認鎖緊門扣與拆除螺栓，點動確認葉輪轉向正確後才升速。</div>
-</div>
-<details class="more"><summary>展開：總風量、溫控精度與振動噪音驗收標準明細</summary>
+<details class="more"><summary>展開：踩雷案例與總風量、溫控精度與振動噪音驗收標準明細</summary>
+
 <dl class="spec">
 <dt>總風量容許誤差</dt><dd>設計總風量之 0% 至 +10%（或依案場 TAB 規範 ±5%）<span class="tag">依規範</span></dd>
 <dt>溫度控制精度</dt><dd>穩定熱負載下，送風／室溫維持設計值 ±0.5–1.0 °C 以內 <span class="tag">依案場</span></dd>
 <dt>振動與噪音</dt><dd>符合設備規格書及 ISO 10816 / AMCA 相關振動噪音標準</dd>
 </dl>
 </details>
+<div class="trap">
+  <div><b>錯誤</b>風機還沒鎖緊檢修門、也沒先點動確認轉向，就直接全速啟動並進行 TAB。</div>
+  <div><b>後果</b>檢修門被負壓吸開或人員誤入危區，三相馬達反轉時風量劇減卻誤以為風門沒開。</div>
+  <div><b>正確</b>Pre-start 確認鎖緊門扣與拆除螺栓，點動確認葉輪轉向正確後才升速。</div>
+</div>
 </section>
 
-<div class="recall"><p>為什麼 RCU 首次啟動並換裝乾淨正式濾網後，一定要記錄「濾網初始壓差」？</p><div>作為設備履歷 Day-1 基準，日後維運才能以「壓差達初始值 2 倍或設計終阻」精準排程更換濾網，避免過早浪費或壓破濾材。</div></div>
-<div class="recall"><p>L4 系統測試時，如何驗證多顆 EC 風機陣列的冗餘能力？</p><div>在運轉中手動模擬單顆 EC 風機故障停機，確認其餘風機是否自動升速補償，使總風量與無塵室壓差維持在設計範圍內。</div></div>
+<div class="recall"><p>為什麼 RCU 首次啟動並換裝乾淨正式濾網後，一定要記錄「濾網初始壓差」？</p><div>作為 Day-1 基準，日後以「壓差達初始值 2 倍或設計終阻」排程換網。</div></div>
+<div class="recall"><p>L4 系統測試時，如何驗證多顆 EC 風機陣列的冗餘能力？</p><div>運轉中手動停一顆 EC 風機，確認其餘自動升速補償，風量與壓差維持設計範圍。</div></div>
 
 <section class="recap"><h3>這頁要記住的 5 件事</h3>
 <ol>
-<li>Pre-start 必確認箱內清潔、換裝乾淨正式濾網、拆運輸螺栓及門扣全數鎖緊。</li>
-<li>首次啟動先點動確認三相葉輪轉向，並記錄乾淨濾網初始壓差作為日後基準。</li>
-<li>以皮托管或風速矩陣執行 TAB，總風量達設計 0% 至 +10%（或規範 ±5%）。</li>
-<li>L4 必測溫控 PID（±0.5–1.0 °C）、防結露保護、EC 風機單顆停機升速與濾網警報。</li>
-<li>L5 驗證與 MAU / FFU 壓差聯動及火警連鎖停機關風門（消防部分請另行審查）。</li>
+<li>Pre-start 確認箱內清潔、換裝正式濾網、拆運輸螺栓並鎖緊門扣。</li>
+<li>首次啟動先點動確認轉向，並記錄濾網初始壓差。</li>
+<li>皮托管或風速矩陣執行 TAB，總風量達設計 0% 至 +10%（或規範 ±5%）。</li>
+<li>L4 測溫控 PID（±0.5–1.0 °C）、防結露、EC 單顆停機升速與濾網警報。</li>
+<li>L5 驗證 MAU / FFU 壓差聯動及火警連鎖關風門（消防請另行審查）。</li>
 </ol>
 </section>
-<p class="src">出處：ISO 14644-3（Cleanrooms and associated controlled environments — Test methods）；NEBB Procedural Standards for Testing, Adjusting, and Balancing；ASHRAE Guideline 0。</p>`,
+<details class="more"><summary>展開：完整出處與適用說明</summary><p class="src">出處：ISO 14644-3（Cleanrooms and associated controlled environments — Test methods）；NEBB Procedural Standards for Testing, Adjusting, and Balancing；ASHRAE Guideline 0。</p></details>`,
 
 /* ============================== 維運故障 ============================== */
 ops:`
@@ -469,12 +473,8 @@ ${HV.fig.timeline([
 
 <section><h3>故障排查表</h3>
 <p class="gist">風量降查濾網與轉向、閥全開溫高查氣塞過濾器、結露滴水查露點與水封、振動查葉輪軸承。</p>
-<div class="trap">
-  <div><b>錯誤</b>只按固定日曆週期換濾網不看壓差，或濾網壓差已超標仍拖延更換。</div>
-  <div><b>後果</b>濾材過早被壓破導致粉塵直衝下游 HEPA，或風機長時間高負載浪費電費。</div>
-  <div><b>正確</b>以壓差達初始值 2 倍或設計終阻為主排程更換，並選低初阻高容塵濾網。</div>
-</div>
-<details class="more"><summary>展開：四大常見異常現象、可能原因與先檢查項目表</summary>
+<details class="more"><summary>展開：踩雷案例與四大常見異常現象、可能原因與先檢查項目表</summary>
+
 <div class="scroll"><table class="stack">
 <thead><tr><th>異常現象</th><th>可能原因</th><th>先檢查項目</th></tr></thead>
 <tbody>
@@ -484,6 +484,11 @@ ${HV.fig.timeline([
 <tr><td><b>振動與噪音突然變大</b></td><td>葉輪積塵不平衡、軸承磨損、避震器彈簧斷裂、軟接破損漏風</td><td>停機檢視葉輪清潔度與軸承間隙、檢查避震器與風機轉速</td></tr>
 </tbody></table></div>
 </details>
+<div class="trap">
+  <div><b>錯誤</b>只按固定日曆週期換濾網不看壓差，或濾網壓差已超標仍拖延更換。</div>
+  <div><b>後果</b>濾材過早被壓破導致粉塵直衝下游 HEPA，或風機長時間高負載浪費電費。</div>
+  <div><b>正確</b>以壓差達初始值 2 倍或設計終阻為主排程更換，並選低初阻高容塵濾網。</div>
+</div>
 </section>
 
 <section><h3>節能運轉與非生產時段（Setback）</h3>
@@ -508,5 +513,5 @@ ${HV.fig.timeline([
 <li>非生產時段經確認可降速至 80%（耗電降至約 51%），並選高容塵低初阻濾網。</li>
 </ol>
 </section>
-<p class="src">出處：ASHRAE/ACCA Standard 180（Commercial Building HVAC Maintenance）；ASHRAE Handbook—HVAC Applications「Clean Spaces」；風機相似定律。</p>`
+<details class="more"><summary>展開：完整出處與適用說明</summary><p class="src">出處：ASHRAE/ACCA Standard 180（Commercial Building HVAC Maintenance）；ASHRAE Handbook—HVAC Applications「Clean Spaces」；風機相似定律。</p></details>`
 });
