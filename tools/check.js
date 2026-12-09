@@ -158,6 +158,8 @@ function checkSvg(svg,where){
 for(const m of chapters){if(only.length&&!only.includes(m.id))continue;
   if(!raw[m.id]){E('章節 '+m.id+' 沒有題庫 quiz/'+m.id+'.md（或未執行 build）');continue}
   const md=raw[m.id].replace(/\r/g,'');
+  // 網站沒有數學排版：不可用 LaTeX（$…$、\Delta、\text{}）；轉換工具 tools/delatex.js
+  {const noSvg=md.replace(/```svg[\s\S]*?```/g,'');const lx=noSvg.match(/\$[^$\n]+\$|\\(Delta|text|frac|times|eta|rho|approx|cdot|sqrt)\b/);if(lx)E(m.id+' 題庫含 LaTeX 寫法「'+lx[0].slice(0,30)+'」，請改用一般符號（Δ × ² ₀ √），可跑 node tools/delatex.js');}
   // 檢查題組配對
   const gOpen=(md.match(/^#\s*題組：/gm)||[]).length,gClose=(md.match(/^#\s*\/題組\s*$/gm)||[]).length;
   if(gOpen!==gClose)E(m.id+' 題組標籤未成對（# 題組： 與 # /題組 數量不符）');

@@ -16,8 +16,8 @@ level: 1
 level: 1
 answer: 90.5 ± 1 m³/h
 > **正解 90.5 m³/h**：PG25 不可直接套用純水的 1.163 係數，須依實際密度與比熱計算：
-> $V = \frac{Q}{\rho \times c_p \times \Delta T} \times 3,600 = \frac{1,000}{1,012 \times 3.93 \times 10} \times 3,600 \approx \mathbf{90.52\text{ m}^3\text{/h}}$（約 1,509 L/min）。
-> 若誤用純水公式 $1,000 / (1.163 \times 10)$ 會得出約 86.0 m³/h，低估流量約 5%。
+> V = Q/(ρ× c_p × ΔT) × 3,600 = (1,000)/(1,012 × 3.93 × 10) × 3,600 ≈ 90.52 m³/h（約 1,509 L/min）。
+> 若誤用純水公式 1,000 / (1.163 × 10) 會得出約 86.0 m³/h，低估流量約 5%。
 > 出處：ASHRAE Handbook—Fundamentals（二元醇水溶液物性）；PG25 全站統一物性（⚠ 推測）。
 
 ## [原理] 下圖為多台機櫃並聯共用同一條 TCS manifold 的示意圖。若 CDU 泵浦採「定流量控制」，當圖中 2 台機櫃因維修關閉入口隔離閥後，其餘仍在運轉中的機櫃會發生什麼現象？
@@ -59,7 +59,7 @@ level: 2
 - [ ] 其餘機櫃的流量下降、壓差同步下降
 - [x] 其餘機櫃分配到更多流量，且壓差以流量的平方大幅上升
 - [ ] CDU 供液溫度會立刻低於機房露點而結露
-> **正解 C**：定流量控制會維持 CDU 總輸出流量不變，當機櫃 3、4 關閉隔離閥後，原本 4 台分擔的總流量被迫全數擠入機櫃 1、2，使單櫃流量倍增，而流阻壓差隨流量的平方（$\Delta P \propto Q^2$）大幅飆升，可能超過冷板、軟管或快接頭的耐壓上限並造成沖蝕。
+> **正解 C**：定流量控制會維持 CDU 總輸出流量不變，當機櫃 3、4 關閉隔離閥後，原本 4 台分擔的總流量被迫全數擠入機櫃 1、2，使單櫃流量倍增，而流阻壓差隨流量的平方（ΔP ∝ Q²）大幅飆升，可能超過冷板、軟管或快接頭的耐壓上限並造成沖蝕。
 > A、B 錯在總流量未變而通流截面積減半，單櫃流量不可能不變或下降；D 錯在流量變化不會直接導致供液溫度低於機房露點。多機櫃共用 manifold 通常採定壓差控制。
 > 出處：ASHRAE Datacom Series《Liquid Cooling Guidelines for Datacom Equipment Centers》。
 
@@ -69,15 +69,15 @@ level: 2
 - [x] Approach 是 TCS 供液溫度減去 FWS 進水溫度；Approach 越小，FWS 進水溫度可以越高，全年免壓縮機冷卻時數越長
 - [ ] Approach 越大代表熱交換器板片面積越大，選型越保守
 - [ ] 只要 CDU 額定能力（kW）夠大，Approach 大小不影響冷源型式與節能選型
-> **正解 B**：液冷溫度鏈須由晶片往冷源反推：$\text{FWS 進水溫度} = \text{TCS 供液溫度} - \text{CDU Approach}$。CDU Approach 越小，代表板式熱交換器傳熱越有效率，冷源端（如乾式冷卻器或冷卻水塔）允許的供水溫度越高，可對應更高階的 ASHRAE W 等級並延長全年自然冷卻時數。
+> **正解 B**：液冷溫度鏈須由晶片往冷源反推：FWS 進水溫度 = TCS 供液溫度 - CDU Approach。CDU Approach 越小，代表板式熱交換器傳熱越有效率，冷源端（如乾式冷卻器或冷卻水塔）允許的供水溫度越高，可對應更高階的 ASHRAE W 等級並延長全年自然冷卻時數。
 > A 錯在 Approach 定義為冷熱兩側出口與進口端之溫差（TCS 供液 − FWS 進水）；C 錯在板片面積越大、傳熱越強時 Approach 應越小；D 錯在只看額定 kW 不看 Approach 是常見選型誤區，大 Approach 會迫使冷源必須提供更低水溫。
 > 出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》與液冷指引（W 等級）。
 
 ## [設計] 某案場 IT 要求 TCS 供液溫度為 36 °C，液冷熱負載 1,200 kW，CDU 設計 Approach 為 4 K，FWS 一次側（純水）設計溫升 ΔT = 8 K。在滿足 TCS 供液溫度的前提下，FWS 最低所需流量約為多少 m³/h？
 level: 2
 answer: 129 ± 1 m³/h
-> **正解 129.0 m³/h**：先檢核溫度鏈：FWS 進水溫度不得高於 $36 - 4 = 32\text{ °C}$（對應 W32）。FWS 為純水，適用水側熱量公式 $Q\text{ [kW]} = 1.163 \times V\text{ [m}^3\text{/h]} \times \Delta T\text{ [K]}$，代入得：
-> $V = \frac{1,200}{1.163 \times 8} = \frac{1,200}{9.304} \approx \mathbf{128.98\text{ m}^3\text{/h}}$。
+> **正解 129.0 m³/h**：先檢核溫度鏈：FWS 進水溫度不得高於 36 - 4 = 32 °C（對應 W32）。FWS 為純水，適用水側熱量公式 Q [kW] = 1.163 × V [m³/h] × ΔT [K]，代入得：
+> V = (1,200)/(1.163 × 8) = (1,200)/9.304 ≈ 128.98 m³/h。
 > 若誤將 PG25 的換算係數套用於純水一次側，或誤用 ΔT = 4 K 計算，皆會得出錯誤流量。
 > 出處：ASHRAE Handbook—Fundamentals；工程基準水側熱量公式。
 
@@ -109,7 +109,7 @@ level: 3
 ```
 answer: 235 ± 2 kPa
 > **正解 235 kPa**：選型檢核可用外部壓差時，必須扣除 CDU 內部熱交換器、內部管閥與「更換前髒污狀態」的過濾器壓損：
-> $\Delta P_{\text{ext}} = 380 - 65 - 55 - 25 = \mathbf{235\text{ kPa}}$。
+> ΔP_ext = 380 - 65 - 55 - 25 = 235 kPa。
 > 若誤以乾淨濾網 15 kPa 計算會得到 275 kPa，高估了 40 kPa 的可用壓差，將導致濾芯稍微積污時末端機櫃流量不足。
 > 出處：ASHRAE Datacom Series《Liquid Cooling Guidelines for Datacom Equipment Centers》；工程選型實務。
 
@@ -225,9 +225,9 @@ level: 2
 ## [試車] CDU 現場試車時，實測 FWS 一次側（純水）流量為 110 m³/h，FWS 進水溫度 30.0 °C、回水溫度 38.5 °C。若忽略環境熱損，此時 CDU 實際排熱量約為多少 kW？
 level: 2
 answer: 1087 ± 10 kW
-> **正解 1,087 kW**：FWS 一次側流體為純水，適用水側熱量公式 $Q = 1.163 \times V \times \Delta T$：
-> $Q = 1.163 \times 110 \times (38.5 - 30.0) = 1.163 \times 110 \times 8.5 \approx \mathbf{1,087.4\text{ kW}}$。
-> 試車時須將此 FWS 排熱量與 TCS 側（以 PG25 實際 $\rho \cdot c_p \cdot \dot{V} \cdot \Delta T$ 計算）進行兩側熱量平衡比對，確認流量計與溫度感測器讀值可信。
+> **正解 1,087 kW**：FWS 一次側流體為純水，適用水側熱量公式 Q = 1.163 × V × ΔT：
+> Q = 1.163 × 110 × (38.5 - 30.0) = 1.163 × 110 × 8.5 ≈ 1,087.4 kW。
+> 試車時須將此 FWS 排熱量與 TCS 側（以 PG25 實際 ρ· c_p · V̇ · ΔT 計算）進行兩側熱量平衡比對，確認流量計與溫度感測器讀值可信。
 > 出處：ASHRAE Handbook—Fundamentals；ASHRAE Guideline 1.1。
 
 ## [試車] 為什麼 CDU 出廠見證測試（FAT）與現場試車時，必須要求「秒級連續趨勢紀錄（≤ 1 s）」，而不能只記錄單點穩態讀值？
@@ -280,7 +280,7 @@ level: 1
 level: 3
 answer: 1509 ± 15 L/min
 > **正解 1,509 L/min**：依 PG25 物性計算體積流量：
-> $\dot{V}\text{ [L/min]} = \frac{Q \times 60,000}{\rho \times c_p \times \Delta T} = \frac{800 \times 60,000}{1,012 \times 3.93 \times 8.0} = \frac{48,000,000}{31,817.28} \approx \mathbf{1,508.6\text{ L/min}}$（約 90.5 m³/h）。
+> V̇ [L/min] = (Q × 60,000)/(ρ× c_p × ΔT) = (800 × 60,000)/(1,012 × 3.93 × 8.0) = (48,000,000)/(31,817.28) ≈ 1,508.6 L/min（約 90.5 m³/h）。
 > 試車時須以此計算流量與外接校正流量計（如超音波或科氏力式）比對，確認 CDU 內建流量計讀值準確。
 > 出處：ASHRAE Handbook—Fundamentals；PG25 全站統一物性（⚠ 推測）。
 
