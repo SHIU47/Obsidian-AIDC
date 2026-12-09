@@ -83,14 +83,14 @@ answer: 170 ± 5 kW
 > $\dot{m} = 10{,}000 / 3{,}600 / 0.9009 \approx 3.083\text{ kg}'\text{/s}$。
 > 再以比焓差計算總冷負荷：$Q_t = \dot{m} \times (h_1 - h_2) = 3.083 \times (90.60 - 35.45) \approx 170.0\text{ kW}$。
 > 若誤用標準空氣密度 $1.2\text{ kg/m}^3$ 與純顯熱公式估算，僅會算出約 70 kW，嚴重低估潛熱除濕負荷達 60%！
-> 出處：ASHRAE Handbook—Fundamentals「Psychrometrics」；`js/core/psychro.js` 物性計算。
+> 出處：ASHRAE Handbook—Fundamentals「Psychrometrics」；本站空氣線圖計算。
 
 ## [設計] 30 °C、50% RH 的外氣與 24 °C、50% RH 的回風以乾空氣質量比 1 : 3 進行絕熱混合，混合後的乾球溫度約為多少 °C？
 level: 2
 answer: 25.5 ± 0.2 °C
 > **正解 25.5 °C**：絕熱混合後含濕量 $W_{\text{mix}} = 0.25 W_1 + 0.75 W_2$、比焓 $h_{\text{mix}} = 0.25 h_1 + 0.75 h_2$，依濕空氣狀態方程式反推乾球溫度 $t_{\text{mix}} \approx 25.51\text{ °C}$（近似質量加權 $0.25 \times 30 + 0.75 \times 24 = 25.5\text{ °C}$）。
 > 注意：兩股溫濕差異大（如冬季冷濕外氣與暖濕回風）混合時，須在空氣線圖連線檢核混合點是否穿過飽和線落入霧區。
-> 出處：ASHRAE Handbook—Fundamentals「Psychrometrics」；`js/core/psychro.js`。
+> 出處：ASHRAE Handbook—Fundamentals「Psychrometrics」；本站空氣線圖計算。
 
 ## [設計] 關於空氣處理過程線與機組設計要點，下列哪些敘述是正確的？（複選）
 level: 3
@@ -215,7 +215,7 @@ answer: 150 ± 5 kW
 > $\dot{m} = 20{,}000 / 3{,}600 / 0.8686 \approx 6.396\text{ kg}'\text{/s}$。
 > 再求空氣側總冷量：$Q_{\text{air}} = 6.396 \times (61.40 - 38.00) \approx 149.7\text{ kW}$。
 > 試車時須將此值與水側熱量 $Q_{\text{water}} = 1.163 \times V \times \Delta T$ 比對；若兩者差異過大，應優先檢查風量量測與近飽和出口濕度（建議以冷鏡露點儀複核）。
-> 出處：ASHRAE Standard 111；`js/core/psychro.js`。
+> 出處：ASHRAE Standard 111；本站空氣線圖計算。
 
 ## [試車] L5 試車執行冷卻除濕盤管空水雙側熱平衡驗算時，發現空氣側實測焓差冷量與水側實測冷量差異達 16%，現場工程師最合理的優先排查步驟為何？
 level: 3
