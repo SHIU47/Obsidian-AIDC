@@ -370,7 +370,7 @@ ${HV.fig.compare(
 </details>
 </section>
 
-<div class="recall"><p>為什麼使用高阻計（Megger）測試馬達與動力電纜絕緣前，必須拆開 VFD 輸出端接線？</p><div>因為高阻計輸出的 500 V / 1,000 V 高壓直流電會直接擊穿 VFD 內部的 IGBT 功率模組與電流偵測電路。</div></div>
+<div class="recall"><p>為什麼使用高阻計（絕緣電阻計）測試馬達與動力電纜絕緣前，必須拆開 VFD 輸出端接線？</p><div>因為高阻計輸出的 500 V / 1,000 V 高壓直流電會直接擊穿 VFD 內部的 IGBT 功率模組與電流偵測電路。</div></div>
 <div class="recall"><p>為什麼 VFD 動力電纜的屏蔽編織網不可擰成「豬尾巴」接地？</p><div>細長的豬尾巴在高頻下的電感阻抗過大，會讓高頻共模雜訊無法順利導地，導致鄰近 BMS 壓力、流量等類比訊號劇烈干擾跳動。</div></div>
 
 <section class="recap"><h3>這頁要記住的 5 件事</h3>
