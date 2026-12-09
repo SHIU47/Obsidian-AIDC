@@ -451,6 +451,6 @@ HV.examRunner=function(el,cfg){
 HV.quiz=function(el,id){
   const bank=HV.quizBank[id];
   if(!bank){el.innerHTML='<div class="alert mid">這一章還沒有題庫，新增 quiz/'+id+'.md 即可。</div>';return}
-  HV.examRunner(el,{title:bank.title,qs:bank.qs,chapterId:id,passPct:70,defaultMinPerQ:1.5,allowModeSwitch:true});
+  HV.examRunner(el,{title:bank.title,qs:bank.qs,chapterId:id,passPct:70,defaultMinPerQ:1.5,allowModeSwitch:false});
 };
 }
