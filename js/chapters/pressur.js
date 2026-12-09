@@ -3,7 +3,7 @@ HV.concept({id:'pressur_zpp',name:'零壓點 ZPP',home:'pressur',desc:'膨脹水
 HV.concept({id:'pressur_henry',name:'亨利定律與微氣泡脫氣',home:'pressur',desc:'氣體溶解度隨壓力上升、溫度下降而增加；高溫低壓處最易析出氣泡'});
 
 HV.mod({id:'pressur',links:['pump','cdu','tcs'],concepts:['pressur_zpp','pressur_henry'],sys:'water',dom:['dc','cr'],order:85,
-name:'定壓補水 · 膨脹 · 脫氣',short:'定壓補水',desc:'閉式系統壓力基準點、膨脹量、預充壓力與微氣泡脫氣',
+name:'定壓補水 · 膨脹 · 脫氣',short:'膨脹水箱 · 定壓',desc:'閉式系統壓力基準點、膨脹量、預充壓力與微氣泡脫氣',
 html:`<div class="band">
 <div class="intro">
 <div><h2>膨脹水箱接在哪裡，那裡就是系統壓力的「零壓點」</h2>
