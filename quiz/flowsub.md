@@ -28,7 +28,7 @@ level: 2
 <svg viewBox="0 0 640 240" role="img" aria-label="送審文件 A B C D 判定決策樹">
   <rect x="0" y="0" width="640" height="240" fill="var(--bg)"/>
   <rect x="170" y="16" width="300" height="44" rx="8" fill="var(--panel)" stroke="var(--brand)" stroke-width="2"/>
-  <text x="320" y="43" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">送審文件熱工能力與規範是否相符？</text>
+  <text x="320" y="43" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">設備規格（熱工、壓降）全部符合規範？</text>
 
   <line x1="230" y1="60" x2="155" y2="105" stroke="var(--line)" stroke-width="2"/>
   <text x="176" y="84" font-size="12" font-weight="700" fill="var(--ok)">是</text>
