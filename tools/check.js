@@ -63,10 +63,66 @@ function tags(s,where){
 for(const m of chapters){if(only.length&&!only.includes(m.id))continue;
   if(m.html)tags(m.html,m.id+' 原理');
   const T=HV.engTabs[m.id]||{};for(const k of Object.keys(T))tags(T[k],m.id+' '+k);
+  const engAll=Object.values(T).join('\n'),isV4=/class\s*=\s*["'][^"']*\bgist\b/.test(engAll);
+  let v4Svg=0,v4Num=0,v4Trap=0;
   for(const k of Object.keys(T)){const h=T[k];
     if(!/<h3[\s>]/.test(h))W(m.id+' '+k+'：沒有 <h3> 小節標題，搜尋與目錄無法定位');
     if((k==='test'||k==='review')&&!/class="chk"/.test(h))W(m.id+' '+k+'：沒有 <ul class="chk"> 檢查清單，彙整頁抓不到');
-    if(!/class="src"/.test(h))W(m.id+' '+k+'：沒有 <p class="src"> 出處');}
+    if(!/class="src"/.test(h))W(m.id+' '+k+'：沒有 <p class="src"> 出處');
+    // V4 結構與 SVG 檢查
+    for(const sm of h.matchAll(/<svg\b[\s\S]*?<\/svg>/gi)){
+      v4Svg++;const sv=sm[0];
+      if(!/\bviewBox\s*=/i.test(sv))E(m.id+' '+k+'：SVG 缺少 viewBox');
+      if(!/\baria-label\s*=/i.test(sv))E(m.id+' '+k+'：SVG 缺少 aria-label');
+      if(/<svg\b[^>]*\b(width|height)\s*=\s*["']?\d+/i.test(sv))E(m.id+' '+k+'：SVG 不可設固定像素 width/height');
+      if(/<script\b|<image\b|<foreignObject\b|\bon[a-z]+\s*=|xlink:href\s*=|\bhref\s*=\s*["']https?:/i.test(sv))E(m.id+' '+k+'：SVG 含禁止標籤或外部連結');
+    }
+    for(const dm of h.matchAll(/<details\b[^>]*class="more"[^>]*>[\s\S]*?<\/details>/gi)){
+      if(/class\s*=\s*["'][^"']*\bchk\b/i.test(dm[0]))E(m.id+' '+k+'：details.more 裡不可包入 ul.chk');
+    }
+    function divBlocks(src,cls){
+      const out=[],re=new RegExp(`<div\\b[^>]*class="[^"]*\\b${cls}\\b[^"]*"[^>]*>`,'gi');
+      for(const m of src.matchAll(re)){
+        let d=1,i=m.index+m[0].length,t=src.slice(i);
+        const tagRe=/<\/?div\b[^>]*>/gi;let tm;
+        while((tm=tagRe.exec(t))){
+          d+=tm[0][1]==='/'?-1:1;
+          if(d===0){out.push(t.slice(0,tm.index));break}
+        }
+      }
+      return out;
+    }
+    for(const body of divBlocks(h,'recall')){
+      if(!/<p[\s>][\s\S]*?<\/p>/i.test(body)||!/<div[\s>][\s\S]*?<\/div>/i.test(body))E(m.id+' '+k+'：recall 翻卡缺少問題或答案區塊');
+    }
+    for(const body of divBlocks(h,'trap')){
+      const divs=(body.match(/<div[\s>]/gi)||[]).length;
+      if(divs<3)E(m.id+' '+k+'：trap 踩雷卡缺少三段（錯誤／後果／正確）');
+    }
+    if(isV4){
+      v4Num+=(h.match(/class\s*=\s*["'][^"']*\bnum\b/g)||[]).length;
+      v4Trap+=(h.match(/class\s*=\s*["'][^"']*\btrap\b/g)||[]).length;
+      if(!/class\s*=\s*["'][^"']*\brecap\b/.test(h))W(m.id+' '+k+'：缺少 <section class="recap"> 本頁要記住');
+      for(const sec of h.matchAll(/<section\b([^>]*)>([\s\S]*?)<\/section>/gi)){
+        if(/class\s*=\s*["'][^"']*\brecap\b/.test(sec[1]))continue;
+        if(/<h3[\s>]/.test(sec[2])&&!/class\s*=\s*["'][^"']*\bgist\b/.test(sec[2]))W(m.id+' '+k+'：有 <h3> 缺少 <p class="gist"> 一句結論');
+      }
+      const noDet=h.replace(/<details\b[^>]*>[\s\S]*?<\/details>/gi,'');
+      for(const pm of noDet.matchAll(/<p(?:\s+[^>]*)?>([\s\S]*?)<\/p>/gi)){
+        const pt=pm[1].replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+        if(pt.length>120)W(m.id+' '+k+'：單段 <p> 超過 120 字（目前 '+pt.length+' 字）');
+      }
+      const allTxt=h.replace(/<svg\b[\s\S]*?<\/svg>/gi,'').replace(/<[^>]+>/g,'').replace(/\s+/g,'').length;
+      const visTxt=noDet.replace(/<svg\b[\s\S]*?<\/svg>/gi,'').replace(/<[^>]+>/g,'').replace(/\s+/g,'').length;
+      const ratio=allTxt?Math.round(visTxt/allTxt*100):0;
+      if(ratio>40)W(m.id+' '+k+'：首屏可見字數比 '+ratio+'% > 40%（建議將長細節移入 details.more）');
+    }
+  }
+  if(isV4){
+    if(v4Svg<10)W(m.id+'：V4 工程分頁 SVG 僅 '+v4Svg+' 張（建議 ≥ 10 張）');
+    if(v4Num<6)W(m.id+'：V4 關鍵數字卡僅 '+v4Num+' 張（建議 ≥ 6 張）');
+    if(v4Trap<4)W(m.id+'：V4 踩雷卡僅 '+v4Trap+' 張（建議 ≥ 4 張）');
+  }
 }
 
 // 5. 題庫（支援 V3 改版章節與舊版向下相容）

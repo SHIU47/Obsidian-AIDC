@@ -62,7 +62,8 @@ const specials={search:'全文搜尋',cx:'試車總表',sub:'送審總表',plan:
 app.innerHTML=HV.mods.filter(m=>m.sys==='home').map(m=>`<section class="view" id="v-${m.id}">${m.html}</section>`).join('')+
   Object.keys(specials).map(id=>`<section class="view" id="v-${id}"></section>`).join('')+
   chapters.map(m=>`<section class="view" id="v-${m.id}"></section>`).join('');
-const docWrap=(m,p,h)=>`<div class="band doclay"><article class="doc">${h}</article><aside class="toc" aria-label="本頁目錄"></aside></div>`;
+const readMin=h=>{const vis=h.replace(/<details\b[^>]*class="more"[^>]*>[\s\S]*?<\/details>/gi,'').replace(/<svg\b[\s\S]*?<\/svg>/gi,'').replace(/<[^>]+>/g,'').replace(/\s+/g,'').length;return Math.max(1,Math.round(vis/450))};
+const docWrap=(m,p,h)=>`<div class="band doclay"><article class="doc"><span class="readtime">⏱ 約 ${readMin(h)} 分鐘（重點先行）</span>${h}</article><aside class="toc" aria-label="本頁目錄"></aside></div>`;
 const pLabel=(m,p)=>(m&&m.paneLabels&&m.paneLabels[p])||PL[p];
 const nextNav=(m,p)=>{const i=DOC.indexOf(p),pr=DOC[i-1],nx=DOC[i+1];
   return `<div class="band pnav">${pr?`<a href="#${m.id}/${pr}" class="prev"><small>上一步</small>${pLabel(m,pr)}</a>`:'<span></span>'}${nx?`<a href="#${m.id}/${nx}" class="next"><small>下一步</small>${pLabel(m,nx)}</a>`:`<a href="#${m.id}/quiz" class="next"><small>學完了</small>做測驗</a>`}</div>`};
@@ -95,7 +96,9 @@ function buildIdx(){IDX=[];
     for(const p of DOC){const pn=document.querySelector(`#v-${m.id} .pane[data-pane=${p}]`);if(!pn||!HV.paneDone(m,p))continue;
       const hs=$$('h3',pn);
       hs.forEach((h,k)=>{const r=document.createRange();r.setStartAfter(h);const nx=hs[k+1];if(nx)r.setEndBefore(nx);else r.setEndAfter(pn.lastChild);
-        IDX.push({m,p,href:`#${m.id}/${p}/${k}`,title:h.textContent.trim(),text:r.toString().replace(/\s+/g,' ').slice(0,4000),kind:PL[p]})})}
+        const secEl=h.closest('section'),gist=secEl&&secEl.querySelector('.gist')?.textContent.trim();
+        const bodyTxt=r.toString().replace(/\s+/g,' ');
+        IDX.push({m,p,href:`#${m.id}/${p}/${k}`,title:h.textContent.trim(),text:(gist?gist+' — ':'')+bodyTxt.slice(0,4000),kind:PL[p]})})}
     (HV.quizBank[m.id]?.qs||[]).forEach(q=>IDX.push({m,p:'quiz',href:`#${m.id}/quiz`,title:q.text.split('\n')[0],text:q.exp+' '+(q.opts||[]).map(o=>o.t).join(' '),kind:'測驗'}));
   }
   HV.concepts.forEach(c=>{const m=chapters.find(x=>x.id===c.home);IDX.push({m,p:'learn',href:m?'#'+m.id:null,title:c.name,text:c.desc,kind:'觀念'})});
@@ -201,10 +204,24 @@ addEventListener('hashchange',route);
 addEventListener('hv-score',()=>{drawTree();prog()});
 $('menu').addEventListener('click',()=>{side.classList.toggle('open');document.body.classList.toggle('nav-open')});
 $('scrim').addEventListener('click',()=>{side.classList.remove('open');document.body.classList.remove('nav-open')});
-/* 目錄：捲動時標示目前小節 */
+/* 目錄：捲動時標示目前小節並記錄已讀 */
 const tocObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const [id,p,k]=e.target.id.split('~');const a=document.querySelector(`#v-${id} .pane[data-pane=${p}] .toc a[href="#${id}/${p}/${k}"]`);
-  if(a){a.parentElement.querySelectorAll('a').forEach(x=>x.classList.toggle('on',x===a))}}},{rootMargin:'-120px 0px -70% 0px'});
+  if(a){a.classList.add('seen');a.parentElement.querySelectorAll('a').forEach(x=>x.classList.toggle('on',x===a))}}},{rootMargin:'-120px 0px -70% 0px'});
 $$('.doc h3').forEach(h=>tocObs.observe(h));
+/* V4 翻卡自測 (.recall) 與圖框燈箱 (figure.fig) */
+$$('.recall',app).forEach(r=>{r.setAttribute('tabindex','0');r.setAttribute('role','button');if(!r.hasAttribute('aria-expanded'))r.setAttribute('aria-expanded','false')});
+const togRecall=r=>{const ex=r.getAttribute('aria-expanded')==='true';r.setAttribute('aria-expanded',ex?'false':'true')};
+app.addEventListener('click',e=>{
+  const rc=e.target.closest('.recall');if(rc){togRecall(rc);return}
+  const fg=e.target.closest('figure.fig');if(fg&&fg.querySelector('svg')){
+    let lb=$('hv-fig-lb');if(!lb){lb=document.createElement('div');lb.id='hv-fig-lb';lb.className='fig-lb';
+      lb.innerHTML='<div class="fig-lb-in"><button type="button" class="fig-lb-x" aria-label="關閉">×</button><div class="fig-lb-body"></div></div>';
+      document.body.append(lb);lb.onclick=ev=>{if(ev.target===lb||ev.target.closest('.fig-lb-x'))lb.classList.remove('on')};
+      addEventListener('keydown',ev=>{if(ev.key==='Escape')lb.classList.remove('on')})}
+    lb.querySelector('.fig-lb-body').innerHTML=fg.querySelector('svg').outerHTML;lb.classList.add('on');
+  }
+});
+app.addEventListener('keydown',e=>{const rc=e.target.closest('.recall');if(rc&&(e.key==='Enter'||e.key===' ')){e.preventDefault();togRecall(rc)}});
 drawTree();prog();route();
 dispatchEvent(new Event('hv-ready'));
 }

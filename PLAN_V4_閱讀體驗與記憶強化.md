@@ -216,7 +216,7 @@ node tools/shot.js <暫存資料夾> <id> <id>/design <id>/build <id>/ops <id>@3
 
 | Phase | 狀態 | commit | 備註 |
 |:--|:--|:--|:--|
-| 1 | ⬜ 未開始 | | 完成後等使用者確認 |
+| 1 | ✅ 已完成（待確認） | V4 Phase 1 | 元件/fig.js/check.js/chiller 樣板完成，0 錯誤 0 提醒，已截圖待確認 |
 | 2 | ⬜ | | |
 | 3 | ⬜ | | |
 | 4 | ⬜ | | |

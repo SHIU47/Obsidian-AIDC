@@ -1,0 +1,70 @@
+/* V4 閱讀體驗與記憶強化元件：重點先行、細節收合、圖解框、記憶鉤子、翻卡自測 */
+.doc p,.doc li{max-width:72ch}
+.readtime{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin:0 0 14px}
+.toc a.seen{color:var(--ok)}.toc a.seen::after{content:" ✓";font-weight:700}
+
+/* 一句結論 */
+.gist{margin:6px 0 14px;padding:9px 14px;border-left:4px solid var(--brand);background:color-mix(in srgb,var(--brand) 6%,var(--bg));border-radius:0 10px 10px 0;font-size:15.5px;font-weight:600;line-height:1.55;color:var(--ink)}
+
+/* 細節收合 */
+details.more{margin:12px 0 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:0}
+details.more>summary{cursor:pointer;list-style:none;padding:10px 14px;font-size:14px;font-weight:600;color:var(--brand);display:flex;align-items:center;gap:8px;user-select:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"▸";font-size:13px;transition:transform .15s}
+details.more[open]>summary::before{transform:rotate(90deg)}
+details.more[open]>summary{border-bottom:1px solid var(--line)}
+details.more>*:not(summary){margin:12px 14px}
+details.more>.scroll{margin:10px 14px}
+@media print{details.more{border:0;background:transparent}details.more>summary{display:none}details.more>*:not(summary){display:block;margin:8px 0}}
+
+/* 分頁頂端重點卡列 */
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:0 0 22px}
+.keys>div{border:1px solid var(--line);border-top:3px solid var(--brand);border-radius:12px;padding:11px 13px;background:var(--bg);font-size:13.5px;line-height:1.55;color:var(--mute)}
+.keys>div b{display:block;font-size:14.5px;color:var(--ink);margin-bottom:4px}
+
+/* 關鍵數字卡 */
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0 16px}
+.num{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel);display:flex;flex-direction:column;gap:3px}
+.num b{font-size:22px;font-weight:700;color:var(--brand);line-height:1.2}
+.num span{font-size:13.5px;font-weight:600;color:var(--ink)}
+.num small{font-size:12px;color:var(--mute);line-height:1.45}
+
+/* 口訣 / 類比 (.call.memo) */
+.call.memo{border-left-color:var(--h);background:color-mix(in srgb,var(--h) 8%,var(--bg))}
+.call.memo b{color:var(--h)}
+
+/* 踩雷卡 */
+.trap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 16px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);font-size:13.5px;line-height:1.55}
+.trap>div{padding:8px 10px;border-radius:8px;background:var(--panel)}
+.trap>div:nth-child(1){border-left:3px solid var(--bad)}
+.trap>div:nth-child(2){border-left:3px solid var(--warn)}
+.trap>div:nth-child(3){border-left:3px solid var(--ok)}
+.trap b{display:block;font-size:12px;margin-bottom:3px}
+.trap>div:nth-child(1) b{color:var(--bad)}
+.trap>div:nth-child(2) b{color:var(--warn)}
+.trap>div:nth-child(3) b{color:var(--ok)}
+@media(max-width:720px){.trap{grid-template-columns:1fr}}
+
+/* 自我檢查翻卡 */
+.recall{margin:14px 0 18px;border:1.5px dashed color-mix(in srgb,var(--brand) 45%,var(--line));border-radius:12px;padding:12px 14px;background:color-mix(in srgb,var(--brand) 4%,var(--bg));cursor:pointer;transition:border-color .15s}
+.recall:hover{border-color:var(--brand)}
+.recall>p{margin:0;font-size:14.5px;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.recall>p::after{content:"點擊看答案 ▾";font-size:12px;font-weight:600;color:var(--brand);white-space:nowrap}
+.recall[aria-expanded=true]>p::after{content:"收合答案 ▴"}
+.recall>div{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;line-height:1.65;color:var(--ink)}
+.recall[aria-expanded=true]>div{display:block}
+
+/* 本頁要記住的 5 件事 */
+.recap{margin:26px 0 14px;border:1px solid color-mix(in srgb,var(--ok) 40%,var(--line));border-radius:14px;padding:16px 20px;background:color-mix(in srgb,var(--ok) 6%,var(--bg))}
+.recap h3{margin:0 0 10px!important;font-size:18px!important;color:var(--ok)}
+.recap ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14.5px;line-height:1.6}
+
+/* 圖框與點擊放大燈箱 */
+figure.fig{margin:14px 0 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:12px 12px 10px;text-align:center;cursor:zoom-in;overflow-x:auto;position:relative}
+figure.fig svg{display:block;max-width:100%;height:auto;margin:0 auto}
+figure.fig figcaption{font-size:12.5px;color:var(--mute);margin-top:8px;line-height:1.45}
+.fig-lb{display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.74);padding:20px;align-items:center;justify-content:center}
+.fig-lb.on{display:flex}
+.fig-lb-in{position:relative;width:min(980px,96vw);max-height:92vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:24px 20px 18px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.fig-lb-x{position:absolute;right:10px;top:8px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:20px;cursor:pointer}
+.fig-lb-body svg{width:100%;height:auto;display:block}

@@ -61,6 +61,15 @@ HV.concept({id:'lmtd',name:'LMTD 對數平均溫差',home:'hex',desc:'一句話'
 | `<span class="tag">經驗值</span>`、`<span class="tag est">⚠ 推測</span>` | 數值來源標記 |
 | `<p class="src">出處：…</p>` | **每個分頁最後一定要有出處** |
 | `<a href="#<章節id>">`、`<a href="#<id>/<分頁>">` | 交叉連結（可連規劃中章節） |
+| `<p class="gist">…</p>` | V4 一句結論（緊接在 h3 後，≤ 40 字） |
+| `<details class="more"><summary>…</summary>…</details>` | V4 細節收合（不可包入 `ul.chk`） |
+| `<div class="keys"><div><b>標題</b>一句話</div>…</div>` | V4 分頁頂端 3–5 張重點卡 |
+| `<div class="nums"><div class="num"><b>數值</b><span>說明</span><small>為什麼</small></div>…</div>` | V4 關鍵數字卡 |
+| `<div class="call memo"><b>記法</b>…</div>` | V4 口訣／類比 |
+| `<div class="trap"><div><b>錯誤</b>…</div><div><b>後果</b>…</div><div><b>正確</b>…</div></div>` | V4 踩雷卡（三欄） |
+| `<div class="recall"><p>問題？</p><div>答案…</div></div>` | V4 自我檢查翻卡 |
+| `<section class="recap"><h3>這頁要記住的 5 件事</h3><ol>…</ol></section>` | V4 分頁結尾總結（置於 `.src` 前） |
+| `<figure class="fig">${HV.fig.*(...)}<figcaption>…</figcaption></figure>` | V4 SVG 圖框（支援點擊放大，`js/core/fig.js`） |
 
 各分頁應涵蓋（依設備調整，不適用的寫明原因）：
 
