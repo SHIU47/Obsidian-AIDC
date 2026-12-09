@@ -128,7 +128,7 @@ node tools/shot.js <暫存資料夾> <id> <id>/design <id>/build <id>/ops <id>@3
 | 單段 `<p>` > 120 字（已改版章） | ⚠ |
 | 首屏可見字數比（未展開 details）> 40% | ⚠（輸出每分頁比例） |
 
-## 5. 每日複習（Phase 5，間隔重複）
+## 5. 每日複習（Phase 5，間隔重複）— ❌ 已取消，以下僅供參考
 
 ### 5.1 卡片來源
 
@@ -239,8 +239,8 @@ node tools/shot.js <暫存資料夾> <id> <id>/design <id>/build <id>/ops <id>@3
 | 2 | ✅ 完成 | 6d446d6 | 冷源／水系統 12 章 |
 | 3 | ✅ 完成（Claude Code 接手收尾） | 見 git log「V4 Phase 3」 | 液冷／空側 12 章；見 §10b |
 | 4 | ✅ 完成 | V4 Phase 4 | ffu/amc/exhaust/scrubber/pressure/read/flowsub/flowcon/flowtab/flowcx/flowcert/flowhand 共 12 章，全站 0 錯誤 0 提醒 |
-| 5 | ⬜ | | 先確認 schema |
-| 6 | 🔄 期中發布 2026-12-09（版本 1796796418-9a5c，含 V4 Phase 1–4 與 V3 Phase 1）；Haiku 全文審閱已做，商標改通用名（3d68f1b） | | Phase 5 完成後再發布一次 |
+| 5 | ❌ 取消（使用者 2026-12-09 決定：不做每日複習、重點卡與 hv-srs；§5 保留僅供參考） | | |
+| 6 | ✅ 已發布（1796796418-9a5c：V4 Phase 1–4；1796800875-f247：V3 題庫 37 章、取消考試模式）；Haiku 全文審閱完成 | | V4 改版結束 |
 
 ## 10b. Phase 3 接手紀錄與規則調整（2026-12-09，Claude Code）
 
