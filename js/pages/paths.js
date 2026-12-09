@@ -196,6 +196,7 @@ init(){
     if(e.target.id==='lp-hidedone'){hideDone=e.target.checked;render();}
   });
 
+  addEventListener('hv-sync',()=>{doneMap=load(KEY_DONE,{});activeId=load(KEY_SEL,activeId);render()});
   addEventListener('hv-ready',render);
   addEventListener('hv-dom',render);
   addEventListener('hv-score',render);
