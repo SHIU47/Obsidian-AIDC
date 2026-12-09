@@ -172,7 +172,8 @@ node tools/shot.js <暫存資料夾> <id> <id>/design <id>/build <id>/ops <id>@3
 - 首頁顯示「今天待複習 N 張」入口與連續天數（streak）。
 - 紀錄：新 key `localStorage['hv-srs']` = `{v:1, cards:{<cardKey>:{box,due,seen,last}}, day:{<YYYY-MM-DD>:n}}`；`cardKey` = `c:<chapter>:<題目文字雜湊>` 或 `q:<chapter>:<題目文字雜湊>`（用題目文字做穩定雜湊，題目順序變動不影響）。
 - `js/sync.js` 的 `SYNC` 正規式加入 `hv-srs$`；合併規則：同一張卡取 `last` 較新者，`day` 取聯集最大值（在 `mergeVal` 加一個分支）。
-- **這是新增資料格式**：Phase 5 開始前，在回報中列出 schema 給使用者確認。
+- **schema 已定案（使用者 2026-12-09 確認）**：照本節 hv-srs 格式、Leitner 1/3/7/14/30 天、第 5 盒答對畢業、新卡每日上限 20（可調）、同步合併規則如上。Phase 5 直接實作，不必再問。
+- **順序**：須等 V3 Phase 2–5 完成後再做（共用 quiz.js、sync.js；錯題入盒接新測驗引擎）。
 
 ## 6. 實作檔案清單
 
