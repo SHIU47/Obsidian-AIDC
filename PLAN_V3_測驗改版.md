@@ -206,7 +206,7 @@ node tools/shot.js <暫存資料夾> <id>/quiz <id>/quiz@390     ← 看圖題�
 | 1 | ✅ 使用者確認樣板（2026-12-09）；**取消章節考試模式**，只留練習模式（quiz.js 呼叫改 allowModeSwitch:false，考試程式碼保留未刪） | | Phase 2–4 題庫照 §6 規範寫，不必為考試模式設計 |
 | 2 | ✅ 完成 | V3 Phase 2 | tower/drycooler/adiabatic/hex/tank/piping/watertreat/pcw/vfd/pressur/process/bms 各 20 題，0 錯誤 0 提醒 |
 | 3 | ✅ 完成 | V3 Phase 3 | cdu/tcs/rdhx/inrow/crah/fwu/containment/rcu/dcc/coil/mau/read 各 20 題，0 錯誤 0 提醒 |
-| 4 | ⬜ | | |
+| 4 | ✅ 完成 | V3 Phase 4 | ffu/amc/exhaust/scrubber/pressure/flowsub/flowcon/flowtab/flowcx/flowcert/flowhand 各 20 題，全站 37 章 × 20 題 = 740 題，0 錯誤 0 提醒 |
 | 5 | ❌ 取消（使用者 2026-12-09 決定：不做綜合模擬考頁與 hv-exam；全站 check 與全文審閱併入 V4 Phase 6） | | |
 | 6 | ⬜ | | |
 
