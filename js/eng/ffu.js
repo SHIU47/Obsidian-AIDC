@@ -1,9 +1,31 @@
-/* FFU 與 HEPA / ULPA：工程分頁（設計選型 / 送審審查 / 施工安裝 / 測試試車 / 維運故障） */
+/* FFU 與 HEPA / ULPA：工程分頁（設計選型 / 送審審查 / 施工安裝 / 測試試車 / 維運故障）
+   V4 樣板：圖解優先、重點先行、主動回想、重點收斂 */
 HV.eng('ffu',{
 
 /* ============================== 設計選型 ============================== */
 design:`
+<div class="keys">
+  <div><b>潔淨度定覆蓋率</b>先依 ISO 14644-1 等級與氣流型態定覆蓋率及風速，再反推 FFU 台數與功耗。</div>
+  <div><b>靜壓須算到終期</b>總靜壓須計入濾網 2 倍終壓損與回風道、DCC、AMC 壓損，否則後期風量掉標。</div>
+  <div><b>功耗全轉入顯熱</b>FFU 輸入電功率幾乎 100% 轉為顯熱，必須計入 <a href="#dcc">DCC 乾盤管</a> 負荷。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>0.30–0.45 m/s</b><span>ISO 5 斷面平均風速</span><small>單向流覆蓋率 65–95%（經驗值）</small></div>
+  <div class="num"><b>80–130 Pa</b><span>新濾網初壓損</span><small>終壓損常抓 2 倍初壓損（經驗值）</small></div>
+  <div class="num"><b>50–65 %</b><span>EC 機組總效率 η</span><small>含濾網與風機馬達（依型錄）</small></div>
+  <div class="num"><b>≤ 50–55 dBA</b><span>單台 1 m 聲壓級</span><small>群組疊加後須符合規範（依案場）</small></div>
+</div>
+
 <section><h3>設計條件：依 ISO 潔淨度決定覆蓋率與風速</h3>
+<p class="gist">由製程 ISO 14644-1 等級與氣流型態定出覆蓋率、面風速或 ACH，再反推台數與濾網等級。</p>
+${HV.fig.bars([
+  ['ISO 5（Class 100）', 80, 'var(--hot)'],
+  ['ISO 6（Class 1,000）', 38, 'var(--warn)'],
+  ['ISO 7（Class 10,000）', 20, 'var(--brand)'],
+  ['ISO 8（Class 100,000）', 10, 'var(--ok)']
+],{unit:'% 典型覆蓋率中值', label:'各 ISO 潔淨度等級典型 FFU 覆蓋率比較'})}
+<details class="more"><summary>展開：ISO 14644-1 潔淨度、氣流型態、風速與濾網對照表</summary>
 <p>FFU 設計的核心在於先由製程要求的 <b>ISO 14644-1 潔淨度等級</b>與氣流型態（單向流或非單向流），定出覆蓋率、斷面風速或換氣次數 ACH，再反推台數與壓損。</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>ISO 等級（常見對應）</th><th>氣流型態</th><th>典型覆蓋率</th><th>設計指標（風速 / ACH）</th><th>常見濾網等級</th></tr></thead>
@@ -14,9 +36,13 @@ design:`
 <tr><td><b>ISO Class 8</b>（Class 100,000）</td><td>非單向流（混流）</td><td>5–15% <span class="tag">經驗值</span></td><td>約 15–30 ACH</td><td>H13</td></tr>
 </tbody></table></div>
 <p>單向流區的氣流方向、設備排熱干擾與高架地板開孔率會直接影響實際工作區均勻度；關鍵黃光或微影區常需搭配局部微環境（Mini-environment）達到 ISO 1–3。</p>
+</details>
 </section>
 
 <section><h3>風量、台數、靜壓與功耗計算</h3>
+<p class="gist">有效出風面積扣框後才正確，且設計點須計入終期積塵與回風路徑壓損，功耗計入 DCC。</p>
+<div class="call memo"><b>靜壓與熱負荷口訣</b>「有效面積算風量、兩倍初壓算終靜壓、百趴電功進乾盤管」，避免風量虛胖或後期缺風。</div>
+<details class="more"><summary>展開：單台風量、總靜壓、功耗公式與 1,000 m² 算例</summary>
 <p>選型時不能只看濾網初壓損，必須把<b>回風路徑壓損（高架地板、回風豎井、DCC 乾盤管、AMC 化學濾網）</b>與<b>濾網積塵終壓損</b>計入總靜壓餘裕，否則濾網壽命後期風量會掉出規格。</p>
 <dl class="spec">
 <dt>單台風量</dt><dd><code>Q_unit [CMH] = A_eff [m²] × v_face [m/s] × 3600</code>（1200×1200 模組扣除框架後有效濾材投影面積約 1.25–1.32 m² <span class="tag">依型錄</span>）</dd>
@@ -25,9 +51,17 @@ design:`
 <dt>熱負荷連動</dt><dd>FFU 總輸入電功率幾乎 100% 轉化為空氣顯熱，必須計入 <a href="#dcc">DCC 乾盤管</a>的顯熱負荷計算（避免重複疊加安全裕度）。</dd>
 </dl>
 <p><b>算例</b>：1,000 m² ISO 5 潔淨室，覆蓋率 80%，採 1200×1200 mm 模組（1.44 m²），需 <code>⌈1000 × 0.8 / 1.44⌉ = 556 台</code>。若單台有效面積 1.30 m²、面風速 0.45 m/s，單台風量 <code>2,106 CMH</code>（0.585 m³/s）；設計壓損 160 Pa、總效率 58%，單台約 <code>161 W</code>，總功耗約 <code>89.7 kW</code>。</p>
+</details>
 </section>
 
 <section><h3>HEPA / ULPA 濾網與濾材選型</h3>
+<p class="gist">玻璃纖維初設低但含微量硼且較脆；PTFE 壓損低、無硼釋出，適合先進製程與 LCC 考量。</p>
+${HV.fig.compare(
+  {ok:null, title:'玻璃纖維（Glass Fiber）', lines:['MPPS 可達 H13–U16','初壓損較高、濾紙較脆易破','含微量硼（Boron）可能釋氣','初設成本較低']},
+  {ok:null, title:'PTFE 薄膜複合濾材', lines:['可達 H14–U17，易做 U15/U16','初壓損較低，省長期運轉電費','無硼釋出、耐氫氟酸化學氣體','韌性佳破損少，看全生命週期成本']},
+  {label:'玻璃纖維與 PTFE 濾材特性對照'}
+)}
+<details class="more"><summary>展開：濾材性能比較表與密封方式（Gasket vs Gel Seal）</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>項目</th><th>玻璃纖維（Glass Fiber）</th><th>PTFE 薄膜複合濾材</th></tr></thead>
 <tbody>
@@ -38,18 +72,39 @@ design:`
 <tr><td><b>初設成本</b></td><td>較低</td><td>較高，需以全生命週期電費（LCC）評估</td></tr>
 </tbody></table></div>
 <div class="call tip"><b>濾網密封方式</b>傳統海綿墊片（Gasket）須依賴 T-Bar 壓緊氣密；ISO 5 以上高潔淨度或大風壓案場常採用<b>液槽密封（Gel Seal）</b>搭配刀口式 T-Bar，可大幅降低邊框旁通洩漏風險。</div>
+</details>
 </section>
 
 <section><h3>風機馬達（EC vs AC）與群控架構</h3>
+<p class="gist">24 小時運轉應優先選 EC 馬達，工作點壓在最高轉速 70–80% 以下保留積塵升壓餘裕。</p>
+${HV.fig.tree({
+  q:'製程對壓損、硼釋氣與 LCC 要求？',
+  yes:{q:'要求無硼釋氣 / 極低壓損？', yes:{t:'EC 馬達 + PTFE + Gel Seal',sub:'保留 ≤70–80% 轉速餘裕'}, no:{t:'EC 馬達 + 玻纖 ULPA',sub:'確認群組噪音 ≤50–55 dBA'}},
+  no:{t:'EC 馬達 + H13/H14 Gasket',sub:'Modbus/LonWorks 群控調速'}
+},{label:'FFU 風機與濾網選型決策樹'})}
+<details class="more"><summary>展開：EC 馬達優勢、群控通訊、噪音與餘裕設計要點</summary>
 <ul>
 <li><b>EC 馬達優先</b>：大型無塵室 FFU 24 小時全年運轉，EC 馬達在 60–80% 部分負載轉速下效率明顯優於 AC 馬達，且發熱較少，同時減少 DCC 冷卻負荷。</li>
 <li><b>群控與通訊</b>：常用 Modbus RTU/TCP、LonWorks 或專屬閘道器連接至 FMCS/BMS，可分區設定轉速、恆風量／恆轉速模式、監測故障警報與運轉時數。</li>
 <li><b>噪音控制</b>：單台 FFU 距出風面 1 m 聲壓級常要求 ≤ 50–55 dBA（含群組疊加後室內背景噪音需低於製程與人員規範）<span class="tag">依案場</span>。</li>
 <li><b>備援與餘裕</b>：設計工作點應落在風機最高轉速的 70–80% 以下，保留濾網積塵升壓與鄰機故障補風之餘裕。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>常見設計錯誤</h3>
+<p class="gist">四大設計雷區集中在低估終壓損、漏算 DCC 顯熱、回風夾道過窄與 RCP 模數衝突。</p>
+<div class="trap">
+  <div><b>錯誤</b>只按「新濾網初壓損」選風機，未計入終壓損與系統壓損。</div>
+  <div><b>後果</b>積塵半年後靜壓不足，風速掉出 ISO 驗證範圍。</div>
+  <div><b>正確</b>以終壓損（常見 2× 初壓損）＋回風道及 DCC 壓損檢核最大風量點。</div>
+</div>
+<div class="trap">
+  <div><b>錯誤</b>FFU 電功率未計入 DCC 顯熱負荷，或未檢核回風夾道風速。</div>
+  <div><b>後果</b>無塵室回風溫度偏高、Plenum 靜壓不均使局部風速嚴重偏低。</div>
+  <div><b>正確</b>將運轉中 FFU 實耗電功率 100% 計入顯熱負荷，並檢核回風道風速 ≤ 3–5 m/s。</div>
+</div>
+<details class="more"><summary>展開：完整四項常見設計錯誤與正確做法對照表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>錯誤</th><th>後果</th><th>正確做法</th></tr></thead>
 <tbody>
@@ -58,13 +113,39 @@ design:`
 <tr><td>回風夾道高度不足或障礙物多</td><td>Plenum 靜壓不均，造成局部 FFU 風速嚴重偏低</td><td>檢核回風道風速（常見 ≤ 3–5 m/s <span class="tag">經驗值</span>）與橫樑淨空</td></tr>
 <tr><td>忽略照明、撒水頭與盲板配置</td><td>T-Bar 模數衝突，實際可裝 FFU 覆蓋率不足</td><td>與建築、消防、照明同步整合 RCP（天花板反射平面圖）</td></tr>
 </tbody></table></div>
-<p class="src">出處：ISO 14644-1（潔淨度分級）、ISO 14644-4（設計建造與啟動）；EN 1822 / ISO 29463（HEPA/ULPA 分級）；IEST-RP-CC001（HEPA and ULPA Filters）。覆蓋率、ACH 與系統壓損為常見設計經驗值，實際依案場製程需求與型錄。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>為什麼 1200×1200 mm 的 FFU 計算單台風量時，不能直接用 1.44 m² 乘以面風速？</p><div>1.44 m² 是外框總面積，扣除鋁框與密封結構後有效濾材投影面積僅約 1.25–1.32 m²；用外框面積會虛增設計風量。</div></div>
+<div class="recall"><p>為何半導體先進製程（如微影區）常改用 PTFE 濾材搭配 Gel Seal，而非玻璃纖維加海綿墊片？</p><div>PTFE 無硼（Boron）化學釋氣且初壓損較低省電；Gel Seal 液槽搭配刀口 T-Bar 可大幅降低邊框旁通洩漏風險。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>先依 ISO 14644-1 潔淨度等級與氣流型態決定覆蓋率、面風速（ISO 5 約 0.30–0.45 m/s）或 ACH。</li>
+<li>單台風量必須用扣除框架後的有效濾材面積（1200×1200 約 1.25–1.32 m²）計算。</li>
+<li>風機總靜壓須計入終期壓損（常見 2× 初壓損）及回風夾道、DCC、AMC 系統壓損。</li>
+<li>FFU 總輸入電功率幾乎 100% 轉為顯熱，必須計入 DCC 乾盤管負荷且不重複疊加裕度。</li>
+<li>回風夾道風速須控制在 3–5 m/s 以下，並與消防、照明同步整合 RCP 避免模數衝突。</li>
+</ol>
+</section>
+<p class="src">出處：ISO 14644-1/-4；EN 1822 / ISO 29463；IEST-RP-CC001。覆蓋率、ACH 與壓損為常見經驗值，依案場與型錄。</p>`,
 
 /* ============================== 送審審查 ============================== */
 review:`
+<div class="keys">
+  <div><b>有效面積先核對</b>禁用 1.44 m² 外框面積虛增風量，須以有效出風面積對應面風速。</div>
+  <div><b>曲線標註終壓損</b>Q–P 曲線必須標示 2 倍初壓損加系統壓損操作點，且轉速留有餘裕。</div>
+  <div><b>RCP 跨專業對圖</b>FFU、盲板、淚滴燈與消防撒水頭須無衝突，電氣諧波另行審查。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>1.25–1.32 m²</b><span>1200 模組有效面積</span><small>扣除框架後之濾材面積（依型錄）</small></div>
+  <div class="num"><b>2× 初壓損</b><span>濾網終期壓損基準</span><small>須加計回風與 DCC 壓損（經驗值）</small></div>
+  <div class="num"><b>≤ 70–80 %</b><span>設計轉速上限</span><small>保留積塵與鄰機補風餘裕（經驗值）</small></div>
+</div>
+
 <section><h3>送審文件清單</h3>
-<p>FFU 與高效濾網常分開或整組送審，缺任一核心性能或驗證文件均應退回補件。</p>
+<p class="gist">FFU 與高效濾網常分開或整組送審，缺任一核心性能或認證文件均應退回補件。</p>
 <ul class="chk">
 <li>設備型錄與規格比較表（含模組尺寸、材質、重量、電機型式、調速方式、噪音量測條件）</li>
 <li>風機性能曲線（Q–P 曲線、輸入功率曲線、不同轉速曲線）與案場設計點標示</li>
@@ -75,9 +156,20 @@ review:`
 <li>單台出廠測試計畫（掃描檢漏方式、風量均勻度抽測比例）</li>
 <li>備品清單（備用濾網、EC 風機馬達模組、控制板）與保固條款</li>
 </ul>
+<details class="more"><summary>展開：送審文件完整性與認證對照重點</summary>
+<div class="call std"><b>分級標準對照</b>送審時應確認濾網測試報告註明採用 <b>EN 1822 / ISO 29463</b>（MPPS 掃描）或 <b>IEST-RP-CC001</b>，並核對局部穿透率（local penetration）與整體效率（overall efficiency）兩項數值均達標。</div>
+</details>
 </section>
 
 <section><h3>選型與性能文件逐項核對</h3>
+<p class="gist">依序核對有效面積、終期靜壓操作點、能效上限、噪音條件及化學釋氣要求。</p>
+${HV.fig.flow([
+  {t:'有效面積', sub:'扣框後核對面風速'},
+  {t:'終期靜壓', sub:'2×初壓＋系統壓損'},
+  {t:'能效與轉速', sub:'W/CMH 與 ≤80% RPM'},
+  {t:'噪音與材質', sub:'1 m dBA 與防蝕材質'},
+  {t:'AMC 釋氣', sub:'無硼與低釋氣膠', hold:true}
+],{label:'FFU 送審性能五步核對流程'})}
 <ul class="chk">
 <li>設計風速下的濾網有效出風面積與額定風量吻合，不可用模組外框面積虛增風量</li>
 <li>風機在「終期設計靜壓（含濾網積塵＋回風道＋DCC 壓損）」下仍可輸出額定風量，且轉速保留餘裕</li>
@@ -86,10 +178,10 @@ review:`
 <li>濾網材質、框架材質（陽極處理鋁擠型、鍍鋅鋼或烤漆）與密封條（PU/Neoprene/Gel）符合無塵室化學與防蝕要求</li>
 <li>若為半導體微影或前段製程，確認濾材／密封膠／結構膠的化學釋氣（AMC outgassing）符合規格</li>
 </ul>
-<div class="call std"><b>分級標準對照</b>送審時應確認濾網測試報告註明採用 <b>EN 1822 / ISO 29463</b>（MPPS 掃描）或 <b>IEST-RP-CC001</b>，並核對局部穿透率（local penetration）與整體效率（overall efficiency）兩項數值均達標。</div>
 </section>
 
 <section><h3>天花板界面與圖面審查</h3>
+<p class="gist">核對 RCP 模數不打架、T-Bar 荷載、進風口上方淨空及 Gel Seal 刀口匹配。</p>
 <ul class="chk">
 <li>天花板反射平面圖（RCP）中 FFU、盲板、LED 淚滴燈、消防撒水頭、煙霧偵測器（請消防/弱電另行審查）無位置衝突</li>
 <li>T-Bar 規格與荷載計算已計入 FFU、濾網、維修人員踩踏（如為步入式天花板）或獨立吊桿承重</li>
@@ -99,6 +191,18 @@ review:`
 </section>
 
 <section><h3>常見缺漏與業主審查意見範例</h3>
+<p class="gist">審查意見須明確要求補充終期操作點、有效面積及群控斷線預設動作。</p>
+${HV.fig.compare(
+  {ok:false, title:'送審高頻退件缺漏', lines:['Q–P 曲線僅標示新濾網初壓損點','只列 1200×1200 外框尺寸算風量','群控架構漏寫通訊斷線預設動作','缺 EC 馬達整廠諧波 THDi 評估']},
+  {ok:true, title:'業主端意見寫法重點', lines:['要求補充 2× 初壓損加系統壓損操作點','明確要求標示有效濾材出風面積','要求說明斷線維持最後或安全轉速','電氣諧波標註「請相關專業另行審查」']},
+  {label:'FFU 送審常見缺漏與審查意見對應'}
+)}
+<div class="trap">
+  <div><b>錯誤</b>審查時未核對濾網有效過濾面積，直接以 1200×1200 外框換算風速。</div>
+  <div><b>後果</b>現場有效面積僅約 1.30 m²，導致實際面風速或總風量灌水約 10%。</div>
+  <div><b>正確</b>要求型錄明確標示有效出風面積，並以此核對設計面風速與額定風量。</div>
+</div>
+<details class="more"><summary>展開：四大常見缺漏與業主口吻審查意見範例表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>常見缺漏</th><th>意見範例（業主口吻）</th></tr></thead>
 <tbody>
@@ -107,12 +211,47 @@ review:`
 <tr><td>群控架構未寫斷線預設行為</td><td>請補充 FFU 群控通訊中斷時之風機預設動作（維持最後轉速或跳回安全轉速），並確認通訊點表完整。</td></tr>
 <tr><td>電氣諧波或控制電源缺</td><td>未見 EC 馬達整廠諧波電流（THDi）評估資料，電氣部分請相關專業另行審查。</td></tr>
 </tbody></table></div>
-<p class="src">出處：EN 1822 / ISO 29463；IEST-RP-CC001；IEST-RP-CC036（FFU 測試與選用參考）；業主方無塵室送審審查實務。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>審查 FFU 性能曲線時，為什麼不能只看新濾網的初壓損操作點？</p><div>濾網積塵後壓損會升至約 2 倍初壓損，必須加上回風道與 DCC 壓損後仍在風機曲線高效區且轉速留有餘裕，才能確保全壽期風量達標。</div></div>
+<div class="recall"><p>遇到 EC 馬達整廠諧波（THDi）資料缺漏時，空調審查人員應如何處理？</p><div>確認資料缺漏並於意見表要求補件，同時標註「電氣部分請相關專業另行審查」，不越權代審電氣計算。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>核對濾網有效出風面積與對應面風速，不可用外框總面積虛增額定風量。</li>
+<li>Q–P 曲線必須標示「2 倍初壓損＋系統壓損」操作點，且設計轉速保留足夠餘裕。</li>
+<li>確認濾網測試報告採用 EN 1822 / ISO 29463 或 IEST-RP-CC001，並核對局部穿透率與整體效率。</li>
+<li>RCP 審查須確認 FFU、盲板、淚滴燈與消防撒水頭無衝突，且進風口上方留有淨空。</li>
+<li>群控架構須載明通訊斷線預設動作，電氣與 THDi 諧波資料標註請電氣專業另行審查。</li>
+</ol>
+</section>
+<p class="src">出處：EN 1822 / ISO 29463；IEST-RP-CC001 / CC036；業主方無塵室送審審查實務。</p>`,
 
 /* ============================== 施工安裝 ============================== */
 build:`
+<div class="keys">
+  <div><b>先吹掃後裝濾網</b>嚴禁在粉塵與批土油漆未完成前拆封 HEPA/ULPA，須經 Clean-build 簽認。</div>
+  <div><b>防旁通勝於一切</b>T-Bar 接縫、盲板氣密條與 Gel Seal 刀口平整度決定 PAO 掃描成敗。</div>
+  <div><b>進風上方留淨空</b>電線、管線不可壓在進風護網，且須預留上方馬達檢修蓋開啟空間。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>≤ 2–3 層</b><span>濾網倉儲堆疊上限</span><small>須直立存放乾燥室內（依型錄）</small></div>
+  <div class="num"><b>0 粉塵</b><span>裝網前環境要求</span><small>須停止切割打磨並正壓吹掃（ISO 14644-4）</small></div>
+</div>
+
 <section><h3>施工順序總覽</h3>
+<p class="gist">依序完成夾道清理、T-Bar 調平、機箱就位與深度清潔，Hold Point 簽認後才裝濾網。</p>
+${HV.fig.flow([
+  {t:'夾道清理', sub:'高空管線完工吸塵'},
+  {t:'T-Bar 調平', sub:'放樣與耐震斜撐'},
+  {t:'機箱就位', sub:'不含濾網先接電控'},
+  {t:'深度清潔', sub:'Clean-build 正壓吹掃', hold:true},
+  {t:'濾網安裝', sub:'拆封目檢嵌入密封'},
+  {t:'TAB 驗證', sub:'風速與 PAO 掃描'}
+],{label:'FFU 與高效濾網六步施工流程'})}
+<details class="more"><summary>展開：施工六步驟詳細作業說明</summary>
 <ol class="flow">
 <li><b>回風夾道清理與高空管線完工</b>Plenum 內風管、冰水管、電氣橋架、保溫與消防管線全數完工並清潔吸塵</li>
 <li><b>T-Bar 龍骨安裝與調平</b>依 RCP 放樣安裝吊桿與 T-Bar，檢核水平度與對角線尺寸，並完成防震斜撐</li>
@@ -121,27 +260,46 @@ build:`
 <li><b>濾網進場拆封與安裝</b>現場拆封並目視檢查濾材無破損後裝入 T-Bar，確認密封壓緊或嵌入 Gel Seal</li>
 <li><b>交由 TAB 與無塵室驗證</b>進行風速調整與 PAO/DEHS 洩漏掃描（見「測試試車」分頁）</li>
 </ol>
+</details>
 </section>
 
 <section><h3>進場檢查與倉儲管理</h3>
+<p class="gist">濾網須直立乾燥儲存並核對唯一序號與掃描報告，搬運時嚴禁碰觸濾材紙面。</p>
+<details class="more"><summary>展開：濾網進場儲存、序號核對與搬運規範</summary>
 <ul>
 <li>HEPA / ULPA 濾網屬於極脆弱精密耗材，進場須直立堆放於乾燥室內倉庫，不可重壓、不可受潮，堆疊層數依外箱標示（常見不超過 2–3 層 <span class="tag">依型錄</span>）。</li>
 <li>每片濾網外箱與框架上須有唯一序號及出廠掃描測試報告（或條碼），到場核對清單與等級（H14/U15）。</li>
 <li>拆封搬運時嚴禁手指碰觸濾材紙面或拉扯隔板，只能握持鋁框邊緣。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>T-Bar、機箱與電控安裝要點</h3>
+<p class="gist">確保盲板氣密、獨立安全吊掛、上方檢修淨空與線槽固定，並嚴守裝網前 Hold Point。</p>
+<div class="call hold"><b>濾網安裝前 Hold Point</b>嚴禁在室內仍有切割、打磨、批土、油漆或保溫施作時拆封安裝 HEPA/ULPA 濾網！必須確認回風夾道與工作區已完成粗清與細清，且 MAU 已可送風維持微正壓，經監造/業主簽認後方可裝網。</div>
+<details class="more"><summary>展開：氣密性、獨立吊掛、檢修空間與電氣通訊安裝要點</summary>
 <ul>
 <li><b>氣密性</b>：T-Bar 接縫與盲板四周須貼附閉孔發泡密封條（或打低釋氣矽利康），避免回風夾道未過濾空氣旁通進入潔淨室。</li>
 <li><b>獨立吊掛與耐震</b>：重型 FFU 或跨距大之 T-Bar 需設獨立安全吊線（Safety wire）及耐震斜撐，不可僅靠單薄鋁框承受。</li>
 <li><b>預留檢修空間</b>：FFU 上方馬達檢修蓋開啟高度內不可有管線阻擋，確保日後可在不停室情況下由上方更換風機或控制板。</li>
 <li><b>電氣與通訊</b>：電源與通訊線須穿管或整齊綁紮於橋架，不可垂落壓在風機進風護網上（電氣部分請相關專業另行審查）。</li>
 </ul>
-<div class="call hold"><b>濾網安裝前 Hold Point</b>嚴禁在室內仍有切割、打磨、批土、油漆或保溫施作時拆封安裝 HEPA/ULPA 濾網！必須確認回風夾道與工作區已完成粗清與細清，且 MAU 已可送風維持微正壓，經監造/業主簽認後方可裝網。</div>
+</details>
 </section>
 
 <section><h3>常見施工缺失</h3>
+<p class="gist">提早裝網受粉塵堵塞、盲板漏氣與 Gel Seal 刀口割裂是最常見的驗收失敗原因。</p>
+${HV.fig.compare(
+  {ok:false, title:'常見施工錯誤做法', lines:['油漆批土未完就提早裝濾網','盲板未貼氣密條或尺寸偏小','Gel Seal 重複拆裝或刀口不平','電源線垂落擋住風機進風護網']},
+  {ok:true, title:'正確施工控管做法', lines:['Clean-build 與正壓吹掃後再裝網','盲板四周貼閉孔發泡條或低釋氣膠','一次對準嵌入刀口，確保水平度','線纜綁紮於橋架並留上方檢修淨空']},
+  {label:'FFU 現場施工常見缺失對照'}
+)}
+<div class="trap">
+  <div><b>錯誤</b>為趕工期在批土、油漆或保溫收尾前就拆封安裝 HEPA/ULPA 濾網。</div>
+  <div><b>後果</b>施工粉塵瞬間堵塞濾網，未正式啟用即達終壓損報廢。</div>
+  <div><b>正確</b>完成全區深度清潔並由 MAU 建立正壓吹掃，經 Hold Point 簽認後再裝網。</div>
+</div>
+<details class="more"><summary>展開：五大常見施工缺失與後果對照表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>缺失</th><th>後果</th></tr></thead>
 <tbody>
@@ -151,12 +309,48 @@ build:`
 <tr><td>FFU 電源線或管線擋住進風口</td><td>進風氣流偏斜、噪音增加、局部面風速偏低</td></tr>
 <tr><td>濾網方向裝反或碰傷濾紙</td><td>密封失效或濾材破洞，驗收時整片報廢更換</td></tr>
 </tbody></table></div>
-<p class="src">出處：ISO 14644-4（潔淨室建造與 Clean-build 清潔協議）；IEST-RP-CC001 / CC006；原廠 FFU 安裝手冊通則。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>為什麼 Gel Seal 濾網在安裝時最忌諱重複拆裝或 T-Bar 刀口不平？</p><div>刀口不平或重複拆裝會割裂凝膠溝槽或造成部分區段未吃入刀口，導致 PAO/DEHS 掃描時邊框旁通洩漏。</div></div>
+<div class="recall"><p>FFU 機箱就位時，為什麼一定要檢查上方馬達檢修蓋的開啟淨空？</p><div>日後無塵室投產後若單台風機或驅動板故障，須由上方在不拆濾網、不停室的情況下更換，上方被管線擋住將無法維修。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>濾網進場須直立乾燥存放（常見堆疊 ≤ 2–3 層），核對唯一序號與出廠掃描報告。</li>
+<li>裝網前 Hold Point：須完成 Clean-build 深度清潔且 MAU 建立正壓吹掃後方可拆封裝網。</li>
+<li>T-Bar 接縫與盲板四周須貼閉孔發泡條或打低釋氣矽利康，防止未過濾空氣旁通。</li>
+<li>重型 FFU 須設獨立安全吊線與耐震斜撐，且上方須預留馬達檢修蓋開啟淨空。</li>
+<li>搬運濾網嚴禁手指觸碰濾材紙面，電源與通訊線須整齊綁紮不可壓在進風護網上。</li>
+</ol>
+</section>
+<p class="src">出處：ISO 14644-4（Clean-build 協議）；IEST-RP-CC001 / CC006；原廠 FFU 安裝手冊通則。</p>`,
 
 /* ============================== 測試試車 ============================== */
 test:`
+<div class="keys">
+  <div><b>分級驗證 L1–L5</b>從出廠逐片掃描到第三方 ISO 14644-3 認證，每階缺一不可。</div>
+  <div><b>吹掃 24 小時再測</b>正式驗證前須先完成風速粗調與群控穩定吹掃 24 小時以上。</div>
+  <div><b>修補面積有上限</b>PAO/DEHS 邊框微漏可依規範修補（常見 ≤ 3–5%），濾材大破直接換。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>3–5 %</b><span>FAT 機組抽測比例</span><small>於額定靜壓測風量功耗噪音（依案場）</small></div>
+  <div class="num"><b>150–300 mm</b><span>風速量測距離</span><small>濾網下方固定距離多點量測（ISO 14644-3）</small></div>
+  <div class="num"><b>±15–20 %</b><span>單向流風速均勻度</span><small>各點與平均值偏差上限（依案場）</small></div>
+  <div class="num"><b>≤ 0.01 %</b><span>PAO 洩漏掃描限值</span><small>光度計法相對上游濃度（ISO 14644-3）</small></div>
+</div>
+
 <section><h3>測試階段總覽（對應 Commissioning L1–L5）</h3>
+<p class="gist">依 L1 出廠、L2 到場、L3 單機、L4 系統功能至 L5 第三方無塵室驗證循序推進。</p>
+${HV.fig.timeline([
+  {t:'L1', d:'出廠掃描抽測'},
+  {t:'L2', d:'序號外觀核對'},
+  {t:'L3', d:'單機通電定址'},
+  {t:'L4', d:'平衡斷線測試'},
+  {t:'L5', d:'ISO 14644-3'}
+],{label:'FFU Commissioning L1–L5 測試階段軸'})}
+<details class="more"><summary>展開：L1–L5 測試內容與見證分工表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>階段</th><th>內容</th><th>誰做 / 誰見證</th></tr></thead>
 <tbody>
@@ -166,9 +360,11 @@ test:`
 <tr><td><b>L4 系統功能測試</b></td><td>分區風速平衡、壓差連動、故障警報與斷線測試</td><td>TAB 廠商 + 控制廠商，CxA 見證</td></tr>
 <tr><td><b>L5 無塵室驗證</b></td><td>依 ISO 14644-3 進行 As-built / At-rest 潔淨度、洩漏、風速、恢復時間等認證</td><td>第三方認證機構（NEBB/TABB 或合格單位），業主見證</td></tr>
 </tbody></table></div>
+</details>
 </section>
 
 <section><h3>出廠測試（FAT）與單片濾網檢漏</h3>
+<p class="gist">每片濾網須附逐片掃描報告，FFU 風機抽測 Q–P 性能、功耗與噪音，群控模擬定址。</p>
 <ul class="chk">
 <li>每片 HEPA/ULPA 濾網須附出廠逐片掃描測試報告（EN 1822 / IEST-RP-CC001），註明序號、測試風量、壓損與局部最大穿透率</li>
 <li>FFU 機組抽測（依合約比例，常見 3–5% <span class="tag">依案場</span>）：於額定靜壓下量測風量、輸入功率（W）、轉速（RPM）與噪音（dBA）</li>
@@ -177,6 +373,7 @@ test:`
 </section>
 
 <section><h3>試車前條件（Pre-start）</h3>
+<p class="gist">確認夾道潔淨、MAU 維持正壓、群控無重複位址且濾網完整，穩定吹掃 24 小時再驗證。</p>
 <ul class="chk">
 <li>回風夾道、DCC 盤管、高架地板及天花板已完成最終無塵擦拭清潔</li>
 <li>MAU 已完成試車並可穩定送風維持正壓，避免室外髒空氣倒灌污染新濾網</li>
@@ -187,6 +384,25 @@ test:`
 </section>
 
 <section><h3>單機運轉與 ISO 14644-3 驗證項目</h3>
+<p class="gist">依序完成群控調速、風速均勻度、PAO/DEHS 洩漏掃描、微粒計數與恢復時間測試。</p>
+${HV.fig.flow([
+  {t:'群控調速', sub:'確認轉速與故障回傳'},
+  {t:'風速 / ACH', sub:'150–300 mm 均勻度'},
+  {t:'洩漏掃描', sub:'PAO / DEHS + DPC'},
+  {t:'微粒計數', sub:'ISO 14644-1 達標'},
+  {t:'恢復時間', sub:'降至 1/100 濃度'}
+],{label:'ISO 14644-3 現場驗證五步流程'})}
+<ul class="chk">
+<li>單向流風速均勻度符合規範（常見各點在平均值的 ±15% 或 ±20% 以內 <span class="tag">依案場</span>）</li>
+<li>PAO / DEHS 掃描無超過限值之漏點（光度計法常見限值 ≤ 0.01% 上游濃度；ULPA 常採 DPC 法，依 ISO 14644-3）</li>
+<li>各區室間壓差、噪音（dBA）、照度均在合約規格內</li>
+</ul>
+<div class="trap">
+  <div><b>錯誤</b>MAU 尚未送風建立正壓且未吹掃 24 小時，就直接進行 PAO 掃描與微粒計數。</div>
+  <div><b>後果</b>室外髒空氣倒灌與施工殘塵造成背景粒子過高，驗證數據失真重測。</div>
+  <div><b>正確</b>先確認 MAU 維持正壓與全區粗調穩定吹掃 24 小時以上，再進場執行正式驗證。</div>
+</div>
+<details class="more"><summary>展開：ISO 14644-3 五項現場驗證作業詳細說明</summary>
 <ol class="flow">
 <li><b>群控點檢與調速</b>逐台測試啟停、轉速寫入、故障回傳，並將各區 FFU 初步調整至設計風速區間</li>
 <li><b>氣流風速與均勻度（Airflow Velocity / Volume）</b>單向流區於濾網下方固定距離（常見 150–300 mm）多點量測風速，計算平均值與均勻度；非單向流區量測總風量並換算 ACH</li>
@@ -194,35 +410,70 @@ test:`
 <li><b>微粒計數（Airborne Particle Count）</b>依 ISO 14644-1 採樣點數與採樣量，確認達標該區潔淨度等級</li>
 <li><b>潔淨度恢復時間（Recovery Test）</b>於非單向流區進行發煙後測得粒子濃度降至原基準 1/100 所需時間（如合約要求）</li>
 </ol>
-<ul class="chk">
-<li>單向流風速均勻度符合規範（常見各點在平均值的 ±15% 或 ±20% 以內 <span class="tag">依案場</span>）</li>
-<li>PAO / DEHS 掃描無超過限值之漏點（光度計法常見限值 ≤ 0.01% 上游濃度；ULPA 常採 DPC 法，依 ISO 14644-3）</li>
-<li>各區室間壓差、噪音（dBA）、照度均在合約規格內</li>
-</ul>
+</details>
 </section>
 
 <section><h3>驗收標準</h3>
+<p class="gist">潔淨度達 95% UCL、掃描無超標漏點、風速僅允正偏差，並交付完整 RCP 位址與校正報告。</p>
+<details class="more"><summary>展開：潔淨度、洩漏修補比例、風速偏差與交付文件明細</summary>
 <dl class="spec">
 <dt>潔淨度等級</dt><dd>ISO 14644-1 各採樣點 95% UCL（如適用）與單點濃度均低於目標等級上限</dd>
 <dt>濾網洩漏</dt><dd>掃描無破洞洩漏；邊框或接縫微漏經修補（低釋氣膠修補面積須符合規範上限，常見不超過濾面 3–5% <span class="tag">經驗值</span>）後複測合格；濾材大面積破損直接更換</dd>
 <dt>風速與 ACH</dt><dd>單向流平均風速與均勻度、非單向流 ACH 均達設計值（一般僅允許正偏差，不允許低於下限）</dd>
 <dt>交付文件</dt><dd>群控位址對照表（RCP 對應表）、TAB 平衡報告、ISO 14644-3 驗證報告（含儀器校正證明）</dd>
 </dl>
-<p class="src">出處：ISO 14644-1、ISO 14644-3（Test Methods）；IEST-RP-CC006（Testing Cleanrooms）；NEBB Procedural Standards for Certified Testing of Cleanrooms。修補面積比例與抽測比例依案場規範。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>PAO / DEHS 安裝洩漏掃描時，光度計法與 ULPA 常用的 DPC 法有何差異？</p><div>光度計法以相對上游氣溶膠濃度 ≤ 0.01% 為限值；ULPA 濾網因穿透極低，常改用離散粒子計數器（DPC）進行逐點掃描檢漏。</div></div>
+<div class="recall"><p>發現濾網有洩漏時，什麼情況可修補？什麼情況必須直接更換？</p><div>邊框或接縫微漏可用低釋氣膠修補且修補總面積不超過濾面 3–5%（依規範）後複測；濾材大面積破損則須直接整片更換。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>每片 HEPA/ULPA 須附出廠逐片掃描報告，FFU 機組依合約抽測（常見 3–5%）。</li>
+<li>正式驗證前須確認 MAU 維持正壓、群控無位址衝突，並完成 24 小時以上穩定吹掃。</li>
+<li>單向流區於濾網下方 150–300 mm 量測風速，均勻度常見要求在平均值 ±15% 或 ±20% 內。</li>
+<li>PAO/DEHS 掃描限值常見 ≤ 0.01%（光度計法），ULPA 常採 DPC 法並依 ISO 14644-3 執行。</li>
+<li>驗收須交付 RCP 群控位址對照表、TAB 平衡報告與含校正證明的 ISO 14644-3 報告。</li>
+</ol>
+</section>
+<p class="src">出處：ISO 14644-1/-3；IEST-RP-CC006；NEBB 無塵室測試認證程序標準。修補與抽測比例依案場規範。</p>`,
 
 /* ============================== 維運故障 ============================== */
 ops:`
+<div class="keys">
+  <div><b>轉速趨勢看積塵</b>恆風量模式下 % RPM 緩升是正常積塵；單台電流驟升多為軸承或驅動板異常。</div>
+  <div><b>換網時機看壓損</b>維持正壓與預過濾時濾網可用 5–8 年以上，壓損達 2 倍初壓損時依 LCC 分批更換。</div>
+  <div><b>禁擅自降單向流</b>Setback 不可全關，且單向流區降頻須經微粒與煙霧流型驗證不可逕自省電。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>5–8 年+</b><span>末端濾網常見壽命</span><small>維持正壓與預過濾良好時（經驗值）</small></div>
+  <div class="num"><b>100 %</b><span>轉速頂天警報點</span><small>恆風量下無法維持風速即排查（依型錄）</small></div>
+</div>
+
 <section><h3>日常監控與趨勢指標</h3>
+<p class="gist">透過 FMCS 追蹤 % RPM / 電流趨勢、通訊離線清單與代表區壓損抽測掌握全廠健康度。</p>
+<div class="call memo"><b>積塵 vs 故障判別</b>「群組緩升是積塵、單台驟升查軸承、整排失聯看總線」，用趨勢先定位再進室檢修。</div>
+<details class="more"><summary>展開：FMCS 監控三大趨勢指標說明</summary>
 <p>無塵室投入生產後，FFU 數量龐大，人工逐台量測不切實際，維運主要依賴 <b>FMCS 群控系統趨勢</b>與<b>定期抽測</b>：</p>
 <dl class="spec">
 <dt>轉速 / 電流趨勢</dt><dd>恆風量模式下，轉速百分比（% RPM）或電流逐月緩慢上升代表濾網正常積塵；若單台電流驟升或轉速達 100% 仍警報，可能為風機軸承異常或通訊板故障</dd>
 <dt>通訊在線率</dt><dd>每日檢視群控離線清單，避免單台停機未察覺而在潔淨室形成局部死區或逆流</dd>
 <dt>濾網壓損抽測</dt><dd>於代表性區域設置壓差計或定期手持量測 FFU 上下游壓差，作為整體濾網更換預算規劃依據</dd>
 </dl>
+</details>
 </section>
 
 <section><h3>定期保養週期</h3>
+<p class="gist">每日巡檢 FMCS 警報，每季半年抽測比對，每年依 ISO 14644-2 再驗證，達終壓損分批換網。</p>
+${HV.fig.layers([
+  {t:'每日', sub:'FMCS 警報與離線'},
+  {t:'每季 / 半年', sub:'微粒比對與風速抽測'},
+  {t:'每年', sub:'ISO 14644-2 再驗證'},
+  {t:'5–8 年+', sub:'2× 初壓損分批更換', color:'var(--warn)'}
+],{label:'FFU 與高效濾網分層保養週期'})}
+<details class="more"><summary>展開：定期保養週期表與壽命 LCC 說明</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>週期</th><th>項目</th></tr></thead>
 <tbody>
@@ -232,9 +483,17 @@ ops:`
 <tr><td>依壓損（約 5–8 年以上 <span class="tag">經驗值</span>）</td><td>濾網壓損達終壓損（常見 2× 初壓損）或無法維持額定風速時，分批規劃更換 HEPA/ULPA（需配合製程停機）</td></tr>
 </tbody></table></div>
 <p>若無塵室維持良好正壓且 MAU 初/中效濾網維護確實，FFU 末端高效濾網壽命通常可達數年以上；壽命終止往往不是因為破洞，而是<b>壓損過高導致耗電大幅增加</b>（LCC 考量）。</p>
+</details>
 </section>
 
 <section><h3>故障排查表</h3>
+<p class="gist">依「單台離線、局部微粒突升、整區風速偏低、異常振動、整排失聯」五類症狀快速定位。</p>
+${HV.fig.tree({
+  q:'微粒濃度突升或區域風速偏低？',
+  yes:{q:'僅單區微粒突升？', yes:{t:'查該區 FFU 狀態與 PAO 掃描',sub:'排查濾網/T-Bar 密封或機台漏塵'}, no:{t:'查 EC 轉速是否達 100%',sub:'確認終壓損、DCC 積塵或 Plenum 漏風'}},
+  no:{q:'整排無法調速？', yes:{t:'查閘道器與 RS-485 總線',sub:'檢查終端電阻與分段拆線測試'}, no:{t:'就地查斷路器與軸承電流',sub:'排除驅動板燒毀或葉輪異物'}}
+},{label:'FFU 故障排查決策樹'})}
+<details class="more"><summary>展開：五大常見故障現象、可能原因與先檢查項目表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>現象</th><th>可能原因</th><th>先檢查</th></tr></thead>
 <tbody>
@@ -244,14 +503,36 @@ ops:`
 <tr><td><b>單台異常高頻噪音或振動</b></td><td>葉輪積塵不平衡、軸承磨損、異物吸入進風網</td><td>就地聽診與電流檢查，安排停機更換風機模組</td></tr>
 <tr><td><b>群控整排無法調速</b></td><td>閘道器故障、RS-485 總線短路或終端電阻異常</td><td>檢查閘道器狀態燈與分段拆線測試通訊總線</td></tr>
 </tbody></table></div>
+</details>
 </section>
 
 <section><h3>濾網更換與節能降頻操作</h3>
+<p class="gist">非生產時段降頻不可全關，單片更換後須對該片重新執行 PAO/DEHS 掃描並登錄台帳。</p>
+<div class="trap">
+  <div><b>錯誤</b>為節省電費，直接調降單向流生產區 FFU 轉速或於非生產時段全關 FFU。</div>
+  <div><b>後果</b>破壞單向流氣流流型或造成潔淨度崩潰、水氣入侵影響製程良率。</div>
+  <div><b>正確</b>非單向流 Setback 須維持正壓不可全關；單向流降頻須經微粒與煙霧測試驗證。</div>
+</div>
+<details class="more"><summary>展開：節能降頻（Setback）與單片更換標準作業程序</summary>
 <ul>
 <li><b>非生產時段降頻（Setback）</b>：在不影響正壓梯度與製程要求的前提下，部分非單向流或空置區可於非生產時段適度降低 FFU 轉速，但<b>不可完全關閉</b>，以免潔淨度崩潰或水氣入侵。</li>
 <li><b>單片更換程序</b>：停機更換故障風機或破損濾網前，應先隔離下方敏感製程機台、鋪設無塵防護膜；更換完成後須對該片濾網重新執行 <b>PAO/DEHS 洩漏掃描</b>與風速確認，並記錄序號於維運台帳。</li>
 </ul>
 <div class="call warn"><b>禁止隨意調降單向流區風速</b>無塵室節能若要調降 FFU 轉速，必須經過微粒計數與氣流流型（煙霧測試）驗證確認不影響製程良率，不可僅為省電逕自降頻。</div>
-<p class="src">出處：ISO 14644-2（監測與定期再驗證）；ISO 14644-5（潔淨室運轉操作）；IEST-RP-CC006。濾網壽命與檢修週期為經驗值，實際依案場環境粉塵負荷與製程規範。</p>
-</section>`
+</details>
+</section>
+
+<div class="recall"><p>為什麼 FFU 末端高效濾網壽命終止的原因，往往不是濾網破洞？</p><div>只要無塵室維持正壓且 MAU 預過濾維護確實，末端濾網很少破洞，壽命終止通常是因積塵使壓損過高（如達 2× 初壓損），導致耗電大幅增加而不符全生命週期成本（LCC）。</div></div>
+<div class="recall"><p>單片更換破損的 HEPA/ULPA 濾網後，必須補做哪兩項測試才能恢復生產？</p><div>須隔離下方機台鋪膜施工，更換完成後對該片重新執行 PAO/DEHS 洩漏掃描與風速確認，並將新序號登錄維運台帳。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>恆風量下 % RPM 緩升為正常積塵，單台電流驟升或頂天（100%）須查軸承與驅動板。</li>
+<li>每日檢視 FMCS 離線與警報，每年依 ISO 14644-2 執行定期再驗證。</li>
+<li>濾網壓損達終壓損（常見 2× 初壓損）時，依全生命週期成本（LCC）規劃分批更換。</li>
+<li>非生產時段 Setback 不可全關 FFU，單向流區降頻須經微粒計數與煙霧流型測試驗證。</li>
+<li>單片換網前須隔離防護下方機台，換後必測 PAO/DEHS 洩漏掃描與風速並更新序號台帳。</li>
+</ol>
+</section>
+<p class="src">出處：ISO 14644-2/-5；IEST-RP-CC006。濾網壽命與檢修週期為經驗值，依案場粉塵負荷與規範。</p>`
 });

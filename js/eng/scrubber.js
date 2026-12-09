@@ -1,9 +1,30 @@
-/* 洗滌塔與 VOC 處理：工程分頁（設計選型 / 送審審查 / 施工安裝 / 測試試車 / 維運故障） */
+/* 洗滌塔與 VOC 處理：工程分頁（設計選型 / 送審審查 / 施工安裝 / 測試試車 / 維運故障）
+   V4 樣板：圖解優先、重點先行、主動回想、重點收斂 */
 HV.eng('scrubber',{
 
 /* ============================== 設計選型 ============================== */
 design:`
+<div class="keys">
+  <div><b>依氣體特性選設備</b>AEX/BEX 採逆流填充洗滌塔，VEX 低濃大風量採沸石轉輪濃縮 5–20 倍＋RTO 氧化。</div>
+  <div><b>防堵防蝕防外洩</b>設電導度自動 Blowdown 防鹽類結晶，HF 塔禁用玻璃纖維內襯，風機設下游負壓抽吸。</div>
+  <div><b>RTO 嚴守 25% LEL</b>濃縮段設多組表決 LEL 偵測（≤ 25% LEL）、稀釋閥、阻火器與高溫緊急旁通。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>1.5–2.5 m/s</b><span>洗滌塔空塔氣速</span><small>須低於液泛速度 60–75%（經驗值）</small></div>
+  <div class="num"><b>2.0–4.0 L/m³</b><span>洗滌塔液氣比 L/G</span><small>依目標去除率與溶解度（經驗值）</small></div>
+  <div class="num"><b>750–850 °C+</b><span>RTO 氧化分解溫度</span><small>陶瓷蓄熱熱回收 90–95%+（經驗值）</small></div>
+  <div class="num"><b>≤ 25 % LEL</b><span>RTO 入口安全上限</span><small>超標自動稀釋或緊急旁通（NFPA 86）</small></div>
+</div>
+
 <section><h3>處理技術選型：濕式洗滌塔 vs 沸石轉輪＋RTO</h3>
+<p class="gist">依前端 <a href="#exhaust">製程排氣</a> 分流結果，按溶解度、反應性與風量濃度選擇對應尾氣處理設備。</p>
+${HV.fig.tree({
+  q:'處理對象為無機酸鹼氣體 (AEX/BEX) 還是 VOC (VEX)？',
+  yes:{q:'酸氣 (AEX) 還是鹼氣 (BEX)？', yes:{t:'NaOH 鹼洗填充塔 (pH 8–10)',sub:'HF 須採有機合成纖維表面紗'}, no:{t:'H₂SO₄ 酸洗填充塔 (pH 3–5)',sub:'控 pH 防 NH₃ 逸散 · 含氨廢水'}},
+  no:{q:'大風量低濃度 VOC？', yes:{t:'沸石轉輪濃縮＋RTO (750–850 °C+)',sub:'進氣 <40 °C · F9 前過濾 · ≤25% LEL'}, no:{t:'活性碳吸附塔（備援/小風量）',sub:'防高濕降效與熱累積自燃'}}
+},{label:'尾氣處理設備技術選型決策樹'})}
+<details class="more"><summary>展開：AEX/BEX/VEX 處理設備原理與關鍵設計限制表</summary>
 <p>無塵室尾氣處理設備必須對應前端 <a href="#exhaust">製程排氣</a> 分流結果，依氣體溶解度、反應性與濃度選擇技術。</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>處理對象</th><th>主流設備</th><th>原理</th><th>關鍵設計限制</th></tr></thead>
@@ -13,9 +34,13 @@ design:`
 <tr><td><b>VEX 低濃度大風量 VOC</b></td><td>沸石轉輪濃縮 + RTO 蓄熱焚化</td><td>疏水性沸石吸附濃縮 5–20 倍後，以 750–850 °C 以上高溫氧化分解 <span class="tag">經驗值</span></td><td>進氣溫度需降溫（常見 &lt; 40 °C）；須防高沸點樹脂/矽氧烷阻塞沸石微孔</td></tr>
 <tr><td><b>VEX 備援 / 小風量</b></td><td>活性碳吸附塔（Carbon Bed）</td><td>物理吸附有機溶劑</td><td>高濕度下吸附量劇降；更換廢碳成本與熱累積自燃風險</td></tr>
 </tbody></table></div>
+</details>
 </section>
 
-<section><h3>濕式洗滌塔設計參數</h3>
+<section><h3>濕式洗滌塔設計參數與循環水質平衡</h3>
+<p class="gist">控制空塔氣速、L/G 與除霧器防帶水，並以電導度自動 Blowdown 避免鹽類結晶堵塔。</p>
+<div class="call memo"><b>洗滌塔防堵口訣</b>「氣速不液泛、電導度常排鹽、HF 用合成紗、風機站下游抽負壓」。</div>
+<details class="more"><summary>展開：空塔氣速、L/G、壓降、HF 耐蝕材質與加藥平衡明細</summary>
 <dl class="spec">
 <dt>空塔氣速 vs</dt><dd>立式逆流填充塔常見 1.5–2.5 m/s <span class="tag">經驗值</span>，必須低於填充材液泛速度（Flooding Velocity）的 60–75%</dd>
 <dt>液氣比 L/G</dt><dd>一般酸鹼洗滌常見 2.0–4.0 L/m³ <span class="tag">經驗值</span>，依目標去除率與氣體溶解度調整</dd>
@@ -23,26 +48,46 @@ design:`
 <dt>除霧器（Demister）</dt><dd>設於噴淋層上方，通常為折流板式（Chevron）或絲網式，確保出口無液滴帶出（Carryover）造成風機葉輪結垢或煙囪酸雨</dd>
 <dt>塔體與管路材質</dt><dd>FRP（耐蝕阻燃樹脂）、PP 或 PVC；HF 氣體禁用含玻璃纖維直接暴露於氣液面的無防護材料（FRP 內襯須採有機合成纖維面氈如 表面紗（surfacing veil），不可用一般玻璃纖維面氈）</dd>
 </dl>
-</section>
-
-<section><h3>化學加藥與循環水質平衡</h3>
 <ul>
 <li><b>自動加藥控制</b>：AEX 塔以 pH 控制器自動計量添加 NaOH（維持鹼性，常見 pH 8–10 <span class="tag">經驗值</span>）；BEX 塔添加 H₂SO₄（維持酸性，常見 pH 3–5 <span class="tag">經驗值</span>）。若有異味或生物膜滋生問題，可另設 ORP 控制添加 NaOCl。</li>
 <li><b>濃縮排放（Blowdown）</b>：中和反應會不斷產生鹽類（如 NaCl、Na₂SO₄、(NH₄)₂SO₄），若只補水不排放，鹽分飽和後會在填充材與噴嘴結晶堵塞。一般以<b>電導度（Conductivity）</b>或累計補水量控制自動排放（見 <a href="#watertreat">水質處理</a>）。</li>
 <li><b>水泵與雙槽/備援</b>：循環噴淋泵通常採 1 用 1 備（1+1）配置，進口設耐蝕濾網，防止填充材碎屑或結晶塊卡死噴嘴。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>沸石轉輪 + RTO 設計要點</h3>
+<p class="gist">轉輪前須設 F8/F9 過濾與降溫，濃縮氣進 RTO 須嚴控 ≤ 25% LEL 並設阻火器與高溫旁通。</p>
+${HV.fig.flow([
+  {t:'前處理濾冷', sub:'G4+F8/F9 · <40 °C'},
+  {t:'沸石吸附', sub:'濃縮 5–20 倍'},
+  {t:'脫附濃縮', sub:'熱風脫附集中'},
+  {t:'LEL 偵測', sub:'≤25% LEL 稀釋閥', hold:true},
+  {t:'RTO 氧化', sub:'750–850 °C+ · 阻火器'}
+],{label:'沸石轉輪濃縮＋RTO 處理五步流程'})}
+<details class="more"><summary>展開：前處理過濾、LEL 多重表決、蓄熱自持與防逆火設計</summary>
 <ul>
 <li><b>前處理過濾與降溫</b>：轉輪前須設多段初/中/高效過濾器（如 G4 + F8/F9）去除漆霧、粉塵與高沸點液滴，保護沸石微孔不被堵塞。</li>
 <li><b>LEL 安全監控</b>：脫附濃縮後進入 RTO 前的管段，必須裝設快速反應 LEL（爆炸下限）偵測器（常見採雙重或三重表決），濃度一般不得超過 <b>25% LEL</b>；超標時須自動打開新鮮空氣稀釋閥或緊急切斷/旁通。</li>
 <li><b>RTO 蓄熱與自持運轉</b>：RTO 陶瓷蓄熱體熱回收效率一般可達 90–95% 以上 <span class="tag">依型錄</span>；當濃縮後 VOC 濃度夠高時可達「自持燃燒（Self-sustaining）」，大幅減少天然氣輔助燃料費用。</li>
 <li><b>防逆火與高溫保護</b>：RTO 入口須設阻火器（Flame Arrester）或安全設計，並設緊急旁通（Bypass）避免爐膛超溫燒毀蓄熱材與閥件。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>常見設計錯誤</h3>
+<p class="gist">五大設計地雷為 HF 誤用玻璃纖維、缺電導度排鹽、轉輪缺 F9 與冷卻、RTO 缺旁通及正壓塔外洩。</p>
+<div class="trap">
+  <div><b>錯誤</b>HF 洗滌塔採用一般玻璃纖維（E-glass）內襯，或將排氣風機裝在洗滌塔上游。</div>
+  <div><b>後果</b>HF 腐蝕玻纖導致樹脂剝離滲漏；正壓塔使酸鹼氣體從人孔與法蘭外洩。</div>
+  <div><b>正確</b>HF 塔內襯改用合成纖維面氈或全 PP，且風機一般設於洗滌塔下游（負壓抽吸）。</div>
+</div>
+<div class="trap">
+  <div><b>錯誤</b>洗滌塔循環水未設電導度自動排放（Blowdown），或沸石轉輪前未設 F9 過濾與冷卻。</div>
+  <div><b>後果</b>鹽類結晶把填充材與噴嘴堵死；粉塵與矽氧烷毒化沸石使去除率半年內暴跌。</div>
+  <div><b>正確</b>設計電導度計連動自動排水閥，且轉輪前配置多段過濾（達 F9 以上）與降溫盤管。</div>
+</div>
+<details class="more"><summary>展開：完整五大常見設計錯誤與正確做法對照表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>錯誤</th><th>後果</th><th>正確做法</th></tr></thead>
 <tbody>
@@ -52,12 +97,38 @@ design:`
 <tr><td>RTO 未考慮高濃度異常峰值</td><td>VOC 濃度驟升導致 RTO 爐膛超溫跳機或 LEL 警報</td><td>設濃縮管線 LEL 偵測、高溫緊急旁通與稀釋空氣風門</td></tr>
 <tr><td>風機放洗滌塔上游（正壓塔）</td><td>洗滌塔微正壓使酸鹼氣體從檢修門與法蘭外洩</td><td>一般應將風機設於洗滌塔下游（負壓抽吸式），確保氣體不外洩</td></tr>
 </tbody></table></div>
-<p class="src">出處：USEPA《Air Pollution Control Technology Fact Sheet — Packed-Bed / Packed-Tower Wet Scrubbers》；ACGIH《Industrial Ventilation》；台灣固定污染源空氣污染防制設備設計實務通則；NFPA 86（Standard for Ovens and Furnaces，熱氧化爐安全通則）。操作氣速、L/G 與 pH 為常見經驗值，依污染物特性與廠商型錄。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>為什麼含氟化氫（HF）的酸性洗滌塔，其 FRP 塔體內襯絕對不能使用一般玻璃纖維（E-glass）？</p><div>HF 會直接腐蝕玻璃纖維中的二氧化矽成分，導致樹脂層剝離與塔體滲漏；內襯必須採用有機合成纖維表面紗（如 Polyester/PP 面氈）或全 PP 塔體。</div></div>
+<div class="recall"><p>洗滌塔為什麼不能只補水而不做濃縮排放（Blowdown）？一般如何控制排放？</p><div>酸鹼中和會不斷生成鹽類（如 NaCl、Na₂SO₄），鹽分飽和後會在填充材與噴嘴結晶堵死塔體；一般以電導度計或累計補水量連動自動排放。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>AEX 採 NaOH 鹼洗（pH 8–10）、BEX 採 H₂SO₄ 酸洗（pH 3–5），空塔氣速 1.5–2.5 m/s 且低於液泛 60–75%。</li>
+<li>HF 系統 FRP 內襯禁用一般玻璃纖維面氈，須改採有機合成纖維表面紗或全 PP 材質。</li>
+<li>循環水須設電導度自動 Blowdown 防結晶堵塞，並將排氣風機設於洗滌塔下游維持負壓。</li>
+<li>VEX 沸石轉輪前須設 F8/F9 過濾與降溫（&lt; 40 °C），濃縮段嚴守 ≤ 25% LEL 並設稀釋與高溫旁通。</li>
+<li>RTO 陶瓷蓄熱體熱回收達 90–95% 以上，高濃下可達自持燃燒，入口須設阻火器。</li>
+</ol>
+</section>
+<p class="src">出處：USEPA Wet Scrubbers；ACGIH《Industrial Ventilation》；NFPA 86。氣速、L/G 與 pH 為經驗值，依型錄。</p>`,
 
 /* ============================== 送審審查 ============================== */
 review:`
+<div class="keys">
+  <div><b>算清液泛與滿水重</b>核對空塔氣速低於液泛、泵浦 NPSHa 與終期壓損回饋，並附地震滿水重錨栓計算。</div>
+  <div><b>水耗廢液先對界面</b>送審須寫明每日補給水量與 Blowdown 廢水量，供廠務純水與廢水系統校核。</div>
+  <div><b>電極採樣位要好修</b>pH/ORP 須設於泵出口旁通管利於校正，煙囪採樣孔直管段與平台須合環保法規。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>&lt; 60–75 %</b><span>空塔氣速佔液泛比</span><small>須保留足夠餘裕防液泛帶水（經驗值）</small></div>
+  <div class="num"><b>1 + 1</b><span>循環噴淋泵配置</span><small>須檢核靜揚程與噴嘴壓及 NPSHa（常見規格）</small></div>
+</div>
+
 <section><h3>送審文件清單</h3>
+<p class="gist">送審須含質傳水力/熱平衡計算書、耐蝕材質證明、加藥 P&amp;ID、LEL 連鎖及滿水重基礎計算。</p>
 <ul class="chk">
 <li>洗滌塔 / 轉輪＋RTO 設備規格書與性能保證書（載明設計風量、進口濃度、保證去除率及壓降）</li>
 <li>質傳與水力計算書（洗滌塔空塔氣速、液泛百分比、L/G、填充材比表面積、循環泵揚程與 NPSHa 檢核）</li>
@@ -70,6 +141,14 @@ review:`
 </section>
 
 <section><h3>洗滌塔與水力計算核對</h3>
+<p class="gist">逐項核對空塔氣速液泛餘裕、泵浦 NPSHa、終期壓損回饋、水耗廢液量及 HF 無玻纖內襯。</p>
+${HV.fig.flow([
+  {t:'氣速與液泛', sub:'1.5–2.5 m/s · <75%'},
+  {t:'水力 NPSHa', sub:'1+1 泵揚程與噴壓'},
+  {t:'壓損回饋', sub:'終期壓損送排氣算'},
+  {t:'水耗與廢液', sub:'補水與 Blowdown 量'},
+  {t:'HF 內襯材', sub:'合成纖維無玻纖', hold:true}
+],{label:'洗滌塔與水力計算五步審查流程'})}
 <ul class="chk">
 <li>設計風量下的空塔氣速是否處於合理範圍（一般 1.5–2.5 m/s），且距離液泛速度（Flooding）有足夠餘裕</li>
 <li>循環水泵（1+1）揚程是否涵蓋靜揚程、噴嘴工作壓力（Spray Pressure）與管路損失，並檢核 <a href="#pump">NPSHa</a></li>
@@ -80,6 +159,7 @@ review:`
 </section>
 
 <section><h3>圖面與公用系統界面檢查</h3>
+<p class="gist">查驗視窗人孔檢修平台、pH 電極旁通抽校位、防溢堤洗眼器、燃氣氮氣接點與煙囪採樣孔。</p>
 <ul class="chk">
 <li>各塔體設置完整視窗（Sight Glass）、人孔檢修門（Manhole）與填充材卸料口，且人孔旁留有安全檢修平台與護欄</li>
 <li>pH / ORP 感測電極安裝於循環泵出口旁通管或易於抽出校正清洗的位置，避免直接埋入塔底無法維護</li>
@@ -90,6 +170,18 @@ review:`
 </section>
 
 <section><h3>常見缺漏與審查意見範例</h3>
+<p class="gist">缺滿水操作重、HF 內襯未寫合成纖維、缺 Blowdown 廢水量、缺 LEL 連鎖或採樣直管不足皆退。</p>
+${HV.fig.compare(
+  {ok:false, title:'送審高頻退件缺漏', lines:['只列設備空重，缺滿水重與地震錨栓','未承諾 HF 塔採用合成纖維面氈','缺 Blowdown 電導度與每日廢水量','煙囪採樣孔前後直管段不足法規']},
+  {ok:true, title:'業主端意見寫法重點', lines:['要求補滿水運轉重與地震錨栓計算','要求書面承諾 HF 內襯無玻璃纖維','要求補每日廢水量供廠務界面核對','要求依環保規範修正採樣孔與平台']},
+  {label:'洗滌塔與 RTO 送審常見缺漏對應'}
+)}
+<div class="trap">
+  <div><b>錯誤</b>審查洗滌塔基礎與錨栓計算時，僅依「設備空重」核對結構承重。</div>
+  <div><b>後果</b>洗滌塔運轉時槽內充滿循環水，滿水重遠大於空重，地震力下錨栓恐剪斷傾倒。</div>
+  <div><b>正確</b>必須要求提供「滿水操作重量」及地震力作用下之基礎錨栓結構計算書。</div>
+</div>
+<details class="more"><summary>展開：五大常見缺漏與業主口吻審查意見範例表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>常見缺漏</th><th>意見範例（業主口吻）</th></tr></thead>
 <tbody>
@@ -99,12 +191,46 @@ review:`
 <tr><td>RTO 缺 LEL 連鎖說明</td><td>請補充轉輪濃縮出口至 RTO 入口段之 LEL 偵測器配置、反應時間及超標時之稀釋/旁通連鎖邏輯；防爆電氣請相關專業另行審查。</td></tr>
 <tr><td>煙囪採樣平台位置不符法規</td><td>圖面顯示排放煙囪採樣孔前後直管段不足，請依環保排放檢測規範修正採樣孔位置並增設檢測平台。</td></tr>
 </tbody></table></div>
-<p class="src">出處：USEPA《EPA Air Pollution Control Cost Manual》；空氣污染防制設備採樣設施相關法規通則；業主方送審審查實務。安全餘裕與參數為常見審查重點，依各案法規與規範為準。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>為什麼圖面審查時必須確認 pH / ORP 感測電極是裝在「循環泵出口旁通管」，而不是直接埋在塔底？</p><div>pH/ORP 電極容易結垢鈍化，必須定期抽出清洗與標準液校正；裝在含隔離閥的旁通管才能在不停塔的情況下輕鬆抽出維護。</div></div>
+<div class="recall"><p>審查 RTO 送審文件時，除了熱平衡計算，哪兩項安全與環保界面文件最常缺漏？</p><div>濃縮出口至 RTO 入口之 LEL 偵測器反應時間與超標稀釋/旁通連鎖邏輯（防爆電氣另審），以及符合法規直管段與平台的煙囪採樣設施圖。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>核對洗滌塔空塔氣速（1.5–2.5 m/s）與液泛餘裕，並確認終期壓損已回饋排氣風機計算書。</li>
+<li>核對 1+1 循環泵揚程與 NPSHa，並要求標示每日補水量與 Blowdown 廢水量供廠務對接。</li>
+<li>HF 系統須明確承諾 FRP 內襯採合成纖維面氈，且基礎錨栓計算須採「滿水操作重」。</li>
+<li>pH/ORP 電極須設於易抽校的旁通管，酸鹼加藥槽設獨立防溢堤與緊急沖淋洗眼器。</li>
+<li>RTO 須附 LEL 連鎖邏輯（防爆燃氣標註另審），煙囪採樣孔前後直管段與平台須合環保法規。</li>
+</ol>
+</section>
+<p class="src">出處：USEPA Cost Manual；固定污染源採樣設施規範；業主方送審實務。安全餘裕依各案法規為準。</p>`,
 
 /* ============================== 施工安裝 ============================== */
 build:`
+<div class="keys">
+  <div><b>吊耳撐桿防壓扁</b>FRP/PP 塔體吊裝須用展開梁、軟質吊帶與原廠吊耳，嚴禁鋼索直接勒緊塔身。</div>
+  <div><b>沖管再裝噴嘴頭</b>循環管路徹底沖洗後才裝噴嘴，封閉人孔前必做 Hold Point 拍照確認除霧器無縫。</div>
+  <div><b>滿水靜置 24 小時</b>儲水槽注水至溢流位靜置 24 小時試漏，RTO 蓄熱磚排列緊密、轉輪密封條貼合。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>24 小時</b><span>儲水槽滿水試漏時間</span><small>注水至溢流位檢查無滲漏（經驗值）</small></div>
+  <div class="num"><b>0 縫隙</b><span>除霧器與蓄熱磚要求</span><small>防止液滴旁通或熱氣流短路（依型錄）</small></div>
+</div>
+
 <section><h3>施工順序總覽</h3>
+<p class="gist">從基礎錨栓驗收、展開梁吊裝、填料噴嘴除霧器組裝、配管試水到 RTO 蓄熱磚疊裝。</p>
+${HV.fig.flow([
+  {t:'基礎驗收', sub:'核對水平與錨栓'},
+  {t:'塔體吊裝', sub:'展開梁＋軟質吊帶'},
+  {t:'內部構件', sub:'填料噴嘴除霧器', hold:true},
+  {t:'循環加藥', sub:'對心防溢堤電極'},
+  {t:'試水疊磚', sub:'24 h 試漏與蓄熱磚'}
+],{label:'洗滌塔與 RTO 五步施工安裝流程'})}
+<details class="more"><summary>展開：六步驟施工安裝詳細順序</summary>
 <ol class="flow">
 <li><b>基礎驗收</b>確認鋼筋混凝土基礎尺寸、水平度及預埋錨栓位置（考量滿水重量與抗風/耐震）</li>
 <li><b>塔體與轉輪/RTO 吊裝</b>使用展開梁與軟質吊帶吊裝 FRP/PP 塔體或大型轉輪箱體，防止殼體受壓變形</li>
@@ -113,26 +239,29 @@ build:`
 <li><b>煙囪與風管連接</b>連接進出口風管、耐蝕軟接頭、排放煙囪與採樣平台</li>
 <li><b>水壓試漏與 RTO 蓄熱材裝填</b>塔槽儲水槽滿水試漏（Hydrotest）及 RTO 蓄熱陶瓷磚依序疊裝</li>
 </ol>
+</details>
 </section>
 
 <section><h3>塔體吊裝、填充材與噴嘴安裝</h3>
+<p class="gist">裝填填料鋪木板不踩踏、噴嘴前沖淨管渣，並嚴守封閉人孔前 Hold Point 拍照確認。</p>
+<div class="call hold"><b>封閉人孔前檢查點（Hold Point）</b>確認填充層平整高度、噴淋管水平與噴嘴全數裝妥無堵、除霧器（Demister）緊密無旁通縫隙，拍照記錄後方可鎖閉人孔。</div>
+<details class="more"><summary>展開：塔體吊裝、填料裝填、噴嘴與加藥儀表安裝明細</summary>
 <ul>
 <li>FRP 或 PP 塔體吊裝嚴禁直接以鋼索勒緊塔身，須使用原廠指定吊耳（Lifting Lug）與撐桿。</li>
 <li>裝填填充材（如 球形多孔填料、鮑爾環、拉西環）時，應先在塔底鋪設緩衝物或加水減震（針對易碎材質），禁止人員直接踩踏填充材上層，應鋪設木板均勻分布重量。</li>
 <li>噴嘴（Spray Nozzle）安裝前須徹底沖洗循環管路，防止焊渣或塑膠屑卡死噴嘴；並確認噴嘴方向、角度與覆蓋重疊率符合原廠設計。</li>
 </ul>
-<div class="call hold"><b>封閉人孔前檢查點（Hold Point）</b>確認填充層平整高度、噴淋管水平與噴嘴全數裝妥無堵、除霧器（Demister）緊密無旁通縫隙，拍照記錄後方可鎖閉人孔。</div>
-</section>
-
-<section><h3>循環管路、加藥與儀表安裝</h3>
+<h4>循環管路、加藥與儀表安裝</h4>
 <ul>
 <li>循環水泵與馬達須完成對心校正（Alignment），吸入管路設過濾器與防氣蝕止回設計。</li>
 <li>加藥管路（濃酸/濃鹼）高風險接頭應加裝防噴濺保護罩（Flange Shield），且藥槽防溢堤內須做耐酸鹼塗裝（如 Epoxy/FRP）。</li>
 <li>pH/ORP 電極探頭不可乾燥曝露過久（電極玻璃球泡須保持濕潤），安裝時應確認電極浸泡在流動循環液中且無氣泡滯留。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>試水與 RTO 蓄熱材安裝</h3>
+<p class="gist">確認滿水 24 小時無滲漏、噴淋水幕均勻無死角、蓄熱陶瓷磚無破損及轉輪密封條貼合。</p>
 <ul class="chk">
 <li>洗滌塔儲水槽注水至溢流位靜置 24 小時（或依規範時間），檢查塔底焊道、法蘭、液位視窗與人孔墊片無任何滲漏</li>
 <li>測試噴淋覆蓋均勻性：開泵測試時從人孔或視窗（安全條件下）觀察填充層上方水幕應均勻覆蓋全截面積，無明顯乾燥死角（Channeling）</li>
@@ -142,6 +271,18 @@ build:`
 </section>
 
 <section><h3>常見施工缺失</h3>
+<p class="gist">除霧器邊緣留縫帶水、未沖管即裝噴嘴堵塞、蓄熱磚破損、轉輪密封失當與加藥無止回最常見。</p>
+${HV.fig.compare(
+  {ok:false, title:'常見施工錯誤做法', lines:['除霧器邊緣未塞實留有旁通縫隙','循環管路未沖洗就直接裝上噴嘴','RTO 破損蓄熱磚未剔除直接疊裝','加藥管路未設止回閥與防噴濺罩']},
+  {ok:true, title:'正確施工控管做法', lines:['封人孔前 Hold Point 確認除霧器密合','徹底沖淨焊渣塑膠屑後再裝噴嘴頭','逐塊檢查蓄熱磚無破損並緊密排放','加藥裝止回閥、法蘭防護罩與防溢堤']},
+  {label:'洗滌塔與 RTO 現場施工缺失對照'}
+)}
+<div class="trap">
+  <div><b>錯誤</b>循環管路配管完成後未經沖洗就直接裝上噴嘴，或除霧器邊緣未塞實就封閉人孔。</div>
+  <div><b>後果</b>塑膠屑焊渣堵死噴嘴造成偏流；氣流從除霧器縫隙旁通導致煙囪噴出酸鹼霧雨。</div>
+  <div><b>正確</b>裝噴嘴前徹底沖管，並於封閉人孔前執行 Hold Point 檢查除霧器密合且拍照存證。</div>
+</div>
+<details class="more"><summary>展開：五大常見施工缺失與後果對照表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>缺失</th><th>後果</th></tr></thead>
 <tbody>
@@ -151,12 +292,46 @@ build:`
 <tr><td>轉輪密封條壓迫過緊或過鬆</td><td>過緊磨損卡死馬達過載；過鬆則未處理氣體滲漏導致排放超標</td></tr>
 <tr><td>加藥管路接反或未設止回閥</td><td>酸鹼藥劑誤混槽中劇烈放熱噴濺，或停泵時水倒灌入藥桶</td></tr>
 </tbody></table></div>
-<p class="src">出處：FRP/熱塑性塑膠設備安裝規範通則；各類洗滌塔與 RTO 原廠安裝手冊（IOM）通則；SMACNA 相關規範。試水靜置時間依案場規範為準。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>為什麼洗滌塔在封閉人孔前，一定要設 Hold Point 確認除霧器（Demister）與填充層高度？</p><div>塔體封閉且進入試車後極難目視內部，若除霧器邊緣留有旁通縫隙，高速氣流會直接帶出酸鹼液滴腐蝕下游風機並造成煙囪酸雨。</div></div>
+<div class="recall"><p>濃酸鹼加藥管路安裝時，哪兩項細節直接關係到人員安全與藥槽防事故？</p><div>高風險法蘭接頭須加裝防噴濺保護罩（Flange Shield），且加藥管出口須設止回閥並嚴格核對酸鹼管路不可接反，防停泵倒灌或混槽劇烈放熱。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>FRP/PP 塔體吊裝須用展開梁、軟吊帶與原廠吊耳；填料裝填須緩衝並鋪木板不可直接踩踏。</li>
+<li>裝噴嘴前須徹底沖洗管路，封閉人孔前必做 Hold Point 拍照確認除霧器無旁通縫隙。</li>
+<li>儲水槽滿水至溢流位靜置 24 小時試漏，並開泵目視檢查水幕覆蓋均勻無死角。</li>
+<li>RTO 蓄熱磚須剔除破損件並緊密疊裝防熱氣流短路；轉輪密封條須貼合均勻不過緊或漏風。</li>
+<li>pH/ORP 電極須保持濕潤無氣泡，濃酸鹼法蘭設防噴濺罩、防溢堤耐蝕塗裝且加藥設止回閥。</li>
+</ol>
+</section>
+<p class="src">出處：FRP/塑膠設備安裝規範；洗滌塔與 RTO 原廠 IOM；SMACNA 相關規範。試水時間依案場規範。</p>`,
 
 /* ============================== 測試試車 ============================== */
 test:`
+<div class="keys">
+  <div><b>先錄乾淨基準壓降</b>單機試車須先開泵測水幕不穿透，再開風機記錄乾淨狀態 ΔP 基準供日後判堵。</div>
+  <div><b>RTO 必依曲線烘爐</b>新耐火棉與陶瓷蓄熱磚須依原廠升溫曲線緩慢 Dry-out，達 750–850 °C+ 才進廢氣。</div>
+  <div><b>標準氣體實測 LEL</b>L4 須以標準氣體模擬 25% LEL 觸發稀釋與旁通連鎖，L5 煙囪進出口同步採樣。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>±0.5 pH</b><span>pH 自動控制穩定精度</span><small>投入模擬藥劑測試 PID 穩定度（經驗值）</small></div>
+  <div class="num"><b>25 % LEL</b><span>安全連鎖模擬測試點</span><small>以標準氣體驗證稀釋與旁通（NFPA 86）</small></div>
+</div>
+
 <section><h3>測試階段總覽（L1–L5）</h3>
+<p class="gist">從 L1 巴氏硬度與氣密、L2 材質核對、L3 噴淋校正與烘爐、L4 連鎖到 L5 煙囪採樣驗證。</p>
+${HV.fig.timeline([
+  {t:'L1', d:'巴氏硬度氣密'},
+  {t:'L2', d:'填料噴嘴核對'},
+  {t:'L3', d:'噴淋校正烘爐'},
+  {t:'L4', d:'PID與LEL連鎖'},
+  {t:'L5', d:'煙囪採樣驗證'}
+],{label:'洗滌塔與 RTO Commissioning L1–L5 階段軸'})}
+<details class="more"><summary>展開：L1–L5 測試內容與見證分工表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>階段</th><th>內容</th><th>誰做 / 誰見證</th></tr></thead>
 <tbody>
@@ -166,9 +341,11 @@ test:`
 <tr><td><b>L4 系統功能測試</b></td><td>pH 自動加藥 PID 穩定測試、電導度自動排放、RTO 蓄熱換向閥動作、LEL 模擬警報連鎖</td><td>控制廠商 + 原廠，CxA 主持</td></tr>
 <tr><td><b>L5 整合性能測試</b></td><td>搭配排氣系統滿載風量測試、煙囪排放濃度採樣驗證（依環保檢測方法）</td><td>第三方檢測機構 + 全系統，業主見證</td></tr>
 </tbody></table></div>
+</details>
 </section>
 
 <section><h3>試車前條件（Pre-start）</h3>
+<p class="gist">確認試漏清洗注水、泵轉向與軸封水、儀表標準氣體/緩衝液校正、藥劑及沖淋洗眼器可用。</p>
 <ul class="chk">
 <li>洗滌塔滿水試漏合格，循環水槽已完成清洗並注入乾淨清水</li>
 <li>循環泵、加藥泵轉向與機械軸封冷卻水（如有）確認完成</li>
@@ -179,6 +356,20 @@ test:`
 </section>
 
 <section><h3>濕式洗滌塔與 RTO 單機試車步驟</h3>
+<p class="gist">先單開泵驗噴淋、再開風機記基準 ΔP、測 pH 連鎖，RTO 經緩慢烘爐達溫才導入 VOC。</p>
+${HV.fig.flow([
+  {t:'水力噴淋', sub:'單開泵驗除霧無穿透'},
+  {t:'基準壓降', sub:'記乾淨填充層 ΔP'},
+  {t:'化學連鎖', sub:'pH PID 與低液位'},
+  {t:'RTO 烘爐', sub:'緩慢 Dry-out 防龜裂', hold:true},
+  {t:'導入 VOC', sub:'750–850 °C+ 穩態切換'}
+],{label:'洗滌塔與 RTO 單機試車五步流程'})}
+<div class="trap">
+  <div><b>錯誤</b>新安裝的 RTO 未依原廠升溫曲線緩慢烘爐（Dry-out），就直接快速升溫或導入 VOC。</div>
+  <div><b>後果</b>耐火棉與陶瓷蓄熱體內殘留水氣急劇汽化，造成耐火材龜裂崩解。</div>
+  <div><b>正確</b>嚴格依原廠烘爐曲線緩慢升溫除濕，待達 750–850 °C+ 且換向閥平穩才導入 VOC。</div>
+</div>
+<details class="more"><summary>展開：單機試車五步驟詳細說明</summary>
 <ol class="flow">
 <li><b>水力與噴淋測試</b>先單開循環泵不開排氣風機，確認循環流量、噴嘴壓力符合設計，檢查除霧器上方無噴水穿透</li>
 <li><b>通風壓降基準紀錄</b>開啟排氣風機逐步達到設計風量，記錄乾淨狀態下之填充層壓降 ΔP 與除霧器壓降作為日後基準</li>
@@ -186,9 +377,11 @@ test:`
 <li><b>RTO 烘爐（Dry-out）</b>新安裝耐火棉與陶瓷蓄熱體須嚴格依原廠升溫曲線緩慢烘爐，排除水氣避免耐火材龜裂</li>
 <li><b>RTO 切換與模擬</b>待爐膛達設定工作溫度（常見 750–850 °C 以上 <span class="tag">經驗值</span>）且蓄熱換向閥動作平穩後，才可導入 VOC 廢氣</li>
 </ol>
+</details>
 </section>
 
 <section><h3>系統功能與安全連鎖測試（L4 / L5）</h3>
+<p class="gist">實測 1+1 泵故障切換、25% LEL 標準氣體連鎖、RTO 超溫熄火遮斷及煙囪進出口採樣。</p>
 <ul class="chk">
 <li><b>循環泵 1+1 故障切換</b>：切斷運轉泵電源或模擬低流量訊號，驗證備援泵自動啟動及低低液位保護不誤動作</li>
 <li><b>LEL 超標安全連鎖</b>：以標準氣體模擬 25% LEL 警報，驗證轉輪脫附降溫、稀釋風門開啟與 RTO 緊急旁通閥確實切換</li>
@@ -198,26 +391,65 @@ test:`
 </section>
 
 <section><h3>驗收標準</h3>
+<p class="gist">去除率與排放值取法規合約嚴格者、出口無可見水滴、pH 穩於 ±0.5 且交付完整試車文件。</p>
+<details class="more"><summary>展開：排放、除霧、pH 精度與交付文件驗收明細</summary>
 <dl class="spec">
 <dt>污染物去除率 / 排放值</dt><dd>達環保法規排放標準及設備合約性能保證值（二者取嚴格者）</dd>
 <dt>除霧器帶水</dt><dd>設計風量下出口風管觀測窗及煙囪無可見水滴噴出</dd>
 <dt>pH / 溫度控制精度</dt><dd>pH 控制穩定於設定區間（常見 ±0.5 pH 以內 <span class="tag">經驗值</span>）；RTO 爐膛溫度穩定維持設定值</dd>
 <dt>交付文件</dt><dd>水壓試漏紀錄、乾淨基準壓降紀錄、儀表校正報告、RTO 烘爐曲線紀錄、第三方排放檢測報告</dd>
 </dl>
-<p class="src">出處：ASHRAE Guideline 0；環保署/環境部固定污染源排放採樣檢測方法通則；NFPA 86（RTO 燃燒安全連鎖）；原廠試車程序。烘爐曲線與控制精度依廠商手冊與合約規範。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>為什麼單機試車時，必須在填充材還是乾淨狀態下就記錄一次洗滌塔壓降 ΔP？</p><div>這份乾淨基準壓降是日後維運判斷填充材與除霧器是否結垢、結晶堵塞或發生液泛的最關鍵比對基準。</div></div>
+<div class="recall"><p>L4 系統功能測試中，如何實際驗證 RTO 的 LEL 安全連鎖是否可靠？</p><div>不可只用軟體強制點位，須以標準氣體實際注入 LEL 偵測器模擬達到 25% LEL，驗證轉輪脫附降溫、稀釋風門開啟與 RTO 緊急旁通閥均確實動作。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>Pre-start 須完成滿水試漏、pH/ORP 兩點校正、LEL 標準氣體校正與天然氣吹掃（燃氣另審）。</li>
+<li>先單開循環泵驗噴淋與除霧不穿透，再開排氣風機記錄「乾淨基準壓降 ΔP」。</li>
+<li>新裝 RTO 必依原廠升溫曲線緩慢烘爐（Dry-out），達 750–850 °C+ 且換向穩態才進 VOC。</li>
+<li>L4 必測 1+1 泵切換、25% LEL 標準氣體連鎖及超溫熄火雙電磁安全閥遮斷與吹掃。</li>
+<li>L5 須由合格機構進行煙囪進出口同步採樣，且除霧器無可見水滴、pH 穩於 ±0.5 pH 內。</li>
+</ol>
+</section>
+<p class="src">出處：ASHRAE Guideline 0；固定污染源採樣檢測方法；NFPA 86；原廠試車程序。精度依手冊規範。</p>`,
 
 /* ============================== 維運故障 ============================== */
 ops:`
+<div class="keys">
+  <div><b>ΔP 與電導度盯緊</b>填充層 ΔP 高於乾淨基準代表結垢，電導度飆高代表自動排鹽閥異常即將結晶。</div>
+  <div><b>CIP 酸洗禁混藥劑</b>嚴禁濃酸直接倒入含殘餘 NaOCl 或硫化物水槽，防劇毒氯氣 Cl₂ 或 H₂S 逸散。</div>
+  <div><b>先預熱再切入備援</b>N+1 切換前先開備援泵並預熱 RTO 至工作溫度再切風門，停機排空鹽水防硬結。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>每週 / 每月</b><span>電極校正與濾網清洗</span><small>pH/ORP 電極易受污垢漂移（經驗值）</small></div>
+  <div class="num"><b>半年 / 每年</b><span>塔體 CIP 酸洗與燒除</span><small>清理鹽泥與 RTO 陶瓷高溫燒除（經驗值）</small></div>
+</div>
+
 <section><h3>日常運轉監控與趨勢指標</h3>
+<p class="gist">比對 ΔP 乾淨基準、監看 pH/ORP/電導度及追蹤 RTO 爐溫與蓄熱壓降，掌握結垢與毒化前兆。</p>
+<div class="call memo"><b>維運監控口訣</b>「壓降升查結垢與液泛、電導升查排鹽閥、pH 飄移先洗校電極、RTO 耗氣查蓄熱與換向閥」。</div>
+<details class="more"><summary>展開：填充層 ΔP、水質儀表與 RTO 爐溫趨勢監控明細</summary>
 <ul>
 <li><b>填充層壓降（ΔP）趨勢</b>：相較試車時的乾淨基準值，若壓降持續上升，代表填充材結垢、生物膜滋生或結晶堵塞，應安排清洗（CIP）或更換填充材。</li>
 <li><b>pH、ORP 與電導度</b>：pH 失準會直接導致酸鹼穿透排放超標；電導度持續飆高代表自動排放閥異常，鹽類即將析出結晶。</li>
 <li><b>RTO 爐膛溫度與蓄熱壓降</b>：若進氣濃度不高但爐溫異常飆升，可能是高沸點聚合物在蓄熱體內燃燒或 VOC 濃度突波；蓄熱壓降上升則需進行高溫燒除（Bake-out）清洗陶瓷磚。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>定期保養週期表</h3>
+<p class="gist">每日記錄水質爐溫，每週月清濾網校電極，每季查除霧與 LEL，半年每年執行 CIP 與燒除。</p>
+${HV.fig.layers([
+  {t:'每日', sub:'壓降、pH 電導與爐溫'},
+  {t:'每週 / 每月', sub:'清濾網與校 pH/ORP'},
+  {t:'每季', sub:'除霧器、轉輪密封與 LEL'},
+  {t:'半年 / 每年', sub:'CIP 酸洗與 RTO 燒除', color:'var(--warn)'}
+],{label:'洗滌塔與 RTO 分層保養週期'})}
+<details class="more"><summary>展開：定期保養週期表與高負荷調整說明</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>週期</th><th>項目</th></tr></thead>
 <tbody>
@@ -227,9 +459,17 @@ ops:`
 <tr><td>半年 / 每年</td><td>洗滌塔停機酸洗除垢（CIP）或更換老化填充材、清理槽底沉積鹽泥、RTO 蓄熱磚高溫燒除或清潔、切換閥密封件檢查</td></tr>
 </tbody></table></div>
 <p>以上為一般經驗週期 <span class="tag">經驗值</span>，高負荷或易結晶製程應縮短電極校正與清垢週期。</p>
+</details>
 </section>
 
 <section><h3>故障排查表</h3>
+<p class="gist">依「壓降飆升、煙囪帶水、pH 失控、轉輪降效、RTO 燃料大增」五大異常快速定位。</p>
+${HV.fig.tree({
+  q:'洗滌塔壓降飆升或煙囪出口帶水？',
+  yes:{q:'電導度或循環水量過高？', yes:{t:'查自動排鹽閥與 L/G 比',sub:'開視窗確認有無液泛或結晶結垢'}, no:{t:'查除霧器堵塞移位或超風量',sub:'停機檢視除霧器密封與旁通'}},
+  no:{q:'pH 失控還是轉輪 / RTO 異常？', yes:{t:'pH 查電極鈍化、氣鎖與藥桶',sub:'標準緩衝液比對電極並查底閥'}, no:{t:'轉輪查脫附溫與密封；RTO 查換向閥',sub:'比對蓄熱進出溫差是否下降'}}
+},{label:'洗滌塔與 RTO 故障排查決策樹'})}
+<details class="more"><summary>展開：五大故障現象、可能原因與先檢查項目表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>現象</th><th>可能原因</th><th>先檢查</th></tr></thead>
 <tbody>
@@ -239,21 +479,41 @@ ops:`
 <tr><td><b>轉輪 VOC 去除率下降</b></td><td>脫附溫度不足、轉輪密封條漏風、沸石受高沸點矽氧烷/樹脂毒化</td><td>脫附加熱器出口溫度、轉輪壓差與密封條、必要時送檢再生處理</td></tr>
 <tr><td><b>RTO 輔助燃料消耗大增</b></td><td>蓄熱陶瓷磚堵塞偏流、換向閥內漏、進氣濃縮濃度過低</td><td>比較進出口溫差（判斷熱回收率是否下降）、檢查換向閥氣缸與密封面</td></tr>
 </tbody></table></div>
+</details>
 </section>
 
-<section><h3>藥劑安全、酸洗（CIP）與廢液處理</h3>
+<section><h3>藥劑安全、酸洗（CIP）與停機維護</h3>
+<p class="gist">CIP 前必排空舊液清水置換防生氯氣，備援切換先預熱，長期停機須排空鹽水並保護電極。</p>
 <div class="call warn"><b>酸洗（CIP）與加藥更換安全</b>嚴禁將濃酸直接倒入含大量殘餘次氯酸鈉（NaOCl）或硫化物的洗滌槽中，以免產生劇毒氯氣（Cl₂）或硫化氫（H₂S）。藥劑混合與酸洗前必須先將舊液徹底排空並以清水置換。</div>
+<div class="trap">
+  <div><b>錯誤</b>進行洗滌塔酸洗（CIP）時，直接將濃酸倒入未排空且含殘餘 NaOCl 的水槽中。</div>
+  <div><b>後果</b>瞬間劇烈反應產生大量劇毒氯氣（Cl₂）逸散，危及人員生命安全。</div>
+  <div><b>正確</b>酸洗前徹底排空舊液並以清水置換，人員穿戴耐酸鹼防護具且旁有可用洗眼器。</div>
+</div>
+<details class="more"><summary>展開：CIP 防護、廢液清運、備援切換與長期停機程序</summary>
 <ul>
 <li>執行電極校正與噴嘴疏通時，作業人員須穿戴耐酸鹼手套、護目鏡與防護衣，並確認旁邊沖淋洗眼器功能正常。</li>
 <li>洗滌塔定期排放與槽底清淤之廢液及污泥，須依廠區環保規定接入對應之酸鹼廢水系統或委外合法清運處理。</li>
 </ul>
-</section>
-
-<section><h3>備援切換與停機維護程序</h3>
+<h4>備援切換與停機維護程序</h4>
 <ul>
 <li>採 N+1 備援洗滌塔或備援 RTO 架構時，切入備援塔前應提前開啟循環水泵與預熱 RTO 爐膛至工作溫度，確認無誤後再透過氣密隔離風門平順切換風路。</li>
 <li>長期停機時，洗滌塔應排空含鹽循環水並以清水沖洗填充材，避免乾燥後鹽類在填充材表面硬結；pH/ORP 電極應拆下浸泡於專屬保護液中保存。</li>
 </ul>
-<p class="src">出處：USEPA《Air Pollution Control Technology Fact Sheet》；ASHRAE Handbook—HVAC Applications「Operation and Maintenance Management」；原廠保養與安全操作手冊通則。保養週期與控制精度為工程經驗值。</p>
-</section>`
+</details>
+</section>
+
+<div class="recall"><p>為什麼洗滌塔進行酸洗除垢（CIP）前，絕對不能直接把濃酸倒進原本的循環槽水裡？</p><div>槽內可能含有殘餘次氯酸鈉（NaOCl）或硫化物，直接加濃酸會瞬間產生劇毒氯氣（Cl₂）或硫化氫（H₂S）；必須先排空舊液並以清水置換後才能酸洗。</div></div>
+<div class="recall"><p>洗滌塔長期停機時，循環水槽、填充材與 pH/ORP 電極分別該如何處置？</p><div>應排空含鹽循環水並以清水沖洗填充材防止鹽類乾燥硬結；pH/ORP 電極則須拆下浸泡於專屬保護液中保存避免乾涸失效。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>ΔP 高於乾淨基準代表結垢或液泛，電導度飆高代表排鹽閥異常；RTO 燃料大增查蓄熱與換向閥。</li>
+<li>每週月清潔泵進口濾網並以標準液校正 pH/ORP 電極；每季檢查除霧器、轉輪密封與 LEL。</li>
+<li>酸洗 CIP 前必先排空舊液並以清水置換，嚴禁濃酸直接倒入含 NaOCl 或硫化物水槽。</li>
+<li>切換 N+1 備援前須提前開啟循環泵與預熱 RTO 至工作溫度，再平順切換隔離風門。</li>
+<li>長期停機須排空含鹽水並清水沖洗填充材防硬結，pH/ORP 電極拆下浸泡保護液保存。</li>
+</ol>
+</section>
+<p class="src">出處：USEPA Wet Scrubbers；ASHRAE Handbook（O&M）；原廠操作手冊通則。週期與精度為經驗值。</p>`
 });

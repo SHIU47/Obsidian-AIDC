@@ -1,9 +1,30 @@
-/* 交機與維運文件：工程分頁 */
+/* 交機與維運文件：工程分頁
+   V4 樣板：圖解優先、重點先行、主動回想、重點收斂 */
 HV.eng('flowhand',{
 
 /* ============================== 文件架構與分包 ============================== */
 design:`
+<div class="keys">
+  <div><b>雙層文件知識庫</b>依 ASHRAE Guideline 4 區分跨系統 Systems Manual 與單機 O&amp;M 手冊。</div>
+  <div><b>四方編碼一致連動</b>竣工圖、O&amp;M、設備清冊與 BMS 點表 Asset ID 須 100% 一致，並連動尾款。</div>
+  <div><b>備品區分耗材與核心</b>明訂 1–2 年耗材效期（≥80%）與 5–10% 長交期核心件，保固自正式移交起算。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>30–60 天</b><span>完工前文件預審</span><small>實質完工前須提送目錄與初稿（經驗值）</small></div>
+  <div class="num"><b>≥ 80%</b><span>交機耗材剩餘效期</span><small>避免交付即過期庫存品（依案場）</small></div>
+  <div class="num"><b>5–10%</b><span>長交期核心備品比例</span><small>依安裝台數配置至少 1–2 組（經驗值）</small></div>
+</div>
+
 <section><h3>交機文件架構：Systems Manual 與 Turnover Package</h3>
+<p class="gist">招標規格須定義包含 Systems Manual、單機 O&amp;M、竣工圖與測試紀錄的知識庫架構。</p>
+${HV.fig.flow([
+  {t:'Systems Manual',sub:'OPR/BOD·SOO·SOP'},
+  {t:'單機 O&M 手冊',sub:'本案型號·料號·保養'},
+  {t:'竣工圖 / BIM',sub:'紅線圖·閥號·COBie'},
+  {t:'FAT/TAB/Cx 報告',sub:'L1–L5·ISO 14644'}
+],{label:'完整交機文件包（Turnover Package）四大組成'})}
+<details class="more"><summary>展開：Turnover Package 四大組成明細</summary>
 <p>交機文件不是完工前才匆忙影印或把幾百個 PDF 丟進隨身硬碟的堆砌，而是必須在招標規格書中明確定義的「系統操作與維護知識庫」。依 ASHRAE Guideline 0 與 Guideline 4，完整交機文件包應區分為單機維運資料與跨系統整合手冊。</p>
 <dl class="spec">
 <dt>Systems Manual</dt><dd>涵蓋設計意圖（OPR/BOD）、跨系統控制序控（SOO）、能源管理、正常與緊急應變 SOP 及各系統單線圖</dd>
@@ -11,9 +32,13 @@ design:`
 <dt>竣工圖說（As-Built）</dt><dd>由現場紅線圖（Red-line）彙整之最終配管路由、閥門編號（Valve Tag）、檢修口位置與 BIM 模型</dd>
 <dt>測試與驗證紀錄</dt><dd>出廠測試（FAT）、<a href="#flowtab">TAB 報告</a>、<a href="#flowcx">L1–L5 Cx 報告</a>與 <a href="#flowcert">無塵室 ISO 14644 報告</a>（如適用）</dd>
 </dl>
+</details>
 </section>
 
 <section><h3>合約防呆：杜絕廠商「拿一箱散裝 PDF 唬弄交機」</h3>
+<p class="gist">合約須明訂 OCR 可搜尋 PDF、完工前 30–60 天預審、四方編號對接與繁體中文 SOP。</p>
+<div class="call memo"><b>防呆四鐵律</b>① 可搜尋文字 OCR PDF 附書籤、② 完工前 30–60 天預審連動尾款、③ 竣工圖/O&M/清冊/BMS 編號一致、④ 刪無關型號並交繁中 SOP。</div>
+<details class="more"><summary>展開：招標與分包合約交機文件四大交付門檻</summary>
 <p>實務上最常見的爛尾交機，就是廠商在請款前夕交出一個裝滿「未分類、掃描模糊、型號不符、檔名全是英文亂碼」的資料夾。業主方必須在招標與分包合約中寫死以下交付門檻：</p>
 <ul>
 <li><b>結構化目錄與可搜尋格式</b>：強制規定電子檔須為「可搜尋文字之 PDF（禁止純掃描圖片無 OCR）」且附完整書籤（Bookmarks）與跨文件超連結總目錄，並規定統一資料夾階層與檔名命名規則。</li>
@@ -21,9 +46,12 @@ design:`
 <li><b>BOM / 設備清冊 / 點表三方對接</b>：強制要求設備資產編號（Asset ID）必須在「竣工圖、O&amp;M 手冊封面、設備清冊、BMS 點表」四處完全一致，不可各編各的號。</li>
 <li><b>中文化與刪除無關頁次</b>：原廠英文總目錄必須刪除未採用機型頁次（或以紅框明確標註本案型號）；操作與緊急應變 SOP 須交付繁體中文版。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>交機文件清單與各自驗收重點</h3>
+<p class="gist">逐項鎖定圖檔格式、O&amp;M 精簡度、試車設定值回寫、保固起算與 PLC 原始碼歸屬。</p>
+<details class="more"><summary>展開：八類交機文件業主驗收重點與常見唬弄手法表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>文件項目</th><th>業主驗收重點</th><th>常見唬弄手法</th></tr></thead>
 <tbody>
@@ -36,17 +64,28 @@ design:`
 <tr><td><b>備品與保固書</b></td><td>料號數量與儲放位置、保固起算日與報修 SLA</td><td>保固起算日寫設備交貨日而非正式移交日</td></tr>
 <tr><td><b>控制程式與訓練</b></td><td>PLC/DDC 原始碼、參數備份、授權金鑰、實作考核與錄影</td><td>只交編譯後執行檔或只有訓練簽到拍照</td></tr>
 </tbody></table></div>
+</details>
 </section>
 
 <section><h3>竣工圖（As-Built）與 BIM / COBie 交付規範</h3>
+<p class="gist">規定交付可編輯向量檔與統一資產編碼，並以 COBie 或標準模板匯入 CMMS。</p>
+<details class="more"><summary>展開：圖資格式、Asset Tagging 與結構化資料匯入規範</summary>
 <ul>
 <li><b>圖資格式與圖層</b>：規定交付可編輯向量檔（DWG / RVT / IFC）與簽章 PDF，圖層命名與圖號索引須依業主圖資標準，避免日後改建無法套圖。</li>
 <li><b>統一資產編碼（Asset Tagging）</b>：設計初期即須由業主拍板全廠唯一編碼規則（例如 <code>棟別-樓層-系統-設備編號</code>），確保現場掛牌、BMS 點位與 CMMS 資產資料庫無縫對接。</li>
 <li><b>結構化資料匯入</b>：若專案導入 CMMS，建議於規格書要求以 COBie 或規定之 Excel 設備清冊模板交付屬性（型號、序號、保固期、保養週期），避免維運人員接管後人工重打數千筆資料。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>關鍵備品（耗材 vs 長交期核心件）與保固條款設計</h3>
+<p class="gist">備品清冊須明確切分消耗性備品與 5–10% 長交期核心件，並鎖定移交日起算保固。</p>
+${HV.fig.compare(
+  {ok:null, title:'消耗性備品（耗材）', lines:['明訂 1–2 年份用量（依案場）','交機時剩餘效期須 ≥ 80%','初/中效濾網、皮帶、墊片、O-ring','水處理藥劑初期用量、保險絲']},
+  {ok:null, title:'長交期關鍵核心件', lines:['依安裝台數 5–10%（至少 1–2 組）','水泵機械軸封/軸承、VFD 主板','PLC CPU/I/O 模組、電動閥執行器','CDU 備機組、專用工具與通訊線']},
+  {label:'交機備品清冊兩大分類設計對照'}
+)}
+<details class="more"><summary>展開：消耗性備品、長交期核心件、專用工具與保固條款表</summary>
 <p>備品清冊不可只寫「附兩年份備品」這種模糊字眼，必須明確區分「日常消耗性備品」與「長交期關鍵核心件（Critical Long-lead Spares）」，並鎖定保固起算條件：</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>類別</th><th>合約規格定義重點</th><th>常見項目舉例</th></tr></thead>
@@ -56,9 +95,22 @@ design:`
 <tr><td><b>專用工具與儀表</b></td><td>原廠維護所需之非市場通用工具與軟體通訊線須隨機交付</td><td>特殊扭力/拆裝工具、濾網拆卸勾、通訊轉換線與授權金鑰（Dongle）</td></tr>
 <tr><td><b>保固起算與涵蓋</b></td><td>明訂自「系統正式移交合格日」起算；涵蓋零件、工資、差旅與冷媒補充（避免原廠只保零件不含工資）</td><td>載明緊急報修到場與修復 SLA、以及進場後延遲啟用之閒置保護責任</td></tr>
 </tbody></table></div>
+</details>
 </section>
 
 <section><h3>資料中心與無塵室特有交機項目與合約疏漏</h3>
+<p class="gist">未連動保留款與未鎖定 PLC/DDC 原始碼及最高權限密碼，將導致日後被原包商綁架。</p>
+<div class="trap">
+  <div><b>錯誤</b>交機文件未連動保留款或尾款，且控制系統只交付編譯後執行檔。</div>
+  <div><b>後果</b>完工請款後包商消極補件，且日後系統擴充或改邏輯遭原包商天價綁架。</div>
+  <div><b>正確</b>合約明訂文件核可為請款先決條件，PLC/DDC 原始程式與管理員密碼歸業主。</div>
+</div>
+<div class="trap">
+  <div><b>錯誤</b>保固起算日寫設備交貨日，且原廠保固只含零件不含工資差旅。</div>
+  <div><b>後果</b>大型工程交貨至正式營運耗時數月，上線沒多久保固即過期且維修仍須付費。</div>
+  <div><b>正確</b>合約明訂保固自系統正式移交合格日起算，且涵蓋零件、工資、差旅與冷媒。</div>
+</div>
+<details class="more"><summary>展開：資料中心與無塵室特有交機項及合約疏漏表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>場域 / 常見疏漏</th><th>特有交付要求或合約後果</th><th>業主防呆做法</th></tr></thead>
 <tbody>
@@ -67,13 +119,43 @@ design:`
 <tr><td><b>未連動保留款/尾款</b></td><td>工程驗收完款後，廠商對文件補件與訓練愛理不理</td><td>合約明訂完整交機文件核可為請領完工尾款及啟動保固之先決條件</td></tr>
 <tr><td><b>未鎖定軟體原始碼</b></td><td>日後系統當機或擴充需改控制邏輯，被原包商天價綁架</td><td>合約規定 PLC/DDC 原始程式、註解與管理員最高權限密碼歸業主所有</td></tr>
 </tbody></table></div>
-<p class="src">出處：ASHRAE Guideline 0、Standard 202、Guideline 4（Preparation of Operating and Maintenance Documentation for HVAC&amp;R Systems）；ISO 14644-1/-3；NBIMS-US（COBie）。預審天數與備品比例為常見合約經驗值，實際以案場契約為準。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>為何交機合約中必須區分 Systems Manual 與單機 O&amp;M 手冊？</p><div>單機 O&amp;M 只講單台設備的拆裝保養；Systems Manual 則整合 OPR/BOD、跨系統控制序控（SOO）、單線圖與四大緊急應變 SOP，是跨系統調度與搶修的核心依據。</div></div>
+<div class="recall"><p>合約寫「附兩年份備品」有何漏洞，應如何精準定義？</p><div>模糊寫法會讓廠商只交廉價濾網充數；必須切分「消耗性備品（1–2 年用量、效期 ≥ 80%）」與「長交期關鍵核心件（依安裝台數 5–10%，如軸封、VFD 主板、PLC 模組）」，並含專用工具與授權金鑰。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+  <li>交機文件包須含 Systems Manual、單機 O&amp;M、竣工圖/BIM 與 FAT/TAB/Cx/ISO 14644 報告。</li>
+  <li>電子檔須為 OCR 可搜尋 PDF 附書籤，完工前 30–60 天預審，且核可連動工程尾款請領。</li>
+  <li>竣工圖、O&amp;M、設備清冊與 BMS 點表的 Asset ID 須四方一致，並交付可編輯向量檔與 COBie。</li>
+  <li>備品須區分消耗性備品（效期 ≥ 80%）與 5–10% 長交期核心件；保固自「正式移交合格日」起算。</li>
+  <li>合約須鎖定 PLC/DDC 原始碼與管理員密碼歸業主，資料中心並須附帶載維修 MOP 範本。</li>
+</ol>
+</section>
+<p class="src">出處：ASHRAE Guideline 0、Standard 202、Guideline 4；ISO 14644-1/-3；NBIMS-US（COBie）。</p>`,
 
 /* ============================== 竣工與 O&M 審查 ============================== */
 review:`
+<div class="keys">
+  <div><b>持紅線圖實地抽驗</b>隨機抽 10 顆閥門與 5 處隱蔽管線比對竣工圖，錯逾 1–2 處整套退回重繪。</div>
+  <div><b>四方序號 100% 吻合</b>設備清冊、現場銘牌照片、O&amp;M 手冊與 Cx 報告序號必須完全一致且回寫設定值。</div>
+  <div><b>訓練拒絕簽到拍照</b>教材須用本案真實圖面與 BMS 畫面，且須納現場實機操作與四大緊急演練考核。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>100%</b><span>RFI/DCN 與序號吻合度</span><small>變更須全數繪入竣工圖並四方核對（依案場）</small></div>
+  <div class="num"><b>≤ 1–2 處</b><span>現場紅線抽驗容許門檻</span><small>抽 10 閥 5 管錯逾此數即退回重繪（經驗值）</small></div>
+</div>
+
 <section><h3>竣工圖（As-Built）審查與現場紅線圖抽驗方法</h3>
-<p>業主審查竣工圖時，絕對不能坐在辦公室只看圖框有沒有蓋章，必須將「設計變更清單（RFI / DCN）」與「現場紅線圖（Red-line）」帶到現場進行實地抽驗。</p>
+<p class="gist">帶著 RFI/DCN 與現場紅線圖實地抽驗閥門與隱蔽管線，不可坐在辦公室只看圖框蓋章。</p>
+${HV.fig.flow([
+  {t:'核對 RFI / DCN',sub:'確認 100% 繪入竣工圖'},
+  {t:'現場實地抽驗',sub:'挑 10 閥門＋5 隱蔽處'},
+  {t:'判定是否退件',sub:'錯逾 1–2 處整套重繪'}
+],{label:'業主方竣工圖現場紅線圖抽驗流程'})}
 <ul class="chk">
 <li>核對所有已核准之 RFI、DCN 與現場變更通知，確認 100% 繪入竣工圖，非僅將原施工圖改名交差</li>
 <li><b>現場紅線圖抽驗法</b>：從竣工圖隨機挑選 10 個隔離/平衡閥門與 5 處隱蔽管線/設備，持圖與現場紅線圖到機房及夾層逐一實地比對<small>找不到、閥門型式不符或編號錯誤超過 1–2 處，代表未真實更新，整套退回重繪 <span class="tag">經驗值</span></small></li>
@@ -84,6 +166,7 @@ review:`
 </section>
 
 <section><h3>設備清冊、閥門標籤與 BMS 點表／設定值對接審查</h3>
+<p class="gist">抽查四方序號吻合度，並核對最終設定值表（Final Setpoints）已回寫試車調機值。</p>
 <ul class="chk">
 <li><b>四方一致性抽查</b>：隨機抽查 5 台核心設備，比對「設備清冊序號」、「現場設備銘牌照片」、「O&amp;M 手冊型號」與「L3/L4 Cx 報告序號」四者必須 100% 吻合</li>
 <li>核對閥門清冊與現場掛牌（Valve Tag）一致，標明常開（NO）/ 常閉（NC）狀態及資料中心「帶載禁關」標註</li>
@@ -94,7 +177,12 @@ review:`
 </section>
 
 <section><h3>O&amp;M 手冊與必含「緊急應變 SOP」審查</h3>
-<p>O&amp;M 手冊最怕廠商塞入一整本未經整理的通用 PDF。業主審查應重點確認單機資料已針對本案精簡，且系統手冊必須具備可立即執行的緊急應變 SOP：</p>
+<p class="gist">單機資料須刪除無關型號頁次，Systems Manual 必含繁體中文四大緊急應變 SOP。</p>
+${HV.fig.compare(
+  {ok:false, title:'退件：通用總型錄充數', lines:['整本英文多型號總型錄塞入','未標註本案實際馬力電壓選配','缺四大繁中緊急應變 SOP','控制軟體只給編譯執行檔']},
+  {ok:true, title:'核可：本案專用維運知識庫', lines:['刪除無關型號或紅框標註本案','附日/週/月/季/年保養與料號','含停電/漏水/跳機/洩漏繁中 SOP','附 PLC/DDC 原始碼與密碼清冊']},
+  {label:'O&M 手冊與 Systems Manual 送審對照'}
+)}
 <ul class="chk">
 <li>已刪除與本案無關之原廠其他型號頁面，或於目錄與內頁明確標示本案實際安裝之型號、馬力、電壓與選配項目</li>
 <li>保養週期表（日/週/月/季/年）明確列出所需耗材規格、原廠料號、潤滑油脂牌號與建議更換基準</li>
@@ -105,6 +193,7 @@ review:`
 </section>
 
 <section><h3>TAB / Cx 報告與水質／潔淨度驗證紀錄核對</h3>
+<p class="gist">核對平衡閥最終開度、L1–L5 親筆簽認、完整 Issues Log 與水質／無塵室驗證報告。</p>
 <ul class="chk">
 <li><a href="#flowtab">TAB 報告</a>風量/水量實測值須在設計容許誤差內，附有效儀器校正證書，且明確記錄每顆平衡閥的最終設定開度/刻度</li>
 <li><a href="#flowcx">L1–L5 Cx 報告</a>與 BMS 點對點（P2P）測試表須有監造、CxA 與原廠技師親筆簽認</li>
@@ -114,6 +203,7 @@ review:`
 </section>
 
 <section><h3>教育訓練計畫與「實作考核」審查（拒絕簽到拍照）</h3>
+<p class="gist">須分級規劃操作員與工程師課程，採用本案真實圖面並明訂現場實機考核與補訓機制。</p>
 <ul class="chk">
 <li>拒絕「只排 2 小時念簡報＋大合照簽到」的敷衍訓練計畫；須分級規劃課程（值班操作員 vs 維修工程師）</li>
 <li>教材必須使用本案實際系統架構圖、真實 BMS 畫面與現場設備照片，不可拿原廠通用簡報混充</li>
@@ -123,6 +213,8 @@ review:`
 </section>
 
 <section><h3>常見「散裝 PDF 唬弄」與業主審查意見範例</h3>
+<p class="gist">無書籤不可搜尋 PDF、通用型錄充數、紅線不符或訓練無實作考核皆應退審。</p>
+<details class="more"><summary>展開：五大常見交機審查缺失與業主意見範例表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>常見審查缺失</th><th>業主現場代表審查意見範例</th></tr></thead>
 <tbody>
@@ -132,12 +224,45 @@ review:`
 <tr><td>設備清冊序號與 BMS 點表對不上</td><td>所送設備清冊之設備編號與 BMS 點表命名規則不一致，且最終設定值表未更新試車調整後之壓差設定，請修正對接並經 CxA 確認。</td></tr>
 <tr><td>訓練計畫無實作考核機制</td><td>所送教育訓練計畫僅列課堂講授與簽到表，未見現場實機操作時數與個人實作考核標準，請補充緊急演練與實作驗收表單。</td></tr>
 </tbody></table></div>
-<p class="src">出處：ASHRAE Guideline 0、Guideline 4；ASHRAE Standard 202；NEBB / AABC TAB 程序標準；業主方交機文件審查實務。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>業主審查竣工圖（As-Built）時，現場紅線圖抽驗法的具體步驟與退件門檻為何？</p><div>從竣工圖隨機挑選 10 個隔離/平衡閥門與 5 處隱蔽管線設備，持圖與現場紅線圖實地比對；找不到、型式不符或編號錯誤超過 1–2 處即整套退回重繪。</div></div>
+<div class="recall"><p>Systems Manual 中必須具備哪四項可獨立列印張貼機房的繁體中文緊急應變 SOP？</p><div>① 全廠/分區停電復電、② 冰水/TCS 管路漏水隔離、③ 冰機/CDU 異常跳機切換、④ 冷媒或化學藥劑/冷卻液洩漏應變。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+  <li>竣工圖審查須實地抽驗 10 個閥門與 5 處隱蔽管線，錯誤超過 1–2 處即整套退回重繪。</li>
+  <li>隨機抽 5 台核心設備核對清冊、銘牌照片、O&amp;M 與 Cx 報告序號 100% 吻合，並確認最終設定值已回寫。</li>
+  <li>O&amp;M 須刪除無關型號頁次，Systems Manual 必含繁體中文四大緊急 SOP 與 PLC/DDC 原始碼備份。</li>
+  <li>TAB 報告須記錄每顆平衡閥最終開度；Cx 缺失表不可刪除已關閉項目，須附複驗日期與照片。</li>
+  <li>教育訓練拒絕簡報簽到拍照，須用本案真實畫面與設備，並納入現場實機操作及補訓考核機制。</li>
+</ol>
+</section>
+<p class="src">出處：ASHRAE Guideline 0、Guideline 4；ASHRAE Standard 202；NEBB/AABC 標準；業主方審查實務。</p>`,
 
 /* ============================== 現場盤點與點交 ============================== */
 build:`
+<div class="keys">
+  <div><b>進場首日同步建檔</b>開箱即拍銘牌、封板前留隱蔽照、每週繪現場紅線圖，並列入月度估驗查核。</div>
+  <div><b>實體掛牌與帶載禁關</b>設備永久銘牌、不鏽鋼閥牌與「帶載禁關」紅標籤須於實質完工前點交。</div>
+  <div><b>備品依特性分儲點交</b>電子核心備品維持防靜電袋與溫濕度庫房，耗材核對近期出廠並貼標入帳。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>100%</b><span>封板前隱蔽留證覆蓋</span><small>高程閥位照片＋紅線圖列估驗附件（依案場）</small></div>
+  <div class="num"><b>≥ 80%</b><span>耗材備品剩餘效期</span><small>藥劑膠條電池須確認近期出廠（依案場）</small></div>
+</div>
+
 <section><h3>施工期間文件同步累積與月度稽核機制</h3>
+<p class="gist">從設備開箱建檔、封板前拍照留證到每週紅線更新，將交機文件分散至各月估驗管制。</p>
+${HV.fig.flow([
+  {t:'開箱即建檔',sub:'拍銘牌掃 IOM'},
+  {t:'封板前留證',sub:'隱蔽高程與閥位'},
+  {t:'每週繪紅線圖',sub:'實體掛牌與 L3 歸檔'},
+  {t:'月度稽核追蹤',sub:'連動工程估驗進度'}
+],{label:'施工期間交機文件同步累積流程'})}
+<details class="more"><summary>展開：施工期間文件同步累積六步驟明細</summary>
 <p>等到工程末期才整理交機文件，必定遇到隱蔽管線已封板、原廠技師已離場、試車修改的設定值沒人記得的窘境。業主必須要求從設備進場第一天起建立同步累積機制：</p>
 <ol class="flow">
 <li><b>設備開箱即建檔</b>設備進場開箱驗收時，當場拍攝銘牌序號照片並將隨箱原廠 IOM 掃描納入雲端預備資料夾</li>
@@ -147,9 +272,12 @@ build:`
 <li><b>單機試車即時歸檔</b>每完成一台設備 L3 試車與 P2P 點檢，即彙整簽認紀錄與初始設定值</li>
 <li><b>月度交機進度追蹤</b>每月工程協調會檢核交機文件完成率，未達標者列入工程估驗扣留參考</li>
 </ol>
+</details>
 </section>
 
 <section><h3>竣工資料夾結構、檔案命名與電子書籤檢核</h3>
+<p class="gist">開工即鎖定「總目錄 → 系統夾 → 文件類別」階層與固定檔名格式，杜絕亂碼檔。</p>
+<details class="more"><summary>展開：竣工電子資料夾標準階層與檔名命名規則表</summary>
 <p>開工階段即須與承包商鎖定電子資料夾階層與檔名規則，避免完工時收到上千個「新建資料夾(2).pdf」：</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>層級</th><th>建議結構分類</th><th>業主檢核重點</th></tr></thead>
@@ -159,34 +287,62 @@ build:`
 <tr><td><b>02_依文件類別</b></td><td>01_送審核可、02_竣工圖、03_O&amp;M、04_FAT/TAB/Cx、05_保固書</td><td>固定子資料夾架構，缺件一目了然</td></tr>
 <tr><td><b>檔案命名格式</b></td><td><code>系統碼_資產編號_文件類別_版次_日期.pdf</code></td><td>以資產編號開頭，可搜尋文字（OCR）且內建書籤目錄</td></tr>
 </tbody></table></div>
+</details>
 </section>
 
 <section><h3>現場紅線圖（Red-line）與隱蔽工程抽驗實務</h3>
+<p class="gist">現場受控紅線圖須每週標註 RFI/DCN，封板前核實關斷閥已預留檢修口與操作空間。</p>
+<details class="more"><summary>展開：現場受控紅線圖與隱蔽區關斷閥查驗要點</summary>
 <ul>
 <li>現場必須擺放一套受控管之「現場紅線圖（Field Red-line Set）」，凡管徑變更、閥門增減、風管繞道或電氣迴路修改，當週須紅筆標記並註明 RFI/DCN 編號。</li>
 <li>業主或監造於天花板/管道間封閉前之隱蔽工程查驗，應直接比對紅線圖核實關斷閥（Isolation Valve）是否已預留足夠檢修口與操作空間，絕不允許封板後找不到閥門。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>設備銘牌、閥門吊牌與「帶載禁關」現場盤點</h3>
+<p class="gist">所有設備銘牌、耐蝕閥牌、天花板指示標貼與帶載禁關紅標籤須於實質完工前全數完成。</p>
+<div class="call memo"><b>實質完工盤點門檻</b>銘牌、不鏽鋼閥牌、流向貼紙、帶載禁關紅標籤與紅線圖更新未完成前，不得進行現場點交與實機訓練。</div>
+<details class="more"><summary>展開：永久銘牌、閥門吊牌、帶載禁關標示與 Hold Point 條文</summary>
 <ul>
 <li><b>永久性銘牌</b>：所有主機、水泵、CDU、MAU、CRAH、FFU 群組須固定金屬或耐候銘牌，明確標示資產編號（Asset ID）、服務區域及電源盤號。</li>
 <li><b>閥門吊牌（Valve Tag）</b>：採用耐蝕材質（如雷射雕刻不鏽鋼或雙色壓克力牌）以金屬鏈固定於閥體，標示閥號、系統別與正常開關狀態（NO/NC）；天花板內閥門須於下方牆面或天花板 T-bar 貼設位置指示標貼。</li>
 <li><b>帶載禁關標示</b>：資料中心單路或核心共管上「帶載運轉期間禁止關閉」之閥門，應以紅色標籤或鎖固標示「帶載禁關（Do Not Close Under Load）」，並同步標註於竣工圖與 MOP 中 <span class="tag">經驗值</span>。</li>
 </ul>
 <div class="call hold"><b>實質完工現場盤點 Hold Point</b>所有設備銘牌、閥門吊牌、管路流向貼紙與紅線圖更新必須於實質完工查驗前完成，否則無法進行現場點交與實機教育訓練。</div>
+</details>
 </section>
 
 <section><h3>關鍵備品（耗材 vs 長交期核心件）進場盤點與儲放</h3>
+<p class="gist">逐項拆箱核對原廠料號與近期出廠日期，依電子防靜電或防潮防震條件分櫃入庫。</p>
+${HV.fig.compare(
+  {ok:null, title:'日常耗材庫位管理', lines:['核對 P/N、效期與近期出廠日期','濾網離地架高防潮防壓損','藥劑膠條電池確認保存條件','貼業主條碼並建領用登記卡']},
+  {ok:null, title:'核心電子／機械備品專櫃', lines:['PLC/VFD 主板維持原廠防靜電袋','儲放於溫濕度控制之乾燥庫房','機械軸封直立防震妥善存放','依現場銘牌序號核對相容料號']},
+  {label:'交機備品進場盤點與儲放管理對照'}
+)}
+<details class="more"><summary>展開：備品拆箱核對、儲放環境與帳卡貼標入庫流程</summary>
 <p>備品不可隨便堆在工地角落淋雨或沾滿施工粉塵！現場點交前須核對數量與儲放條件：</p>
 <ul>
 <li><b>數量與料號核對</b>：依合約備品清冊逐項拆箱清點，核對原廠料號（P/N）、適用機型版本與製造日期；有保存期限之耗材（如化學藥劑、密封膠條、UPS/控制器電池）須確認為近期出廠。</li>
 <li><b>儲放環境要求</b>：長交期核心電子備品（如 PLC 模組、變頻器主板、精密感測器）須維持原廠防靜電袋密封，儲放於具備溫濕度控制之乾燥庫房；機械軸封須直立妥善防震存放，濾網則須離地架高防潮防壓損。</li>
 <li><b>帳卡與貼標入庫</b>：盤點無誤後立即貼上業主庫存條碼或資產標籤，區分「日常耗材庫位」與「緊急核心備品專櫃」，建立領用登記卡。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>常見施工期文件與現場盤點缺失對策表</h3>
+<p class="gist">封板未留高程照、技師離場未備份程式與測試帳號未停用，皆須於施工期即時防範。</p>
+<div class="trap">
+  <div><b>錯誤</b>原廠技師試車後直接離場未導出最新程式，且移交前未停用測試遠端帳號。</div>
+  <div><b>後果</b>控制盤重灌無最新 PID 參數，且原廠商離職人員仍保有 BMS 修改權限。</div>
+  <div><b>正確</b>Cx 簽認當下即導出程式備份交付，移交前停用測試帳號僅留業主授權帳號。</div>
+</div>
+<div class="trap">
+  <div><b>錯誤</b>備品清冊未依現場設備實際銘牌序號核對，直接照合約舊料號進貨。</div>
+  <div><b>後果</b>設備施工期曾改版更換料號，緊急換修時才發現備品根本裝不上去。</div>
+  <div><b>正確</b>進場點交時必須以「現場設備實際銘牌序號」向原廠核對相容料號。</div>
+</div>
+<details class="more"><summary>展開：四大施工期文件與現場盤點缺失對策表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>施工期常見缺失</th><th>現場後果</th><th>業主盤點防範對策</th></tr></thead>
 <tbody>
@@ -195,13 +351,39 @@ build:`
 <tr><td>備品與現場設備版本不相容</td><td>設備改版更換料號後，備品清冊未更新導致裝不上</td><td>點交時必須以「現場設備實際銘牌序號」向原廠核對相容料號</td></tr>
 <tr><td>測試與正式帳號未切換</td><td>廠商工程人員離職後仍保有遠端或 BMS 修改權限</td><td>移交前全面將測試帳號變更或停用，僅保留業主授權帳號<small>資安部分請相關專業另行審查</small></td></tr>
 </tbody></table></div>
-<p class="src">出處：ASHRAE Guideline 0、Guideline 4；機電工程施工文件與庫房備品管理實務。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>為何施工期間必須在天花板與高架地板封閉前，把「隱蔽照片＋紅線圖更新」列為月度估驗附件？</p><div>工程末期才整理交機文件時，隱蔽管線早已封板、改管細節無人記得，日後漏水或擴充將被迫大面積拆除天花板找閥門。</div></div>
+<div class="recall"><p>核心電子備品（如 PLC 模組、變頻器主板）與機械軸封進場盤點時有何儲放要求？</p><div>電子備品須維持原廠防靜電袋密封並存於溫濕度受控之乾燥庫房；機械軸封須直立妥善防震存放，濾網則須離地架高防潮防壓損。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+  <li>設備開箱即拍銘牌與掃描 IOM、封板前拍照留隱蔽高程、每週更新紅線圖並納入月度估驗查核。</li>
+  <li>開工鎖定「00_總目錄 → 01_系統夾 → 02_文件類別」與「系統碼_資產編號_類別_版次_日期.pdf」。</li>
+  <li>實質完工 Hold Point 前須完成永久銘牌、不鏽鋼閥牌、天花板指示標貼與「帶載禁關」紅標籤。</li>
+  <li>備品須依現場實際銘牌序號核對相容料號，區分耗材庫位與核心備品專櫃並貼業主條碼入庫。</li>
+  <li>Cx 簽認當下即導出 PLC/DDC 程式備份，移交前全面變更或停用承包商測試帳號。</li>
+</ol>
+</section>
+<p class="src">出處：ASHRAE Guideline 0、Guideline 4；機電工程施工文件與庫房備品管理實務。</p>`,
 
 /* ============================== 訓練與保固啟動 ============================== */
 test:`
+<div class="keys">
+  <div><b>實作考核才算訓練過</b>值班人員須通過 ≥ 80 分筆試、親自實機操作並演練四大緊急應變，全程錄影。</div>
+  <div><b>關鍵缺失清零才移交</b>Critical 缺失未 100% 清零絕不簽 TOC；Major 延後須扣 1.5–2 倍保留款。</div>
+  <div><b>暫行運轉先切分責任</b>帶載後難再全廠斷電，須於帶載前先測關鍵項目並書面切分操作、保養與保固。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>≥ 80 分</b><span>維運訓練筆試及格門檻</span><small>涵蓋架構、SOO 與警報判讀（經驗值）</small></div>
+  <div class="num"><b>1.5–2 倍</b><span>Major 缺失保留款倍數</span><small>依重置成本估價扣留直至改善（經驗值）</small></div>
+  <div class="num"><b>14–30 天</b><span>Minor 缺失限期改善</span><small>未影響安全性能項目限期銷案（經驗值）</small></div>
+</div>
+
 <section><h3>交機驗收前置條件與實質完工門檻</h3>
-<p>業主在簽發正式移交證書（TOC / FAC）並啟動保固前，必須確認下列現場與文件門檻已全數達標：</p>
+<p class="gist">簽發移交證書（TOC/FAC）前，試車報告、交機文件、程式備份、備品與法檢須全數到位。</p>
 <ul class="chk">
 <li>L1–L5 試車、BMS 點對點（P2P）測試與 <a href="#flowtab">TAB 報告</a>全部完成，且 Critical 等級缺失 100% 清零並複驗合格</li>
 <li>交機文件包（竣工圖、O&amp;M、Systems Manual、四大緊急 SOP、測試報告、保固書）審查意見已全數關閉定稿</li>
@@ -212,7 +394,13 @@ test:`
 </section>
 
 <section><h3>維運團隊教育訓練實作考核（非簽到拍照了事）</h3>
-<p>廠商最常把教育訓練做成「2 小時 PPT 念稿＋全員簽到拍照」。業主現場主管必須主導訓練驗收，確保值班人員真正具備接手能力：</p>
+<p class="gist">每位值班人員須通過筆試、親自操作泵浦與 CDU 切換，並實地走位演練四大緊急 SOP。</p>
+${HV.fig.flow([
+  {t:'筆試測驗',sub:'≥ 80 分及格'},
+  {t:'實機 Hands-on',sub:'泵/CDU/過濾器操作'},
+  {t:'緊急實戰演練',sub:'四大 SOP 走位計時'},
+  {t:'錄影評分歸檔',sub:'分段存檔納交機'}
+],{label:'維運團隊教育訓練實作考核四關卡'})}
 <ul class="chk">
 <li><b>課堂理論與系統筆試</b>：涵蓋系統架構、SOO 控制邏輯、BMS 警報判讀與日常保養重點；要求維運人員通過基礎測驗（常見 ≥ 80 分及格 <span class="tag">經驗值</span>）</li>
 <li><b>現場實機操作考核（Hands-on）</b>：每位值班人員必須親自操作（不可僅在旁觀看），包含手動啟停備援泵/CDU、過濾器隔離清洗排氣、手動旁通切換與控制器復歸</li>
@@ -222,6 +410,7 @@ test:`
 </section>
 
 <section><h3>關鍵備品、專用工具與軟體授權現場點交核對</h3>
+<p class="gist">拆封核對料號與效期、實測專用工具及軟體金鑰登入，並立即變更密碼貼標入庫。</p>
 <ul class="chk">
 <li>逐項拆封核對備品型號、料號、數量與合約備品清冊一致，確認耗材效期與核心件防靜電包裝完整</li>
 <li>專用工具（特殊拆裝板手、濾網工具、測試線材）現場試用確認規格吻合</li>
@@ -231,6 +420,13 @@ test:`
 </section>
 
 <section><h3>缺失清單（Punch List）分級管理與保留款扣留實務</h3>
+<p class="gist">依 Critical、Major、Minor 三級控管缺失與保留款，防止廠商移交後消失不理。</p>
+${HV.fig.compare(
+  {ok:false, title:'Critical（關鍵缺失）', lines:['影響安全、無法運轉或性能不達標','違反法規或核心交機文件缺漏','移交前必須 100% 清零並複驗','未清零絕不簽 TOC、不計保固、不放款']},
+  {ok:true, title:'Major / Minor 分級控管', lines:['Major：影響備援/監控，原則移交前清','Major 特准延後須扣 1.5–2 倍保留款','Minor：外觀排版，限 14–30 天改善','依合約扣留尾款至複驗全部關閉']},
+  {label:'交機缺失清單（Punch List）三級控管與扣款'}
+)}
+<details class="more"><summary>展開：Punch List 三級定義與保留款扣留實務表</summary>
 <p>實務上極少有專案在移交當天達到零小缺失，業主必須透過「分級控管」與「保留款扣留」作為抓手，確保廠商不會移交後就消失：</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>缺失等級</th><th>定義與判斷標準</th><th>移交與保留款扣留實務</th></tr></thead>
@@ -239,9 +435,12 @@ test:`
 <tr><td><b>Major（重要）</b></td><td>可運轉但影響備援切換、BMS 監控或維護性（如備援自動切換失敗、點位未上圖）</td><td>原則上移交前完成；經業主特准延後者須約定短期限改善，並<b>扣留高於該項重置成本之保留款（常見 1.5–2 倍估價 <span class="tag">經驗值</span>）</b></td></tr>
 <tr><td><b>Minor（一般）</b></td><td>不影響運轉安全與性能（局部油漆修補、標籤歪斜、非關鍵文件排版微調）</td><td>列入遺留缺失清單限期改善（常見 14–30 天 <span class="tag">經驗值</span>），依合約扣留對應尾款直至全部複驗關閉</td></tr>
 </tbody></table></div>
+</details>
 </section>
 
 <section><h3>暫行運轉（Beneficial Occupancy）責任切分與延後測試</h3>
+<p class="gist">正式移交前若須先行帶載，必須書面切分操作權限、耗材保養、保固起算與延後測試。</p>
+<details class="more"><summary>展開：暫行運轉四大書面切分項目與帶載前檢核提醒</summary>
 <p>資料中心或廠房常因業務時程，在正式移交前即要求部分區域先行帶載（暫行運轉）。若未事先書面切分責任，極易發生設備損壞互推與保固爭議：</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>切分項目</th><th>必須書面約定之內容</th></tr></thead>
@@ -252,9 +451,12 @@ test:`
 <tr><td><b>延後測試（Deferred）</b></td><td>帶載後難再停機之 L4/L5 測試，須於帶載前先完成；無法立即測試之項目（如季節性測試）須列冊約定補測日期</td></tr>
 </tbody></table></div>
 <div class="call warn"><b>帶載前最後檢核</b>一旦進入暫行運轉帶載階段，全廠斷電與重大管路切換測試幾乎無法再排程；務必在帶載前確認關鍵斷電/備援測試已完成，其餘項目正式列入延後測試台帳。</div>
+</details>
 </section>
 
 <section><h3>正式移交簽認與保固啟動流程</h3>
+<p class="gist">依序完成文件定稿、現場備品點交、訓練考核、簽發 TOC（載明保固與延後測試）及帳號切換。</p>
+<details class="more"><summary>展開：正式移交簽認與保固啟動五步驟</summary>
 <ol class="flow">
 <li><b>文件定稿與審查關閉</b>確認所有交機文件審查意見關閉，交付規定份數之紙本與可搜尋電子檔（含可編輯圖檔）</li>
 <li><b>現場總檢與備品點交</b>業主、監造、CxA 與承包商共同確認設備狀態、備品數量與門禁鑰匙/權限移交</li>
@@ -262,12 +464,44 @@ test:`
 <li><b>簽發系統移交證書（TOC）</b>明確記載保固起迄日、延後測試清單、剩餘 Minor Punch List 期限與對應保留款金額</li>
 <li><b>權限切換與正式接管</b>停用承包商測試帳號，業主維運團隊正式接管日常操作，承包商轉入保固支援角色</li>
 </ol>
-<p class="src">出處：ASHRAE Guideline 0、Guideline 4；ASHRAE Standard 202；工程專案管理交機驗收實務。考核及格分數、保留款估價倍數與改善天數為業界經驗值，實際以案場合約為準。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>缺失清單（Punch List）中的 Critical 與 Major 缺失在移交與扣款上有何處置差異？</p><div>Critical 缺失移交前必須 100% 清零否則絕不簽發 TOC；Major 缺失原則移交前完成，特准延後者須約定短期限並扣留高於重置成本 1.5–2 倍的保留款。</div></div>
+<div class="recall"><p>為何部分區域進入「暫行運轉（Beneficial Occupancy）」帶載前，必須先完成關鍵斷電與備援測試？</p><div>一旦 IT 設備或製程正式帶載，全廠雙迴路斷電與重大管路切換測試幾乎無法再排程，未先測完將永遠無法驗證極限韌性；未能測試項目則須正式列入延後測試台帳。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+  <li>實質完工須達 L1–L5/TAB 完成、Critical 缺失 100% 清零、文件定稿、備品到位與法檢合格五大門檻。</li>
+  <li>維運教育訓練須含 ≥ 80 分筆試、個人實機操作、四大緊急應變走位演練及分段高清錄影存檔。</li>
+  <li>點交備品與工具時須拆封核對序號並實測 PLC/DDC 金鑰登入，立即變更密碼與貼標入庫。</li>
+  <li>Major 缺失延後改善扣留 1.5–2 倍重置成本保留款；Minor 缺失限期 14–30 天內銷案。</li>
+  <li>暫行運轉前須書面切分操作、保養、保固起算與延後測試，並於簽發 TOC 後停用廠商測試帳號。</li>
+</ol>
+</section>
+<p class="src">出處：ASHRAE Guideline 0、Guideline 4；ASHRAE Standard 202；工程專案管理交機驗收實務。</p>`,
 
 /* ============================== 維運移轉與接管 ============================== */
 ops:`
+<div class="keys">
+  <div><b>文件匯入 CMMS 與基準</b>將設備清冊與保養週期匯入 CMMS 建 PM 工單，封存試車數據為黃金 Baseline。</div>
+  <div><b>保固期防原廠拒保</b>依 O&amp;M 留存 CMMS 保養紀錄、追蹤報修 SLA，重複故障 ≥ 2 次要求書面 RCA。</div>
+  <div><b>期滿前 1–2 月總體檢</b>執行 End-of-Warranty Inspection 複驗全年趨勢與補測結案，始退還保留款。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>4h / 24h</b><span>常見保固報修 SLA</span><small>如 4 小時到場、24 小時完修（依案場）</small></div>
+  <div class="num"><b>1–2 個月</b><span>保固期滿前總檢提前量</span><small>實務至少提前 1 個月召集總檢（經驗值）</small></div>
+</div>
+
 <section><h3>交機文件匯入 CMMS 與設備黃金基準（Baseline）建立</h3>
+<p class="gist">移交後立即將清冊匯入 CMMS 產生 PM 工單，並以 TAB 與 L4/L5 數據封存為黃金基準線。</p>
+${HV.fig.flow([
+  {t:'匯入 CMMS',sub:'清冊·料號·PM 週期'},
+  {t:'封存黃金基準',sub:'TAB·Approach·壓損'},
+  {t:'長期衰退比對',sub:'預警磨損與結垢'}
+],{label:'交機文件轉化為 CMMS 與黃金基準線流程'})}
+<details class="more"><summary>展開：納入 Baseline 的五大關鍵數據、來源與維運用途表</summary>
 <ul>
 <li>交機文件不可鎖在檔案室積灰塵，移交後應立即將設備清冊、保養週期與零件料號匯入 <b>CMMS（電腦化維護管理系統）</b>，自動產生預防保養（PM）工單。</li>
 <li>將試車與首月穩定運轉數據建立為每台設備的「黃金基準（Baseline）」，日後性能衰退與異常排查皆以此為比對依據：</li>
@@ -281,16 +515,22 @@ ops:`
 <tr><td>各區風量、壓差梯度與 100:1 恢復時間</td><td>TAB、ISO 14644 報告</td><td>年度再驗證比對與判斷建築氣密是否劣化</td></tr>
 <tr><td>斷電 ride-through 與發電機併聯切換時間</td><td>L5 整合測試報告</td><td>年度防災演練與 UPS 電池壽命評估依據</td></tr>
 </tbody></table></div>
+</details>
 </section>
 
 <section><h3>現場緊急應變 SOP 張貼與維運團隊定期演練</h3>
+<p class="gist">四大繁中緊急 SOP 與隔離閥位置圖須護貝張貼現場，並每季或半年結合輪班實地演練。</p>
+<details class="more"><summary>展開：中控室與機房張貼規範及定期應變演練建議</summary>
 <ul>
 <li>將 O&amp;M 手冊中經核可的繁體中文「四大緊急應變 SOP（停電、漏水、冰機跳機、冷媒/化學洩漏）」與「系統單線圖、主要隔離閥位置圖」護貝張貼於中控室及各機房現場，確保斷網或夜間人手不足時，值班人員仍可按圖索驥。</li>
 <li>建議每季或每半年結合輪班人員進行一次無預警或桌面/現場實地演練（如模擬某支管漏水，限時找到對應隔離閥並確認「帶載禁關」邊界），持續驗證 SOP 的可行性 <span class="tag">經驗值</span>。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>保固期（DLP）報修台帳、SLA 追蹤與原廠保固要件</h3>
+<p class="gist">CMMS 保養紀錄是保固前提；須追蹤到場完修 SLA，且重複故障 ≥ 2 次必追書面 RCA。</p>
+<details class="more"><summary>展開：保固期（DLP）五大業主維運管理重點表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>保固期管理重點</th><th>業主維運團隊執行要點</th></tr></thead>
 <tbody>
@@ -300,17 +540,21 @@ ops:`
 <tr><td><b>重複性故障根因要求</b></td><td>同一設備或同型零件重複故障 ≥ 2 次時，不可僅換新品了事，應要求廠商提出書面根因分析（RCA）與永久改善對策</td></tr>
 <tr><td><b>保固期換新零件之保固</b></td><td>依合約追蹤更換後之主要零件是否依約延長或重新起算保固期</td></tr>
 </tbody></table></div>
+</details>
 </section>
 
 <section><h3>延後測試、季節性測試與變更管理（MOC）</h3>
+<p class="gist">按時程召集包商補測季節性項目，接管後任何改管或改邏輯皆須執行 MOC 並回寫圖檔。</p>
+<details class="more"><summary>展開：延後測試追蹤與管理變更（MOC）執行要點</summary>
 <ul>
 <li><b>延後與季節性測試追蹤</b>：移交時因季節條件或 IT 負載不足而延後的測試（如冬季低濕球自然冷卻切換、夏季滿載排熱、機台進駐後之 At-Rest/Operational 驗證），須按預定時程通知原承包商會同補測，結果補入 Cx 報告並更新設定值表。</li>
 <li><b>變更管理（Management of Change, MOC）</b>：接管後任何管路改接、閥門增減、設備擴充或 BMS 控制邏輯修改，皆須執行 MOC 審核，並於施工完成後同步更新竣工圖、O&amp;M 手冊與控制程式備份，避免幾年過後圖面與現場完全脫節。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>保固期滿前 1 個月總檢驗（End-of-Warranty Inspection）實務</h3>
-<p>切勿等到保固到期當天才倉促看一眼！業主應於<b>保固期滿前 1 至 2 個月（實務建議至少提前 1 個月 <span class="tag">經驗值</span>）</b>，正式發函召集原統包商、主要設備原廠與監造/CxA 執行全面總檢驗，作為退還保固保留款／履約保證金的最後把關：</p>
+<p class="gist">保固期滿前 1–2 個月正式召集總檢驗，全年趨勢、性能、補測、報修與改圖全過才退保固款。</p>
 <ul class="chk">
 <li><b>全年歷史趨勢與警報體檢</b>：調閱 BMS 過去一年運轉趨勢，排查有無潛在異常（如季節切換振盪、備援機切換失敗、水質惡化趨勢）</li>
 <li><b>全數性能對比 Baseline</b>：現場抽測主要水泵振動/電流、冰機/PHE 之 Approach 與溫差、濾網壓損，確認無異常提前衰退</li>
@@ -322,6 +566,18 @@ ops:`
 </section>
 
 <section><h3>接管後常見交機遺留問題排查表</h3>
+<p class="gist">透過隱蔽照片、最終設定值表、銘牌核對與 CMMS 紀錄，解決接管初期的圖實不符與保固爭議。</p>
+${HV.fig.tree({
+  q:'接管後發生找閥不到、控制失控或拒保？',
+  yes:{q:'是漏水找不到閥或重灌失控？', yes:{t:'調隱蔽照／最終設定值表',sub:'補掛閥牌或比對 MOC 匯入'}, no:{t:'備品裝不上或 BMS 名稱錯',sub:'依現場銘牌換貨·依 P2P 改名'}},
+  no:{q:'設備異常時原廠主張拒絕保固？', yes:{t:'備妥 CMMS 保養與耗材紀錄',sub:'核對 TOC 保固起迄且禁擅拆'}, no:{t:'重複故障 ≥ 2 次要求 RCA',sub:'留存報修 SLA 台帳追永久改善'}}
+},{label:'接管後交機遺留問題與保固爭議排查樹'})}
+<div class="trap">
+  <div><b>錯誤</b>保固期間未在 CMMS 留存保養紀錄，或故障時未通知原廠即擅自拆機、大幅修改控制參數。</div>
+  <div><b>後果</b>設備損壞或保固期滿前檢驗發現缺陷時，原廠有權主張人為因素或保養不實而拒絕保固。</div>
+  <div><b>正確</b>依 O&amp;M 週期留存完整 CMMS 保養與耗材紀錄，非緊急狀況通知原廠會同檢修並走 MOC。</div>
+</div>
+<details class="more"><summary>展開：五大接管後常見交機遺留問題排查與補救表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>維運現場狀況</th><th>可能交機遺留原因</th><th>業主優先排查與補救</th></tr></thead>
 <tbody>
@@ -331,6 +587,20 @@ ops:`
 <tr><td><b>設備異常時原廠拒絕保固</b></td><td>業主 CMMS 缺保養紀錄、或曾未經通知修改保護參數</td><td>備妥 CMMS 保養工單與耗材領用紀錄，核對移交證書載明之保固起迄條款</td></tr>
 <tr><td><b>BMS 警報名稱與現場對不上</b></td><td>交機時點表與現場設備掛牌兩套編號並行</td><td>依資產編碼標準逐點核對 P2P 紀錄，統一修正 BMS 圖控顯示名稱</td></tr>
 </tbody></table></div>
-<p class="src">出處：ASHRAE Guideline 0、Guideline 4；ASHRAE/ACCA Standard 180（Standard Practice for Inspection and Maintenance of Commercial Building HVAC Systems）；ASHRAE Handbook—HVAC Applications「Operation and Maintenance Management」。演練頻率與總檢提前時間為業界經驗值，實際以案場合約為準。</p>
-</section>`
+</details>
+</section>
+
+<div class="recall"><p>接管後為何必須嚴格在 CMMS 留存保養紀錄與耗材領用證明，且保固期內不可擅自拆機？</p><div>缺乏保養紀錄或未經通知擅自拆機、修改保護參數，會給原廠在設備損壞時主張拒絕保固（拒保）的法律依據；保固期維修應會同原廠並納入 MOC。</div></div>
+<div class="recall"><p>保固期滿前 1–2 個月執行的 End-of-Warranty Inspection，必須確認哪五件事才能退還保固保留款？</p><div>① 全年 BMS 趨勢與警報無隱藏異常；② 性能對比 Baseline 無提前衰退；③ 延後與季節性測試清零；④ 報修台帳與 Punch List 全數結案；⑤ 保固期內變更已回寫最終版竣工圖與 O&amp;M。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+  <li>交機清冊與保養週期立即匯入 CMMS 建 PM 工單，並以 TAB 與試車數據封存為設備黃金 Baseline。</li>
+  <li>繁體中文四大緊急應變 SOP 與隔離閥圖護貝張貼現場，建議每季或每半年結合輪班實地演練。</li>
+  <li>建立保固報修台帳追蹤 SLA（如 4h/24h），重複故障 ≥ 2 次必追書面 RCA；嚴格留存保養紀錄防拒保。</li>
+  <li>按時程補測季節性／延後測試並補入報告；接管後任何改管或改邏輯皆須執行 MOC 並同步更新圖檔。</li>
+  <li>保固期滿前 1–2 個月執行總檢驗，確認全年趨勢、性能、補測、報修與文件更新全過始退保固款。</li>
+</ol>
+</section>
+<p class="src">出處：ASHRAE Guideline 0、Guideline 4；ASHRAE/ACCA Standard 180；ASHRAE Handbook「O&amp;M Management」。</p>`
 });

@@ -1,9 +1,31 @@
-/* 化學濾網 AMC：工程分頁（設計選型 / 送審審查 / 施工安裝 / 測試試車 / 維運故障） */
+/* 化學濾網 AMC：工程分頁（設計選型 / 送審審查 / 施工安裝 / 測試試車 / 維運故障）
+   V4 樣板：圖解優先、重點先行、主動回想、重點收斂 */
 HV.eng('amc',{
 
 /* ============================== 設計選型 ============================== */
 design:`
+<div class="keys">
+  <div><b>四類污染先分清</b>依 ISO 14644-8 與 SEMI F21 定義 MA/MB/MC/MD 目標氣體，不可只寫「裝化學濾網」。</div>
+  <div><b>外氣末端雙層防</b>MAU 高風速攔截外氣突波，FFU/RCU 低壓損處理室內逸散，兩者須納入終期靜壓。</div>
+  <div><b>吸附飽和壓損不變</b>化學濾網壽命看 EBCT 與穿透曲線，且須防濕度 > 70% RH 或盤管帶水打濕。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>1.5–2.5 m/s</b><span>MAU 迎風面風速</span><small>V-bank 或深床式設計（經驗值）</small></div>
+  <div class="num"><b>0.35–0.5 m/s</b><span>FFU 段面風速</span><small>受限 FFU 靜壓裕度（經驗值）</small></div>
+  <div class="num"><b>&gt; 70 % RH</b><span>物理吸附衰退門檻</span><small>水分子競爭活性碳微孔（經驗值）</small></div>
+  <div class="num"><b>0.372 m²</b><span>610×610 mm 迎風面積</span><small>標準單片換算面風速基準（常見規格）</small></div>
+</div>
+
 <section><h3>AMC 分類與無塵室製程風險</h3>
+<p class="gist">粒狀濾網對氣體分子無效，必須依 MA 酸、MB 鹼、MC 有機物、MD 摻雜劑四類配置化學濾材。</p>
+${HV.fig.layers([
+  {t:'MA 酸性', sub:'HF/HCl/NOx · 腐蝕霧化', color:'var(--hot)'},
+  {t:'MB 鹼性', sub:'NH₃/胺類 · 光阻異常', color:'var(--warn)'},
+  {t:'MC 有機物', sub:'VOC/矽氧烷 · 有機膜', color:'var(--brand)'},
+  {t:'MD 摻雜劑', sub:'B/P/As · 改變電性', color:'var(--dp)'}
+],{label:'ISO 14644-8 / SEMI F21 四大 AMC 污染分類'})}
+<details class="more"><summary>展開：AMC 四大分類、典型物質、來源與製程風險對照表</summary>
 <p>氣態分子污染物（AMC）依 ISO 14644-8 與 SEMI F21 分為四類，粒狀濾網（HEPA / ULPA）對氣體分子完全無效，必須依據製程敏感度與污染來源配置化學濾網。</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>分類</th><th>典型物質</th><th>主要來源</th><th>製程風險</th></tr></thead>
@@ -13,9 +35,17 @@ design:`
 <tr><td><b>MC（凝結性有機物）</b></td><td>高沸點 VOCs、矽氧烷、DOP</td><td>外氣、密封膠條、潤滑油、塗佈溶劑</td><td>鏡片與晶圓表面形成有機膜、附著不良</td></tr>
 <tr><td><b>MD（摻雜劑）</b></td><td>B、P、As 化合物（BF₃、PH₃ 等）</td><td>離子佈植、擴散機台逸散或維修</td><td>非預期摻雜改變元件電性</td></tr>
 </tbody></table></div>
+</details>
 </section>
 
 <section><h3>設置位置：MAU 與 FFU 的分工</h3>
+<p class="gist">採「MAU 外氣集中攔截＋FFU/RCU 室內末端保護」雙層架構，並設於預過濾後與濕度穩定區。</p>
+${HV.fig.compare(
+  {ok:null, title:'MAU 外氣空調箱段', lines:['處理外氣高濃度與突波污染','V-bank 或深床式（Deep Bed）','面風速約 1.5–2.5 m/s','須設於 MERV 13 預過濾後、避帶水']},
+  {ok:null, title:'FFU / RCU 循環段', lines:['處理室內人員、建材與機台逸散','低壓損折疊式或蜂巢複合濾網','面風速約 0.35–0.5 m/s','受限 FFU 靜壓裕度，壓損須嚴控']},
+  {label:'MAU 與 FFU 化學濾網設置分工對照'}
+)}
+<details class="more"><summary>展開：三層設置位置比較表與 MAU 段位擺放順序</summary>
 <p>無塵室 AMC 防護通常採「外氣集中攔截 + 室內末端保護」的雙層架構，不能只靠單一位置承擔全部負荷。</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>設置位置</th><th>處理對象</th><th>常見型式</th><th>設計重點</th></tr></thead>
@@ -25,9 +55,13 @@ design:`
 <tr><td><b>機台局部（EFEM）</b></td><td>極敏感製程（如微影機台）</td><td>專用薄型複合化學濾網</td><td>由機台廠或業主依潔淨等級（如 ISO Class）與機台規範指定</td></tr>
 </tbody></table></div>
 <div class="call tip"><b>MAU 段位擺放順序</b>化學濾網應設於<b>預過濾網（MERV 8 / 13 以上）之後</b>與<b>濕度穩定區</b>，避免大粒徑粉塵覆蓋吸附孔隙，並防止冷卻盤管後方液滴帶水（carryover）直接打濕濾材。</div>
+</details>
 </section>
 
 <section><h3>選型計算：面風速、EBCT 與壓損</h3>
+<p class="gist">EBCT 決定單次去除率與穿透壽命，壓損隨面風速約 1.5–1.8 次方上升，須計入終期壓損。</p>
+<div class="call memo"><b>段位防護口訣</b>「前有 MERV 13 擋灰、後離盤管防帶水、算進終壓保風量」，缺一就會提早失效。</div>
+<details class="more"><summary>展開：面風速、EBCT、風機軸功率公式與 36,000 m³/h 算例</summary>
 <p>化學濾網的關鍵設計參數是<b>空床滯留時間（EBCT）</b>與<b>初始 / 終期壓損</b>：</p>
 <dl class="spec">
 <dt>風量與面風速</dt><dd><code>Q [m³/h] = A<sub>face</sub> [m²] × v [m/s] × 3,600</code>（標準單片 610×610 mm 迎風面積約 0.372 m²）</dd>
@@ -35,27 +69,46 @@ design:`
 <dt>壓損與風機耗電</dt><dd><code>P [kW] = Q [m³/s] × ΔP [Pa] / (1,000 × η<sub>fan</sub>)</code>；壓損隨面風速約呈 1.5–1.8 次方增加</dd>
 </dl>
 <p><b>算例</b>：某 MAU 處理風量 36,000 m³/h（10 m³/s），若化學濾網壓損為 180 Pa、風機全壓效率 65%，則化學濾網造成的額外風機軸功率為 <code>10 × 180 / (1,000 × 0.65) ≈ 2.77 kW</code>（全年 8,760 小時約耗電 24,265 kWh）。若設計時未計入此壓損，MAU 風量將不足。</p>
+</details>
 </section>
 
 <section><h3>濾材種類與溫濕度影響</h3>
+<p class="gist">物理吸附遇高溫低濃易脫附；極性酸鹼氣體須選化學改質吸附或離子交換樹脂，並控管濕度。</p>
+${HV.fig.tree({
+  q:'目標氣體為非極性 VOCs (MC) 還是酸鹼氣 (MA/MB)？',
+  yes:{t:'物理吸附（活性碳）或複合材',sub:'注意 >70% RH 競爭吸附與高溫脫附'},
+  no:{q:'要求極低壓損與低釋氣（FFU）？', yes:{t:'離子交換樹脂 / 複合濾材',sub:'反應快 · 壓損低 · 成本較高'}, no:{t:'浸漬改質活性碳 / 氧化鋁',sub:'不可逆中和 · 藥劑耗盡即失效'}}
+},{label:'AMC 化學濾材選型決策樹'})}
+<details class="more"><summary>展開：三大濾材特性、溫濕度限制與規格書重點</summary>
 <ul>
 <li><b>物理吸附（未改質活性碳）</b>：靠凡德瓦力吸附有機物（MC），對小分子極性氣體（NH₃、HF）吸附力極弱；且溫度升高或進氣濃度降低時會發生<b>脫附（desorption）</b>。</li>
 <li><b>化學吸附（浸漬改質活性碳 / 氧化鋁）</b>：透過酸/鹼改質劑與目標氣體中和反應，反應不可逆、不易脫附，但藥劑消耗後即失效。</li>
 <li><b>離子交換樹脂 / 複合濾材</b>：反應速度快、壓損較低且低釋氣（low outgassing），常用於 FFU 與高階製程段，成本較高。</li>
 <li><b>溫濕度限制</b>：相對濕度過高（例如 &gt; 70% RH <span class="tag">經驗值</span>）會使水分子競爭活性碳微孔，降低 VOCs 吸附容量，但部分酸鹼化學反應反而需要適量水氣參與，選型須依原廠溫濕度修正曲線。</li>
 </ul>
-</section>
-
-<section><h3>規格書重點與上下游界面</h3>
+<h4>規格書重點與上下游界面</h4>
 <ul>
 <li><b>目標物與濃度條件</b>：明確列出設計進氣濃度（ppbv）、出口要求濃度或單次去除效率（%），以及預期更換壽命（如 12 個月 <span class="tag">依案場</span>）。</li>
 <li><b>旁通洩漏率（Bypass Leakage）</b>：框體與濾網間須有完整氣密墊片或刀口密封，防止未處理空氣旁通。</li>
 <li><b>自身釋氣（Outgassing）</b>：濾網框體膠條、密封膠本身不可釋放矽氧烷、胺類或有機酸，避免「邊過濾邊污染」。</li>
 <li><b>靜壓界面</b>：MAU 與 FFU 風機選型須將化學濾網的<b>終期壓損</b>（而非僅初始壓損）納入機外靜壓計算。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>常見設計錯誤</h3>
+<p class="gist">四大設計錯誤包含未指定目標氣體與濃度、FFU 漏計化學濾網壓損、盤管帶水與缺預過濾。</p>
+<div class="trap">
+  <div><b>錯誤</b>規格書只寫「裝設化學濾網」，未定義目標氣體（MA/MB/MC）、濃度與壽命。</div>
+  <div><b>後果</b>廠商以最便宜的通用未改質活性碳送審，對 NH₃ 與酸性氣體幾乎無效。</div>
+  <div><b>正確</b>依外氣實測與製程需求，分區定義目標物、進氣濃度（ppbv）、效率與壽命。</div>
+</div>
+<div class="trap">
+  <div><b>錯誤</b>FFU 未預留化學濾網壓損，或 MAU 化學濾網直接裝在檔水不良的盤管後方。</div>
+  <div><b>後果</b>FFU 風速掉標；MAU 活性碳受潮結塊、壓損暴增並孳生異味。</div>
+  <div><b>正確</b>合併計入化學與 ULPA 終期壓損，且上游設 MERV 13 並確保盤管除霧防帶水。</div>
+</div>
+<details class="more"><summary>展開：完整四項常見設計錯誤與正確做法對照表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>錯誤</th><th>後果</th><th>正確做法</th></tr></thead>
 <tbody>
@@ -64,13 +117,38 @@ design:`
 <tr><td>MAU 化學濾網裝在檔水板不良的盤管正後方</td><td>水滴帶入使活性碳受潮結塊、壓損暴增並孳生異味</td><td>確保除霧/檔水設計，或將化學濾網設於盤管後且確保充分混風與除濕後段</td></tr>
 <tr><td>外氣未設預過濾直接進化學濾網</td><td>微粒堵塞濾材表面孔隙，吸附壽命大幅縮短</td><td>上游配置至少 MERV 13（或同級）袋式/折疊粒狀濾網保護</td></tr>
 </tbody></table></div>
-<p class="src">出處：ISO 14644-8（Airborne molecular contamination 分級）；SEMI F21（Classification of Airborne Molecular Contaminant Levels in Clean Environments）；IEST-RP-CC008 / CC034（氣相過濾器測試與應用概念）；ASHRAE Handbook—HVAC Applications「Clean Spaces」。面風速與濕度限值為業界經驗值，依原廠型錄與案場規格。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>為什麼不能用一般未改質活性碳來處理無塵室的氨氣（NH₃）或酸氣（HF）？</p><div>未改質活性碳靠物理吸附，對小分子極性氣體吸附力極弱且易脫附；必須選用經酸鹼改質的化學吸附濾材或離子交換樹脂進行不可逆中和反應。</div></div>
+<div class="recall"><p>在 MAU 空調箱中，化學濾網為什麼必須設在 MERV 13 預過濾之後且遠離盤管帶水區？</p><div>粉塵會覆蓋濾材吸附微孔使壽命驟減，而盤管液滴帶水（carryover）會讓活性碳受潮結塊、壓損暴增並使水分子競爭孔隙降低 VOCs 吸附力。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>依 ISO 14644-8 與 SEMI F21 定義 MA/MB/MC/MD 目標氣體、ppbv 濃度與壽命，不可籠統選型。</li>
+<li>MAU 迎風面風速常見 1.5–2.5 m/s，FFU 段面風速常見 0.35–0.5 m/s，兩者皆須將終期壓損計入風機靜壓。</li>
+<li>物理吸附活性碳遇高溫低濃會脫附，且 &gt; 70% RH 效率衰退；酸鹼極性氣須採化學改質或離子交換濾材。</li>
+<li>MAU 化學濾網須設於 MERV 13 以上預過濾之後與濕度穩定區，嚴防盤管帶水。</li>
+<li>規格書須明確要求旁通洩漏控制與低自身釋氣（Outgassing），防止邊過濾邊污染。</li>
+</ol>
+</section>
+<p class="src">出處：ISO 14644-8；SEMI F21；IEST-RP-CC008 / CC034；ASHRAE Handbook。面風速與濕度限值為經驗值，依型錄與案場。</p>`,
 
 /* ============================== 送審審查 ============================== */
 review:`
+<div class="keys">
+  <div><b>拒絕僅附碘值報告</b>須檢附全尺寸模組依 ISO 10121-1 或 ASHRAE 145.2 之目標氣體穿透報告。</div>
+  <div><b>查加速測試換算式</b>高濃度加速測試換算案場 ppbv 級壽命須寫明假設與保守係數。</div>
+  <div><b>採樣管與無矽膠條</b>上下游須預留 PTFE/SUS 採樣口，框體與密封膠須通過 Outgassing 測試。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>5–10 %</b><span>常見穿透終點定義</span><small>出口濃度達進口比例（依案場）</small></div>
+  <div class="num"><b>≥ MERV 13</b><span>上游預過濾保護等級</span><small>防止粉塵堵塞吸附微孔（經驗值）</small></div>
+</div>
+
 <section><h3>送審文件清單</h3>
-<p>化學濾網送審不可只交一張目錄，必須包含第三方測試報告與材料釋氣證明。</p>
+<p class="gist">化學濾網送審不可只交目錄，須包含第三方全尺寸模組測試、壽命推估與 Outgassing 證明。</p>
 <ul class="chk">
 <li>設備與濾材型錄（含框架材質、尺寸、重量、介質填充量、改質成分說明）</li>
 <li>第三方性能測試報告（如依 ISO 10121-1 / ASHRAE 145.1 或 145.2 之氣體去除效率與穿透容量報告）<small>測試氣體須涵蓋設計指定之目標物（MA / MB / MC）</small></li>
@@ -83,6 +161,14 @@ review:`
 </section>
 
 <section><h3>性能報告與壽命計算核對</h3>
+<p class="gist">核對測試面風速與溫濕度條件、穿透終點定義、ppbv 壽命保守係數及無矽膠釋氣。</p>
+${HV.fig.flow([
+  {t:'測試條件', sub:'風速溫濕對齊案場'},
+  {t:'目標氣體', sub:'涵蓋 MA/MB/MC'},
+  {t:'壽命換算', sub:'ppbv 濃度與安全係數'},
+  {t:'壓損回饋', sub:'納入 MAU/FFU 靜壓'},
+  {t:'釋氣查核', sub:'無矽氧烷硼磷胺', hold:true}
+],{label:'化學濾網性能報告五步審查流程'})}
 <ul class="chk">
 <li>測試條件（面風速、溫度、相對濕度）是否與案場設計條件相符，或已提供修正說明<small>常見錯誤：報告以極低風速測試高去除率，但案場高風速運轉</small></li>
 <li>穿透終點（Breakthrough endpoint，例如出口濃度達進口 5% 或 10%）定義是否符合規格要求</li>
@@ -90,10 +176,13 @@ review:`
 <li>壓損值是否已納入 MAU / FFU 風機靜壓計算表並交叉比對</li>
 <li>確認無使用含矽（silicone）密封膠條或易釋氣黏著劑</li>
 </ul>
+<details class="more"><summary>展開：ISO 10121-1 與 ASHRAE 145.2 加速測試換算說明</summary>
 <div class="call std"><b>標準測試差異</b>ISO 10121-1 與 ASHRAE 145.2 用於評估全尺寸濾網模組在特定挑戰濃度下的去除率與穿透曲線；送審時應要求廠商說明「高濃度加速測試」換算至「案場低濃度（ppbv 級）」的壽命推估模型與保守係數。</div>
+</details>
 </section>
 
 <section><h3>圖面與密封界面審查</h3>
+<p class="gist">確認抽出維修通道、上下游 PTFE/SUS 採樣口、框體滿焊密封及 MAU 段位順序。</p>
 <ul class="chk">
 <li>濾網安裝段在 MAU 或風箱內是否有足夠維修通道與抽出空間</li>
 <li>濾網上下游是否均預留<b>氣體採樣口（sampling port）</b>與壓差測壓孔<small>採樣管材質應為不鏽鋼或 PTFE 等低吸附材質，不可用一般軟質 PVC</small></li>
@@ -102,7 +191,19 @@ review:`
 </ul>
 </section>
 
-<section><h3>常見缺漏與審查意見寫法</h3>
+<section><h3>常見缺漏與審查意見範例</h3>
+<p class="gist">遇僅附碘值、測試氣體不符、缺 Outgassing 或漏畫採樣口者，直接退件要求補齊。</p>
+${HV.fig.compare(
+  {ok:false, title:'送審高頻退件缺漏', lines:['只附原料碘值，無整片模組測試','微影區管 NH₃ 卻僅附甲苯報告','缺框體膠條 Outgassing 測試報告','圖面漏標上下游 PTFE/SUS 採樣口']},
+  {ok:true, title:'業主端意見寫法重點', lines:['要求 ISO 10121 / ASHRAE 145.2 報告','要求針對指定目標氣體之效率與壽命','要求證明無矽氧烷或有機酸釋氣','要求標註採樣口位置與低吸附管材']},
+  {label:'化學濾網送審常見缺漏與意見對應'}
+)}
+<div class="trap">
+  <div><b>錯誤</b>審查時只看原料活性碳「碘值」高就核可，未核對整片模組測試與測試面風速。</div>
+  <div><b>後果</b>原料碘值無法反映壓損、旁通與改質效果，且低風速報告在案場高風速下瞬間穿透。</div>
+  <div><b>正確</b>要求全尺寸模組依 ISO 10121 / ASHRAE 145.2 于對應風速與目標氣體下之測試報告。</div>
+</div>
+<details class="more"><summary>展開：五大常見缺漏與業主口吻審查意見範例表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>常見缺漏</th><th>意見範例（業主口吻）</th></tr></thead>
 <tbody>
@@ -112,12 +213,46 @@ review:`
 <tr><td>圖面未標示上下游氣體採樣口</td><td>請於化學濾網段上下游圖面標註採樣口位置，並說明採樣管線材質（應採用低吸附材質）。</td></tr>
 <tr><td>未檢核終期壓損對 FFU 風量影響</td><td>請將本化學濾網壓損納入 FFU 靜壓工作點檢核，確認滿載時仍可維持設計面風速。</td></tr>
 </tbody></table></div>
-<p class="src">出處：ISO 10121-1 / -2（Gas-phase air cleaning media and devices）；ASHRAE Standard 145.1 / 145.2；業主方送審審查實務。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>審查化學濾網測試報告時，為什麼必須核對「測試面風速」與「高濃度加速測試換算模型」？</p><div>部分報告以極低面風速測出高去除率，但案場高風速下 EBCT 縮短會使效率驟降；且高濃度加速測試須有保守模型才能推估 ppbv 級實際壽命。</div></div>
+<div class="recall"><p>為什麼圖面審查時必須確認上下游採樣管採用不鏽鋼或 PTFE，而非一般軟質 PVC？</p><div>軟質 PVC 會吸附目標氣體（如 NH₃）或自身釋放有機物污染樣氣，導致現場驗收與日常監測數據嚴重失真。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>拒絕僅附原料碘值之送審，須檢附全尺寸模組依 ISO 10121-1 或 ASHRAE 145.2 之測試報告。</li>
+<li>核對測試氣體是否涵蓋設計目標物（MA/MB/MC），並比對面風速與溫濕度條件。</li>
+<li>要求廠商說明高濃度加速測試換算至案場 ppbv 級的壽命模型與保守係數。</li>
+<li>審查材料 Outgassing 報告，確認框體膠條與黏著劑不含矽氧烷、胺類或硼磷逸散。</li>
+<li>圖面須標示上下游採樣口（PTFE / 不鏽鋼管）與壓差孔，並確認終期壓損納入風機靜壓。</li>
+</ol>
+</section>
+<p class="src">出處：ISO 10121-1 / -2；ASHRAE Standard 145.1 / 145.2；業主方送審審查實務。</p>`,
 
 /* ============================== 施工安裝 ============================== */
 build:`
+<div class="keys">
+  <div><b>油漆溶劑完再拆封</b>化學濾網出廠防潮密封，須待 EPOXY、油漆與風管吹掃揮發完畢才拆封裝填。</div>
+  <div><b>1–2% 旁通就破功</b>固定框須滿打低釋氣密封膠、壓扣均勻壓緊墊片，並依氣流箭頭安裝。</div>
+  <div><b>採樣管用 PTFE/SUS</b>採樣口避開彎頭亂流，管線盡量短且用惰性材質防目標氣體吸附失真。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>1–2 %</b><span>邊框旁通即嚴重降效</span><small>氣流繞過濾材使去除率大跌（經驗值）</small></div>
+  <div class="num"><b>0 提早拆封</b><span>裝修期間包裝原則</span><small>暴露空氣即開始吸附耗壽（依型錄）</small></div>
+</div>
+
 <section><h3>施工安裝順序</h3>
+<p class="gist">先裝框體、完成吹掃與裝設預過濾，Hold Point 確認環境無溶劑揮發後再拆封裝化學濾網。</p>
+${HV.fig.flow([
+  {t:'框體氣密', sub:'安裝固定框與封膠'},
+  {t:'吹掃揮發', sub:'不裝濾網先吹掃'},
+  {t:'裝預過濾', sub:'MERV 13 以上保護', hold:true},
+  {t:'拆封裝填', sub:'無溶劑後依箭頭裝'},
+  {t:'壓緊接管', sub:'鎖緊壓扣與採樣管'}
+],{label:'化學濾網五步施工安裝流程'})}
+<details class="more"><summary>展開：六步驟施工安裝詳細作業程序</summary>
 <ol class="flow">
 <li><b>框體安裝與氣密檢查</b>安裝化學濾網固定框（holding frame），檢查框體平整度與接縫密封</li>
 <li><b>風管清潔與空調箱試吹掃</b>在<b>未裝入正式化學濾網</b>的情況下完成風管吹掃、油漆與溶劑揮發</li>
@@ -126,33 +261,45 @@ build:`
 <li><b>壓緊與氣密檢核</b>鎖緊壓扣或刀口壓條，確認墊片均勻壓縮無縫隙</li>
 <li><b>採樣口與壓差計連接</b>接妥上下游 PTFE / SUS 採樣管與壓差傳送器</li>
 </ol>
+</details>
 </section>
 
 <section><h3>進場檢驗與儲存保護</h3>
+<p class="gist">維持原廠鋁箔防潮包裝乾燥存放，核對保存期限並輕晃檢查無大量碳粉漏出。</p>
+<div class="call hold"><b>拆封裝填前 Hold Point</b>確認機房油漆、EPOXY 地坪、矽利康打膠及風管吹掃均已完成且通風揮發完畢，才可拆封裝入正式化學濾網；否則溶劑氣體會在數天內耗盡濾網壽命。</div>
+<details class="more"><summary>展開：原封儲存、有效期限與顆粒散落檢查重點</summary>
 <ul>
 <li><b>原封防潮包裝</b>：化學濾網出廠皆為鋁箔或防潮氣密袋密封包裝。進場後須存放於乾燥室內，<b>嚴禁提早拆封</b>；一旦拆封暴露於空氣中，濾材即開始吸附水氣與環境氣體而消耗壽命。</li>
 <li><b>外觀與保存期限</b>：檢查外箱有無破損、壓扁、受潮，核對出廠日期與有效保存期限。</li>
 <li><b>顆粒散落檢查</b>：輕晃檢查有無異常大量碳粉或藥劑顆粒漏出（運輸震動破損）。</li>
 </ul>
-<div class="call hold"><b>拆封裝填前 Hold Point</b>確認機房油漆、EPOXY 地坪、矽利康打膠及風管吹掃均已完成且通風揮發完畢，才可拆封裝入正式化學濾網；否則溶劑氣體會在數天內耗盡濾網壽命。</div>
+</details>
 </section>
 
 <section><h3>框體安裝與氣密防旁通</h3>
+<p class="gist">依標籤箭頭方向安裝，固定框接縫滿打低釋氣密封膠，並逐片確認壓扣與墊片密合。</p>
+<details class="more"><summary>展開：氣流方向、旁通控制與墊片材質檢查要點</summary>
 <ul>
 <li><b>氣流方向</b>：依濾網標籤箭頭方向安裝（部分複合濾網有特定前後段順序，不可裝反）。</li>
 <li><b>旁通控制</b>：即使僅有 1–2% 的邊框縫隙旁通，整體系統的 AMC 去除率就會大幅下降。固定框與牆面/箱體接縫須滿打低釋氣密封膠，濾網壓緊機構須逐片確認受力均勻。</li>
 <li><b>墊片材質</b>：確認墊片無老化或壓偏，雙片併排處不可留間隙。</li>
 </ul>
-</section>
-
-<section><h3>採樣管與壓差計安裝</h3>
+<h4>採樣管與壓差計安裝</h4>
 <ul>
 <li>上下游氣體採樣口應設於氣流均勻處，避開死角或剛經過彎頭的亂流區。</li>
 <li>採樣管路應選用不鏽鋼或 PTFE（鐵氟龍）等惰性低吸附管材，長度盡量縮短且接頭氣密，避免目標氣體（如 NH₃）吸附在採樣管內壁造成量測失真。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>常見施工缺失</h3>
+<p class="gist">提早拆封吸飽油漆 VOC、框體未封膠旁通與誤用軟質 PVC 採樣管是最常見施工失誤。</p>
+<div class="trap">
+  <div><b>錯誤</b>在 EPOXY 地坪、油漆或矽利康打膠未揮發前，就提早拆封裝入化學濾網。</div>
+  <div><b>後果</b>濾網在數天內吸飽高濃度施工 VOC 與溶劑，尚未啟用即壽命耗盡。</div>
+  <div><b>正確</b>嚴守 Hold Point，待裝修溶劑揮發與風管吹掃完成後才拆封裝填。</div>
+</div>
+<details class="more"><summary>展開：五大常見施工缺失與後果對照表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>缺失</th><th>後果</th></tr></thead>
 <tbody>
@@ -162,12 +309,46 @@ build:`
 <tr><td>濾網方向裝反（多層複合型）</td><td>吸附順序錯亂，特定氣體去除率大幅下降</td></tr>
 <tr><td>採樣管使用一般橡膠或軟質 PVC</td><td>樣氣被管壁吸附或污染，現場量測數據嚴重失真</td></tr>
 </tbody></table></div>
-<p class="src">出處：IEST-RP-CC008（Gas-Phase Adsorber Cells）；無塵室機電施工與潔淨度控管實務。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>為什麼化學濾網進場後絕對禁止在「尚未裝機前」就提前拆開鋁箔防潮袋檢查或備料？</p><div>化學濾網一旦拆封暴露於空氣中，就會立即開始吸附環境水氣與揮發性氣體，導致正式啟用前就消耗大量吸附容量與壽命。</div></div>
+<div class="recall"><p>多層複合型化學濾網如果氣流方向裝反，會造成什麼後果？</p><div>不同改質層是依特定吸附反應順序設計，裝反會使吸附順序錯亂，造成特定目標氣體去除率大幅下降。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>化學濾網須維持原廠鋁箔防潮包裝存放於乾燥室內，嚴禁在裝修揮發完成前拆封。</li>
+<li>必須先完成無濾網風管吹掃，並裝妥 MERV 13 以上預過濾網，才可裝填化學濾網。</li>
+<li>僅 1–2% 的邊框旁通即大幅降低去除率，固定框接縫須滿打低釋氣密封膠並逐片壓緊。</li>
+<li>嚴格核對多層複合濾網之氣流箭頭方向，不可裝反，並確認墊片無壓偏留縫。</li>
+<li>上下游採樣管須設於氣流均勻處並採用不鏽鋼或 PTFE 低吸附管材，不可用軟質 PVC。</li>
+</ol>
+</section>
+<p class="src">出處：IEST-RP-CC008（Gas-Phase Adsorber Cells）；無塵室機電施工與潔淨度控管實務。</p>`,
 
 /* ============================== 測試試車 ============================== */
 test:`
+<div class="keys">
+  <div><b>先吹掃除塵再採樣</b>正式採樣前須於設計風量下吹掃清除包裝微塵，避免污染採樣儀器。</div>
+  <div><b>分項採樣各不同</b>MA/MB 採衝擊瓶＋離子層析（IC），MC 採 Tenax 吸附管＋GC-MS 或線上 IMS。</div>
+  <div><b>驗收看單次去除率</b>新裝濾網對目標氣體單次去除率常見 ≥ 90–95%，且背景達 ISO 14644-8。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>≥ 90–95 %</b><span>新裝單次去除率基準</span><small>依目標氣體與進氣濃度（經驗值）</small></div>
+  <div class="num"><b>100 %</b><span>L1 COA 批號核對</span><small>防潮包裝與效期全數檢核（依案場）</small></div>
+</div>
+
 <section><h3>測試階段總覽（對應 Commissioning L1–L5）</h3>
+<p class="gist">從 L1 出廠效能認證、L2 包裝批號查驗、L3 壓差檢漏到 L4/L5 同步採樣驗證。</p>
+${HV.fig.timeline([
+  {t:'L1', d:'COA與認證報告'},
+  {t:'L2', d:'防潮與效期查驗'},
+  {t:'L3', d:'壓差與旁通檢查'},
+  {t:'L4', d:'上下游同步採樣'},
+  {t:'L5', d:'全廠AMC達標'}
+],{label:'化學濾網 Commissioning L1–L5 測試階段軸'})}
+<details class="more"><summary>展開：L1–L5 測試階段內容與見證分工表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>階段</th><th>內容</th><th>誰做 / 誰見證</th></tr></thead>
 <tbody>
@@ -177,9 +358,11 @@ test:`
 <tr><td><b>L4 系統功能測試</b></td><td>搭配 MAU / FFU 滿風量運轉下之壓差警報、上下游氣體採樣效率驗證</td><td>承包商 + 第三方檢測，CxA 主持</td></tr>
 <tr><td><b>L5 整合測試</b></td><td>全廠潔淨室運轉下各分區 AMC 濃度達標（依 ISO 14644-8 等級）</td><td>檢測機構，業主見證</td></tr>
 </tbody></table></div>
+</details>
 </section>
 
 <section><h3>出廠測試（L1）與到場檢驗（L2）</h3>
+<p class="gist">核對每批 COA 報告、真空防潮包裝與指示劑狀態，確認在有效期限內並依規留存備樣。</p>
 <ul class="chk">
 <li>核對每批濾網之出廠檢驗報告（COA）與型號、尺寸、重量是否與送審相符</li>
 <li>檢查真空 / 防潮包裝完整無漏氣，指示劑（如有）未變色</li>
@@ -189,6 +372,7 @@ test:`
 </section>
 
 <section><h3>試車前條件（Pre-start）</h3>
+<p class="gist">確認風機達設計風量、溶劑作業結束、壓差計校驗完成且預過濾就位，吹掃後再採樣。</p>
 <ul class="chk">
 <li>MAU / FFU 風機已單機試車完成，風量可達設計值</li>
 <li>潔淨室已達基本清潔狀態，室內所有油漆、膠合劑與清潔溶劑作業已結束</li>
@@ -199,6 +383,19 @@ test:`
 </section>
 
 <section><h3>現場性能與洩漏測試步驟（L3–L4）</h3>
+<p class="gist">依序完成風量壓損確認、邊框旁通檢查、上下游同步採樣及去除率 η 計算。</p>
+${HV.fig.flow([
+  {t:'風量壓損', sub:'實測 ΔP 比對型錄'},
+  {t:'旁通檢查', sub:'掃描邊框接縫'},
+  {t:'同步採樣', sub:'IC / GC-MS / IMS'},
+  {t:'計算效率', sub:'η = (Cin-Cout)/Cin'}
+],{label:'化學濾網現場性能四步測試流程'})}
+<div class="trap">
+  <div><b>錯誤</b>化學濾網剛裝好未經設計風量吹掃，就直接接上精密採樣儀器進行量測。</div>
+  <div><b>後果</b>包裝運輸產生的初期微塵進入採樣管或 IMS 感測器，造成儀器污染或讀值異常。</div>
+  <div><b>正確</b>先於設計風量下吹掃穩定一段時間（依原廠建議）後，再進行上下游同步採樣。</div>
+</div>
+<details class="more"><summary>展開：現場四步驟與 MA/MB/MC 採樣分析方法表</summary>
 <ol class="flow">
 <li><b>風量與壓損確認</b>於設計風量下量測化學濾網段前後壓差，與型錄初始壓損比對</li>
 <li><b>邊框旁通檢查</b>必要時於進風側釋放示蹤氣體或利用微壓計 / 風速儀掃描邊框接縫，確認無旁通洩漏</li>
@@ -212,34 +409,74 @@ test:`
 <tr><td>MC（VOCs / 矽氧烷）</td><td>吸附管採樣 + 熱脫附 GC-MS</td><td>TVOC 與關鍵特定物質（如矽氧烷）濃度</td></tr>
 <tr><td>壓損與風量</td><td>微壓差計、風速矩陣或皮托管</td><td>設計風量下之實測 ΔP（Pa）</td></tr>
 </tbody></table></div>
+</details>
 </section>
 
 <section><h3>系統整合測試與驗收標準（L5）</h3>
+<p class="gist">確認 BMS 壓差警報、系統風量餘裕與分區背景 AMC 濃度均達標 ISO 14644-8 等級。</p>
 <ul class="chk">
 <li>BMS 可正確讀取化學濾網前後壓差，高壓差警報設定值與測試動作正常</li>
 <li>實測壓損未超過風機設計餘裕，MAU / FFU 仍能維持設計風量與壓差梯度</li>
 <li>L5 潔淨室背景 AMC 濃度符合業主指定之 ISO 14644-8 等級或製程機台規範</li>
 </ul>
+<details class="more"><summary>展開：去除效率、背景濃度與竣工交付文件明細</summary>
 <dl class="spec">
 <dt>去除效率</dt><dd>達規格書要求（常見新裝化學濾網對目標氣體單次去除率 ≥ 90–95% 以上 <span class="tag">經驗值</span>，依案場與濃度而定）</dd>
 <dt>室內背景濃度</dt><dd>依案場 ISO 14644-8 等級（例如微影區對 NH₃ 常要求極低 ppbv 等級，以案場規格為準）</dd>
 <dt>竣工文件</dt><dd>濾網批號與安裝位置圖、壓差紀錄、第三方 AMC 採樣分析報告、建議更換週期表</dd>
 </dl>
-<p class="src">出處：ISO 14644-8（AMC 分級與量測概念）；SEMI F21；IEST-RP-CC008；ASHRAE Guideline 0。去除效率門檻為業界常見經驗值，以案場合約規範為準。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>現場進行 L4 化學濾網效率驗證時，MA/MB 酸鹼離子與 MC 有機物分別採用什麼標準採樣分析法？</p><div>MA/MB 常採去離子水衝擊瓶（Impinger）吸收法搭配離子層析（IC）或線上 IMS；MC（VOCs/矽氧烷）則採 Tenax 吸附管搭配熱脫附 GC-MS 分析。</div></div>
+<div class="recall"><p>到場檢驗（L2）發現化學濾網防潮真空包裝破損或指示劑變色時，為什麼不能直接裝上使用？</p><div>防潮包裝破損代表濾材已提前暴露於水氣與環境氣體中，改質藥劑或微孔可能已部分耗損或潮解，無法保證設計去除率與壽命。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>L2 到場須 100% 核對 COA 批號、保存期限與真空防潮包裝完整性，並依規留存備樣。</li>
+<li>試車採樣前須確認油漆溶劑作業已結束、MERV 13 預過濾已就位且已吹掃清除包裝微塵。</li>
+<li>上下游同步採樣依目標物選用 Impinger＋IC（酸鹼）或 Tenax＋GC-MS（VOCs），並計算單次去除率 η。</li>
+<li>新裝化學濾網對目標氣體單次去除率常見 ≥ 90–95%，實測壓損不可超出風機設計餘裕。</li>
+<li>L5 驗收須確認潔淨室背景 AMC 達 ISO 14644-8 等級，並交付批號位置圖與更換週期表。</li>
+</ol>
+</section>
+<p class="src">出處：ISO 14644-8；SEMI F21；IEST-RP-CC008；ASHRAE Guideline 0。去除效率門檻為經驗值，依合約規範。</p>`,
 
 /* ============================== 維運故障 ============================== */
 ops:`
+<div class="keys">
+  <div><b>飽和時壓損不上升</b>不可用壓差判斷化學濾網飽和，須靠上下游濃度採樣或線上 IMS/CRDS 監測。</div>
+  <div><b>衰減曲線定更換</b>每季半年採樣繪製效率衰減曲線，降至門檻（50–70%）依 6–18 個月週期更換。</div>
+  <div><b>突波緊急調降外氣</b>廠區周邊發生火災煙氣或化學品洩漏時，立即調降或短暫關閉外氣防瞬間飽和。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>50–70 %</b><span>去除效率更換門檻</span><small>降至此區間排程更換（依案場）</small></div>
+  <div class="num"><b>6–18 個月</b><span>常見更換週期區間</span><small>依衰減曲線與殘餘容量校準（經驗值）</small></div>
+</div>
+
 <section><h3>日常監測與壽命預測指標</h3>
+<p class="gist">壓差上升代表預過濾失效或受潮結塊；吸附飽和須靠上下游穿透率 η 與線上 IMS 判斷。</p>
+<div class="call memo"><b>壓差 vs 穿透率口訣</b>「壓差暴升查灰塵與水氣、飽和失效看上下游濃度」，兩者監測意義完全不同。</div>
+<details class="more"><summary>展開：穿透率、壓差與線上 IMS / CRDS 監測指標說明</summary>
 <p>化學濾網與 HEPA 最大的不同在於：<b>化學濾網吸附飽和時，壓損幾乎不會上升</b>。因此不能用壓差來判斷是否該換濾網，必須靠濃度監測。</p>
 <dl class="spec">
 <dt>穿透率監測</dt><dd>定期量測上下游濃度，計算去除效率 <code>η = (C<sub>in</sub> − C<sub>out</sub>) / C<sub>in</sub></code>；效率降至更換門檻（常見 50–70% <span class="tag">依案場</span>）即排程更換</dd>
 <dt>壓差監測</dt><dd>壓差異常上升代表<b>上游預過濾失效、濾網積塵或受潮結塊</b>，而非吸附飽和</dd>
 <dt>線上監測（IMS / CRDS）</dt><dd>關鍵製程區（如微影區）可設線上即時 AMC 監測儀，追蹤外氣突波與出口濃度趨勢</dd>
 </dl>
+</details>
 </section>
 
 <section><h3>定期檢查與更換週期管理</h3>
+<p class="gist">每日看 BMS 與線上 IMS，每月巡檢密封與預過濾，每季半年採樣繪製衰減曲線。</p>
+${HV.fig.layers([
+  {t:'每日 / 即時', sub:'BMS 壓差與 IMS 讀值'},
+  {t:'每月', sub:'框體密封與預過濾'},
+  {t:'每季 / 半年', sub:'IC / GC-MS 採樣曲線'},
+  {t:'6–18 個月', sub:'依衰減曲線交錯換', color:'var(--warn)'}
+],{label:'化學濾網分層維運與更換週期'})}
+<details class="more"><summary>展開：定期檢查項目表與殘餘容量測試說明</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>週期</th><th>項目</th></tr></thead>
 <tbody>
@@ -249,9 +486,17 @@ ops:`
 <tr><td>依衰減曲線（常見 6–18 個月 <span class="tag">經驗值</span>）</td><td>更換化學濾網；高負荷區可採「前段先換、後段遞補」或分批交錯更換</td></tr>
 </tbody></table></div>
 <p>部分案場亦會從現場拆下單片代表性濾網送回原廠做「殘餘容量測試（residual life test）」，以精準校準下次更換週期。</p>
+</details>
 </section>
 
 <section><h3>故障排查表</h3>
+<p class="gist">依「新網高濃、壽命過短、壓損暴升、出口反高於進口」四類異常現象快速診斷。</p>
+${HV.fig.tree({
+  q:'出口濃度異常偏高或反高於進口？',
+  yes:{q:'出口濃度 > 進口濃度？', yes:{t:'發生脫附（Desorption）',sub:'查溫濕突升或誤用未改質碳'}, no:{t:'查旁通、裝反、採樣管或型號',sub:'換乾淨 PTFE 管復測並查密封條'}},
+  no:{q:'壓損突然大幅上升？', yes:{t:'查盤管帶水與預過濾破損',sub:'檢視濾材有無水漬受潮結塊'}, no:{t:'查外氣突波與壽命衰減曲線',sub:'調閱監測歷史或送殘餘容量測試'}}
+},{label:'化學濾網故障排查決策樹'})}
+<details class="more"><summary>展開：四大故障現象排查表與廢棄濾網處置警示</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>現象</th><th>可能原因</th><th>先檢查</th></tr></thead>
 <tbody>
@@ -261,14 +506,36 @@ ops:`
 <tr><td><b>出口濃度反高於進口濃度</b></td><td>物理吸附濾材遇高溫 / 高濕或進口濃度驟降，發生<b>脫附（desorption）</b></td><td>檢查空調溫濕度是否異常波動、確認是否誤用未改質活性碳處理極性氣體</td></tr>
 </tbody></table></div>
 <div class="call warn"><b>廢棄濾網處置</b>吸附過酸性、鹼性或毒性摻雜劑（MD）的廢棄化學濾網可能屬有害事業廢棄物，拆卸時人員須配戴適當防護具，並依環保法規分類密封清運，不可混入一般垃圾。</div>
+</details>
 </section>
 
 <section><h3>異常事件與停機處置</h3>
+<p class="gist">外氣突波應即調降或關外氣風門，長期停機須關風門保持乾燥，備品落實 FIFO 管理。</p>
+<div class="trap">
+  <div><b>錯誤</b>依賴 BMS 壓差計沒有升高，就認定化學濾網還很有壽命而未定期採樣。</div>
+  <div><b>後果</b>濾材早已吸附飽和並持續穿透污染晶圓，甚至在高溫時發生脫附反吐。</div>
+  <div><b>正確</b>定期執行上下游採樣或線上 IMS 監測，依效率衰減曲線（降至 50–70%）更換。</div>
+</div>
+<details class="more"><summary>展開：外氣突波應變、空調停機保護與備品 FIFO 管理</summary>
 <ul>
 <li><b>外氣突波應變</b>：當廠區周邊發生火災煙霧、化學品洩漏或異常異味時，應立即通報中控室，必要時依應變程序<b>調降外氣量或短暫關閉外氣風門</b>，避免 MAU 化學濾網在短時間內被高濃度煙氣瞬間飽和。</li>
 <li><b>空調停機保護</b>：MAU 長期停機時，應關閉外氣風門並維持箱體乾燥，防止夜間高濕空氣倒灌使改質濾材潮解。</li>
 <li><b>備品儲存</b>：備用化學濾網須維持原廠氣密包裝，置於溫濕度受控倉庫，並落實先進先出（FIFO）管理。</li>
 </ul>
-<p class="src">出處：IEST-RP-CC008；ASHRAE Handbook—HVAC Applications「Clean Spaces」與「Operation and Maintenance Management」；無塵室 AMC 維運實務。更換門檻與週期為經驗值，依案場規範與測試趨勢調整。</p>
-</section>`
+</details>
+</section>
+
+<div class="recall"><p>運轉中發現化學濾網「出口濃度反高於進口濃度」，最可能的原因是什麼？</p><div>物理吸附濾材（如未改質活性碳）在遇到溫度升高、高濕或進氣濃度驟降時，發生了已吸附氣體的「脫附（desorption）」現象。</div></div>
+<div class="recall"><p>廠區周邊發生火災煙霧或化學品洩漏時，MAU 應採取什麼緊急操作保護化學濾網？</p><div>應立即通報中控室，依應變程序調降外氣量或短暫關閉外氣風門，防止高濃度煙氣在短時間內使 MAU 化學濾網瞬間飽和。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>化學濾網吸附飽和時壓損幾乎不升，必須靠上下游濃度採樣或線上 IMS/CRDS 監測壽命。</li>
+<li>去除效率降至更換門檻（常見 50–70%）即排程更換，亦可拆代表片送原廠做殘餘容量測試。</li>
+<li>壓損突然暴升通常是預過濾破損、積塵或盤管帶水受潮結塊，而非化學吸附飽和。</li>
+<li>遇周邊火災或化學洩漏突波應調降或短暫關閉外氣風門；長期停機須關風門防潮解。</li>
+<li>吸附過酸鹼或毒性 MD 之廢棄濾網須依有害事業廢棄物分類密封清運，備品落實 FIFO。</li>
+</ol>
+</section>
+<p class="src">出處：IEST-RP-CC008；ASHRAE Handbook（O&M）；無塵室 AMC 維運實務。門檻與週期為經驗值，依案場調整。</p>`
 });

@@ -237,7 +237,7 @@ node tools/shot.js <暫存資料夾> <id> <id>/design <id>/build <id>/ops <id>@3
 | 1b | ✅ 完成 | f66950b | §9b 五項修正 |
 | 2 | ✅ 完成 | 6d446d6 | 冷源／水系統 12 章 |
 | 3 | ✅ 完成（Claude Code 接手收尾） | 見 git log「V4 Phase 3」 | 液冷／空側 12 章；見 §10b |
-| 4 | ⬜ 下一步（交回 AGV） | | 無塵室／工程流程／讀圖 12 章：ffu amc exhaust scrubber pressure read flowsub flowcon flowtab flowcx flowcert flowhand |
+| 4 | ✅ 完成 | V4 Phase 4 | ffu/amc/exhaust/scrubber/pressure/read/flowsub/flowcon/flowtab/flowcx/flowcert/flowhand 共 12 章，全站 0 錯誤 0 提醒 |
 | 5 | ⬜ | | 先確認 schema |
 | 6 | ⬜ | | 發布由 Claude Code 執行；使用者指示 Phase 3 完成後**先不要發布** |
 
