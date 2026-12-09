@@ -234,7 +234,7 @@ node tools/shot.js <暫存資料夾> <id> <id>/design <id>/build <id>/ops <id>@3
 | Phase | 狀態 | commit | 備註 |
 |:--|:--|:--|:--|
 | 1 | ✅ 已完成（含 1b 修正） | V4 Phase 1b | §9b 五項修正完成，0 錯誤 0 提醒，已截圖確認；進入 Phase 2 |
-| 2 | ⬜ | | |
+| 2 | ✅ 已完成 | V4 Phase 2 | pump/tower/drycooler/adiabatic/hex/tank/piping/watertreat/pcw/vfd/pressur/process 共 12 章，0 錯誤 0 提醒 |
 | 3 | ⬜ | | |
 | 4 | ⬜ | | |
 | 5 | ⬜ | | 先確認 schema |
