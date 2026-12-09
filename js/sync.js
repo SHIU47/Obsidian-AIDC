@@ -8,7 +8,7 @@
 if(typeof Storage!=='undefined')(()=>{
 let LS;try{LS=window.localStorage}catch(e){}
 if(!LS)return;
-const SYNC=k=>/^hv-(quiz:|visited$|path-done$|path-sel$)/.test(k);
+const SYNC=k=>/^hv-(quiz:|visited$|path-done$|path-sel$|exam$)/.test(k);
 const DIRTY='hvsync-dirty',SEEN='hvsync-seen';
 const J=s=>{try{return JSON.parse(s)}catch(e){return null}};
 const orig=Storage.prototype.setItem;

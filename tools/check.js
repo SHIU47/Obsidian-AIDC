@@ -69,14 +69,59 @@ for(const m of chapters){if(only.length&&!only.includes(m.id))continue;
     if(!/class="src"/.test(h))W(m.id+' '+k+'：沒有 <p class="src"> 出處');}
 }
 
-// 5. 題庫
+// 5. 題庫（支援 V3 改版章節與舊版向下相容）
 const raw=HV.quizRaw||{};
+const CATS=new Set(['原理','設計','送審','施工','試車','維運']);
+function checkSvg(svg,where){
+  if(!svg)return;
+  if(!/<svg\b[^>]*viewBox\s*=/i.test(svg))E(where+'：SVG 缺少 viewBox');
+  if(!/<svg\b[^>]*role\s*=\s*["']img["']/i.test(svg)||!/<svg\b[^>]*aria-label\s*=/i.test(svg))E(where+'：SVG 缺少 role="img" 或 aria-label');
+  if(/<svg\b[^>]*\b(width|height)\s*=\s*["']?\d+/i.test(svg))E(where+'：SVG 不可設固定像素 width/height');
+  if(/<script\b|<image\b|<foreignObject\b|\bon[a-z]+\s*=|xlink:href\s*=|\bhref\s*=\s*["']https?:/i.test(svg))E(where+'：SVG 含禁止標籤或外部屬性');
+}
 for(const m of chapters){if(only.length&&!only.includes(m.id))continue;
   if(!raw[m.id]){E('章節 '+m.id+' 沒有題庫 quiz/'+m.id+'.md（或未執行 build）');continue}
-  const b=HV.parseQuiz(raw[m.id]);
-  if(b.qs.length<6)W(m.id+' 題庫只有 '+b.qs.length+' 題（建議 6–10 題，完整章節 10–15 題）');
-  b.qs.forEach((q,i)=>{if(q.type==='choice'){const n=q.opts.filter(o=>o.ok).length;if(n!==1)E(m.id+' 第 '+(i+1)+' 題正確選項數 = '+n);if(q.opts.length<3)W(m.id+' 第 '+(i+1)+' 題選項少於 3 個')}
-    if(!q.exp)W(m.id+' 第 '+(i+1)+' 題沒有解析')});
+  const md=raw[m.id].replace(/\r/g,'');
+  // 檢查題組配對
+  const gOpen=(md.match(/^#\s*題組：/gm)||[]).length,gClose=(md.match(/^#\s*\/題組\s*$/gm)||[]).length;
+  if(gOpen!==gClose)E(m.id+' 題組標籤未成對（# 題組： 與 # /題組 數量不符）');
+  const b=HV.parseQuiz(md);
+  const isV3=b.qs.some(q=>q.cat!=='未分類');
+
+  // 題組內題數檢查
+  const grpCounts=new Map();
+  b.qs.forEach(q=>{if(q.group)grpCounts.set(q.group.id,(grpCounts.get(q.group.id)||0)+1)});
+  for(const [gid,cnt] of grpCounts)if(cnt<2)E(m.id+' 題組 '+gid+' 內少於 2 題');
+
+  if(!isV3){
+    if(b.qs.length<6)W(m.id+' 題庫只有 '+b.qs.length+' 題（建議 6–10 題，完整章節 10–15 題）');
+    b.qs.forEach((q,i)=>{
+      if(q.type==='choice'){const n=q.opts.filter(o=>o.ok).length;if(n!==1)E(m.id+' 第 '+(i+1)+' 題正確選項數 = '+n);if(q.opts.length<3)W(m.id+' 第 '+(i+1)+' 題選項少於 3 個')}
+      if(!q.exp)W(m.id+' 第 '+(i+1)+' 題沒有解析');
+    });
+  }else{
+    if(b.qs.length<18||b.qs.length>24)W(m.id+' V3 題庫為 '+b.qs.length+' 題（規範為 18–24 題，建議 20 題）');
+    const catCnt={};CATS.forEach(c=>catCnt[c]=0);
+    let calcC=0,svgC=0,multiC=0;
+    b.qs.forEach((q,i)=>{
+      const w=m.id+' 第 '+(i+1)+' 題';
+      if(q.cat==='未分類')W(w+' 未寫 [類別]');
+      else if(!CATS.has(q.cat))E(w+' 類別「'+q.cat+'」不在六類內');
+      else catCnt[q.cat]++;
+      if(q.type==='choice'){const n=q.opts.filter(o=>o.ok).length;if(n!==1)E(w+' 單選正確數 = '+n)}
+      else if(q.type==='multi'){multiC++;const n=q.opts.filter(o=>o.ok).length;if(n<2||n>=q.opts.length)E(w+' 多選正確數 = '+n+'（須 ≥ 2 且 < 全部選項）')}
+      else if(q.type==='calc')calcC++;
+      if(q.svg){svgC++;checkSvg(q.svg,w)}
+      if(q.group&&q.group.svg){if(b.qs.findIndex(x=>x.group&&x.group.id===q.group.id)===i)svgC++;checkSvg(q.group.svg,w+' 題組')}
+      if(!q.exp)W(w+' 沒有解析');
+      else if(q.exp.length<60)W(w+' 解析少於 60 字（目前 '+q.exp.length+' 字）');
+    });
+    for(const c of CATS)if(catCnt[c]<2)W(m.id+' 類別「'+c+'」只有 '+catCnt[c]+' 題（建議 ≥ 2）');
+    if(calcC<4)W(m.id+' 計算題只有 '+calcC+' 題（建議 ≥ 4）');
+    if(svgC<3)W(m.id+' 看圖題只有 '+svgC+' 題（建議 ≥ 3）');
+    if(multiC<2)W(m.id+' 多選題只有 '+multiC+' 題（建議 ≥ 2）');
+    if(grpCounts.size<1)W(m.id+' 沒有情境題組（建議 ≥ 1 組）');
+  }
 }
 for(const id of Object.keys(raw))if(!modIds.has(id))W('quiz/'+id+'.md 沒有對應章節');
 
