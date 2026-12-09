@@ -3,7 +3,29 @@ HV.eng('cdu',{
 
 /* ============================== 設計選型 ============================== */
 design:`
+<div class="keys">
+  <div><b>溫度鏈先倒推</b>IT 允許 TCS 供液溫減去 CDU Approach，才決定 FWS 最高供水溫與冷源型式。</div>
+  <div><b>PG25 不可套用水公式</b>PG25 比熱容較水低約 4%、黏度約 2 倍，流量與壓降須用實際物性重算。</div>
+  <div><b>泵浦依髒污壓差選</b>選型點須計入過濾器更換前髒污壓差，且系統裕度只能加在一層。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>4 K</b><span>常見 CDU Approach</span><small>TCS 供液 − FWS 供水溫差（經驗值）</small></div>
+  <div class="num"><b>90.5 m³/h</b><span>1,000 kW PG25 流量</span><small>ΔT 10 K、40 °C 物性換算（依型錄）</small></div>
+  <div class="num"><b>~4% / 2×</b><span>PG25 vs 純水差異</span><small>體積熱容低約 4%、黏度約 2 倍（ASHRAE Handbook）</small></div>
+</div>
+
 <section><h3>設計條件：先定溫度鏈與熱量分配</h3>
+<p class="gist">CDU 選型須先取得 IT 端液冷熱量、流量與 TCS 溫度，再依 Approach 倒推 FWS 供水上限。</p>
+${HV.fig.flow([
+  {t:'IT 冷板捕捉', sub:'僅計進入 TCS 熱量'},
+  {t:'TCS 供液溫', sub:'流量需求優先於 ΔT'},
+  {t:'CDU Approach', sub:'TCS 供液 − FWS 供水'},
+  {t:'FWS 供水溫', sub:'對應 ASHRAE W 等級'},
+  {t:'台數與備援', sub:'裕度只加一層'}
+],{label:'CDU 設計溫度鏈與輸入順序'})}
+<div class="call memo"><b>裕度只加一層原則</b>IT 熱量、CDU 額定能力、台數備援、FWS 流量若層層加碼，會讓泵浦與冷源過度放大；計算書須明寫裕度加在哪一層。</div>
+<details class="more"><summary>展開：設計條件明細與裕度控制原則</summary>
 <p>CDU 選型的輸入來自兩端：IT 端（每櫃液冷熱量、TCS 供液溫度與流量需求、允許壓差、冷卻液種類）與廠務端（FWS 供水溫度、可用流量與壓差、水質）。IT 端的要求以 IT 廠商需求文件或業主設計基準（BOD）為準，不要用型錄預設值代替。</p>
 <dl class="spec">
 <dt>液冷熱量</dt><dd>只算進入 TCS 的部分（冷板捕捉率不是 100%，其餘進機房空氣由空調處理）；捕捉比例依 IT 廠資料 <span class="tag">依案場</span></dd>
@@ -14,9 +36,17 @@ design:`
 <dt>備援</dt><dd>CDU 台數 N+1（群組）、CDU 內泵浦 N+1、過濾器可切換；寫清楚是「CDU 台數」還是「單台內部元件」的備援</dd>
 </dl>
 <div class="call warn"><b>裕度只加一層</b>IT 熱量、CDU 額定能力、CDU 台數備援、FWS 流量各加一點，最後 FWS 泵浦與冷源被放大一大截。計算書要寫明裕度加在哪一層（例如只在 CDU 台數 N+1，額定能力以實際熱量選）。</div>
+</details>
 </section>
 
 <section><h3>容量、approach 與流量計算</h3>
+<p class="gist">型錄能力隨 Approach 劇烈變化，PG25 流量與換熱能力必須以設計溫度的實際物性計算。</p>
+${HV.fig.compare(
+  {ok:false, title:'錯誤基準：套用水公式或大 Approach', lines:['TCS 用 1.163 係數算 PG25 流量','型錄首頁 MW 值常為 8 K+ 或純水條件','結果：流量與壓降少估，夏季溫度守不住']},
+  {ok:true, title:'正確基準：案場物性與實際 Approach', lines:['用設計溫度下 PG25 實際 ρ 與 cp','固定案場 approach（如 4 K）與兩側流量','結果：正確比對各廠牌 CDU 實際換熱能力']},
+  {label:'CDU 選型基準對照'}
+)}
+<details class="more"><summary>展開：1,000 kW 流量與溫度鏈算例明細</summary>
 <p>流量公式：<code>V = Q / (ρ · cp · ΔT)</code>。FWS 為水時可用 <code>Q [kW] = 1.163 × V [m³/h] × ΔT [K]</code>；<b>TCS 為 PG25 時不可用 1.163</b>，要用冷卻液在該溫度下的 ρ 與 cp（ASHRAE Handbook—Fundamentals 二元醇水溶液物性表或冷卻液廠商資料）。</p>
 <h4>算例</h4>
 <ol class="flow">
@@ -26,9 +56,17 @@ design:`
 <li><b>確認</b>以廠商選型軟體在上述兩側流量、溫度、冷卻液與積垢條件下輸出能力，能力 ≥ 1,000 kW 且 approach ≤ 4 K</li>
 </ol>
 <div class="call tip"><b>能力一定要帶條件</b>同一台 CDU，approach 從 4 K 放寬到 8 K，能力可能接近加倍。型錄首頁的 MW 數字常是大 approach 或純水條件；比較機型時統一用案場的 approach、TCS 流量、冷卻液與 FWS 流量。</div>
+</details>
 </section>
 
 <section><h3>型式與台數配置</h3>
+<p class="gist">依機房規模、白區空間與 FWS 是否可進機櫃區，選擇 In-rack、In-row、集中式或 L2A。</p>
+${HV.fig.tree({
+  q:'白區是否有設施水 (FWS) 可接入？',
+  yes:{q:'大型集中機房且欲隔離白區 FWS？', yes:{t:'Facility 集中式 CDU',sub:'多台共用 TCS 主幹 · 設群組與止回閥'}, no:{t:'In-row 或 In-rack CDU',sub:'迴路短 · 白區須防漏與保溫'}},
+  no:{q:'純氣冷改造且無 FWS 管路？', yes:{t:'L2A 液對氣 Sidecar',sub:'熱排至機房空氣 · 受進風溫限制'}, no:{t:'先建置 FWS 冰水或溫水系統',sub:'依 ASHRAE W 等級規劃'}}
+},{label:'CDU 型式選擇決策樹'})}
+<details class="more"><summary>展開：四種 CDU 型式比較與群組配管配置原則</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>方案</th><th>適用</th><th>優點</th><th>注意</th></tr></thead>
 <tbody>
@@ -41,9 +79,12 @@ design:`
 <li><b>多台 CDU 共用 TCS 主幹管</b>：要有群組控制（lead / lag、負載分擔、故障接手），各台出口設止回閥與隔離閥，避免停機台成為旁通。</li>
 <li><b>一台 CDU 一個 TCS 迴路</b>：控制單純，但該台故障就影響整個迴路，台內泵浦、過濾器、控制器與電源都要有冗餘。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>壓差預算與泵浦</h3>
+<p class="gist">泵浦揚程須扣除 CDU 內部損失並以過濾器髒污壓差檢核，確保 N 台即達設計外部壓差。</p>
+<details class="more"><summary>展開：壓差預算四段組成與 N+1 泵浦檢核要點</summary>
 <p>CDU 泵浦的揚程要涵蓋 TCS 迴路所有阻力。送審時要求廠商把「CDU 內部壓損」與「可用外部壓差（available external head）」分開寫。</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>段落</th><th>內容</th><th>注意</th></tr></thead>
@@ -58,9 +99,12 @@ design:`
 <li>N+1 時，N 台運轉即需達到設計流量與壓差；全部低速分擔時的效率與故障切換行為要另外確認。</li>
 <li>泵浦入口最低壓力（NPSH）由膨脹 / 定壓裝置維持，TCS 系統最高點也要保持正壓，避免吸入空氣。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>過濾、冷卻液與材料相容</h3>
+<p class="gist">過濾精度依冷板流道指定，TCS 接液材料須全面清查相容性，嚴禁銅鋁混用與隨意混液。</p>
+<details class="more"><summary>展開：過濾、PG25 物性影響、接液材料與清潔度目標</summary>
 <ul>
 <li><b>過濾精度</b>：依冷板微通道尺寸，由 IT / 冷板廠指定；常用雙聯可切換濾筒，配置過濾器壓差量測。試車沖洗期可用較細的臨時濾網。</li>
 <li><b>冷卻液選擇</b>：PG25（含抑制劑配方）或處理過的純水 / 去離子水，依 IT 廠要求。混用不同品牌或自行稀釋會破壞抑制劑配方。</li>
@@ -68,9 +112,12 @@ design:`
 <li><b>接液材料表</b>：列出 CDU 與 TCS 所有接液材料（金屬、橡膠、密封、塑膠），對照 IT 廠與冷卻液廠的相容清單；避免鋁與銅混用、避免含鋅黃銅在去離子水中脫鋅、橡膠選用與冷卻液相容者。</li>
 <li><b>清潔度目標</b>：TCS 交機時的清潔度標準（顆粒等級，例如以 ISO 4406 顆粒碼表示）、取樣點與方法依業主規範。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>控制、洩漏偵測與 BMS 介面</h3>
+<p class="gist">定壓差控制搭配露點追蹤防結露，洩漏偵測動作須分級定義以免單點誤報停擺全迴路。</p>
+<details class="more"><summary>展開：溫控、泵控、補液、洩漏偵測與 BMS 點位規劃</summary>
 <ul>
 <li><b>溫度控制</b>：FWS 控制閥維持 TCS 供液溫度；可選固定設定值或露點追蹤（設定值 = 量測露點 + 偏移量，取兩者較高）。控制閥要能在低負載穩定控制（可調比、閥權度）。</li>
 <li><b>泵浦控制</b>：定壓差（多櫃共用 manifold 常用）或定流量；壓差感測點位置、設定值可否遠端寫入、壓差 / 流量上下限保護都要寫入規格。</li>
@@ -79,18 +126,34 @@ design:`
 <li><b>BMS / DCIM 點位</b>：供回液溫度、流量、壓差、靜壓、液位、閥開度、泵浦轉速 / 狀態、過濾器壓差、熱量、露點、所有警報；通訊協定（Modbus / BACnet / SNMP 等）與點表在送審階段定案。</li>
 <li><b>群組控制</b>：多台 CDU 的通訊介質與失聯時的預設行為（各自維持最後設定或改用本地設定）。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>電源與斷電行為</h3>
+<p class="gist">液冷晶片熱容量極小，CDU 泵浦與控制須納入 UPS 不斷電保護，FWS 側靠蓄冷水槽撐過冷源重啟。</p>
+<details class="more"><summary>展開：雙電源 UPS、閥失效位置與蓄冷水槽配合</summary>
 <p>液冷晶片的熱容量很小，TCS 斷流後晶片溫度在很短時間內上升，所以 CDU 泵浦與控制器通常要和 IT 一樣有不斷電保護。FWS 側則靠蓄冷 / 緩衝水槽（見 <a href="#tank">蓄冷水槽</a>）撐過冷源重啟。</p>
 <ul>
 <li>雙電源 + ATS 或雙電源供應器、泵浦與控制器的 UPS 供電範圍、ATS 切換期間泵浦是否停轉、復電後自動重啟。</li>
 <li>斷電時 FWS 控制閥的失效位置（保持 / 全開 / 全關）要與系統策略一致。</li>
 <li>電氣容量、保護協調、UPS 容量與接地<b>請電氣專業另行審查</b>。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>常見設計錯誤</h3>
+<p class="gist">最常見的設計失誤為套用純水公式、忽略 Approach 與髒污壓差，以及泵浦未納 UPS。</p>
+<div class="trap">
+  <div><b>錯誤</b>TCS 側直接套用水的 1.163 係數計算 PG25 流量，且僅看 CDU 額定 kW 不看 Approach。</div>
+  <div><b>後果</b>流量與壓降少估約 4% 以上，且夏季 FWS 水溫偏高時守不住 TCS 供液溫度。</div>
+  <div><b>正確</b>以 PG25 運轉溫度下的實際 ρ、cp、黏度及案場 Approach 重新選型。</div>
+</div>
+<div class="trap">
+  <div><b>錯誤</b>CDU 泵浦未納入不斷電系統（UPS），且以乾淨濾網壓降選型。</div>
+  <div><b>後果</b>電源切換瞬間 TCS 斷流使晶片過熱關機，濾芯稍髒後流量即不足。</div>
+  <div><b>正確</b>泵浦與控制器皆納入 UPS 並測試切換，且以過濾器髒污壓差檢核泵浦揚程。</div>
+</div>
+<details class="more"><summary>展開：六大常見設計錯誤與正確做法對照表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>錯誤</th><th>後果</th><th>正確做法</th></tr></thead>
 <tbody>
@@ -101,12 +164,38 @@ design:`
 <tr><td>TCS 供液溫度設定未考慮露點</td><td>冷板、快接頭結露</td><td>露點追蹤或供液下限 &gt; 機房最高露點 + 餘裕</td></tr>
 <tr><td>泵浦未接 UPS</td><td>電源切換瞬間 TCS 斷流，晶片過熱降頻或關機</td><td>泵浦與控制器納入不斷電範圍並測試</td></tr>
 </tbody></table></div>
-<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》與液冷相關指引（W 等級）；ASHRAE Datacom Series《Liquid Cooling Guidelines for Datacom Equipment Centers》；ASHRAE Handbook—Fundamentals（二元醇水溶液物性、管路壓降）；ISO 4406（液體顆粒清潔度碼）。PG25 物性為依物性表量級之推測值，以冷卻液廠商資料為準；過濾精度、壓差、流量需求依 IT 廠與業主規範。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>為什麼 CDU 選型不能只看型錄首頁的 MW 額定能力，必須同時確認 Approach？</p><div>同一台 CDU 的 Approach 從 4 K 放寬到 8 K 時能力可能接近加倍；必須統一在案場指定的 Approach、TCS 流量、冷卻液與 FWS 流量下比對實際能力。</div></div>
+<div class="recall"><p>多台機櫃共用 TCS manifold 時，CDU 泵浦應採定壓差還是定流量控制？為什麼？</p><div>應採定壓差控制（或設壓差上限）；若採定流量，部分機櫃關閉隔離閥後，其餘運轉機櫃的壓差與流量會異常飆高。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>先定 IT 側 TCS 供液溫與流量，減去 CDU Approach 才能決定 FWS 最高供水溫度。</li>
+<li>PG25 不可用純水 1.163 公式，須依設計溫度下實際 ρ、cp 與黏度計算流量與壓降。</li>
+<li>泵浦揚程須扣除 CDU 內部損失並以過濾器髒污壓差檢核，安全裕度只加一層。</li>
+<li>TCS 接液材料須全面清查相容性（禁銅鋁混用），供液溫下限須受露點追蹤保護。</li>
+<li>CDU 泵浦與控制器須納入 UPS 不斷電保護，FWS 側則搭配蓄冷水槽維持冷源重啟。</li>
+</ol>
+</section>
+<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》與液冷相關指引（W 等級）；ASHRAE Datacom Series《Liquid Cooling Guidelines for Datacom Equipment Centers》；ASHRAE Handbook—Fundamentals（二元醇水溶液物性、管路壓降）；ISO 4406（液體顆粒清潔度碼）。PG25 物性為依物性表量級之推測值，以冷卻液廠商資料為準；過濾精度、壓差、流量需求依 IT 廠與業主規範。</p>`,
 
 /* ============================== 送審審查 ============================== */
 review:`
+<div class="keys">
+  <div><b>選型帶齊物性與曲線</b>須以指定冷卻液（如 PG25）與多點 Approach 曲線輸出，拒收純水單點表。</div>
+  <div><b>內外壓差切分清楚</b>泵浦曲線須扣除 CDU 內部損失，並標示過濾器髒污下的可用外部壓差。</div>
+  <div><b>相容性與電氣介面齊備</b>檢附完整接液材料表與相容聲明，雙電源與 UPS 標註電氣專業另審。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>夏季最差 FWS</b><span>選型核對基準水溫</span><small>不得以全年平均水溫充當設計點（依案場）</small></div>
+  <div class="num"><b>100% 接液清單</b><span>相容性審查範圍</span><small>含板片、焊料、O-ring、軟管與感測器（依規範）</small></div>
+</div>
+
 <section><h3>送審文件清單</h3>
+<p class="gist">缺少冷卻液物性選型報告、內外壓差曲線或接液材料相容聲明者，應直接退件補齊。</p>
 <ul class="chk">
 <li>型錄：型號、型式（in-rack / in-row / facility / L2A）、尺寸、乾重與運轉重量、接管尺寸與位置</li>
 <li>選型報告：以案場條件輸出<small>液冷熱量、TCS 冷卻液種類與濃度、TCS 供 / 回液溫度與流量、FWS 供 / 回水溫度與流量、approach、兩側壓降、積垢條件</small></li>
@@ -121,9 +210,26 @@ review:`
 <li>耐震計算書與錨定方式、運送與吊裝方式</li>
 <li>保固、備品（濾芯、泵浦、感測器）與原廠試車服務範圍</li>
 </ul>
+<details class="more"><summary>展開：送審文件審查重點與邊界劃分明細</summary>
+<dl class="spec">
+<dt>型錄與尺寸重量核對</dt><dd>確認送審型號與設計圖說一致，並核對乾重與運轉重（含滿液重）是否符合機房高架地板或樓板結構載重上限；接管尺寸與法蘭規格須與一次側 FWS 及二次側 TCS 界面圖吻合。</dd>
+<dt>熱交換器與泵浦曲線審查</dt><dd>板式熱交換器選型須註明板片材質（如 316L）、釺焊或墊片材質（銅焊料須確認與冷卻液相容）、設計壓力與表面積餘裕；泵浦曲線須清楚標示「扣除板熱、過濾器（髒污狀態）與內部管閥」後剩餘之可用外部壓差（Available External Head）。</dd>
+<dt>過濾器與線上維護性</dt><dd>確認過濾精度符合冷板微流道要求，並檢查是否具備雙聯可切換濾筒（Duplex Strainer/Filter）設計，讓單側更換濾芯時不中斷 TCS 循環供液。</dd>
+<dt>電氣與結構介面</dt><dd>電源型式、雙電源 ATS 切換時間、滿載電流（FLA）與 UPS 容量需求核對資料齊全後，標註「電氣部分請相關專業另行審查」；耐震計算書與錨定方式會同結構專業確認。</dd>
+<dt>FAT 計畫與儀器校正</dt><dd>出廠測試程序書須列明測試冷卻液種類、測試工況點、量測儀器（流量計、PT100、壓差計）校正效期，以及連續趨勢紀錄之取樣頻率要求。</dd>
+</dl>
+</details>
 </section>
 
 <section><h3>選型報告與性能逐項核對</h3>
+<p class="gist">統一比較基準後，依序校核冷卻液選項、夏季 FWS 水溫、髒污壓差外部揚程與系統耐壓。</p>
+${HV.fig.flow([
+  {t:'核液冷熱量', sub:'僅計入 TCS 捕捉熱'},
+  {t:'核流體物性', sub:'PG25 濃度與溫度'},
+  {t:'核最差 FWS', sub:'夏季上限非平均值'},
+  {t:'核外部揚程', sub:'N 台 + 髒污壓差'},
+  {t:'核最低耐壓', sub:'含冷板與快接頭'}
+],{label:'CDU 選型報告五步核對流程'})}
 <ul class="chk">
 <li>液冷熱量與設計圖說一致，且只計入進入 TCS 的熱量</li>
 <li>TCS 冷卻液為設計指定（PG25 或處理水），選型軟體的物性選項與濃度正確<small>常見錯誤：以純水跑選型，實際充 PG25</small></li>
@@ -136,10 +242,18 @@ review:`
 <li>溫度控制精度、低負載控制能力（閥可調比）有數據或說明</li>
 <li>噪音資料（白區人員作業環境）</li>
 </ul>
+<details class="more"><summary>展開：選型比較基準原則與多項目校核細節</summary>
 <div class="call std"><b>比較基準要一致</b>多家比較時，統一要求以相同的冷卻液、approach、TCS 流量、FWS 流量與積垢條件出選型報告。條件不同的能力數字不可直接比較。</div>
+<dl class="spec">
+<dt>熱量捕捉比例校核</dt><dd>若機櫃總功率為 100 kW、液冷捕捉率 80%，則進入 TCS 僅 80 kW（其餘 20 kW 歸空氣側）；須確認選型熱量未誤用機櫃總功率重複計算。</dd>
+<dt>低負載流與閥可調比</dt><dd>IT 機櫃常要求低負載時仍維持最低循環流量，導致 FWS 側溫差極小、控制閥開度偏低；須確認控制閥具備足夠可調比（Rangeability）避免小開度震盪。</dd>
+<dt>耐壓與安全閥協調</dt><dd>TCS 迴路耐壓最低元件通常在機櫃端（快接頭、軟管或冷板），CDU 設計壓力與安全閥起跳壓力必須低於該最低耐壓上限，保護末端 IT 設備。</dd>
+</dl>
+</details>
 </section>
 
 <section><h3>材料相容性與清潔度</h3>
+<p class="gist">逐項比對接液材料防止電化腐蝕與溶出物，並確認出廠沖洗封口及預充液配方。</p>
 <ul class="chk">
 <li>接液材料表完整：熱交換器板片與焊料、泵浦殼體與葉輪、軸封、閥件、感測器接液部、軟管、密封墊</li>
 <li>未見鋁材與銅材在同一 TCS 迴路中混用（或已有 IT / 冷卻液廠書面同意）</li>
@@ -147,9 +261,17 @@ review:`
 <li>出廠清潔與封口方式：出廠沖洗、乾燥或充氮保壓、管口封蓋</li>
 <li>出廠時內部是否已充冷卻液；若有，品牌與配方須與現場一致</li>
 </ul>
+<details class="more"><summary>展開：材料禁忌與出廠清潔封口審查重點</summary>
+<dl class="spec">
+<dt>常見金屬材料禁忌</dt><dd>同一 TCS 迴路若同時存在鋁質冷板與銅質熱交換器（或銅焊料、含鋅黃銅閥件），易發生電化腐蝕與銅離子沉積堵塞；一般建議以不鏽鋼 316L 搭配相容材料，或取得 IT 與冷卻液廠書面認可。</dd>
+<dt>彈性體與密封件</dt><dd>乙二醇水溶液對部分橡膠材質有溶脹或硬化風險，須確認 O-ring、機械軸封與軟管內層（如 EPDM / PTFE 等）列於冷卻液廠商相容清單內。</dd>
+<dt>出廠預充與封口</dt><dd>若 CDU 出廠預充冷卻液進行試壓，須確保工廠使用之測試液與現場正式配方完全一致或徹底排乾吹氮，避免異種抑制劑混合沉澱。</dd>
+</dl>
+</details>
 </section>
 
 <section><h3>控制點表與控制說明</h3>
+<p class="gist">審核溫度與壓差控制模式、感測器冗餘、洩漏分級動作與群組失聯降級邏輯。</p>
 <ul class="chk">
 <li>溫度控制模式（固定設定 / 露點追蹤）、設定值範圍、可遠端寫入</li>
 <li>泵浦控制模式（定壓差 / 定流量）、壓差感測點位置、上下限保護</li>
@@ -160,9 +282,17 @@ review:`
 <li>斷電與復電：自動重啟、控制閥失效位置、警報抑制時間</li>
 <li>BMS 點表：點名、單位、讀寫屬性、警報等級，與業主點位命名規則一致</li>
 </ul>
+<details class="more"><summary>展開：控制說明（SOO）關鍵邏輯審查細節</summary>
+<dl class="spec">
+<dt>露點追蹤與感測器失效保護</dt><dd>露點追蹤模式下須設定「最低安全下限」，且當機房溫濕度感測器失效或通訊中斷時，應自動切換至安全預設溫度而非停止溫控。</dd>
+<dt>洩漏分級與誤報防呆</dt><dd>單點集水盤感測器觸發建議先發警報與複核，避免因單一感測器誤報直接停泵造成整排 AI 伺服器過熱跳機；停泵連鎖須有業主核可的雙重確認或嚴重洩漏條件。</dd>
+<dt>群組通訊中斷行為</dt><dd>多台共用主幹管之 CDU 群組通訊中斷時，各台須能維持最後有效設定或切換至本地獨立定壓差/定溫控制，不可全組停機。</dd>
+</dl>
+</details>
 </section>
 
 <section><h3>圖面與界面</h3>
+<p class="gist">確認前後抽出空間、防溢堤排水、白區 FWS 保溫及 CDU 與 IT/管路承包商界面責任。</p>
 <ul class="chk">
 <li>平面：CDU 前後維修空間（濾芯、泵浦抽出方向）、搬運路徑、樓板載重</li>
 <li>FWS 接管：隔離閥、過濾器、溫度 / 壓力量測、排氣與洩水、可撓接頭位置</li>
@@ -171,9 +301,27 @@ review:`
 <li>白區內 FWS 管保溫防結露範圍</li>
 <li>CDU 與 IT 廠、TCS 管路承包商的界面責任表（範圍、沖洗、充液、清潔度驗收）</li>
 </ul>
+<details class="more"><summary>展開：機房界面分工與白區防漏圖面檢核</summary>
+<dl class="spec">
+<dt>維修抽出淨空</dt><dd>確認前方或後方之雙聯過濾器濾芯抽出高度、泵浦拆裝空間與控制盤門開啟角度不被鄰近機櫃或主幹管柱阻擋。</dd>
+<dt>界面責任矩陣（RACI）</dt><dd>送審須檢附 CDU 供應商、TCS 管路包商與 IT 機櫃廠間之分界表，載明法蘭/快接頭供貨、沖洗旁通短管設置、冷卻液首次充填與清潔度取樣之負責方。</dd>
+</dl>
+</details>
 </section>
 
 <section><h3>常見缺漏與審查意見寫法</h3>
+<p class="gist">針對純水誤算、欠缺內外壓差切分及材料表缺漏，以業主立場要求補算與補件。</p>
+${HV.fig.compare(
+  {ok:false, title:'退件高頻缺漏', lines:['以純水物性跑 PG25 選型報告','僅附單點能力，無多點 Approach 曲線','泵浦曲線未扣除 CDU 內部壓損','未定義洩漏偵測警報後的系統動作']},
+  {ok:true, title:'業主端意見寫法重點', lines:['要求依 PG25 實際物性重新提送選型','要求補齊不同 Approach 與流量曲線','要求標示過濾器髒污下可用外部壓差','電氣雙電源與 UPS 標註「請相關專業另審」']},
+  {label:'CDU 常見送審缺漏與業主意見對應'}
+)}
+<div class="trap">
+  <div><b>錯誤</b>未要求區分 CDU 內部壓損與可用外部壓差，直接核定泵浦型錄。</div>
+  <div><b>後果</b>到場後才發現內部板熱與髒污濾芯吃掉過多揚程，TCS 末端機櫃流量不足。</div>
+  <div><b>正確</b>審查時要求標明扣除內部損失及髒污壓差後的「可用外部壓差」曲線。</div>
+</div>
+<details class="more"><summary>展開：六大常見缺漏與業主口吻審查意見範例表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>常見缺漏</th><th>意見範例（業主口吻）</th></tr></thead>
 <tbody>
@@ -184,12 +332,47 @@ review:`
 <tr><td>洩漏警報動作未定義</td><td>控制說明未載明洩漏偵測警報後之系統動作，請補充並與業主確認。</td></tr>
 <tr><td>電源資料不全</td><td>請提供雙電源切換及泵浦不斷電之配置說明，電氣部分請相關專業另行審查。</td></tr>
 </tbody></table></div>
-<p class="src">出處：ASHRAE TC 9.9 液冷相關指引；ASHRAE Handbook—Fundamentals（二元醇水溶液物性）；ISO 4406；業主方送審審查實務。各項限值依 IT 廠需求文件與業主規範。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>審查 CDU 泵浦選型曲線時，必須確認已扣除哪些內部阻力並以什麼濾芯狀態為準？</p><div>必須確認曲線已扣除 CDU 內部熱交換器、內部管閥與流量計壓損，且須以「過濾器髒污條件」標示剩餘的可用外部壓差。</div></div>
+<div class="recall"><p>為什麼 CDU 選型報告中的設計壓力與安全閥設定值，必須向 TCS 末端設備看齊？</p><div>因為 TCS 迴路中耐壓最低的元件常在機櫃端（如快接頭、軟管、冷板），CDU 設計壓力與安全閥起跳值必須保護這些最低耐壓元件不超壓。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>選型報告須以設計指定冷卻液（如 PG25）與夏季最差 FWS 水溫輸出，不可用純水替代。</li>
+<li>須檢附不同 Approach 與流量的性能曲線，不可僅交單點能力值。</li>
+<li>泵浦曲線須切分內部壓損，並以過濾器髒污壓差標示可用外部壓差。</li>
+<li>接液材料表須涵蓋板片、焊料、O-ring 與軟管，嚴禁未經認可的銅鋁混用。</li>
+<li>控制說明須明確定義洩漏分級動作與露點失效保護，電氣資料交相關專業另審。</li>
+</ol>
+</section>
+<p class="src">出處：ASHRAE TC 9.9 液冷相關指引；ASHRAE Handbook—Fundamentals（二元醇水溶液物性）；ISO 4406；業主方送審審查實務。各項限值依 IT 廠需求文件與業主規範。</p>`,
 
 /* ============================== 施工安裝 ============================== */
 build:`
+<div class="keys">
+  <div><b>管網洗淨才接機</b>TCS 管網未達清潔度驗收合格前，嚴禁連通 CDU 與機櫃冷板。</div>
+  <div><b>嚴禁自來水稀釋</b>預混冷卻液須以原裝配方充填，自來水會破壞抑制劑並滋生微生物。</div>
+  <div><b>白區 FWS 必保溫</b>白區內 FWS 管線、閥件與法蘭低於露點須完整包覆，防滴水損毀 IT。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>100% 隔離</b><span>管路初期沖洗原則</span><small>CDU 與冷板旁通不參與初期沖洗（依規範）</small></div>
+  <div class="num"><b>背面充氬</b><span>不鏽鋼焊接防護</span><small>防止內壁氧化脫落堵塞冷板（經驗值）</small></div>
+</div>
+
 <section><h3>施工順序總覽</h3>
+<p class="gist">從白區潔淨準備、就位錨定、雙側配管到旁通沖洗合格後才充液排氣，嚴守兩道停檢點。</p>
+${HV.fig.flow([
+  {t:'潔淨與查驗', sub:'保壓壓力·封蓋完整'},
+  {t:'就位與錨定', sub:'水平·集水盤·洩漏線', hold:true},
+  {t:'FWS/TCS配管', sub:'獨立支撐·背面充氬'},
+  {t:'試壓與沖洗', sub:'旁通隔離·顆粒合格', hold:true},
+  {t:'充液與排氣', sub:'指定配方·逐點排氣'},
+  {t:'接線交試車', sub:'通訊接線·原廠開機'}
+],{label:'CDU 施工安裝六階段與停留點'})}
+<details class="more"><summary>展開：十步驟完整施工順序檢核清單</summary>
 <ol class="flow">
 <li><b>進場前準備</b>基座 / 底座、樓板載重、搬運路徑、白區清潔區管制</li>
 <li><b>進場檢查</b>外觀、銘牌、出廠保壓壓力、管口封蓋、附件與文件</li>
@@ -202,9 +385,12 @@ build:`
 <li><b>電氣與控制</b>電源、通訊、洩漏偵測接線（電氣部分請相關專業另行審查）</li>
 <li><b>試車前檢查</b>交給原廠 start-up（見「測試試車」）</li>
 </ol>
+</details>
 </section>
 
 <section><h3>進場、就位與錨定</h3>
+<p class="gist">進場先查出廠保壓與管口封蓋，白區粉塵作業結束後始得進場，集水盤與偵測器接管前就位。</p>
+<details class="more"><summary>展開：進場保壓查驗、水平度與就位停檢點明細</summary>
 <ul>
 <li>進場時記錄出廠保壓壓力；壓力歸零或管口封蓋破損，要原廠確認內部清潔度後才能接管。</li>
 <li>白區內施工：CDU 進場前白區應已完成粉塵作業；吊運與就位不可拖拉擠壓 TCS 管口。</li>
@@ -212,28 +398,40 @@ build:`
 <li>耐震錨定依核可計算；集水盤 / 防溢堤與洩漏偵測器在接管前就位，不要事後補。</li>
 </ul>
 <div class="call hold"><b>就位後、接管前</b>確認 CDU 位置、維修空間、管口方向與核可圖一致，並記錄出廠保壓與封口狀態。</div>
+</details>
 </section>
 
 <section><h3>FWS 配管</h3>
+<p class="gist">接管須設獨立支撐不壓設備，FWS 進口配過濾器與測壓孔，白區低溫管閥須完整保溫。</p>
+<details class="more"><summary>展開：FWS 一次側配管、過濾與白區防結露保溫要求</summary>
 <ul>
 <li>CDU 接管處設獨立支撐，不讓 CDU 承受管重；可撓接頭只吸收振動與小量位移。</li>
 <li>FWS 進口過濾器（保護板式熱交換器），網目依原廠；前後設壓力量測或測壓孔。</li>
 <li>進出口隔離閥、溫度計 / 測溫孔、高點排氣、低點洩水；流量量測裝置依直管段要求。</li>
 <li>白區內 FWS 管若低於露點須完整保溫，閥件與法蘭也要包覆；滴水會直接落在 IT 設備區。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>TCS 二次側界面與材料管制</h3>
+<p class="gist">嚴格管制核可接液材料清單，不鏽鋼焊接採背面充氣保護並於切管後立即封口。</p>
+<details class="more"><summary>展開：接液材料現場管制、背面充氬與排氣洩水配置</summary>
 <ul>
 <li>TCS 管材、焊接方式與接液材料只能用核可清單內的；現場不可臨時換成未核可的閥件、密封墊或軟管。</li>
 <li>不鏽鋼管焊接以背面充氣保護（back purge）避免內壁氧化 <span class="tag">經驗值</span>；切管、去毛邊後立即封口。</li>
 <li>CDU 與 manifold / 主幹管的界面點、法蘭或接頭型式依界面責任表；接頭扭力依原廠。</li>
 <li>高點排氣閥、低點排液口、取樣口依圖面位置設置，充液與水質取樣都靠這些點。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>試壓、沖洗與清潔度</h3>
-<p>TCS 清潔度直接決定冷板會不會堵。原則是<b>管網先沖洗合格，再接 CDU 與冷板</b>；CDU 與機櫃端以旁通或隔離方式不參與初期沖洗。</p>
+<p class="gist">管網先以旁通隔離沖洗至顆粒清潔度合格，清潔濾網後始得與 CDU 及冷板連通。</p>
+${HV.fig.compare(
+  {ok:false, title:'錯誤：CDU 與冷板直接參與沖洗', lines:['施工焊渣與鐵鏽衝入板式熱交換器','冷板微通道堵塞且極難拆洗','水壓試完殘水留管滋生生物膜']},
+  {ok:true, title:'正確：旁通隔離沖洗至取樣合格', lines:['以臨時旁通隔離 CDU 與機櫃端','臨時細濾網沖洗並取樣達 ISO 4406','合格簽認並更換濾芯後始接設備']},
+  {label:'TCS 沖洗旁通隔離對照'}
+)}
 <ul class="chk">
 <li>試壓壓力依適用管路規範（例如 ASME B31.9 / B31.3 規定之水壓試驗壓力）及原廠允許值，不超過 CDU、manifold、軟管的設計壓力</li>
 <li>試壓介質與試後處理：以水試壓後要排乾或直接進入沖洗，避免殘水滋生微生物</li>
@@ -241,19 +439,41 @@ build:`
 <li>清潔度驗收：濾網目視無雜質、取樣顆粒等級符合業主規範（例如以 ISO 4406 顆粒碼表示）</li>
 <li>沖洗後更換或清洗所有濾芯 / 濾網並記錄</li>
 </ul>
+<details class="more"><summary>展開：接冷板前停留點與試壓沖洗管制細節</summary>
 <div class="call hold"><b>接冷板 / 開機櫃閥前</b>TCS 管網清潔度經業主或 CxA 確認合格並留紀錄；未合格不得與 IT 設備連通。</div>
+<dl class="spec">
+<dt>試壓隔離與排水乾燥</dt><dd>試壓壓力不得超過迴路中耐壓最低之元件；水壓試驗後若無法立即進入沖洗與充液程序，須徹底排空並吹氮乾燥，避免死水滋生細菌與生物膜。</dd>
+<dt>臨時濾網與取樣</dt><dd>沖洗期間於回水總管加裝臨時細濾袋或濾網，依壓差與時間定期拆檢拍照，直至濾網目視無雜質且實驗室或現場顆粒計數符合規範為止。</dd>
+</dl>
+</details>
 </section>
 
 <section><h3>充液與排氣</h3>
+<p class="gist">由低點慢速充填指定預混液並高點排氣，點動泵浦排淨殘氣後取樣建立濃度基準。</p>
+<div class="call memo"><b>排氣未淨三大徵兆</b>「流量壓差擺動、泵浦發出氣蝕噪音、靜壓持續往下掉需頻頻補液」，出現任一項就應立即停止升載並逐點排氣。</div>
+<details class="more"><summary>展開：低點充液、點動排氣步驟與基準水樣紀錄</summary>
 <ul>
 <li>以指定品牌、配方與濃度的冷卻液充填，<b>不可現場自行以自來水稀釋</b>；記錄批號與充填量。</li>
 <li>以充液泵從低點慢慢充填，高點排氣閥逐一排氣；泵浦先點動，再分段運轉讓空氣集中後再排。</li>
 <li>空氣殘留的徵兆：流量與壓差擺動、泵浦噪音、靜壓持續下降需要補液。</li>
 <li>充填完成後取樣量測濃度（折射計）、pH、導電度，作為基準值。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>常見施工缺失</h3>
+<p class="gist">施工缺失多為未隔離沖洗、現場擅自加水稀釋、排氣不全及白區保溫遺漏。</p>
+<div class="trap">
+  <div><b>錯誤</b>現場人員在預混冷卻液不足時，自行取自來水或純水稀釋充填，或混用不同品牌。</div>
+  <div><b>後果</b>抑制劑配方遭破壞、濃度不足導致腐蝕與微生物滋生，損害冷板保固。</div>
+  <div><b>正確</b>全程使用原廠指定配方與預混液，逐桶記錄批號並量測折射計濃度與 pH。</div>
+</div>
+<div class="trap">
+  <div><b>錯誤</b>未先進行管網旁通沖洗與顆粒驗收，便直接打開 CDU 與機櫃閥門充水循環。</div>
+  <div><b>後果</b>施工焊渣與碎屑直接堵死板式熱交換器及伺服器冷板微通道。</div>
+  <div><b>正確</b>嚴守接機前停留點，待旁通沖洗清潔度取樣合格並更換濾芯後再連通。</div>
+</div>
+<details class="more"><summary>展開：六大常見施工缺失與後果一覽表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>缺失</th><th>後果</th></tr></thead>
 <tbody>
@@ -264,12 +484,46 @@ build:`
 <tr><td>白區 FWS 管保溫不完整</td><td>結露滴水在 IT 設備區</td></tr>
 <tr><td>洩漏偵測線配置或接線錯誤</td><td>漏液時無警報，或頻繁誤報被關閉</td></tr>
 </tbody></table></div>
-<p class="src">出處：原廠安裝操作維護手冊（IOM）通則；ASME B31.9（Building Services Piping）/ B31.3（Process Piping）水壓試驗規定；ISO 4406；ASHRAE Datacom Series《Liquid Cooling Guidelines for Datacom Equipment Centers》。試壓值、清潔度等級、水平度依原廠與業主規範。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>為什麼 CDU 進場檢查時發現出廠保壓歸零或封蓋破損，不能直接進行配管？</p><div>代表內部可能已經受潮或進入環境粉塵雜質，必須由原廠技師檢查確認內部清潔度無虞後，才可接管。</div></div>
+<div class="recall"><p>TCS 充液後若觀察到流量與壓差持續擺動、靜壓不斷下降需要補液，最可能的原因是什麼？</p><div>系統高點或泵浦腔體內仍有殘留空氣未排淨，應暫停升載並透過高點排氣與泵浦點動循環徹底排氣。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>進場查驗出廠保壓與管口封蓋，白區粉塵作業完成後方可移入 CDU。</li>
+<li>FWS 須獨立支撐與過濾，白區低於露點之管閥法蘭須完整保溫防結露。</li>
+<li>TCS 嚴格管制核可接液材料清單，不鏽鋼焊接採背面充氬防止內壁氧化。</li>
+<li>管網須採旁通隔離沖洗至顆粒清潔度合格並簽認，始得連通 CDU 與冷板。</li>
+<li>嚴禁以自來水稀釋冷卻液，由低點慢充高點排氣後取樣建立濃度與 pH 基準。</li>
+</ol>
+</section>
+<p class="src">出處：原廠安裝操作維護手冊（IOM）通則；ASME B31.9（Building Services Piping）/ B31.3（Process Piping）水壓試驗規定；ISO 4406；ASHRAE Datacom Series《Liquid Cooling Guidelines for Datacom Equipment Centers》。試壓值、清潔度等級、水平度依原廠與業主規範。</p>`,
 
 /* ============================== 測試試車 ============================== */
 test:`
+<div class="keys">
+  <div><b>FAT 必須錄連續趨勢</b>穩定時間、超調量與切換跌落只能從秒級連續紀錄看出，不可只抄單點。</div>
+  <div><b>雙側備妥始可開機</b>FWS 流量可用與 TCS 清潔度簽認、充液排氣完成，才符合 Pre-start。</div>
+  <div><b>L4/L5 實測真實擾動</b>驗證負載階躍、FWS 水溫擾動、機櫃閥開閉與 ATS 切換不斷流。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>秒級</b><span>FAT 趨勢取樣間隔</span><small>捕捉切換跌落與超調量（試車規範）</small></div>
+  <div class="num"><b>25→75→100%</b><span>負載階躍測試點</span><small>驗證供液溫控超調與恢復時間（Cx L4/L5）</small></div>
+</div>
+
 <section><h3>測試階段總覽（對應 Commissioning L1–L5）</h3>
+<p class="gist">從 L1 出廠測試到 L5 全系統整合逐級驗證，完整定義見工程流程 Cx L1–L5。</p>
+${HV.fig.timeline([
+  {t:'L1', d:'FAT 能力與切換'},
+  {t:'L2', d:'到場外觀與保壓'},
+  {t:'L3', d:'充液排氣單機試'},
+  {t:'L4', d:'模式切換與點表'},
+  {t:'L5', d:'復電擾動與整合'}
+],{label:'CDU 測試五階段 (L1–L5) 時間軸'})}
+<details class="more"><summary>展開：L1–L5 測試內容與見證分工表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>階段</th><th>內容</th><th>誰做 / 誰見證</th></tr></thead>
 <tbody>
@@ -280,9 +534,11 @@ test:`
 <tr><td><b>L5 整合測試</b></td><td>斷電復電、冷源切換、FWS 擾動、與 IT 負載整合</td><td>全系統，業主見證</td></tr>
 </tbody></table></div>
 <p>L1–L5 的完整定義見 <a href="#flowcx">工程流程 · Commissioning L1–L5</a>。</p>
+</details>
 </section>
 
 <section><h3>出廠見證測試（FAT）</h3>
+<p class="gist">以實際冷卻液與校正參考儀器驗證能力、PQ 曲線、低載控溫、冷啟動及泵浦故障切換。</p>
 <ul class="chk">
 <li>測試程序書事先送審：測試點、冷卻液種類、量測儀器與校正證明、資料記錄頻率</li>
 <li>水壓試驗與洩漏測試依送審方法，保壓期間壓力無下降、無滲漏</li>
@@ -297,10 +553,18 @@ test:`
 <li>泵浦故障切換：N+1 與全部分擔兩種配置，記錄切換時間與期間流量、溫度波動</li>
 <li>如規格要求：多台群組控制，單台故障由其他台接手</li>
 </ul>
+<details class="more"><summary>展開：FAT 趨勢紀錄要求與關鍵項目測試目的</summary>
 <div class="call tip"><b>FAT 要錄趨勢，不只記一個讀值</b>穩定時間、超調量、切換期間的流量跌落都只能從連續記錄看出來。要求測試資料以固定取樣間隔（秒級）匯出原始檔，並同時記錄 CDU 內部感測器與外部校正儀器。</div>
+<dl class="spec">
+<dt>冷啟動與積分飽和測試</dt><dd>模擬機房剛上線或無負載待機時控制閥全關，突加負載時確認 PID 控制器具備抗積分飽和（Anti-windup）功能，能迅速開閥避免供液溫度大幅超調。</dd>
+<dt>實液流量計比對</dt><dd>渦輪或超音波流量計在純水與 PG25 下的雷諾數與音速不同，須在 FAT 以實際指定冷卻液搭配校正後科氏力或電磁式參考流量計比對修正係數。</dd>
+<dt>泵浦 N+1 與並聯切換</dt><dd>測試「運轉泵跳脫→備泵啟動」期間的流量跌落百分比與恢復時間，確認不會觸發 IT 機櫃流量不足保護或晶片過熱告警。</dd>
+</dl>
+</details>
 </section>
 
 <section><h3>試車前條件（Pre-start）</h3>
+<p class="gist">兩側管網清洗排氣完成、雙電源就緒且假負載備妥，經 CxA 簽認後方可首次啟動泵浦。</p>
 <ul class="chk">
 <li>FWS 側管路沖洗完成、過濾器清理、FWS 流量與壓差可供應（廠務泵浦已試車）</li>
 <li>TCS 管網清潔度驗收合格，冷卻液充填完成並取樣建立基準值</li>
@@ -310,10 +574,25 @@ test:`
 <li>熱負載來源已準備：假負載（load bank）或可運轉的 IT 機櫃，容量與連接方式經核可</li>
 <li>BMS 通訊線路已接通</li>
 </ul>
+<details class="more"><summary>展開：首次啟動泵浦停留點與試車前確認細節</summary>
 <div class="call hold"><b>首次啟動泵浦前</b>原廠技師完成 pre-start 檢查並簽認；確認 TCS 隔離閥狀態、機櫃端閥門開關狀態與液位，CxA 同意後才啟動。</div>
+<dl class="spec">
+<dt>靜壓與補液準備</dt><dd>啟動前須確認 TCS 系統最高點排氣完成且靜壓穩定，避免泵浦一啟動即吸入氣泡發生氣蝕或機械軸封乾磨損壞。</dd>
+<dt>水力熱負載來源</dt><dd>使用液冷假負載（Liquid Load Bank）時，須事先確認其流阻曲線、快接頭型式與保護連鎖，避免流阻過高導致泵浦無法達設計流量。</dd>
+</dl>
+</details>
 </section>
 
 <section><h3>單機試車步驟</h3>
+<p class="gist">依設定確認、泵浦點動排氣、流量與溫控測試、保護觸發及泵浦切換順序執行並抄表。</p>
+${HV.fig.flow([
+  {t:'設定確認', sub:'參數與核可值比對'},
+  {t:'泵浦啟動', sub:'轉向電流·持續排氣'},
+  {t:'壓差溫控', sub:'多點設定穩定時間'},
+  {t:'保護警報', sub:'低液位·高溫·漏液'},
+  {t:'泵浦切換', sub:'模擬故障測接手時間'}
+],{label:'CDU 單機試車五步驟流程'})}
+<details class="more"><summary>展開：六步驟單機試車程序與五大類紀錄項目表</summary>
 <ol class="flow">
 <li><b>控制設定確認</b>溫度設定、控制模式、警報設定值、補液參數與核可值比對並記錄</li>
 <li><b>泵浦啟動</b>逐台啟動確認轉向、電流、振動、噪音；運轉中持續排氣</li>
@@ -332,9 +611,11 @@ test:`
 <tr><td>電氣</td><td>電壓、電流、功率</td></tr>
 <tr><td>冷卻液</td><td>濃度、pH、導電度（試車前後各一次）</td></tr>
 </tbody></table></div>
+</details>
 </section>
 
 <section><h3>系統功能測試（L4 / L5）</h3>
+<p class="gist">全面驗證 BMS 點對點、負載階躍、FWS 擾動、ATS 斷電切換、露點追蹤與補液警報。</p>
 <ul class="chk">
 <li>BMS 點位逐點測試：讀值、單位、警報、設定值寫入</li>
 <li>TCS 供液溫度在負載階躍（例如 25% → 75% → 100%）時的超調與恢復時間</li>
@@ -346,9 +627,23 @@ test:`
 <li>露點追蹤：調高機房露點（或模擬訊號），供液設定值隨之提高</li>
 <li>補液邏輯：模擬液位下降，補液泵動作與補液次數警報</li>
 </ul>
+<details class="more"><summary>展開：L4/L5 實測方法與負載階躍驗收注意</summary>
+<dl class="spec">
+<dt>ATS 與不斷電切換驗證</dt><dd>實測主電源切斷由備用電源或 UPS 承接時，變頻器是否出現低電壓跳脫（UV Trip），以及泵浦轉速與流量跌落是否符合 IT 不中斷要求。</dd>
+<dt>FWS 溫度擾動抑制</dt><dd>冷源端由自然冷卻切換至冰水機時，FWS 進水溫度可能快速波動；確認 CDU 控制閥能即時調節維持 TCS 供液穩定。</dd>
+<dt>露點追蹤實測</dt><dd>不可僅檢視畫面數值，須實際對露點感測器加濕或注入測試訊號，確認 TCS 供液設定值確實隨露點等比例上調且控制閥隨之關小。</dd>
+</dl>
+</details>
 </section>
 
 <section><h3>驗收標準</h3>
+<p class="gist">確認 FAT 能力趨勢、穩態控溫與切換波動達標，並完成冷卻液基準分析與文件點交。</p>
+<div class="trap">
+  <div><b>錯誤</b>FAT 測試只看最終穩態單點讀值，未要求匯出秒級連續趨勢原始檔。</div>
+  <div><b>後果</b>無法判定泵浦故障切換瞬間的流量跌落與負載階躍時的溫度超調是否合格。</div>
+  <div><b>正確</b>在 FAT 程序書明訂秒級取樣紀錄，並同步比對 CDU 內建感測器與外部校正儀器。</div>
+</div>
+<details class="more"><summary>展開：六大驗收基準與移交文件明細</summary>
 <dl class="spec">
 <dt>能力 / approach</dt><dd>FAT 依核可程序書；現場以熱量平衡確認趨勢，受負載與儀器精度限制</dd>
 <dt>溫度控制</dt><dd>穩態 TCS 供液溫度波動在規格範圍內（依業主規範）</dd>
@@ -357,12 +652,45 @@ test:`
 <dt>清潔度與冷卻液</dt><dd>交機前取樣：濃度、pH、導電度、顆粒等級符合業主規範並作為維運基準</dd>
 <dt>文件</dt><dd>FAT 報告、start-up 報告、試車與 L4 / L5 紀錄、設定值清單、點表測試表、冷卻液批號與基準分析、教育訓練紀錄</dd>
 </dl>
-<p class="src">出處：ASHRAE Guideline 0（The Commissioning Process）、Guideline 1.1（HVAC&amp;R Technical Requirements for the Commissioning Process）；ASHRAE TC 9.9 液冷相關指引；原廠 FAT 與 start-up 程序。各項允許波動與切換時間依業主規範。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>為什麼 FAT 測試時，流量計必須以校正過的外部參考流量計在「實際冷卻液」下比對？</p><div>因為 PG25 與純水的黏度、密度及聲學特性不同，在純水下校正的流量計使用於 PG25 可能產生系統性讀值偏差，須在實液下確認準確度。</div></div>
+<div class="recall"><p>單機試車完成並通過 L4/L5 後，冷卻液取樣建立的「基準值」包含哪幾個核心指標？</p><div>包含濃度（折射計）、pH、導電度、外觀及顆粒等級，作為日後維運定期分析比對趨勢的 Day-1 基準。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>L1 FAT 須匯出秒級連續趨勢，驗證能力、低載控溫、冷啟動及泵浦切換跌落。</li>
+<li>Pre-start 須待 FWS 流量可用與 TCS 清潔度簽認、充液排氣完成始可開機。</li>
+<li>單機試車依序確認設定、泵浦轉向排氣、壓差溫控、保護警報與故障切換。</li>
+<li>L4/L5 實測負載階躍、FWS 水溫擾動、露點追蹤及 ATS 電源切換不斷流。</li>
+<li>驗收須收回冷卻液基準水樣分析（濃度、pH、導電度、顆粒）與完整試車文件。</li>
+</ol>
+</section>
+<p class="src">出處：ASHRAE Guideline 0（The Commissioning Process）、Guideline 1.1（HVAC&amp;R Technical Requirements for the Commissioning Process）；ASHRAE TC 9.9 液冷相關指引；原廠 FAT 與 start-up 程序。各項允許波動與切換時間依業主規範。</p>`,
 
 /* ============================== 維運故障 ============================== */
 ops:`
+<div class="keys">
+  <div><b>比對基準抓異常</b>每日追蹤 Approach、過濾器壓差與補液次數趨勢，比單點讀值更早預警。</div>
+  <div><b>補液只用預混液</b>補液必須使用同品牌同配方預混冷卻液，嚴禁以自來水或純水直接補充。</div>
+  <div><b>漏液警報嚴禁旁路</b>先至現場確認真漏或誤報，因頻繁誤報而旁路偵測器是最危險的缺失。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>每月</b><span>現場冷卻液檢測</span><small>量測濃度、pH、導電度與外觀（經驗值）</small></div>
+  <div class="num"><b>每季–半年</b><span>實驗室全分析</span><small>抑制劑、金屬離子與微生物（經驗值）</small></div>
+</div>
+
 <section><h3>日常監視：看趨勢</h3>
+<p class="gist">透過 Approach、過濾器壓差、補液次數與露點餘裕的長期趨勢變化，提早診斷結垢與微漏。</p>
+${HV.fig.compare(
+  {ok:null, title:'Approach 持續上升', lines:['定義：TCS 供液 − FWS 進水（同負載流量）','原因：熱交換器積垢或 FWS 流量不足','對策：查 FWS 閥開度與流量，排程清洗板熱']},
+  {ok:null, title:'過濾器壓差或補液上升', lines:['過濾器壓差快升：系統新增腐蝕或施工殘留','補液頻率增加：閉式迴路存在慢漏點','對策：檢查濾芯攔截物，逐段排查快接頭軸封']},
+  {label:'CDU 兩大關鍵運轉趨勢診斷'}
+)}
+<div class="call memo"><b>維運趨勢口訣</b>「Approach 高看換熱與一次水、壓差高看濾芯與新機櫃、補液多就是有慢漏、轉速升代表下游堵。」</div>
+<details class="more"><summary>展開：六大日常監視指標定義與異常判讀明細</summary>
 <dl class="spec">
 <dt>Approach</dt><dd>TCS 供液溫度 − FWS 進水溫度（同負載、同流量下比較）。上升代表熱交換器積垢或 FWS 流量不足</dd>
 <dt>過濾器壓差</dt><dd>同流量下比較；上升速度變快代表系統有新的雜質來源（腐蝕、施工殘留）</dd>
@@ -371,9 +699,12 @@ ops:`
 <dt>FWS 控制閥開度</dt><dd>同負載下長期偏大 → FWS 溫度偏高或熱交換器能力下降</dd>
 <dt>露點餘裕</dt><dd>TCS 供液溫度 − 機房露點；梅雨季、外氣引入異常時特別注意</dd>
 </dl>
+</details>
 </section>
 
 <section><h3>冷卻液品質監測</h3>
+<p class="gist">定期量測濃度、pH、導電度、抑制劑、金屬離子與微生物，並與交機基準值比對趨勢。</p>
+<details class="more"><summary>展開：冷卻液七項品質監測方法與異常代表意義表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>項目</th><th>方法</th><th>代表什麼</th></tr></thead>
 <tbody>
@@ -386,9 +717,19 @@ ops:`
 <tr><td>微生物</td><td>培養試片、ATP 等</td><td>生物膜會堵塞冷板與造成微生物腐蝕</td></tr>
 </tbody></table></div>
 <p>現場項目（濃度、pH、導電度、外觀）常見每月量測，實驗室全分析常見每季到每半年 <span class="tag">經驗值</span>，以冷卻液廠與業主規範為準。結果要和交機基準值比較趨勢。</p>
+</details>
 </section>
 
 <section><h3>定期保養</h3>
+<p class="gist">依日、月、季、年與依狀態五級週期執行巡檢、濾芯檢視、感測器比對與群組切換演練。</p>
+${HV.fig.timeline([
+  {t:'每日', d:'警報補液與滲漏'},
+  {t:'每月', d:'現場水質與壓差'},
+  {t:'每季', d:'振動行程與感測'},
+  {t:'每年', d:'全分析與切換演練'},
+  {t:'依狀態', d:'洗板熱與換冷卻液'}
+],{label:'CDU 定期保養五級週期'})}
+<details class="more"><summary>展開：定期保養五級週期項目明細表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>週期</th><th>項目</th></tr></thead>
 <tbody>
@@ -399,18 +740,29 @@ ops:`
 <tr><td>依狀態</td><td>熱交換器清洗（依 approach 趨勢）、泵浦軸封 / 軸承更換、冷卻液更換（依分析結果）</td></tr>
 </tbody></table></div>
 <p>以上為一般週期 <span class="tag">經驗值</span>，以原廠保養手冊與合約為準。</p>
+</details>
 </section>
 
 <section><h3>補液與濾芯更換</h3>
+<p class="gist">補液須用同配方預混液並登錄批號，雙聯濾芯切換前須確認備側已充液排氣。</p>
+<details class="more"><summary>展開：補液紀錄、雙聯過濾器切換與拆檢防漏作業要點</summary>
 <ul>
 <li><b>補液只用同品牌、同配方的預混冷卻液</b>；不可用自來水或純水直接補，會稀釋濃度與抑制劑。</li>
 <li>每次補液記錄日期、量、批號；補液量累計是洩漏判斷依據。</li>
 <li>雙聯過濾器切換時先確認備用側已充液排氣，再緩慢切換；換下的濾芯檢視雜質種類（金屬屑、橡膠碎片、生物膜）並拍照記錄。</li>
 <li>維修需打開 TCS 時，要有防漏液措施（吸液棉、集液盤），並在復原後排氣、補液、取樣。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>故障排查表</h3>
+<p class="gist">依溫升、震盪、氣蝕、頻繁補液與 pH 下降等九大現象排查根因，洩漏警報切勿直接復歸旁路。</p>
+<div class="trap">
+  <div><b>錯誤</b>洩漏偵測器頻繁誤報時，維運人員直接復歸或將偵測器旁路屏蔽。</div>
+  <div><b>後果</b>真正發生慢漏或接頭滲漏時系統失去預警，造成白區機櫃進水損毀。</div>
+  <div><b>正確</b>先到現場確認真漏或誤報，清理修復異常點，並確實執行漏液隔離程序。</div>
+</div>
+<details class="more"><summary>展開：九大常見故障現象、可能原因與優先檢查表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>現象</th><th>可能原因</th><th>先檢查</th></tr></thead>
 <tbody>
@@ -425,15 +777,32 @@ ops:`
 <tr><td><b>pH 下降、導電度上升</b></td><td>乙二醇氧化、腐蝕、污染</td><td>實驗室分析、金屬離子、最近補液批號</td></tr>
 </tbody></table></div>
 <div class="call warn"><b>洩漏警報不要直接復歸</b>先到現場確認是真漏還是誤報；真漏時依程序隔離支路，記錄位置與漏液量。偵測器因頻繁誤報被旁路是最常見、也最危險的維運缺失。</div>
+</details>
 </section>
 
 <section><h3>長期停機與機櫃異動</h3>
+<p class="gist">停機宜維持低速循環防死水滋菌，新櫃接入前須先沖洗清潔，換季前檢核露點追蹤設定。</p>
+<details class="more"><summary>展開：停機低速循環、機櫃增減與換季調整規範</summary>
 <ul>
 <li>TCS 停機時仍建議維持低速循環（依原廠），避免死水滋生微生物與沉積。</li>
 <li>新增機櫃接入前，新段管路與快接頭要先沖洗與清潔度確認，再開閥並排氣、補液。</li>
 <li>移除機櫃後關閉支路閥並封口；定流量模式下要重新檢討其他機櫃壓差。</li>
 <li>換季前檢查露點追蹤設定與 FWS 溫度（自然冷卻切換點）。</li>
 </ul>
-<p class="src">出處：原廠保養手冊通則；ASHRAE Datacom Series《Liquid Cooling Guidelines for Datacom Equipment Centers》；ASHRAE/ACCA Standard 180（Standard Practice for Inspection and Maintenance of Commercial Building HVAC Systems）。週期為經驗值，冷卻液分析項目與限值依冷卻液廠與業主規範。</p>
-</section>`
+</details>
+</section>
+
+<div class="recall"><p>雙聯過濾器切換濾芯時，為什麼必須先確認備用側已「充液排氣」才可緩慢切換？</p><div>若備用側濾筒內充滿空氣就直接切換，大量氣泡會瞬間被吸入泵浦與 TCS 管網，造成流量壓差劇烈擺動甚至冷板局部氣鎖乾燒。</div></div>
+<div class="recall"><p>冷卻液分析報告發現 pH 明顯下降且導電度上升，通常代表系統正在發生什麼變化？</p><div>代表乙二醇可能已氧化產生有機酸，抑制劑耗損並伴隨金屬離子溶出腐蝕，須進一步檢驗金屬離子與最近補液批號。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>每日追蹤 Approach、過濾器壓差、補液次數與泵浦轉速趨勢，提前預警異常。</li>
+<li>現場每月檢測冷卻液濃度、pH 與導電度，每季至半年送實驗室全分析。</li>
+<li>補液僅可使用同品牌同配方預混冷卻液，切換雙聯濾芯前須先充液排氣。</li>
+<li>洩漏偵測警報須至現場確認並記錄漏液量，嚴禁因誤報直接復歸或旁路。</li>
+<li>新增機櫃接入前須完成新管段沖洗與清潔度確認，停機期維持低速循環防滋菌。</li>
+</ol>
+</section>
+<p class="src">出處：原廠保養手冊通則；ASHRAE Datacom Series《Liquid Cooling Guidelines for Datacom Equipment Centers》；ASHRAE/ACCA Standard 180（Standard Practice for Inspection and Maintenance of Commercial Building HVAC Systems）。週期為經驗值，冷卻液分析項目與限值依冷卻液廠與業主規範。</p>`
 });

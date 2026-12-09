@@ -3,7 +3,27 @@ HV.eng('rdhx',{
 
 /* ============================== 設計選型 ============================== */
 design:`
+<div class="keys">
+  <div><b>能力與防結露拉扯</b>進水溫度須高於機房最高露點加餘裕，進水越高越安全但排熱能力下降。</div>
+  <div><b>被動門看伺服器風量</b>被動門型錄能力在特定風量下測得，必須以伺服器廠實際風量重查表。</div>
+  <div><b>DLC 殘熱依水溫重算</b>混合液冷櫃的空氣側殘熱非固定值，須依案場 TCS 水溫下的捕捉率計。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>15 °C</b><span>機房建議露點上限</span><small>決定進水溫度下限基準（ASHRAE TC 9.9）</small></div>
+  <div class="num"><b>16–20 °C</b><span>盤管常見進水設計</span><small>高於最高露點 + 1–2 K 餘裕（經驗值）</small></div>
+  <div class="num"><b>5.2 m³/h</b><span>30 kW 單門設計水量</span><small>水側 ΔT 5 K 換算（Q = 1.163 × V × ΔT）</small></div>
+</div>
+
 <section><h3>設計條件：先定空氣側負載與露點</h3>
+<p class="gist">RDHx 選型必須同時滿足「室溫中性排熱」與「盤管全區不低於露點」兩項相互拉扯的條件。</p>
+${HV.fig.compare(
+  {ok:null, title:'進水溫度偏高（防結露優先）', lines:['高於最高露點 + 1–2 K，無凝水風險','盤管與排氣溫差縮小，所需水量增加','可能需改用主動式風扇提高熱交換效率']},
+  {ok:null, title:'進水溫度偏低（能力優先）', lines:['盤管驅動溫差大，易達 100% 室溫中性','若遇外氣空調異常或濕度飆高易結露','必須搭配 CDU 露點追蹤並設安全下限']},
+  {label:'RDHx 進水溫度設定的兩難權衡'}
+)}
+<div class="call memo"><b>露點餘裕與水溫平衡</b>進水溫度永遠由「最壞失控情境的機房最高露點 + 1–2 K」墊底，再依伺服器排氣溫度與風量反推所需水量。</div>
+<details class="more"><summary>展開：空氣側熱負載、露點條件與單門水量算例</summary>
 <p>RDHx 選型要同時滿足兩件事：<b>把機櫃排氣拉回室溫附近</b>（能力），以及<b>盤管任何位置都不結露</b>（進水溫度下限）。兩者互相拉扯，進水溫度越高越安全，但能力越小。</p>
 <dl class="spec">
 <dt>空氣側熱負載</dt><dd>純氣冷櫃 = IT 功率；DLC 混合櫃 = IT 功率 × (1 − 液冷捕捉比例)，捕捉比例用伺服器廠商在案場 TCS 水溫下的資料 <span class="tag">依型錄</span></dd>
@@ -14,9 +34,17 @@ design:`
 <dt>出風目標</dt><dd>出風溫度 ≤ 機房進風溫度（室溫中性）或規格指定的排熱比例（例如 ≥ 100%）<span class="tag">依案場</span></dd>
 </dl>
 <p>水側熱量：<code>Q [kW] = 1.163 × V [m³/h] × ΔT [K]</code>。例：每門 30 kW、水 ΔT 5 K → 30 / (1.163 × 5) ≈ 5.2 m³/h。</p>
+</details>
 </section>
 
 <section><h3>被動或主動：用密度與伺服器風量判斷</h3>
+<p class="gist">依每櫃空氣側負載與伺服器風扇餘壓決定被動式或主動式，且須以案場伺服器風量重查型錄。</p>
+${HV.fig.tree({
+  q:'空氣側負載是否超過 20–30 kW/櫃？',
+  yes:{t:'傾向主動式 RDHx',sub:'含 EC 風扇 · 適合高密或 100%+ 排熱'},
+  no:{q:'伺服器風扇餘壓是否足夠推過盤管？', yes:{t:'可採被動式 RDHx',sub:'無風扇電源 · 依實際風量查表'}, no:{t:'建議改用主動式 RDHx',sub:'避免伺服器背壓過高回流'}}
+},{label:'RDHx 被動式 vs 主動式選型決策樹'})}
+<details class="more"><summary>展開：被動式與主動式對照表及伺服器風量查表警示</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>條件</th><th>傾向被動式</th><th>傾向主動式</th></tr></thead>
 <tbody>
@@ -26,9 +54,12 @@ design:`
 <tr><td>機櫃型式</td><td>標準機櫃、門片可替換</td><td>需確認門的深度與重量對機櫃、地板與走道寬度的影響</td></tr>
 </tbody></table></div>
 <div class="call warn"><b>被動門能力要用「案場伺服器風量」查表</b>被動門型錄能力通常是在某一風量與排氣溫度下的值。實際伺服器風量較小時，能力與排熱比例都會下降，選型報告要以伺服器廠商提供的風量重算。</div>
+</details>
 </section>
 
 <section><h3>選型計算：從排氣溫度到水量</h3>
+<p class="gist">由機房進風與伺服器風量算出排氣溫度，再計算所需盤管效能 ε 與水側流量後查核型錄。</p>
+<details class="more"><summary>展開：30 kW RDHx 從排氣溫度、效能 ε 到水量的五步算例</summary>
 <ol class="flow">
 <li><b>排氣溫度</b>T<sub>排氣</sub> = T<sub>進風</sub> + Q / (1.21 × V<sub>空氣</sub> [m³/s])。例：30 kW、6,000 m³/h（1.67 m³/s）、進風 24 °C → 排氣約 38.9 °C。</li>
 <li><b>入口溫差</b>T<sub>排氣</sub> − T<sub>進水</sub>：進水 18 °C → 約 20.9 K。這是盤管的最大驅動力。</li>
@@ -37,9 +68,12 @@ design:`
 <li><b>查型錄性能表</b>以上述進水溫度、水量、風量、排氣溫度查出廠商能力，確認 ≥ 需求並記錄水側壓降與空氣側阻力。</li>
 </ol>
 <p>本章原理分頁的互動元件可以快速試算 ε 與出風溫度的變化（示意模型）。</p>
+</details>
 </section>
 
 <section><h3>水系統架構與 CDU 界面</h3>
+<p class="gist">多採 CDU 露點追蹤二次側供水，搭配平衡閥與過濾器；直接接冰水僅於全年高於露點時考慮。</p>
+<details class="more"><summary>展開：CDU 二次側架構、水力平衡與水質過濾要點</summary>
 <ul>
 <li><b>經 CDU 的二次側迴路</b>最常見：CDU 量測機房溫濕度做露點追蹤，二次側供水溫度 = max(設定值, 露點 + 餘裕)。CDU 一次側接冰水或中溫設施水。</li>
 <li><b>CDU 容量</b>：一台 CDU 帶多扇門，容量 = 門數 × 單門負載 × 同時係數（同時係數通常取 1，裕度只在一處加）。CDU 備援（N+1 或 2N）依 Tier 要求。</li>
@@ -47,9 +81,12 @@ design:`
 <li><b>水質與過濾</b>：門盤管管徑小，二次側要有過濾（網目依原廠）與水質管理；與 <a href="#tcs">TCS</a> 相同，管路清潔度是試車前條件。</li>
 <li><b>直接接冰水</b>：只有在冰水供水溫度全年都高於機房最高露點 + 餘裕時才考慮，並要有冰水溫度過低時關閉 RDHx 的連鎖。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>機房與機櫃界面</h3>
+<p class="gist">須檢討鉸鏈承重、走道淨寬、軟管開門彎曲半徑、地板載重，以及與機房空調協調不搶負載。</p>
+<details class="more"><summary>展開：機櫃封閉、軟管路徑、地板載重與跨專業界面</summary>
 <ul>
 <li><b>機櫃</b>：門片的鉸鏈承重、門的深度對走道淨寬的影響；機櫃須有盲板、側封與頂底封，避免機櫃內旁通。</li>
 <li><b>軟管路徑</b>：門開啟時軟管會彎曲與拉伸，要留足長度與彎曲半徑；從地板下或上方進入依配管方式決定。</li>
@@ -57,9 +94,22 @@ design:`
 <li><b>機房空調</b>：RDHx 不處理濕度與外殼得熱，機房仍需少量空調；機房空調的送風溫度與 RDHx 出風溫度要協調，避免互相搶負載。</li>
 <li><b>消防</b>：門片與機櫃改變了氣流與煙流路徑，偵煙與氣體滅火設計請相關專業另行審查。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>常見設計錯誤</h3>
+<p class="gist">常見失誤為低估失控露點、未依實際風量查表、忽略被動門背壓及漏設單門隔離閥。</p>
+<div class="trap">
+  <div><b>錯誤</b>進水溫度只依平均露點設定，未考慮外氣空調異常或梅雨季濕度失控情境。</div>
+  <div><b>後果</b>機房露點短暫攀升即造成背門盤管與接頭表面大量結露滴水。</div>
+  <div><b>正確</b>以最壞情況最高露點加 1–2 K 設定安全下限，並由 CDU 執行露點追蹤。</div>
+</div>
+<div class="trap">
+  <div><b>錯誤</b>被動式背門直接抄型錄最大能力，未檢討案場伺服器實際風量與背壓。</div>
+  <div><b>後果</b>排熱比例不足造成機房升溫，且過高背壓導致伺服器風扇耗電大增或熱風回流。</div>
+  <div><b>正確</b>以伺服器廠商提供之風量與排氣溫重算能力，並確認可接受出口阻力。</div>
+</div>
+<details class="more"><summary>展開：五大常見設計錯誤與正確做法對照表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>錯誤</th><th>後果</th><th>正確做法</th></tr></thead>
 <tbody>
@@ -69,13 +119,38 @@ design:`
 <tr><td>被動門不檢討背壓</td><td>伺服器風扇加速、IT 耗電增加，熱風回流到進風側</td><td>要求伺服器廠商確認可接受的出口阻力，必要時改主動式</td></tr>
 <tr><td>沒有每門隔離閥與漏水偵測</td><td>一扇門漏水需整個迴路停機</td><td>每門供回水隔離閥、機櫃底部漏水偵測、CDU 漏水連鎖</td></tr>
 </tbody></table></div>
-<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.（進風溫度與露點建議範圍）；ASHRAE TC 9.9《Liquid Cooling Guidelines for Datacom Equipment Centers》；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」。能力、露點餘裕與進水溫度範圍為經驗值，依原廠型錄與案場條件。</p>
+</details>
 </section>
-`,
+
+<div class="recall"><p>為什麼 DLC 混合液冷機櫃在評估 RDHx 空氣側殘熱時，不能套用固定捕捉比例？</p><div>因為隨著 TCS 供液溫度提高，冷板捕捉比例會下降、排入機房空氣的殘熱會增加，必須以案場 TCS 水溫下的實際捕捉率計算最不利情況。</div></div>
+<div class="recall"><p>在什麼前提下，RDHx 才可考慮直接連接中央冰水而不經過 CDU 換熱？</p><div>只有在中央冰水供水溫度「全年」都高於機房最高露點加上安全餘裕，且具備冰水溫度過低時自動關閉 RDHx 的保護連鎖時才可考慮。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>RDHx 盤管進水溫度須高於機房最壞情況露點加 1–2 K 餘裕，並由 CDU 露點追蹤。</li>
+<li>被動門須以伺服器廠實際風量與排氣溫度查表，並確認空氣側背壓不影響伺服器。</li>
+<li>DLC 混合櫃之空氣側殘熱應依案場 TCS 水溫下的捕捉率計算，不可套用固定值。</li>
+<li>每扇門須設獨立隔離閥、流量平衡閥及機櫃底部漏液偵測，避免單點漏水停擺全區。</li>
+<li>須檢討門片重量對鉸鏈與高架地板載重、開門走道淨寬，以及與機房空調之協調。</li>
+</ol>
+</section>
+<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.（進風溫度與露點建議範圍）；ASHRAE TC 9.9《Liquid Cooling Guidelines for Datacom Equipment Centers》；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」。能力、露點餘裕與進水溫度範圍為經驗值，依原廠型錄與案場條件。</p>`,
 
 /* ============================== 送審審查 ============================== */
 review:`
+<div class="keys">
+  <div><b>風量與背壓須核實</b>選型報告必須採伺服器廠風量與排氣溫，被動門背壓須獲伺服器廠確認。</div>
+  <div><b>露點追蹤邏輯必附</b>須載明供水溫度下限、露點感測器佈點與感測器故障時的安全升溫動作。</div>
+  <div><b>主動門故障與電氣</b>主動門須說明單顆風扇或電源失效之剩餘能力，電氣資料交相關專業另審。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>≥ 1–2 K</b><span>進水高於露點餘裕</span><small>搭配 CDU 露點追蹤防結露（經驗值）</small></div>
+  <div class="num"><b>≤ 進風溫度</b><span>RDHx 出風目標</span><small>達室溫中性或規格排熱比例（依案場）</small></div>
+</div>
+
 <section><h3>送審文件清單</h3>
+<p class="gist">須備齊案場風量選型報告、不同工況性能曲線、主動門風扇冗餘、軟管彎曲半徑及露點控制邏輯。</p>
 <ul class="chk">
 <li>型錄：型式（被動 / 主動）、適用機櫃尺寸、門重（含水）、盤管材質、設計壓力、接管尺寸與型式</li>
 <li>選型報告：以<b>案場</b>伺服器風量、排氣溫度、進水溫度與水量輸出能力、出風溫度、水側壓降、空氣側阻力<small>型錄首頁的最大能力常是理想條件</small></li>
@@ -87,9 +162,24 @@ review:`
 <li>配套 CDU 送審（若在本標內）：露點追蹤功能、二次側供水溫度下限設定、容量與備援</li>
 <li>出廠測試或型式測試報告、保壓測試報告</li>
 </ul>
+<details class="more"><summary>展開：送審文件核對重點與型錄選型邊界</summary>
+<dl class="spec">
+<dt>門重與結構介面</dt><dd>型錄須同時提供門片乾重與滿水運轉重量，確認標準機櫃鉸鏈承受力與高架地板局部載重是否需要補強。</dd>
+<dt>多點性能曲線</dt><dd>不得僅附單一額定點能力表，須提供涵蓋不同進水溫度（如 16–22 °C）、不同水流量與不同伺服器風量的性能曲線供查核部分負載表現。</dd>
+<dt>主動門故障安全模式</dt><dd>須明確說明單顆 EC 風扇故障時其餘風扇之升速補償能力，以及電源完全中斷時轉為被動模式的剩餘散熱能力與壓損。</dd>
+</dl>
+</details>
 </section>
 
 <section><h3>選型報告逐項核對</h3>
+<p class="gist">依序核對殘熱負載、伺服器風量、露點餘裕、室溫中性出風、水側壓降及被動背壓。</p>
+${HV.fig.flow([
+  {t:'核空氣負載', sub:'DLC 殘熱與捕捉來源'},
+  {t:'核伺服器風量', sub:'非型錄預設排氣溫'},
+  {t:'核露點餘裕', sub:'進水 ≥ 露點 + 餘裕'},
+  {t:'核背壓與冗餘', sub:'被動背壓·主動 N+1'},
+  {t:'核壓降與耐壓', sub:'含關斷壓回饋泵浦'}
+],{label:'RDHx 選型報告五步核對流程'})}
 <ul class="chk">
 <li>空氣側負載與設計圖說一致；DLC 混合櫃有寫明液冷捕捉比例與來源</li>
 <li>伺服器風量（或 CFM/kW）與排氣溫度採用伺服器廠商資料，不是型錄預設值</li>
@@ -100,10 +190,17 @@ review:`
 <li>主動門：單顆風扇故障時的剩餘能力（N+1 或降載值）</li>
 <li>設計壓力 ≥ 二次側最高工作壓力（含靜水頭與泵浦關斷揚程）</li>
 </ul>
+<details class="more"><summary>展開：ASHRAE TC 9.9 露點依據與選型審查細節</summary>
 <div class="call std"><b>露點依據</b>ASHRAE TC 9.9 的建議範圍以露點表示濕度上限（15 °C）。審查時以業主 BOD 的濕度範圍換算露點，確認 RDHx 進水溫度與 CDU 的露點追蹤邏輯都涵蓋最不利情況。</div>
+<dl class="spec">
+<dt>水側壓降回饋檢核</dt><dd>門盤管水側壓降（含該門平衡閥或 PICV 壓損）須與選型報告一致，並確認已納入二次側水泵或 CDU 外部可用揚程計算。</dd>
+<dt>系統耐壓校核</dt><dd>確認盤管與軟管設計壓力大於「靜水頭 + 泵浦關斷揚程」，避免低負載關閥時超壓滲漏。</dd>
+</dl>
+</details>
 </section>
 
 <section><h3>圖面與界面</h3>
+<p class="gist">核對開門走道淨寬、每門閥組配置、軟管開關門不拉扯、漏液分區及地板載重檢討。</p>
 <ul class="chk">
 <li>機櫃配置圖：每扇門的位置、門開啟方向、開門後走道淨寬</li>
 <li>配管圖：主管、分歧管、每門隔離閥、平衡閥、排氣閥與洩水閥位置</li>
@@ -113,9 +210,16 @@ review:`
 <li>主動門電源迴路與控制配線<small>請電氣專業另行審查</small></li>
 <li>門與機櫃的結構、地板載重檢討（含水重）</li>
 </ul>
+<details class="more"><summary>展開：走道淨寬與軟管活動路徑圖面審查重點</summary>
+<dl class="spec">
+<dt>開門干涉與走道空間</dt><dd>RDHx 門片厚度通常比一般網孔門厚，圖面須標明開門 90° 或 120° 後是否影響對面機櫃維修或人員逃生通道寬度。</dd>
+<dt>軟管動態餘量</dt><dd>圖面須標示軟管從地板下或頂部進入鉸鏈側的固定夾位置與預留弧度，確保開關門全行程不壓扁、不磨損外皮。</dd>
+</dl>
+</details>
 </section>
 
 <section><h3>控制邏輯審查</h3>
+<p class="gist">確認露點追蹤公式、露點感測器故障安全設定、主動門群組調速及漏液關閥範圍。</p>
 <ul class="chk">
 <li>二次側供水溫度設定 = max(固定設定, 露點 + 餘裕)；露點來源（感測器位置與數量）明確</li>
 <li>露點感測器故障時的安全動作（例如供水溫度提到安全上限）</li>
@@ -123,9 +227,27 @@ review:`
 <li>漏水警報時的動作：只關該門、該分區或整台 CDU，需與業主確認</li>
 <li>斷電與復電：主動門風扇失電時，被動模式的剩餘能力與伺服器背壓</li>
 </ul>
+<details class="more"><summary>展開：露點感測失效保護與漏液連鎖決策要點</summary>
+<dl class="spec">
+<dt>多點露點取最大值</dt><dd>建議機房內配置多個溫濕度感測器，CDU 露點追蹤應取「各有效感測器最高露點值 + 餘裕」，單點感測器飄移或斷線時須發報並切至安全高水溫。</dd>
+<dt>漏水連鎖分級</dt><dd>若僅單一機櫃底部滲水，應優先關閉該門隔離閥並發報，避免直接切斷整台 CDU 導致全排正常機櫃失去冷卻。</dd>
+</dl>
+</details>
 </section>
 
 <section><h3>常見缺漏與審查意見寫法</h3>
+<p class="gist">對型錄理想值充數、缺露點控制邏輯、未附背壓數據與漏設單門閥偵測，要求補件釐清。</p>
+${HV.fig.compare(
+  {ok:false, title:'退件高頻缺漏', lines:['能力直接套用型錄最大理想值','未說明供水與機房露點追蹤邏輯','被動門缺案場風量下空氣側阻力','漏設單門隔離閥與機櫃底漏液偵測']},
+  {ok:true, title:'業主端意見寫法重點', lines:['要求依伺服器風量及排氣溫重跑選型','要求補齊露點感測佈點與最低水溫設定','要求附背壓並請伺服器廠確認可用','主動門電源資料標註「請相關專業另審」']},
+  {label:'RDHx 常見送審缺漏與業主意見對應'}
+)}
+<div class="trap">
+  <div><b>錯誤</b>審查被動式 RDHx 時未要求空氣側壓降數據，或未請伺服器廠商確認背壓接受度。</div>
+  <div><b>後果</b>裝機後伺服器風扇因出口背壓過高全速狂轉，耗電激增且熱風從機櫃縫隙倒灌。</div>
+  <div><b>正確</b>審查時要求提供設計風量下之空氣側阻力曲線，並取得伺服器廠商書面確認。</div>
+</div>
+<details class="more"><summary>展開：五大常見缺漏與業主口吻審查意見範例表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>常見缺漏</th><th>意見範例（業主口吻）</th></tr></thead>
 <tbody>
@@ -135,13 +257,47 @@ review:`
 <tr><td>漏水防護不足</td><td>未見每扇背門之隔離閥及機櫃底部漏水偵測，請依設計圖說補充並說明警報連動方式。</td></tr>
 <tr><td>主動門故障模式</td><td>請說明單一風扇故障及風扇電源中斷時之剩餘排熱能力，電氣部分請相關專業另行審查。</td></tr>
 </tbody></table></div>
-<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.；ASHRAE TC 9.9《Liquid Cooling Guidelines for Datacom Equipment Centers》；業主方送審審查實務。餘裕與控制做法為經驗值，依案場規範。</p>
+</details>
 </section>
-`,
+
+<div class="recall"><p>審查 RDHx 的 CDU 露點追蹤控制邏輯時，當機房露點感測器發生故障或斷線，系統應執行什麼安全動作？</p><div>應發出感測器故障警報，並自動將二次側供水溫度設定提升至預設的安全高水溫上限，以確保在失去露點監測期間不發生結露。</div></div>
+<div class="recall"><p>審查主動式 RDHx 時，除了確認單顆風扇故障的 N+1 剩餘能力外，還必須核對什麼斷電情境？</p><div>必須核對當主動門風扇電源完全中斷時，背門在「被動模式」下的剩餘排熱能力與伺服器出口背壓是否仍可維持安全運轉。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>選型報告須以案場伺服器風量與排氣溫度重跑，不可直接採用型錄最大理想值。</li>
+<li>進水溫度下限須高於最高露點加餘裕，且露點追蹤邏輯須含感測器故障安全升溫。</li>
+<li>被動門須提供空氣側阻力並獲伺服器廠確認；主動門須說明單扇故障與失電模式。</li>
+<li>圖面須核對開門後走道淨寬、軟管動態路徑無拉扯，以及每門隔離閥與漏液偵測。</li>
+<li>主動門電源及雙電源切換資料核對齊全後，於意見中標註請電氣專業另行審查。</li>
+</ol>
+</section>
+<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.；ASHRAE TC 9.9《Liquid Cooling Guidelines for Datacom Equipment Centers》；業主方送審審查實務。餘裕與控制做法為經驗值，依案場規範。</p>`,
 
 /* ============================== 施工安裝 ============================== */
 build:`
+<div class="keys">
+  <div><b>門不參與管路沖洗</b>主管與分歧管須以旁通短管代替背門沖洗，清潔度簽認後始得接門。</div>
+  <div><b>機櫃封閉決定效率</b>盲板、側封與門框密封條須在裝門前完成，否則熱風繞過盤管或回流。</div>
+  <div><b>開門實測軟管行程</b>接好軟管須全行程開關門測試，確認不扭轉、不夾傷且重量不掛快接頭。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>1.5×</b><span>管路常見試壓倍數</span><small>以設計壓力為準，不得超門盤管耐壓（依案場）</small></div>
+  <div class="num"><b>上中下</b><span>盤管排氣與出風檢核</span><small>確保頂部排氣完全無氣鎖（試車基準）</small></div>
+</div>
+
 <section><h3>施工順序總覽</h3>
+<p class="gist">機櫃調平與分歧管就位後，先以旁通短管試壓沖洗主管，合格簽認始裝門、接軟管與充水排氣。</p>
+${HV.fig.flow([
+  {t:'機櫃定位', sub:'調平·鉸鏈承重確認'},
+  {t:'主管分歧管', sub:'隔離閥與平衡閥'},
+  {t:'試壓與沖洗', sub:'旁通短管不含門', hold:true},
+  {t:'裝門接軟管', sub:'密封條·開門行程測'},
+  {t:'充水與排氣', sub:'低流量充·高點排氣'},
+  {t:'接線與點位', sub:'電源·漏液·感測器'}
+],{label:'RDHx 施工安裝六階段與停留點'})}
+<details class="more"><summary>展開：六階段施工順序明細</summary>
 <ol class="flow">
 <li><b>機櫃定位</b>機櫃就位、調水平、與相鄰機櫃連接，確認門鉸鏈可承受 RDHx 重量。</li>
 <li><b>主管與分歧管</b>二次側主管、分歧管、隔離閥、平衡閥安裝（地板下或上方）。</li>
@@ -150,9 +306,12 @@ build:`
 <li><b>充水排氣</b>接門後低流量充水、在高點排氣，再整段保壓。</li>
 <li><b>電氣與控制</b>主動門電源、控制線、漏水偵測、溫度感測器接線與點位確認。</li>
 </ol>
+</details>
 </section>
 
 <section><h3>進場檢查</h3>
+<p class="gist">查核型號尺寸、鰭片無倒伏、盤管出廠保壓與接管封蓋完好，並確認乾燥存放無壓疊。</p>
+<details class="more"><summary>展開：進場點收、保壓與冬季防凍存放檢查項</summary>
 <ul>
 <li>型號、型式（被動 / 主動）、尺寸與送審核可資料一致；外觀無撞傷，鰭片無倒伏。</li>
 <li>盤管保壓狀態（出廠充氮或封口）完好；接管封蓋在。</li>
@@ -160,9 +319,13 @@ build:`
 <li>軟管與快接頭規格、長度與送審一致。</li>
 <li>存放：室內乾燥，不可疊放壓到盤管；冬季若曾試水，要確認已排空（防凍依案場氣候）。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>安裝要點</h3>
+<p class="gist">裝門前完成機櫃盲板與側封，門框密封條須密合，開門全程軟管不扭轉且頂部排氣可操作。</p>
+<div class="call memo"><b>裝門前先封機櫃</b>機櫃空 U 位盲板、側封與線纜孔刷毛封板未裝好前不要裝門，否則背壓會直接把熱風推回冷通道。</div>
+<details class="more"><summary>展開：門密封、機櫃封閉、軟管行程、排氣與漏液線安裝要點</summary>
 <ul>
 <li><b>門的密合</b>：門與機櫃之間的密封條要完整，否則熱風會從門邊繞過盤管，排熱比例下降。</li>
 <li><b>機櫃內部封閉</b>：盲板、側封、線纜孔刷毛封板在門安裝前完成，否則背壓會把熱風推回前方。</li>
@@ -170,18 +333,34 @@ build:`
 <li><b>排氣</b>：盤管頂部排氣閥要可操作；上方配管時主管高點另設排氣。</li>
 <li><b>漏水偵測</b>：偵測線沿機櫃底部與分歧管下方佈設，接頭與門正下方都要涵蓋。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>試壓、沖洗與清潔</h3>
+<p class="gist">二次側主管須以旁通短管代替背門完成沖洗並經清潔度簽認，始得連接 RDHx 門盤管。</p>
+${HV.fig.compare(
+  {ok:false, title:'錯誤：裝門後直接參與主管沖洗', lines:['細小盤管通道截留焊渣與鐵屑','雜質極難清除導致局部流道堵塞','日後該門能力不足且水壓降飆升']},
+  {ok:true, title:'正確：旁通短管沖洗並達停留點', lines:['主管與分歧管先接旁通短管沖洗','達設計流速並清濾網至無雜質','Hold Point 簽認後始接門充水']},
+  {label:'RDHx 管路沖洗旁通隔離對照'}
+)}
+<details class="more"><summary>展開：門不參與沖洗停留點、試壓與防蝕冷卻液規範</summary>
 <div class="call hold"><b>Hold point：門不參與沖洗</b>二次側主管完成沖洗並經清潔度確認（過濾網無雜物、水質符合規格）後，才可接上 RDHx 門。門盤管通道細，焊渣與雜質進入後很難清除，會造成局部堵塞與能力不足。</div>
 <ul>
 <li>試壓壓力與保壓時間依規格（常見為設計壓力的 1.5 倍）<span class="tag">依案場</span>；門盤管本體的試壓值依原廠，不可超過。</li>
 <li>沖洗時以旁通短管代替門，流速達到規格要求並清洗過濾器到無雜物。</li>
 <li>充水後依規格加入防蝕劑或使用規定的冷卻液（若為二醇溶液，物性與濃度依規格，不可用水的物性計算）。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>常見施工缺失</h3>
+<p class="gist">常見施工缺失包含門參與沖洗、軟管開門拉扯、機櫃未封盲板、頂部未排氣及偵測線涵蓋不足。</p>
+<div class="trap">
+  <div><b>錯誤</b>軟管接妥後未測試開關門全行程，或將軟管重量直接掛在快接頭上。</div>
+  <div><b>後果</b>日後人員開門維修時拉扯快接頭與密封環，引發慢漏滴水損及機櫃。</div>
+  <div><b>正確</b>以適當固定夾承擔軟管重量，並實測開門至最大角度全程不拉扯不扭轉。</div>
+</div>
+<details class="more"><summary>展開：五大常見施工缺失、後果與預防對照表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>缺失</th><th>後果</th><th>預防</th></tr></thead>
 <tbody>
@@ -191,13 +370,46 @@ build:`
 <tr><td>未排氣</td><td>盤管上段氣鎖，出風溫度上半部偏高</td><td>每門排氣並以出風溫度分佈確認</td></tr>
 <tr><td>漏水偵測線範圍不足</td><td>漏水無法即時發現</td><td>依圖面逐段測試偵測線</td></tr>
 </tbody></table></div>
-<p class="src">出處：原廠安裝操作維護手冊（IOM）通則；ASHRAE TC 9.9《Liquid Cooling Guidelines for Datacom Equipment Centers》（水質與清潔度觀念）；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」。試壓倍數、過濾網目依案場規範與原廠。</p>
+</details>
 </section>
-`,
+
+<div class="recall"><p>為什麼 RDHx 在裝門之前，必須先把機櫃空 U 位的盲板、側封與刷毛封板安裝完成？</p><div>因為背門會產生一定空氣側阻力（背壓），若機櫃內部未封閉好，熱排氣就會順著縫隙被推回機櫃前方冷通道，造成伺服器進風溫度升高。</div></div>
+<div class="recall"><p>接門充水後若盤管頂部未確實排氣，在試車時會觀察到什麼樣的出風溫度特徵？</p><div>盤管上段會發生氣鎖（水無法流過），導致背門「出風溫度上半部明顯偏熱」，而下段出風正常。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>進場查驗鰭片無倒伏與出廠保壓完好，室內乾燥存放不可疊放壓傷盤管。</li>
+<li>裝門前完成機櫃盲板、側封與刷毛封板，並確保門框密封條完整不旁通。</li>
+<li>二次側主管與分歧管須以旁通短管沖洗至清潔度簽認（Hold Point）始得接門。</li>
+<li>軟管須設固定點承重，並實測開關門全行程不扭轉、不拉扯快接頭。</li>
+<li>接門後低流量充水並由盤管頂部徹底排氣，再沿機櫃底部與門下方測試漏液線。</li>
+</ol>
+</section>
+<p class="src">出處：原廠安裝操作維護手冊（IOM）通則；ASHRAE TC 9.9《Liquid Cooling Guidelines for Datacom Equipment Centers》（水質與清潔度觀念）；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」。試壓倍數、過濾網目依案場規範與原廠。</p>`,
 
 /* ============================== 測試試車 ============================== */
 test:`
+<div class="keys">
+  <div><b>水側流量算能力</b>門出風溫度分佈不均，應以水側流量計與進出水溫差計算實際排熱能力。</div>
+  <div><b>上中下三點驗氣鎖</b>量測背門出風上中下三點溫度，上段偏高即代表盤管氣鎖或水量不足。</div>
+  <div><b>實測露點追蹤動作</b>模擬機房露點上升與感測器故障，確認供水溫度隨動上升且無凝水產生。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>±10%</b><span>單門水量平衡誤差</span><small>各門水量調至設計值常見容許（經驗值）</small></div>
+  <div class="num"><b>上中下 3 點</b><span>出風均勻度測點</span><small>檢核盤管氣鎖與水流分佈（試車程序）</small></div>
+</div>
+
 <section><h3>測試階段總覽（對應 Commissioning L1–L5）</h3>
+<p class="gist">從 L1 盤管保壓到 L5 假負載排熱比例與 CDU 切換逐級驗證，完整定義見 Cx L1–L5。</p>
+${HV.fig.timeline([
+  {t:'L1', d:'盤管保壓與風扇'},
+  {t:'L2', d:'進場鰭片與保壓'},
+  {t:'L3', d:'水量平衡與測漏'},
+  {t:'L4', d:'露點追蹤與連動'},
+  {t:'L5', d:'假負載排熱實測'}
+],{label:'RDHx 測試五階段 (L1–L5) 時間軸'})}
+<details class="more"><summary>展開：L1–L5 測試內容與見證分工表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>階段</th><th>內容</th><th>誰做 / 誰見證</th></tr></thead>
 <tbody>
@@ -208,9 +420,11 @@ test:`
 <tr><td><b>L5 整合測試</b></td><td>假負載（load bank）下的排熱比例、出風溫度、CDU 切換與斷電復電</td><td>全系統，業主見證</td></tr>
 </tbody></table></div>
 <p>L1–L5 的完整定義見 <a href="#flowcx">工程流程 · Commissioning L1–L5</a>。</p>
+</details>
 </section>
 
 <section><h3>試車前條件（Pre-start）</h3>
+<p class="gist">主管沖洗簽認、每門保壓排氣、機櫃封閉、漏液線測試及溫濕度感測校正完成後始可試車。</p>
 <ul class="chk">
 <li>二次側主管沖洗完成並簽認，過濾器已清潔</li>
 <li>每扇門保壓測試合格，紀錄齊全</li>
@@ -220,9 +434,24 @@ test:`
 <li>主動門電源與控制線完成，風扇轉向正確<small>電氣部分請相關專業另行審查</small></li>
 <li>機房溫濕度感測器已校正，CDU 可讀到露點</li>
 </ul>
+<details class="more"><summary>展開：Pre-start 漏水線與溫濕度感測器校正確認要點</summary>
+<dl class="spec">
+<dt>露點訊號鏈確認</dt><dd>試車前須確認機房溫濕度感測器已校正且讀取數值已正確傳入 CDU 控制器，計算出之機房露點值無通訊延遲或單位換算錯誤。</dd>
+<dt>機櫃封閉複檢</dt><dd>目視檢查每台欲測試機櫃的盲板與線纜開口封堵，確保假負載測試時氣流確實貫穿盤管而不旁通。</dd>
+</dl>
+</details>
 </section>
 
 <section><h3>單機試車步驟</h3>
+<p class="gist">依序完成單門水量平衡、水側壓降比對、主動門風扇冗餘測試、感測器校對與滴水測漏。</p>
+${HV.fig.flow([
+  {t:'水量平衡', sub:'平衡閥調至 ±10%'},
+  {t:'水側壓降', sub:'比對選型查堵塞'},
+  {t:'風扇冗餘', sub:'拔除單顆測升速'},
+  {t:'感測器比對', sub:'進出水溫與出風溫'},
+  {t:'滴水測漏', sub:'逐區確認警報位置'}
+],{label:'RDHx 單機試車五步驟流程'})}
+<details class="more"><summary>展開：單機試車五步驟詳細執行標準</summary>
 <ol class="flow">
 <li><b>水量平衡</b>以平衡閥或流量計把每扇門水量調到設計值，誤差依規格（常見 ±10%）<span class="tag">經驗值</span>。</li>
 <li><b>水側壓降</b>量測每門進出口壓差，與選型報告比對，偏高代表堵塞或閥未全開。</li>
@@ -230,9 +459,11 @@ test:`
 <li><b>感測器</b>進出水溫度、出風溫度與校正儀器比對。</li>
 <li><b>漏水偵測</b>在每個偵測區域滴水測試，確認警報位置正確。</li>
 </ol>
+</details>
 </section>
 
 <section><h3>系統功能測試（L4 / L5）</h3>
+<p class="gist">驗證 CDU 露點追蹤與失效升溫、漏液連動、假負載排熱比例、出風均勻度及風扇斷電模式。</p>
 <ul class="chk">
 <li>CDU 露點追蹤：模擬機房露點上升，二次側供水溫度跟著上升且不低於露點 + 餘裕</li>
 <li>露點感測器故障時，供水溫度依設計進入安全設定</li>
@@ -243,9 +474,22 @@ test:`
 <li>CDU 切換（主備）時二次側流量中斷時間與門出風溫度變化</li>
 <li>試車期間門表面與機櫃底部無凝水</li>
 </ul>
+<details class="more"><summary>展開：假負載排列、上中下出風量測與切換測試要點</summary>
+<dl class="spec">
+<dt>出風溫度分佈確認</dt><dd>以手持多點溫度計或熱風速儀於背門上、中、下三個高度量測出風溫度；若下段涼而上段偏高，須重新開啟門頂排氣閥排氣並確認水量。</dd>
+<dt>主動門失電測試</dt><dd>於假負載運轉下切斷主動門風扇電源，觀察假負載設備內進風溫度上升幅度與門前後壓差變化，驗證被動模式可撐過預期斷電時間。</dd>
+</dl>
+</details>
 </section>
 
 <section><h3>驗收標準</h3>
+<p class="gist">以水側流量溫差計算排熱能力，並確認室溫中性出風、水量 ±10% 平衡及全程無凝水。</p>
+<div class="trap">
+  <div><b>錯誤</b>試車驗收時僅靠背門後方少數幾點的空氣出風溫度來反算整扇門的排熱能力。</div>
+  <div><b>後果</b>背門出風高度與水平溫度分佈不均且風量難精測，算出的排熱能力誤差極大。</div>
+  <div><b>正確</b>以水側流量計與進出水溫度計算實際排熱量，空氣溫度僅作分佈與室溫中性確認。</div>
+</div>
+<details class="more"><summary>展開：五大驗收標準與水側計算優勢說明</summary>
 <dl class="spec">
 <dt>能力</dt><dd>假負載下排熱量（以水側 Q = 1.163 × V × ΔT 計算）≥ 選型報告值，容許誤差依規格</dd>
 <dt>出風溫度</dt><dd>≤ 機房設計進風溫度，或依規格之排熱比例 <span class="tag">依案場</span></dd>
@@ -254,13 +498,40 @@ test:`
 <dt>伺服器進風</dt><dd>在 ASHRAE TC 9.9 建議範圍內或業主 BOD 規定值</dd>
 </dl>
 <div class="call tip"><b>用水側算能力，而不是空氣側</b>門出風溫度分佈不均，用少數點的空氣溫度算排熱誤差很大；水側流量計 + 進出水溫度的量測較準，空氣溫度作為分佈與室溫中性的確認。</div>
-<p class="src">出處：ASHRAE Guideline 0（The Commissioning Process）、Guideline 1.1（HVAC&amp;R Technical Requirements for the Commissioning Process）；ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.；原廠試車程序。水量容許誤差為常見值，依規格。</p>
+</details>
 </section>
-`,
+
+<div class="recall"><p>單機試車量測單扇背門的水側壓降時，若發現明顯高於選型報告值，代表什麼常見問題？</p><div>代表該門的隔離閥/平衡閥未全開、過濾器堵塞，或管路/盤管通道內仍有施工雜質堵塞。</div></div>
+<div class="recall"><p>為什麼假負載測試時，RDHx 的排熱能力驗收應以「水側」量測為準，而非空氣側？</p><div>因為背門出風溫度沿高度與寬度分佈不均，空氣風速與溫度採樣誤差大；水側流量計搭配進出水溫度計的熱量計算（1.163 × V × ΔT）準確度遠高於空氣側。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>Pre-start 須確認主管沖洗簽認、每門排氣、機櫃盲板封閉及機房露點感測校正。</li>
+<li>單機試車依序平衡每門水量（常見 ±10%）、比對壓降、測試主動風扇冗餘與滴水測漏。</li>
+<li>L4/L5 實測 CDU 露點追蹤及感測器故障安全升溫，確認任何工況門體均無凝水。</li>
+<li>量測背門上、中、下三點出風溫度檢核氣鎖，確認出風達室溫中性或規格排熱比。</li>
+<li>排熱能力驗收應以水側流量與進出水 ΔT 計算為準，空氣溫度僅作分佈與中性確認。</li>
+</ol>
+</section>
+<p class="src">出處：ASHRAE Guideline 0（The Commissioning Process）、Guideline 1.1（HVAC&amp;R Technical Requirements for the Commissioning Process）；ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.；原廠試車程序。水量容許誤差為常見值，依規格。</p>`,
 
 /* ============================== 維運故障 ============================== */
 ops:`
+<div class="keys">
+  <div><b>看透 ΔT 與出風溫</b>水側 ΔT 大且出風高是水量不足；ΔT 小且出風高則是盤管髒污或氣鎖。</div>
+  <div><b>露水先辨水來源</b>機櫃或門底有水先比對供水溫與露點，再擦乾接頭觀察是否為滲漏。</div>
+  <div><b>換伺服器重算背壓</b>機櫃更換高密或 DLC 伺服器時，須重新檢核風量、背壓與殘熱負荷。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>≥ 1–2 K</b><span>運轉露點安全餘裕</span><small>二次側供水溫 − 機房露點應維持（經驗值）</small></div>
+  <div class="num"><b>4 週期</b><span>定期保養分級</span><small>每月測漏·每季清濾網·半年清鰭片·年檢（經驗值）</small></div>
+</div>
+
 <section><h3>日常紀錄與趨勢指標</h3>
+<p class="gist">同步追蹤露點餘裕、水側 ΔT、出入風溫差、水側壓降及主動門風扇轉速趨勢，及早分辨髒污與氣鎖。</p>
+<div class="call memo"><b>水側 ΔT 診斷口訣</b>「出風高加上水 ΔT 大，就是缺水；出風高加上水 ΔT 小，就是氣鎖或髒污。」</div>
+<details class="more"><summary>展開：五大日常運轉趨勢指標與異常判讀表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>指標</th><th>看什麼</th><th>異常代表</th></tr></thead>
 <tbody>
@@ -270,9 +541,18 @@ ops:`
 <tr><td><b>水側壓降</b></td><td>門或分歧管壓差</td><td>逐漸上升：過濾器或盤管堵塞</td></tr>
 <tr><td><b>主動門風扇轉速</b></td><td>同負載下的轉速趨勢</td><td>轉速上升：鰭片髒污、阻力增加</td></tr>
 </tbody></table></div>
+</details>
 </section>
 
 <section><h3>定期保養</h3>
+<p class="gist">依月、季、半年、年四級週期執行測漏抽測、濾網水質、鰭片清潔及軟管 O 環老化檢查。</p>
+${HV.fig.timeline([
+  {t:'每月', d:'測漏與軟管目視'},
+  {t:'每季', d:'濾器水質與風扇'},
+  {t:'每半年', d:'清鰭片與感測校正'},
+  {t:'每年', d:'軟管 O 環與露點實測'}
+],{label:'RDHx 定期保養四級週期'})}
+<details class="more"><summary>展開：定期保養四級週期明細表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>週期</th><th>項目</th></tr></thead>
 <tbody>
@@ -282,9 +562,17 @@ ops:`
 <tr><td>每年</td><td>軟管老化檢查、快接頭 O 形環檢查、主動門風扇軸承與壽命評估、露點追蹤邏輯實測</td></tr>
 </tbody></table></div>
 <p>週期為經驗值 <span class="tag">經驗值</span>，依原廠手冊與機房環境調整。</p>
+</details>
 </section>
 
 <section><h3>故障排查表</h3>
+<p class="gist">涵蓋門底積水、出風偏熱、上段氣鎖、伺服器進風升溫、風扇警報及整排能力下降之排查。</p>
+<div class="trap">
+  <div><b>錯誤</b>發現背門或機櫃底部有水時，未比對供水溫與露點便直接判定為接頭漏水或直接擦乾了事。</div>
+  <div><b>後果</b>若是露點追蹤失效導致全區結露，未調高水溫將會使更多機櫃表面持續凝水滴落。</div>
+  <div><b>正確</b>先比對二次側供水溫與機房露點區分結露或滲漏，並依結露處置程序提高水溫。</div>
+</div>
+<details class="more"><summary>展開：六大常見故障現象、可能原因與優先檢查表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>現象</th><th>可能原因</th><th>先檢查</th></tr></thead>
 <tbody>
@@ -295,24 +583,49 @@ ops:`
 <tr><td><b>主動門風扇警報</b></td><td>風扇故障、電源中斷、控制器通訊中斷</td><td>風扇狀態、電源、更換故障風扇（確認可熱抽換）</td></tr>
 <tr><td><b>整排門能力同時下降</b></td><td>CDU 供水溫度上升（露點追蹤動作或一次側異常）</td><td>CDU 供水設定、一次側水溫與流量</td></tr>
 </tbody></table></div>
+</details>
 </section>
 
 <section><h3>結露事件的處置</h3>
+<p class="gist">遇結露先保護設備並視情況關閥，比對露點查根因後先升水溫確認無凝水再逐步復原。</p>
+${HV.fig.flow([
+  {t:'保護設備', sub:'必要時關門隔離閥'},
+  {t:'判斷原因', sub:'比對水溫與機房露點'},
+  {t:'升溫觀察', sub:'確認無凝水始調回'},
+  {t:'根本對策', sub:'查除濕門禁感測器'}
+],{label:'RDHx 結露事件處置四步驟'})}
+<details class="more"><summary>展開：結露事件處置四步驟詳細作業內容</summary>
 <ol class="flow">
 <li><b>先保護設備</b>確認水滴位置，必要時關閉該門供回水隔離閥，通知 IT 端評估。</li>
 <li><b>判斷原因</b>比對當時二次側供水溫度與機房露點，確認是露點追蹤失效、感測器偏差或機房濕度失控。</li>
 <li><b>恢復運轉</b>修正後將供水溫度先提高，確認無凝水再逐步調回設定。</li>
 <li><b>根本對策</b>檢討外氣空調除濕能力、機房門禁與開門時間、感測器數量與位置。</li>
 </ol>
+</details>
 </section>
 
 <section><h3>長期停機與改裝</h3>
+<p class="gist">空置機櫃關水仍須留防蝕與復用排氣，更換伺服器須重核風量背壓，拆門須用防滴快接頭。</p>
+<details class="more"><summary>展開：空置停機防蝕、伺服器升級評估與拆門防滴作業</summary>
 <ul>
 <li>機櫃長期空置時可關閉該門水路，但要保留排氣與防蝕，重新啟用前重新排氣。</li>
 <li>更換伺服器型號時要重新確認風量、排氣溫度與背壓接受度；DLC 伺服器導入時重新計算殘熱。</li>
 <li>拆門維修時先關隔離閥、洩壓，使用防滴快接頭並準備承接盤。</li>
 </ul>
-<p class="src">出處：原廠保養手冊通則；ASHRAE TC 9.9《Liquid Cooling Guidelines for Datacom Equipment Centers》；ASHRAE/ACCA Standard 180（Standard Practice for Inspection and Maintenance of Commercial Building HVAC Systems）。週期為經驗值。</p>
+</details>
 </section>
-`
+
+<div class="recall"><p>運轉中發現某扇 RDHx 出風溫度高於室溫，應如何用「水側 ΔT」快速區分是水量不足還是盤管氣鎖/髒污？</p><div>若水側 ΔT 明顯偏大且出風高，代表水量不足（閥未開或濾網堵）；若水側 ΔT 偏小但出風卻偏高，代表換熱失效，主因為盤管髒污或氣鎖。</div></div>
+<div class="recall"><p>當整排 RDHx 的排熱能力同時下降時，維運人員最優先應檢查哪兩個方向？</p><div>最優先檢查 CDU 的二次側供水溫度是否上升（例如露點追蹤動作提高設定值），以及 CDU 一次側水溫與流量是否異常。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>利用水側 ΔT 與出風溫差搭配判讀：ΔT 大出風高為缺水、ΔT 小出風高為氣鎖或髒污。</li>
+<li>每月抽測漏水偵測與檢視軟管接頭，每半年清潔鰭片、每年實測露點追蹤邏輯。</li>
+<li>門底積水須先比對供水溫與機房露點區分結露或漏水，再按步驟隔離升溫排查根因。</li>
+<li>出風僅上半部偏熱為盤管上段氣鎖，由門頂排氣閥排氣；進風升溫先查盲板與門密封。</li>
+<li>更換伺服器型號或導入 DLC 時，須重新檢核風量、背壓及空氣側殘熱負荷。</li>
+</ol>
+</section>
+<p class="src">出處：原廠保養手冊通則；ASHRAE TC 9.9《Liquid Cooling Guidelines for Datacom Equipment Centers》；ASHRAE/ACCA Standard 180（Standard Practice for Inspection and Maintenance of Commercial Building HVAC Systems）。週期為經驗值。</p>`
 });

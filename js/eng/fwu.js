@@ -1,10 +1,31 @@
-/* FWU 風牆：工程分頁（設計選型 / 送審審查 / 施工安裝 / 測試試車 / 維運故障） */
+/* FWU 風牆：工程分頁（設計選型 / 送審審查 / 施工安裝 / 測試試車 / 維運故障）
+   V4 樣板：圖解優先、重點先行、主動回想、重點收斂 */
 HV.eng('fwu',{
 
 /* ============================== 設計選型 ============================== */
 design:`
+<div class="keys">
+  <div><b>氣流決定空氣 ΔT</b>回風溫度由 IT 出風與通道封閉決定，旁通一多風量就暴增。</div>
+  <div><b>盤管與風扇看終阻</b>乾盤管供水須高於露點，風扇選型全壓必須計入濾網終阻。</div>
+  <div><b>N+1 全開省電最多</b>風扇或台數 N+1 不可三層疊加，正常運轉全部並聯降速。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>2.0–2.8 m/s</b><span>乾盤管建議面風速</span><small>濕盤管防帶水不超過 2.5 m/s（經驗值）</small></div>
+  <div class="num"><b>3–6 K</b><span>送風端 Approach</span><small>Tsa − CHWS；&lt; 2 K 通常不經濟（經驗值）</small></div>
+  <div class="num"><b>18–24 °C</b><span>高溫冰水供水</span><small>ΔT 8–12 K，供水須高於機房露點（依案場）</small></div>
+  <div class="num"><b>約 19 %</b><span>10 顆分攤 9 顆省電</span><small>相似定律 (9/10)² 估算，全部降速（經驗值）</small></div>
+</div>
+
 <section><h3>設計條件：先定 IT 負載、三個溫度與備援層級</h3>
-<p>風牆選型的輸入是<b>空氣側要帶走多少顯熱</b>、<b>送回風溫度</b>與<b>冰水供回水溫度</b>。這三組條件分別來自 IT（負載與進風要求）、氣流管理（封閉程度）與冷源（冰水溫度），要先跟各方確認，不能由空調單方面假設。</p>
+<p class="gist">風牆選型前須先向 IT、氣流管理與冷源確認氣冷顯熱、送回風溫與冰水溫度。</p>
+${HV.fig.layers([
+  {t:'IT 氣冷顯熱', sub:'扣液冷·定進風 18–27 °C', color:'var(--brand)'},
+  {t:'氣流管理', sub:'封閉 ΔT 10–15 K', color:'var(--ok)'},
+  {t:'高溫冷源', sub:'CHWS 18–24 °C > 露點', color:'var(--cold)'}
+],{label:'風牆設計三大輸入介面'})}
+<div class="call warn"><b>回風溫度不是想要多高就多高</b>回風溫度由 IT 出風溫度與氣流管理決定。設計假設 37 °C 回風，但現場熱通道沒封好、旁通量大，實際回風只有 30 °C，空氣側 ΔT 從 12 K 掉到 5 K，同樣冷量需要的風量變成 2.4 倍，風牆就做不出來。</div>
+<details class="more"><summary>展開：設計條件明細（IT 負載、送回風、冰水、濕度與備援）</summary>
 <dl class="spec">
 <dt>IT 顯熱負載</dt><dd>以 IT 設計負載（kW）為準，空氣冷卻部分要扣除直接液冷帶走的熱；混合液冷機櫃要向 IT 確認「氣冷比例」<span class="tag">依案場</span></dd>
 <dt>送風溫度</dt><dd>以機櫃進風溫度要求為準：ASHRAE TC 9.9 建議範圍 18–27 °C，A1 允許 15–32 °C；案場 BOD 或 IT 廠商要求優先 <span class="tag">依案場</span></dd>
@@ -13,10 +34,12 @@ design:`
 <dt>濕度</dt><dd>以露點界定上下限（ASHRAE TC 9.9）；風牆為乾盤管，不負責除濕，濕度由外氣處理設備控制</dd>
 <dt>備援</dt><dd>寫清楚是哪一層：風扇陣列內 N+1、風牆台數 N+1、或冰水迴路 A/B。裕度只在一層加</dd>
 </dl>
-<div class="call warn"><b>回風溫度不是想要多高就多高</b>回風溫度由 IT 出風溫度與氣流管理決定。設計假設 37 °C 回風，但現場熱通道沒封好、旁通量大，實際回風只有 30 °C，空氣側 ΔT 從 12 K 掉到 5 K，同樣冷量需要的風量變成 2.4 倍，風牆就做不出來。</div>
+</details>
 </section>
 
 <section><h3>風量與台數：算例</h3>
+<p class="gist">依空氣顯熱算總風量後決定台數，但風扇陣列 N+1、台數 N+1 與負載裕度切忌疊加。</p>
+<details class="more"><summary>展開：2,000 kW 風牆風量、台數、冰水量算例與裕度提醒</summary>
 <p>空氣顯熱：<code>V [m³/s] = Q [kW] / (1.21 × ΔT [K])</code>（ρ·cp = 1.21 kJ/m³·K，20 °C 海平面）。</p>
 <ol class="flow">
 <li><b>總風量</b>IT 氣冷負載 2,000 kW、送風 25 °C、回風 37 °C（ΔT 12 K）→ V = 2,000 / (1.21 × 12) = 137.7 m³/s ≈ 495,900 m³/h</li>
@@ -26,9 +49,17 @@ design:`
 <li><b>實際密度修正</b>送風 25 °C 的空氣比 20 °C 輕，實際體積風量約多 1–2%；高海拔案場要再修正</li>
 </ol>
 <div class="call tip"><b>N+1 不要重複加裕度</b>若風扇陣列已有 N+1（壞一顆仍能滿風量），風牆台數又 N+1、負載再乘 1.2，三層疊起來，正常運轉時每顆風扇只跑 50% 左右。風扇低速雖然省電，但設備費、廊道空間都白花。計算書要寫明裕度在哪一層。</div>
+</details>
 </section>
 
 <section><h3>盤管選型：面風速、排數、approach</h3>
+<p class="gist">冰水溫度越接近送風溫度，LMTD 急縮導致盤管 UA 面積需求倍增，選型依 AHRI 410。</p>
+${HV.fig.compare(
+  {ok:null, title:'冰水 20/30 °C（送風 25 / 回風 37）', lines:['ΔT₁ = 7 K · ΔT₂ = 5 K','對數平均溫差 LMTD = 5.94 K','盤管排數與迎風面積適中']},
+  {ok:null, title:'冰水 22/32 °C（送風 25 / 回風 37）', lines:['ΔT₁ = 5 K · ΔT₂ = 3 K','對數平均溫差 LMTD = 3.92 K','盤管 UA 需求暴增為 1.5 倍']},
+  {label:'冰水溫度提升對盤管 LMTD 與面積之影響'}
+)}
+<details class="more"><summary>展開：盤管六大選型參數表、LMTD 算式與 AHRI 410 說明</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>參數</th><th>怎麼看</th><th>常見範圍</th></tr></thead>
 <tbody>
@@ -41,9 +72,13 @@ design:`
 </tbody></table></div>
 <p>逆流盤管兩端溫差：ΔT₁ = Tra − CHWR、ΔT₂ = Tsa − CHWS，<code>LMTD = (ΔT₁ − ΔT₂) / ln(ΔT₁/ΔT₂)</code>。例：回風 37 / 送風 25、冰水 20 / 30 → ΔT₁ = 7、ΔT₂ = 5，LMTD = 5.94 K。若冰水改 22 / 32，ΔT₁ = 5、ΔT₂ = 3，LMTD = 3.92 K，盤管 UA 需求變成 1.5 倍。</p>
 <div class="call std"><b>盤管性能依據</b>盤管性能的額定與試驗方法可依 AHRI Standard 410（Forced-Circulation Air-Cooling and Air-Heating Coils）。風牆整機的冷量通常由原廠以整機條件輸出，送審時要確認是「整機淨顯冷量」（扣風扇熱）還是「盤管冷量」。</div>
+</details>
 </section>
 
-<section><h3>風扇陣列：EC 風扇、N+1 與耗電</h3>
+<section><h3>風扇陣列與濾網設計</h3>
+<p class="gist">EC 風扇陣列須設逆流擋板並全部並聯降速，濾網選型以終阻計算且須可從廊道側抽換。</p>
+<div class="call memo"><b>風牆選型口訣</b>「回風靠封閉、冰水過露點、靜壓算終阻、風扇裝擋板、N+1 全開慢轉省三次方。」</div>
+<details class="more"><summary>展開：EC 風扇陣列、AMCA 210 與濾網/潔淨度指引明細</summary>
 <ul>
 <li><b>EC 風扇</b>：外轉子馬達 + 內建驅動器，每顆可獨立調速、獨立更換；單顆故障不影響其他風扇。也有 AC 馬達 + VFD 的直驅插入式風扇陣列，比較時要用<b>整體效率</b>（風扇 + 馬達 + 驅動器）。</li>
 <li><b>風扇層 N+1</b>：任一顆停止時，其餘風扇升速仍能達到設計風量與機外靜壓。確認每顆風扇有<b>逆流擋板</b>（backdraft damper）或其他防止停機風扇處氣流短路的設計，否則壞一顆會有一個大洞讓送風倒灌回盤管側。</li>
@@ -53,18 +88,18 @@ design:`
 <li><b>噪音</b>：設備廊道與機房的噪音限制、需不需要消音段，依案場規範。</li>
 </ul>
 <div class="call std"><b>風扇性能依據</b>風扇風量—壓力—功率的試驗方法為 ANSI/AMCA Standard 210（ASHRAE 51），整機風量試驗方法要在規格寫明，避免各家以不同條件標示。</div>
-</section>
-
-<section><h3>濾網與空氣品質</h3>
 <ul>
 <li>風牆通常以回風為主，濾網主要保護盤管與 IT 設備；濾網等級依業主規範，常以 ISO 16890（ePM 分級）或 ASHRAE 52.2（MERV）標示，兩者不可直接換算，規格要寫清楚是哪一套。</li>
 <li>風扇選型的壓力要用濾網<b>終阻</b>（更換時的壓損），不是初阻；否則濾網用到後期風量不足。</li>
 <li>ASHRAE TC 9.9 對資料中心粒狀物與氣狀污染物有建議（粒狀物以 ISO 14644-1 Class 8 為目標、氣狀污染物以 ANSI/ISA-71.04 的 G1 等級為目標），靠近工業區或海邊的案場要評估化學濾網。</li>
 <li>濾網要能從廊道側抽換，不需要進入機房，也不必停整台風牆。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>控制策略與上下游界面</h3>
+<p class="gist">水閥控送風溫度、全部風扇同步追蹤多點壓差，並接入露點與漏水自動關閥連鎖。</p>
+<details class="more"><summary>展開：五大控制迴路表與冰水/電氣/BMS 界面說明</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>迴路</th><th>量測</th><th>控制對象</th><th>重點</th></tr></thead>
 <tbody>
@@ -79,9 +114,22 @@ design:`
 <li><b>電氣側</b>：風牆可能接 A/B 雙電源或由 ATS 供電，風扇斷電後自動重啟時間要與 IT 熱累積時間一起檢討（請電氣專業另行審查）。</li>
 <li><b>BMS</b>：每顆風扇狀態、轉速、功率、故障碼要上傳；只看整台「運轉 / 故障」無法知道 N+1 是否已經用掉。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>常見設計錯誤</h3>
+<p class="gist">設計錯誤多出於忽略旁通拉低 ΔT、濾網以初阻選扇，以及廊道未留抽換深度。</p>
+<div class="trap">
+  <div><b>錯誤</b>回風溫度用理想高值，沒考慮熱通道旁通與盲板缺失。</div>
+  <div><b>後果</b>空氣側 ΔT 從 12 K 掉到 5 K，所需風量暴增 2.4 倍造成冷區超溫。</div>
+  <div><b>正確</b>回風溫度與 IT 及氣流管理共同確認，選型須檢核低 ΔT 情境。</div>
+</div>
+<div class="trap">
+  <div><b>錯誤</b>風扇選型全壓僅以「濾網初阻」計算，或沒裝逆流擋板。</div>
+  <div><b>後果</b>濾網用到後期風量不足，且單顆風扇故障時送風逆流短路。</div>
+  <div><b>正確</b>以濾網終阻 + 乾盤管壓損選扇，每顆風扇加裝逆流擋板。</div>
+</div>
+<details class="more"><summary>展開：六大常見設計錯誤與正確做法對照表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>錯誤</th><th>後果</th><th>正確做法</th></tr></thead>
 <tbody>
@@ -92,12 +140,38 @@ design:`
 <tr><td>設備廊道深度不夠</td><td>盤管或風扇無法抽換，只能整台停機拆</td><td>建築設計階段就以風牆尺寸 + 抽換空間決定廊道深度</td></tr>
 <tr><td>壓差取樣點只有一點</td><td>局部熱點時風量控制不反應</td><td>多點取樣，搭配機櫃進風溫度做最不利點控制</td></tr>
 </tbody></table></div>
-<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》；ASHRAE TC 9.9 粒狀物與氣狀污染物指引（Gaseous and Particulate Contamination Guidelines for Data Centers）；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」；AHRI Standard 410；ANSI/AMCA Standard 210（ASHRAE 51）；ISO 16890；ASHRAE Standard 52.2；ISO 14644-1；ANSI/ISA-71.04。面風速、approach、ΔT 範圍為經驗值，依原廠選型軟體與案場條件。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>為什麼風扇陣列的每顆風扇都必須配有「逆流擋板（Backdraft damper）」？</p><div>當單顆風扇故障停機時，逆流擋板會自動關閉，防止其餘運轉風扇的送風從故障風扇的風道倒灌回盤管側造成氣流短路。</div></div>
+<div class="recall"><p>若把風牆冰水溫度從 20/30 °C 提高到 22/32 °C（送回風 25/37 °C 不變），對盤管選型有什麼影響？</p><div>盤管對數平均溫差 LMTD 會從 5.94 K 降為 3.92 K，在相同冷量下所需的盤管 UA（換熱面積）會大幅增為約 1.5 倍。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>回風溫度由 IT 出風與通道封閉決定，不可單方面假設高 ΔT。</li>
+<li>高溫冰水供水（18–24 °C）須高於機房露點，乾盤管面風速約 2.0–2.8 m/s。</li>
+<li>風扇全壓須計入濾網「終阻」，N+1 顆風扇須裝逆流擋板且並聯降速省電。</li>
+<li>風扇 N+1、台數 N+1 與負載裕度不可三層疊加，計算書須寫明裕度所在。</li>
+<li>建築階段就須以盤管與風扇抽換空間決定設備廊道深度，BMS 須看單顆風扇狀態。</li>
+</ol>
+</section>
+<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》；ASHRAE TC 9.9 粒狀物與氣狀污染物指引（Gaseous and Particulate Contamination Guidelines for Data Centers）；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」；AHRI Standard 410；ANSI/AMCA Standard 210（ASHRAE 51）；ISO 16890；ASHRAE Standard 52.2；ISO 14644-1；ANSI/ISA-71.04。面風速、approach、ΔT 範圍為經驗值，依原廠選型軟體與案場條件。</p>`,
 
 /* ============================== 送審審查 ============================== */
 review:`
+<div class="keys">
+  <div><b>條件對再看冷量</b>同一台風牆冰水差 2 K 冷量就大降，須核對案場條件之淨顯冷量。</div>
+  <div><b>必交 N+1 與終阻曲線</b>風扇曲線須涵蓋停一顆風扇且濾網達終阻時的工作點。</div>
+  <div><b>確認廊道抽換淨空</b>尺寸圖須標出盤管與風扇抽換空間，且與建築圖一致。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>0 kW</b><span>乾盤管潛熱要求</span><small>CHWS 高於機房露點時潛熱應為零（依案場）</small></div>
+  <div class="num"><b>AMCA 210</b><span>風扇試驗標準</span><small>規格須寫明整機風量試驗依據（ANSI/AMCA 210）</small></div>
+</div>
+
 <section><h3>送審文件清單</h3>
+<p class="gist">風牆送審須備齊淨顯冷量選型、N+1 風扇曲線、終阻濾網與廊道抽換尺寸圖。</p>
 <ul class="chk">
 <li>型錄：型號、風扇顆數與型式（EC / AC+VFD）、盤管排數與迎風面積、外形尺寸、重量（含運轉重量）</li>
 <li>選型報告，以<b>案場條件</b>輸出<small>送 / 回風溫度與濕度、風量、機外靜壓、冰水供回水溫度與流量、淨顯冷量、水側壓降、空氣側壓降（濾網初阻 / 終阻）</small></li>
@@ -111,9 +185,23 @@ review:`
 <li>耐震與固定方式計算書</li>
 <li>出廠測試計畫（FAT）、保固、備品（風扇模組、濾網）</li>
 </ul>
+<details class="more"><summary>展開：送審文件核對細節與濾網/電氣邊界說明</summary>
+<dl class="spec">
+<dt>濾網分級不可混用</dt><dd>ISO 16890（ePM1 / ePM2.5 / ePM10）與 ASHRAE 52.2（MERV）測試粒徑與基準不同，送審必須依規格指定系統標示並附初阻與終阻。</dd>
+<dt>電氣與諧波審查邊界</dt><dd>EC 風扇驅動器之總諧波失真、漏電流（對地洩漏電流可能影響 RCD 跳脫）及雙電源 ATS 切換時間，空調專業確認資料齊全後標註「電氣部分請相關專業另行審查」。</dd>
+</dl>
+</details>
 </section>
 
 <section><h3>選型報告逐項核對</h3>
+<p class="gist">依序檢核淨顯冷量、回風不灌水、乾盤管零潛熱、終阻風扇功率與水側耐壓降。</p>
+${HV.fig.flow([
+  {t:'淨顯冷量', sub:'已扣風扇熱'},
+  {t:'條件一致性', sub:'回風與冰水溫'},
+  {t:'零潛熱', sub:'高於露點乾盤管'},
+  {t:'濾網終阻', sub:'N+1 達風量靜壓'},
+  {t:'耐壓壓降', sub:'回饋水泵揚程', hold:true}
+],{label:'風牆選型報告五步審查流程'})}
 <ul class="chk">
 <li>冷量為<b>淨顯冷量</b>（已扣風扇熱），且 ≥ 設計值</li>
 <li>送 / 回風溫度與設計一致；沒有把回風溫度假設得比設計高來湊冷量</li>
@@ -126,10 +214,17 @@ review:`
 <li>水側設計壓力 ≥ 系統最高工作壓力</li>
 <li>海拔、空氣密度修正（如案場需要）</li>
 </ul>
+<details class="more"><summary>展開：「標稱冷量」陷阱與海拔密度修正說明</summary>
 <div class="call warn"><b>「標稱冷量」陷阱</b>型錄封面的冷量常是另一組送回風或冰水條件。同一台風牆，冰水從 20 / 30 °C 換成 22 / 32 °C，冷量可能明顯下降。只以型號比較而不看條件，很容易誤判。</div>
+<dl class="spec">
+<dt>回風溫度造假防範</dt><dd>審查時應比對送審回風溫度與機房 BOD，嚴防廠商私自將回風提高 2–3 K 來灌水盤管換熱溫差以縮小盤管排數。</dd>
+<dt>水側壓降與靜水壓</dt><dd>高大風牆盤管集管高程與多層樓冰水系統靜壓須一併計入，確認盤管工作壓力大於系統靜壓與水泵關斷揚程之和。</dd>
+</dl>
+</details>
 </section>
 
-<section><h3>圖面與界面</h3>
+<section><h3>圖面、界面與 FAT 條件</h3>
+<p class="gist">核對廊道抽換空間、回風無短路、管路不跨越機櫃上方，並事先審查 FAT 程序書。</p>
 <ul class="chk">
 <li>設備廊道深度與高度：風扇、盤管、濾網抽換空間足夠，搬運路徑可通</li>
 <li>回風路徑：熱通道煙囪或天花板回風層與風牆回風口相接，斷面足夠、無短路</li>
@@ -139,18 +234,33 @@ review:`
 <li>廊道與機房之間的牆面、穿牆密封（避免旁通）</li>
 <li>電源與控制配線路徑（請相關專業另行審查）</li>
 </ul>
-</section>
-
-<section><h3>FAT 與性能保證的條件</h3>
 <ul class="chk">
 <li>FAT 程序書事先送審：測試條件（風量、靜壓、冰水溫度與流量、回風溫度）、儀器與校正證明</li>
 <li>工廠無法做到滿載熱負荷時，說明以何種方式驗證冷量（部分負載換算或以盤管獨立試驗資料）</li>
 <li>風扇個別故障模擬（停一顆）於 FAT 見證</li>
 <li>盤管水壓試驗壓力與保壓時間</li>
 </ul>
+<details class="more"><summary>展開：廊道介面與 FAT 替代驗證審查要點</summary>
+<dl class="spec">
+<dt>管路不跨越 IT 機櫃</dt><dd>冰水管路、排氣閥與洩水閥必須集中在設備廊道側，嚴禁從風牆上方或機房區跨越 IT 機櫃上方，避免滴水或維修風險。</dd>
+<dt>FAT 熱負荷不足處置</dt><dd>大型風牆工廠測試台常無法提供 400 kW 以上熱負荷，送審 FAT 程序書時須事先約定採盤管獨立熱性能試驗（AHRI 410）搭配整機風量/壓損實測換算。</dd>
+</dl>
+</details>
 </section>
 
 <section><h3>常見缺漏與審查意見寫法</h3>
+<p class="gist">審查意見須明確要求補正淨顯冷量、N+1 風扇資料、終阻重算與廊道抽換淨空。</p>
+${HV.fig.compare(
+  {ok:false, title:'退件高頻缺漏', lines:['冷量未寫是否扣風扇熱','未附停一顆風扇的 N+1 資料','以濾網初阻算風扇工作點','圖面未標盤管抽換廊道淨空']},
+  {ok:true, title:'業主端意見寫法重點', lines:['要求以「淨顯冷量」對照設計值','要求補充 N+1 工況與逆流防止措施','要求依「濾網終阻」重核選型點','EC 諧波漏電流請電氣專業另審']},
+  {label:'風牆送審常見缺漏與業主意見對照'}
+)}
+<div class="trap">
+  <div><b>錯誤</b>看到型錄封面冷量符合設計值，就直接核可風牆選型送審。</div>
+  <div><b>後果</b>型錄標稱條件（如較低冰水溫或較高回風）與案場不同，實際冷量嚴重不足。</div>
+  <div><b>正確</b>要求原廠選型軟體依案場溫濕度與終阻條件輸出淨顯冷量報告。</div>
+</div>
+<details class="more"><summary>展開：六大常見缺漏與業主口吻審查意見範例表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>常見缺漏</th><th>意見範例（業主口吻）</th></tr></thead>
 <tbody>
@@ -161,12 +271,45 @@ review:`
 <tr><td>抽換空間不足</td><td>依送審尺寸圖，盤管抽換方向之廊道淨空未見標示，請補充並確認與建築圖相符。</td></tr>
 <tr><td>電氣資料不全</td><td>請提供 EC 風扇驅動器之諧波與漏電流資料，電氣部分請相關專業另行審查。</td></tr>
 </tbody></table></div>
-<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》；AHRI Standard 410；ANSI/AMCA Standard 210；ISO 16890、ASHRAE Standard 52.2；業主方送審審查實務。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>為什麼風牆送審時特別要求確認「盤管與風扇抽換空間」是否與建築圖相符？</p><div>若設備廊道深度不足，日後盤管漏水或風扇故障時將無法從廊道側抽換，只能整台停機拆解，嚴重影響機房營運。</div></div>
+<div class="recall"><p>當送審 FAT 程序書顯示工廠無法提供滿載熱負荷時，應要求廠商如何驗證冷量？</p><div>應要求於送審程序書中事先說明替代驗證方式，例如以部分負載換算或檢附符合 AHRI 410 之盤管獨立試驗資料，搭配現場整機風量測試。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>選型報告須以案場條件輸出，且明確列出扣除風扇熱後的「淨顯冷量」。</li>
+<li>不看型錄封面標稱值，須逐項核對回風、高溫冰水零潛熱及濾網「終阻」。</li>
+<li>須附單顆風扇停機的 N+1 性能曲線與逆流防止措施，以及 AMCA 210 依據。</li>
+<li>圖面確認廊道抽換淨空、牆面密封、底部防水堤且冰水管不跨越 IT 機櫃。</li>
+<li>FAT 程序書須事先送審（含單顆故障模擬），電氣諧波漏電流請相關專業另審。</li>
+</ol>
+</section>
+<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》；AHRI Standard 410；ANSI/AMCA Standard 210；ISO 16890、ASHRAE Standard 52.2；業主方送審審查實務。</p>`,
 
 /* ============================== 施工安裝 ============================== */
 build:`
+<div class="keys">
+  <div><b>接縫牆隙全密封</b>分段組立接縫與牆面穿孔若漏封，回風會直接繞過盤管短路。</div>
+  <div><b>盤管隔離走旁通</b>總管沖洗時務必關閉盤管隔離閥走旁通，避免焊渣堵死細管。</div>
+  <div><b>清潔完再裝正式網</b>施工期間不可無濾網運轉，交機前須清潔廊道後才裝正式濾網。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>Class 8</b><span>潔淨度清潔目標</span><small>粒狀物潔淨度參考（ISO 14644-1 / TC 9.9）</small></div>
+</div>
+
 <section><h3>施工順序總覽</h3>
+<p class="gist">確認廊道防水與牆面介面後分段組立密封，完成旁通沖洗與清潔才裝正式濾網。</p>
+${HV.fig.flow([
+  {t:'廊道介面', sub:'防水堤與載重確認'},
+  {t:'分段組立', sub:'對接密封牆隙封堵', hold:true},
+  {t:'冰水配管', sub:'獨立支撐·漏水帶', hold:true},
+  {t:'試壓沖洗', sub:'盤管隔離走旁通'},
+  {t:'清潔裝網', sub:'達標才裝正式濾網'}
+],{label:'風牆施工安裝五階段與停留點'})}
+<details class="more"><summary>展開：八步驟完整施工順序明細</summary>
 <ol class="flow">
 <li><b>建築界面確認</b>廊道尺寸、樓板載重、開口、防水堤與地面排水、牆面密封方式</li>
 <li><b>進場與組立</b>大型風牆多為分段（盤管段、風扇段）運送，現場組立與對接密封</li>
@@ -177,9 +320,12 @@ build:`
 <li><b>保溫與漏水偵測</b>冰水管保溫（依露點檢討）、漏水偵測帶</li>
 <li><b>清潔</b>廊道、回風層、機房清潔後才裝濾網、啟動風扇</li>
 </ol>
+</details>
 </section>
 
-<section><h3>進場、搬運與組立</h3>
+<section><h3>進場組立與廊道密封</h3>
+<p class="gist">進場保護鰭片，分段對接與牆面、天花板回風層所有縫隙須完全氣密封堵。</p>
+<details class="more"><summary>展開：進場檢查、組立 Hold Point 與廊道牆面密封細節</summary>
 <ul>
 <li>依核可的搬運計畫進場：分段尺寸、重量、吊點與搬運路徑淨空。</li>
 <li>進場檢查：外觀、盤管鰭片是否壓傷、風扇葉片與網罩、銘牌型號與送審一致、附件數量。</li>
@@ -187,18 +333,23 @@ build:`
 <li>進場後到試車前，風扇口與盤管要防塵覆蓋，避免施工粉塵附著在鰭片上。</li>
 </ul>
 <div class="call hold"><b>組立完成</b>分段對接、密封與固定完成後，由監造確認接縫與牆面密封，才進行配管。</div>
-</section>
-
-<section><h3>設備廊道與牆面密封</h3>
 <ul>
 <li>風牆與牆面、樓板、天花板之間的縫隙要全部密封；廊道與機房之間任何開口都是旁通或回流路徑。</li>
 <li>穿牆管線、線槽的開口在完成後封堵（防火封堵依消防規定，請相關專業另行審查）。</li>
 <li>回風層（天花板）與熱通道煙囪接合處要密封，天花板板材固定，避免負壓吸起。</li>
 <li>廊道地面完成防水處理與排水，風牆下方設防水堤或集水盤。</li>
 </ul>
+</details>
 </section>
 
-<section><h3>冰水配管與漏水防護</h3>
+<section><h3>冰水配管、沖洗與漏水防護</h3>
+<p class="gist">管重由獨立支撐承擔，充水前須確認試壓與漏水帶，且盤管不得參與總管沖洗。</p>
+${HV.fig.compare(
+  {ok:false, title:'錯誤：未隔離沖洗與無濾網試吹', lines:['焊渣鐵鏽堵死盤管細銅管','施工粉塵附著鰭片與風扇葉片','分段與牆面縫隙未封造成回風旁通']},
+  {ok:true, title:'正確：旁通沖洗與清潔後裝網', lines:['關閉盤管閥走旁通並清過濾器','施工運轉裝臨時網、交機前換正式網','組立完成檢查所有接縫與牆面氣密']},
+  {label:'風牆施工保護與沖洗對照'}
+)}
+<details class="more"><summary>展開：配管要點、充水前 Hold Point 與試壓清潔規範</summary>
 <ul>
 <li>配管重量由獨立支撐承受，不可壓在盤管接頭上；接頭處設可撓接頭時要有限位。</li>
 <li>每台風牆設進出口隔離閥，能單獨停機維修而不影響其他台。</li>
@@ -208,18 +359,28 @@ build:`
 <li>漏水偵測帶沿風牆底部與管路下方佈設，並與 BMS 連線。</li>
 </ul>
 <div class="call hold"><b>充水前</b>管路試壓合格、盤管隔離閥位置確認、漏水偵測帶已安裝並測試，才可對盤管充水。</div>
-</section>
-
-<section><h3>試壓、沖洗與清潔</h3>
 <ul>
 <li>管路試壓依規格（試驗壓力、保壓時間）；盤管若未設計承受試驗壓力，試壓時要隔離。</li>
 <li>管路沖洗時關閉風牆盤管進出口閥、由旁通管沖洗，合格後清理過濾器再開閥。焊渣與砂土會堵塞盤管細管。</li>
 <li>機房與廊道清潔完成後才裝正式濾網；施工期間若必須運轉風扇，要裝臨時濾網並在交機前更換。</li>
 <li>ASHRAE TC 9.9 污染物指引建議資料中心粒狀物潔淨度以 ISO 14644-1 Class 8 為目標，交機前清潔要達到業主規範。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>常見施工缺失</h3>
+<p class="gist">接縫漏風、盤管參與沖洗、無濾網運轉及壓差管壓扁是最常見的施工問題。</p>
+<div class="trap">
+  <div><b>錯誤</b>機房與廊道還在裝修產生大量粉塵時，就裝上正式濾網或無濾網直接運轉風扇。</div>
+  <div><b>後果</b>粉塵瞬間塞滿正式濾網或附著在盤管鰭片上，大幅降低冷量與風扇效率。</div>
+  <div><b>正確</b>施工期間覆蓋防塵或裝臨時濾網，全面清潔達標後才換裝正式濾網。</div>
+</div>
+<div class="trap">
+  <div><b>錯誤</b>分段風牆對接縫或風牆與建築牆面、回風天花板接縫未確實氣密封堵。</div>
+  <div><b>後果</b>回風直接繞過盤管或冷熱風混流，造成送風溫度控制不穩且風量浪費。</div>
+  <div><b>正確</b>組立完成設停留點檢查接縫密封，試車時並以煙霧或風速計輔助查漏。</div>
+</div>
+<details class="more"><summary>展開：五大常見施工缺失、後果與預防對照表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>缺失</th><th>後果</th><th>預防</th></tr></thead>
 <tbody>
@@ -229,12 +390,45 @@ build:`
 <tr><td>施工期間無濾網運轉</td><td>粉塵附著盤管與風扇，冷量與效率下降</td><td>臨時濾網，交機前更換正式濾網</td></tr>
 <tr><td>壓差感測管路接錯或被壓扁</td><td>風扇控制失準，風量過大或不足</td><td>試車前逐點確認取壓位置與管路</td></tr>
 </tbody></table></div>
-<p class="src">出處：原廠安裝手冊（IOM）通則；ASHRAE TC 9.9 粒狀物與氣狀污染物指引；ISO 14644-1；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>為什麼風牆分段組立與牆面接合處一定要設 Hold Point 檢查氣密？</p><div>若接縫或穿牆開口未密封，回風會直接繞過盤管或造成冷熱風旁通混流，使送風溫度控制失準且浪費風扇耗電。</div></div>
+<div class="recall"><p>大型風牆冰水管路充水前，除了管路試壓與隔離閥確認外，還須先完成哪項防護設施測試？</p><div>必須確認風牆底部與管路下方的漏水偵測帶已安裝並測試正常，防止充水時發生滲漏未被察覺。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>進場查驗鰭片無壓傷（若有須以鰭片梳修整），分段對接密封後才進行配管。</li>
+<li>風牆與牆面、樓板、回風層接縫全數密封，底下設防水堤、排水與漏水偵測帶。</li>
+<li>冰水配管設獨立支撐與可撓接頭限位，充水前須完成試壓與漏水偵測測試。</li>
+<li>總管沖洗時關閉盤管閥走旁通，清洗過濾器並逐一排氣後才通水進入盤管。</li>
+<li>施工期嚴禁無濾網運轉，清潔達標（ISO 14644-1 Class 8 目標）後才裝正式濾網。</li>
+</ol>
+</section>
+<p class="src">出處：原廠安裝手冊（IOM）通則；ASHRAE TC 9.9 粒狀物與氣狀污染物指引；ISO 14644-1；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」。</p>`,
 
 /* ============================== 測試試車 ============================== */
 test:`
+<div class="keys">
+  <div><b>L1 先測單顆故障</b>FAT 須事先送審程序書，並實測單顆風扇停機時其餘風扇升速補償。</div>
+  <div><b>風水冷量須平衡</b>單機試車同步計算空氣側與水側冷量，兩者差異大必查量測或旁通。</div>
+  <div><b>L5 驗假負載與 N+1</b>滿載假負載下測試停一台風牆與斷電復電，確保機櫃進風達標。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>±10 %</b><span>實測風量常見容許</span><small>出風口網格或內建量測與設計比對（經驗值）</small></div>
+</div>
+
 <section><h3>測試階段總覽（對應 Commissioning L1–L5）</h3>
+<p class="gist">從 L1 工廠性能與故障模擬到 L5 假負載滿載整合測試，完整定義見工程流程。</p>
+${HV.fig.timeline([
+  {t:'L1', d:'FAT 與單顆故障'},
+  {t:'L2', d:'外觀鰭片與文件'},
+  {t:'L3', d:'風量水側單機測'},
+  {t:'L4', d:'並聯 N+1 與漏水'},
+  {t:'L5', d:'假負載與復電測'}
+],{label:'風牆測試五階段 (L1–L5) 時間軸'})}
+<details class="more"><summary>展開：L1–L5 測試分工與 FAT 出廠測試清單明細</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>階段</th><th>內容</th><th>誰做 / 誰見證</th></tr></thead>
 <tbody>
@@ -245,11 +439,13 @@ test:`
 <tr><td><b>L5 整合測試</b></td><td>假負載（load bank）全載、斷電復電、冰水中斷、熱通道溫度分佈</td><td>全系統，業主見證</td></tr>
 </tbody></table></div>
 <p>L1–L5 的完整定義見 <a href="#flowcx">工程流程 · Commissioning L1–L5</a>。</p>
+</details>
 </section>
 
-<section><h3>出廠測試（FAT）</h3>
+<section><h3>出廠測試與試車前條件</h3>
+<p class="gist">先審查 FAT 程序書並見證單顆故障模擬，現場須完成清潔、排氣與封閉才啟動。</p>
 <ul class="chk">
-<li>FAT 程序書事先送審，含測試條件、測試點與儀器校正證明</li>
+<li>FAT 程序書事先送審：測試條件、測試點與儀器校正證明</li>
 <li>風扇運轉測試：轉速範圍、電流、功率、振動、噪音（如規格要求）</li>
 <li>風量與靜壓：依規格的試驗方法（例如以 ANSI/AMCA 210 為基礎的風扇資料加整機試驗）</li>
 <li>單顆風扇停機時其餘風扇升速補償、逆流擋板動作</li>
@@ -257,9 +453,6 @@ test:`
 <li>控制器功能：溫度 / 壓差控制、警報、通訊點位</li>
 <li>測試報告簽認；不合格項目處理方式有書面紀錄</li>
 </ul>
-</section>
-
-<section><h3>試車前條件</h3>
 <ul class="chk">
 <li>廊道、回風層、機房清潔完成，正式濾網已安裝</li>
 <li>冰水管路沖洗完成、盤管充水並逐一排氣</li>
@@ -269,10 +462,21 @@ test:`
 <li>機房封閉完成：熱通道門、盲板、穿牆封堵、天花板</li>
 <li>假負載（load bank）配置與電源已準備（L5 用）</li>
 </ul>
+<details class="more"><summary>展開：首次啟動前 Hold Point 查驗要求</summary>
 <div class="call hold"><b>首次啟動前</b>原廠或承包商完成 pre-start 檢查表（風扇固定、接線、轉向、濾網、閥位），經監造 / CxA 確認後才可啟動。</div>
+</details>
 </section>
 
 <section><h3>單機試車步驟與紀錄</h3>
+<p class="gist">逐顆啟動風扇、量測風水流量與壓降、比對感測器與冷量平衡，並實測單顆風扇故障。</p>
+${HV.fig.flow([
+  {t:'逐顆啟動', sub:'轉向電流與振動'},
+  {t:'風量量測', sub:'網格或內建比對'},
+  {t:'冰水測壓', sub:'流量壓降與閥開關'},
+  {t:'感測比對', sub:'溫壓讀值校正'},
+  {t:'故障補償', sub:'停 1 顆升速閉擋板'}
+],{label:'風牆單機試車五步驟流程'})}
+<details class="more"><summary>展開：單機試車五步驟與四大類紀錄項目（含冷量平衡式）</summary>
 <ol class="flow">
 <li><b>風扇逐顆啟動</b>確認轉向、電流、異音振動、故障碼</li>
 <li><b>風量量測</b>以風速計（出風口網格量測）或原廠內建風量量測，與設計比較</li>
@@ -289,9 +493,11 @@ test:`
 <tr><td>風扇</td><td>每顆轉速、電流、功率、故障碼</td></tr>
 <tr><td>計算</td><td>空氣側冷量 = 1.21 × V × ΔT；水側冷量 = 1.163 × Vw × ΔTw；兩者應接近（差異大代表量測或旁通問題）</td></tr>
 </tbody></table></div>
+</details>
 </section>
 
-<section><h3>系統功能測試（L4 / L5）</h3>
+<section><h3>系統功能測試（L4 / L5）與驗收標準</h3>
+<p class="gist">實測多台並聯均載、停一台風牆 N+1、擾動壓差、漏水關閥、斷電復電與假負載全載。</p>
 <ul class="chk">
 <li>送風溫度控制：設定值變更後穩定時間與超越量在規格內</li>
 <li>壓差控制：開啟熱通道門、移除盲板等擾動時，風扇轉速反應與恢復</li>
@@ -303,9 +509,12 @@ test:`
 <li>假負載全載：冷區溫度分佈、熱通道溫度、空氣側與水側冷量平衡</li>
 <li>BMS 點位逐點測試：個別風扇狀態、功率、警報</li>
 </ul>
-</section>
-
-<section><h3>驗收標準</h3>
+<div class="trap">
+  <div><b>錯誤</b>試車時未比對空氣側與水側冷量平衡，僅看單側讀值達標就結案。</div>
+  <div><b>後果</b>潛在的氣流旁通混風或流量計量測偏差未被發現，正式上線後溫控失準。</div>
+  <div><b>正確</b>以 <code>1.21×V×ΔT</code> 與 <code>1.163×Vw×ΔTw</code> 交叉核對，差異過大即查旁通或儀表。</div>
+</div>
+<details class="more"><summary>展開：五大驗收標準與交付文件明細</summary>
 <dl class="spec">
 <dt>機櫃進風溫度</dt><dd>全部量測點落在設計範圍內（以 ASHRAE TC 9.9 與案場 BOD 為準），量測在機櫃前方進風面 <span class="tag">依案場</span></dd>
 <dt>風量</dt><dd>實測風量與設計值差距在規格允許範圍內（常見 ±10% <span class="tag">經驗值</span>）</dd>
@@ -313,12 +522,44 @@ test:`
 <dt>冷量平衡</dt><dd>空氣側與水側冷量差異在量測不確定度內</dd>
 <dt>文件</dt><dd>FAT 報告、試車紀錄、感測器校正、控制參數清單、BMS 點位測試表、教育訓練紀錄</dd>
 </dl>
-<p class="src">出處：ASHRAE Guideline 0（The Commissioning Process）、Guideline 1.1；ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》；ANSI/AMCA Standard 210；原廠試車程序。風量容許誤差為常見規格值，依案場規範。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>單機試車時如何透過公式交叉檢核空氣側與水側冷量是否異常？</p><div>分別計算空氣側冷量（<code>1.21 × V × ΔT</code>）與水側冷量（<code>1.163 × Vw × ΔTw</code>），兩者應接近；若差異大代表量測失準或存在嚴重氣流旁通。</div></div>
+<div class="recall"><p>L4/L5 測試「壓差控制」時，現場通常會做什麼擾動來驗證風扇轉速的響應？</p><div>會模擬開啟熱通道門或移除盲板等擾動，觀察風扇轉速是否即時升速補償並在門關回後平穩恢復。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>FAT 程序書須事先送審並實測單顆風扇停機時的升速補償與逆流擋板動作。</li>
+<li>試車前須完成廊道清潔、正式濾網安裝、盤管排氣及熱通道門/盲板封閉。</li>
+<li>單機試車須記錄每顆風扇電流/轉速，並交叉檢核空氣側與水側冷量平衡。</li>
+<li>L4/L5 須實測多台並聯均載、停一台風牆 N+1、漏水關閥、斷電復電與假負載全載。</li>
+<li>驗收須確認全部機櫃前方進風溫度點位達標（TC 9.9），並收回完整試車與 BMS 文件。</li>
+</ol>
+</section>
+<p class="src">出處：ASHRAE Guideline 0（The Commissioning Process）、Guideline 1.1；ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》；ANSI/AMCA Standard 210；原廠試車程序。風量容許誤差為常見規格值，依案場規範。</p>`,
 
 /* ============================== 維運故障 ============================== */
 ops:`
+<div class="keys">
+  <div><b>趨勢抓旁通與結垢</b>空氣 ΔT 降代表旁通變大；盤管 Approach 升代表積塵或結垢。</div>
+  <div><b>濾網依終阻不依日曆</b>達終阻壓差即更換，同時確保風扇模組備品可立即抽換。</div>
+  <div><b>補盲板勝過開大風</b>改善氣流管理（補盲板封縫隙）與試降壓差，比硬催風量更省電。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>12–18 %+</b><span>高溫冰水與壓差重設</span><small>逐步提高冰水溫並下調壓差設定降能耗（依案場）</small></div>
+</div>
+
 <section><h3>日常監視與趨勢</h3>
+<p class="gist">每日追蹤空氣 ΔT、風扇轉速、盤管 Approach、冰水 ΔT 與機櫃最高進風點趨勢。</p>
+${HV.fig.compare(
+  {ok:null, title:'空氣側 ΔT 下降（回風 − 送風）', lines:['原因：盲板缺、門常開、新櫃未封','後果：旁通變大、回風偏低','對策：先巡檢熱通道封閉與盲板']},
+  {ok:null, title:'盤管 Approach 上升（送風 − CHWS）', lines:['原因：盤管空氣側積塵或水側結垢','或該台冰水流量不足 / 氣塞','對策：查過濾器壓降與清盤管鰭片']},
+  {label:'風牆兩大核心趨勢異常判讀'}
+)}
+<div class="call memo"><b>風牆維運口訣</b>「回風低、冰水 ΔT 低，先查旁通與盲板；盤管底有水，先查冰水溫低於露點或閥件漏。」</div>
+<details class="more"><summary>展開：五大日常監視趨勢指標明細</summary>
 <dl class="spec">
 <dt>空氣側 ΔT</dt><dd>回風 − 送風。逐漸下降代表旁通變大（盲板缺、門常開、新機櫃未封）</dd>
 <dt>風扇平均轉速 / 功率</dt><dd>同樣 IT 負載下逐漸上升，代表濾網髒、盤管積塵或壓差設定被改高</dd>
@@ -326,9 +567,18 @@ ops:`
 <dt>冰水 ΔT</dt><dd>下降代表控制閥開太大或盤管換熱變差，會引發低 ΔT 症候群（見 <a href="#chiller">冰水機</a>）</dd>
 <dt>機櫃進風溫度</dt><dd>最高點與分佈；熱點位置變化常和機櫃異動有關</dd>
 </dl>
+</details>
 </section>
 
 <section><h3>定期保養</h3>
+<p class="gist">依日、月、季、年週期巡檢，濾網以壓差達終阻為準，不死守日曆更換。</p>
+${HV.fig.timeline([
+  {t:'每日', d:'警報與通道溫度'},
+  {t:'每月', d:'濾網壓差與門密'},
+  {t:'每季', d:'感測器與水閥'},
+  {t:'每年', d:'清盤管與測漏水'}
+],{label:'風牆定期保養四級週期'})}
+<details class="more"><summary>展開：定期保養各週期明細表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>週期</th><th>項目</th></tr></thead>
 <tbody>
@@ -338,9 +588,17 @@ ops:`
 <tr><td>每年</td><td>盤管檢查與清潔、風扇電氣端子與固定、漏水偵測功能測試、控制參數備份</td></tr>
 </tbody></table></div>
 <p>週期為一般建議 <span class="tag">經驗值</span>，以原廠手冊、ASHRAE/ACCA Standard 180 與合約為準。</p>
+</details>
 </section>
 
 <section><h3>故障排查表</h3>
+<p class="gist">冷區高溫查水閥與風量、局部熱點查盲板回流、轉速偏高查濾網與旁通開口。</p>
+<div class="trap">
+  <div><b>錯誤</b>某台多台風牆中的一台已經有風扇故障時不理會，等壞兩顆才修，或更換未做 LOTO。</div>
+  <div><b>後果</b>失去風扇 N+1 冗餘且觸電/捲入風險高，換上新風扇若未設地址也無法回報 BMS。</div>
+  <div><b>正確</b>同台有風扇故障即優先依 LOTO 程序抽換，換後確認轉向、地址設定與 BMS 點位。</div>
+</div>
+<details class="more"><summary>展開：七大常見故障現象、可能原因與優先檢查表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>現象</th><th>可能原因</th><th>先檢查</th></tr></thead>
 <tbody>
@@ -352,24 +610,38 @@ ops:`
 <tr><td><b>單顆風扇故障</b></td><td>EC 驅動器故障、馬達軸承、電源</td><td>故障碼、電源，依備品更換；確認逆流擋板已關</td></tr>
 <tr><td><b>多台風牆負載不均</b></td><td>送風溫度設定不一致、感測器偏差、冰水流量分配不均</td><td>設定值、感測器比對、各台水側壓降與平衡閥</td></tr>
 </tbody></table></div>
+</details>
 </section>
 
-<section><h3>風扇模組更換與備品</h3>
+<section><h3>風扇更換、備品與節能操作</h3>
+<p class="gist">依 LOTO 更換備品風扇，並透過提高冰水溫、下調壓差與補盲板達成全年節能。</p>
+<details class="more"><summary>展開：風扇模組更換程序與四大節能季節操作策略</summary>
 <ul>
 <li>更換前確認其餘風扇已升速、N+1 尚有餘裕；同一台已經有風扇故障時，優先處理。</li>
 <li>依原廠程序斷電上鎖（LOTO）後抽換，換上後確認轉向、地址設定與 BMS 點位。</li>
 <li>備品數量依台數與故障率決定，至少保留可立即更換的風扇模組與驅動器 <span class="tag">依案場</span>。</li>
 <li>記錄每顆風扇運轉時數與故障紀錄，找出同一批次的共同問題。</li>
 </ul>
-</section>
-
-<section><h3>節能與季節操作</h3>
 <ul>
 <li><b>提高冰水溫度</b>：在 IT 允許、露點有餘裕的前提下逐步提高冰水供水溫度，冰水機揚程下降、自然冷卻時數增加。</li>
 <li><b>壓差重設</b>：壓差設定值往下試調，只要機櫃進風溫度不升高，就能降低風扇轉速與旁通。</li>
 <li><b>改善氣流管理</b>：補盲板、封機櫃底部與側邊縫隙，比加大風量有效。</li>
 <li><b>低負載期</b>：IT 負載還沒滿時，所有風牆一起低速運轉比停部分台數省電，但要確認冰水控制閥在小開度下仍穩定。</li>
 </ul>
-<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」；ASHRAE/ACCA Standard 180；原廠保養手冊通則。週期為經驗值。</p>
-</section>`
+</details>
+</section>
+
+<div class="recall"><p>發現多台風牆負載不均（有的全開、有的幾乎不出力）時，應優先檢查哪三個項目？</p><div>應優先比對各台的送風溫度設定值是否一致、溫度感測器讀值有無偏差，以及各台水側壓降與平衡閥開度是否均勻。</div></div>
+<div class="recall"><p>在 IT 低負載期，為什麼「所有風牆一起低速運轉」會比「停掉部分風牆」更省電？</p><div>依據風扇相似定律（功率與風量三次方成正比），全體分攤降速可大幅降低總風扇功耗，但須確認冰水控制閥在小開度下仍穩定。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>空氣 ΔT 下降代表旁通變大；盤管 Approach 上升代表積塵、結垢或水流量不足。</li>
+<li>濾網更換以「壓差達終阻」為準，定期比對感測器與測試漏水偵測功能。</li>
+<li>多台負載不均先查設定值、感測器偏差與平衡閥；盤管底有水查露點與閥件漏。</li>
+<li>更換故障 EC 風扇須依 LOTO 程序，換後確認轉向、地址與逆流擋板正常。</li>
+<li>節能三招：在露點餘裕下提高冰水溫、試調降低壓差設定、補齊盲板封堵縫隙。</li>
+</ol>
+</section>
+<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」；ASHRAE/ACCA Standard 180；原廠保養手冊通則。週期為經驗值。</p>`
 });

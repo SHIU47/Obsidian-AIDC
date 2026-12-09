@@ -3,7 +3,28 @@ HV.eng('inrow',{
 
 /* ============================== 設計選型 ============================== */
 design:`
+<div class="keys">
+  <div><b>冷量與風量取大者</b>高進風低 ΔT 時所需風量常先達單台上限，台數往往由風量而非冷量決定。</div>
+  <div><b>均勻穿插且須群組</b>In-Row 須均勻穿插於機櫃列中並群組通訊協調，不可集中列端或各自 PID。</div>
+  <div><b>顯熱乾盤管防結露</b>CW 型冰水供水須高於機房露點，採送風溫控閥、壓差控 EC 風扇解耦控制。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>12–20 °C</b><span>CW 型顯熱冰水進水</span><small>高於機房露點防結露、ΔT 5–8 K（依案場）</small></div>
+  <div class="num"><b>32–42 °C</b><span>HACS 熱通道回風</span><small>搭配熱通道封閉常見範圍（經驗值）</small></div>
+  <div class="num"><b>300 / 600 mm</b><span>常見機體寬度規格</span><small>高度深度須與機櫃對齊（依型錄）</small></div>
+  <div class="num"><b>約 79%</b><span>N+1 全台低速風機耗電</span><small>9 台分擔 8 台風量 (8/9)² 相似定律（換算常數）</small></div>
+</div>
+
 <section><h3>設計條件：先定列負載、熱源型式與送回風溫度</h3>
+<p class="gist">以每個封閉通道（Pod）為設計單元，依冷源（CW/DX）與殘餘氣冷負載定送回風溫度與 N+1 備援。</p>
+${HV.fig.tree({
+  q:'冷量需求台數 vs 風量需求台數？',
+  yes:{q:'伺服器 ΔT 較小或旁通較多？', yes:{t:'由風量決定 N 台數',sub:'例：需 8 台風量 vs 6 台冷量 → N=8'}, no:{t:'取兩者較大值 + N+1',sub:'再檢核最遠端機櫃風量'}},
+  no:{q:'有無中央冰水系統？', yes:{t:'CW 冰水式 (12–20 °C)',sub:'乾盤管顯熱冷卻 · 設平衡閥/PICV'}, no:{t:'DX 直膨式 (變頻)',sub:'須檢核管長高低差與 ASHRAE 15'}}
+},{label:'In-Row 機型與台數決定決策樹'})}
+<div class="call memo"><b>解耦控制與全台低速原則</b>以「冷通道送風溫」控水閥/壓縮機、以「冷熱通道壓差」控風扇；且 N+1 台同時低速分擔風量比待機停機更省電。</div>
+<details class="more"><summary>展開：設計條件明細與冷量風量雙檢核說明</summary>
 <p>In-Row 空調直接安裝在機櫃列內，設計選型的單位不是整個機房，而是<b>每一個封閉通道（pod）</b>的熱負載、氣流需求與備援要求。</p>
 <dl class="spec">
 <dt>單列 IT 氣冷負載</dt><dd>以該列實際規劃的機櫃總功率計算；若為混合液冷機櫃，僅計伺服器 BOD 定義的<b>殘餘風冷負載</b> <span class="tag">依案場</span></dd>
@@ -14,9 +35,17 @@ design:`
 <dt>備援層級</dt><dd>以<b>每個封閉通道</b>為單位計 N+1（任一台故障，相鄰 In-Row 須能覆蓋該區域熱負荷）；若通道兩側為雙排機櫃，須檢核最遠端機櫃是否缺風</dd>
 </dl>
 <div class="call warn"><b>冷量與風量都要檢查</b>In-Row 台數計算常只看「總冷量 / 單台冷量」，忽略風量限制。當伺服器 ΔT 較小或旁通較多時，所需風量往往先達到單台風量上限，台數就必須由<b>風量</b>決定。</div>
+</details>
 </section>
 
 <section><h3>台數選型與冰水量算例</h3>
+<p class="gist">240 kW 熱通道封閉算例中，冷量僅需 6 台但風量需 8 台，故取大者 N = 8 並配置 N+1 共 9 台。</p>
+${HV.fig.bars([
+  ['冷量需求台數 (240/40)', 6, 'var(--cold)'],
+  ['風量需求台數 (62.6k/8k)', 8, 'var(--warn)'],
+  ['含 N+1 安裝總台數', 9, 'var(--brand)']
+],{unit:'台', label:'240 kW 算例：冷量 vs 風量決定 In-Row 台數'})}
+<details class="more"><summary>展開：240 kW 算例五步驟計算與全台低速省電公式</summary>
 <p>一列機櫃配置熱通道封閉（HACS），總氣冷負載 240 kW（12 櫃 × 20 kW），冷通道送風 24 °C、伺服器溫升 ΔT<sub>IT</sub> = 12 K，假設旁通 / 回流比例 5%。冰水條件為 15 / 21 °C（ΔT<sub>w</sub> = 6 K）。</p>
 <ol class="flow">
 <li><b>伺服器風量 V<sub>IT</sub></b>V<sub>IT</sub> = 3,600 × 240 / (1.21 × 12) ≈ 59,500 m³/h</li>
@@ -26,9 +55,12 @@ design:`
 <li><b>總冰水流量</b>V<sub>w</sub> = 240 / (1.163 × 6) ≈ 34.4 m³/h（正常運轉分攤於 8 或 9 台，控制閥依水側壓降選型）</li>
 </ol>
 <div class="call tip"><b>N+1 台全部低速運轉較省電</b>若控制邏輯允許 9 台同時分攤 8 台的風量，依風機相似定律 P ∝ Q³，總風機功率約為 8 台全速的 (8/9)² ≈ 79%，且單台故障時剩餘台數不需從停機狀態冷啟動。</div>
+</details>
 </section>
 
 <section><h3>機櫃列配置、尺寸與配管方向</h3>
+<p class="gist">In-Row 須與機櫃齊平並均勻穿插列中，優先地板下接管，若走上方須設防滴托盤與漏液偵測。</p>
+<details class="more"><summary>展開：機體寬度、擺放位置、上下方接管與冷凝水排水要點</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>配置項目</th><th>設計要點</th><th>常見選項與影響</th></tr></thead>
 <tbody>
@@ -38,27 +70,46 @@ design:`
 <tr><td><b>地板下接管（底部進出）</b></td><td>漏水留在高架地板下，不滴到 IT 設備</td><td>需足夠地板淨高容納支管、閥件與斜度；地板下須設擋水堤與漏水偵測</td></tr>
 <tr><td><b>冷凝水排水</b></td><td>即使設計為顯熱乾盤管，開機或異常時仍可能結露</td><td>機內多配冷凝水泵將水揚升排出，須留重力或壓力排水幹管介面</td></tr>
 </tbody></table></div>
+</details>
 </section>
 
 <section><h3>控制策略與群組協調</h3>
+<p class="gist">採送風溫控閥、壓差控風扇的解耦控制，同通道多台須群組共用訊號，濕度交由 MAU 統一管理。</p>
+<details class="more"><summary>展開：解耦控制、群組協調、濕度分工與漏水連鎖關閥邏輯</summary>
 <ul>
 <li><b>解耦控制</b>：以<b>送風溫度（冷通道）</b>控制冰水兩通閥或壓縮機頻率；以<b>冷熱通道壓差</b>（或進風與回風溫差 ΔT）控制 EC 風扇轉速。不建議以回風溫度控制冷量，否則負載變化時冷通道溫度會飄移。</li>
 <li><b>群組控制</b>：同一封閉通道內的多台 In-Row 必須透過群組通訊共用壓差 / 溫度訊號，同步調整風扇與輪替運轉；未群組化會導致相鄰設備互相搶風（一台全速、一台怠速）。</li>
 <li><b>濕度管理</b>：In-Row 採顯熱設計時不負責除濕加濕，機房濕度交由外氣空調箱（<a href="#mau">MAU</a>）或少數專用除濕設備統一控制，避免各台 In-Row 互搶除濕與加濕。</li>
 <li><b>故障連鎖</b>：集水盤高水位或漏水偵測觸發時，應自動關閉該台冰水控制閥並發出警報至 BMS，同時通知同群組其餘 In-Row 升速補償。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>上下游界面（CW 與 DX）</h3>
+<p class="gist">CW 型須設平衡閥或 PICV 並核對冰水露點相容性，DX 型須檢核等效管長與 ASHRAE 15 安全規範。</p>
+<details class="more"><summary>展開：CW 冰水系統、DX 冷媒、通道封閉與電氣消防界面</summary>
 <ul>
 <li><b>中央冰水系統（CW 型）</b>：確認<a href="#chiller">冰水機</a>供水溫度與 In-Row 露點要求相容；支管設平衡閥或壓力獨立式控制閥（PICV），避免近端過流、遠端缺水（見 <a href="#pump">水泵</a>）。</li>
 <li><b>冷媒與室外機（DX 型）</b>：檢核室內機與室外冷凝器之最大等效管長與高低差限制（依型錄）；依 <b>ASHRAE Standard 15</b> 檢討機房冷媒總充填量、冷媒洩漏偵測與緊急排風需求。</li>
 <li><b>通道封閉</b>：In-Row 須與機櫃前後對齊並做櫃間封條，頂部與<a href="#containment">通道封閉</a>頂板接合，避免冷風直接回流至吸風口。</li>
 <li><b>電氣與消防</b>：雙電源（A/B 路）或 ATS 切換時間須滿足斷電溫升限制（請電氣專業另行審查）；高架地板下與頂部管線避讓火警偵測與撒水（請消防專業另行審查）。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>常見設計錯誤</h3>
+<p class="gist">五大設計地雷為只算冷量不計風量、集中列端擺放、未群組協調、回風控冷及忽略上方防滴。</p>
+<div class="trap">
+  <div><b>錯誤</b>只依總冷量除以單台冷量決定 In-Row 台數，未同步檢核伺服器所需風量。</div>
+  <div><b>後果</b>高進風低 ΔT 時風量不足，熱通道熱風穿透機櫃縫隙回流至冷通道。</div>
+  <div><b>正確</b>分別計算冷量需求台數與風量需求台數，取較大者作為 N 再加 N+1。</div>
+</div>
+<div class="trap">
+  <div><b>錯誤</b>同通道內多台 In-Row 未設群組通訊，各自依機內感測器獨立 PID 運轉。</div>
+  <div><b>後果</b>相鄰兩台一台全速、一台怠速甚至搶風震盪，局部機櫃進風過熱。</div>
+  <div><b>正確</b>同一封閉通道設為同一控制群組，共用壓差與冷通道溫度訊號並協調輪替。</div>
+</div>
+<details class="more"><summary>展開：五大常見設計錯誤與正確做法對照表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>錯誤</th><th>後果</th><th>正確做法</th></tr></thead>
 <tbody>
@@ -68,13 +119,38 @@ design:`
 <tr><td>以回風控制冷量且無露點保護</td><td>低負載時冰水閥開度過大或供水太低造成結露</td><td>以送風溫度控閥，冰水供水高於露點並設低水溫 / 露點保護</td></tr>
 <tr><td>忽略白空間水管漏水風險</td><td>上方接管接頭滲水直接滴落機櫃伺服器</td><td>優先採地板下接管；若走上方須設防滴托盤、減少接頭與加裝漏水偵測</td></tr>
 </tbody></table></div>
-<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」；ASHRAE Standard 15（DX 冷媒安全）。機體寬度與單台能力依各廠型錄，密度與溫度範圍為經驗值。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>為什麼 In-Row 空調不建議以「回風溫度」來控制冰水閥開度，而應該用「送風溫度」控制？</p><div>因為 In-Row 緊貼機櫃，若以回風溫度控制冷量，當 IT 負載劇烈變化時，送往伺服器進風口（冷通道）的溫度會隨 ΔT 飄移甚至過低結露。</div></div>
+<div class="recall"><p>假設一列通道需要 8 台 In-Row 風量，配置 N+1 共 9 台同時運轉分擔風量，風機耗電理論上可省下多少？</p><div>依風機相似定律在固定風阻下功率變化，9 台分擔 8 台風量時總風機功率約為 8 台全速的 (8/9)² ≈ 79%，可省約兩成風機耗電且免冷啟動延遲。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>In-Row 台數須同時計算冷量與風量需求並取較大者，再於各封閉通道配置 N+1。</li>
+<li>擺放位置須均勻穿插於機櫃列中且高度深度齊平，優先採地板下接管防滴水。</li>
+<li>採「送風溫控閥、壓差控風扇」解耦控制，同通道須群組共用訊號並讓 N+1 低速分擔。</li>
+<li>CW 型冰水須高於露點（12–20 °C）行顯熱冷卻，DX 型須檢核管長與 ASHRAE 15。</li>
+<li>機房濕度交由 MAU 統一控制，集水盤高水位與漏液須連鎖關閉該台冰水控制閥。</li>
+</ol>
+</section>
+<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」；ASHRAE Standard 15（DX 冷媒安全）。機體寬度與單台能力依各廠型錄，密度與溫度範圍為經驗值。</p>`,
 
 /* ============================== 送審審查 ============================== */
 review:`
+<div class="keys">
+  <div><b>高溫冰水須重算顯冷</b>型錄標稱冷量常以 7/12 °C 計算，案場改 15–20 °C 時淨顯冷量可能僅剩五至六成。</div>
+  <div><b>N+1 覆蓋與防滴審查</b>須檢附單台停機時同列風冷量覆蓋分析，上方配管必備防滴托盤與漏液偵測。</div>
+  <div><b>電氣與消防專業另審</b>雙電源 ATS 切換與突入電流交電氣審查，DX 冷媒區劃與偵測交消防另審。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>SHR = 1.0</b><span>CW 顯熱設計目標</span><small>高溫冰水高於露點、潛熱冷量為 0（依案場）</small></div>
+  <div class="num"><b>50–60%</b><span>高溫冰水淨顯冷折減</span><small>15–20 °C 冰水相較 7/12 °C 標稱值（經驗值）</small></div>
+</div>
+
 <section><h3>送審文件清單</h3>
-<p>In-Row 空調數量多、直接進入白空間與 IT 機櫃並排，送審時除了設備性能，還須嚴格審查漏水防護、配管高度與群組控制邏輯。</p>
+<p class="gist">白空間設備除淨顯冷量與 N+1 覆蓋檢核外，須備齊 EC 風扇熱抽換、防滴詳圖及群組通訊架構。</p>
 <ul class="chk">
 <li>設備型錄與尺寸圖：機體寬度（300 / 600 mm）、深度、高度、門板開啟空間、重量與地板載重</li>
 <li>選型計算書（以<b>案場條件</b>輸出）<small>送 / 回風溫度、總風量與機外靜壓、淨顯冷量（已扣風扇熱）、冰水供回水溫度與流量、水側壓降（含控制閥）</small></li>
@@ -87,23 +163,43 @@ review:`
 <li>機櫃列配置平面與剖面圖：上方或下方接管路徑、支吊架、防滴保護與維修淨空</li>
 <li>電氣與耐震資料：雙電源 / ATS 切換特性、滿載電流、抗震固定計算書<small>電氣與結構請相關專業另行審查</small></li>
 </ul>
+<details class="more"><summary>展開：送審文件重點與淨顯冷量審查界線</summary>
+<p>In-Row 空調數量多、直接進入白空間與 IT 機櫃並排，送審時除了設備性能，還須嚴格審查漏水防護、配管高度與群組控制邏輯。</p>
+<dl class="spec">
+<dt>淨顯冷量 vs 總冷量</dt><dd>審查選型計算書時，須確認所列能力已扣除 EC 風扇本身之馬達發熱量（Net Sensible Cooling Capacity），不可直接使用盤管總換熱量（Gross）。</dd>
+<dt>EC 風扇逆流防止</dt><dd>多顆風扇並聯時，若單顆風扇故障停轉，該孔位須具備重力百葉或風門防止冷風經由故障風扇倒灌回熱通道。</dd>
+</dl>
+</details>
 </section>
 
 <section><h3>選型報告逐項核對</h3>
+<p class="gist">拒絕 7/12 °C 標稱表，依序核對高溫冰水淨顯冷量、機外靜壓含濾網終阻、N+1 全載及關斷耐壓。</p>
+${HV.fig.compare(
+  {ok:false, title:'型錄標稱值 (7/12 °C 冰水)', lines:['回風 37 °C、低溫冰水 7/12 °C 出力最大','常列 Gross 總冷量且含潛熱除濕','誤用將導致實際白空間嚴重缺冷']},
+  {ok:true, title:'案場選型報告 (15–20 °C 冰水)', lines:['依設計回風與高溫冰水重算淨顯冷量','已扣風扇熱、SHR = 1.0 且含濾網終阻','扣除 N+1 備援台後仍可涵蓋全列需求']},
+  {label:'In-Row 型錄標稱冷量與案場選型對照'}
+)}
 <ul class="chk">
 <li>選型表之回風溫度、送風溫度、冰水溫度與設計圖說一致，未使用低於設計的進水溫度湊冷量</li>
 <li>標示冷量為<b>淨顯冷量</b>（Net Sensible Cooling Capacity），已扣除機內風扇散熱</li>
-<li>機機外靜壓已計入前後網孔門、濾網終阻與通道阻尼壓損</li>
+<li>機外靜壓已計入前後網孔門、濾網終阻與通道阻尼壓損</li>
 <li>風量與冷量皆滿足單列設計需求，且扣除 N+1 備援台後仍能全載運轉</li>
 <li>冰水供水溫度高於機房設計露點，選型報告之潛熱冷量應為 0（顯熱比 = 1.0）</li>
 <li>水側設計工作壓力 ≥ 系統最高靜壓加泵浦關斷揚程</li>
 <li>水側壓降（盤管 + 控制閥）在設計上限內，已回饋給冰水泵揚程計算</li>
 <li>DX 機型已確認變頻壓縮機最低卸載率，避免低負載頻繁啟停</li>
 </ul>
+<details class="more"><summary>展開：高溫冰水折減警示與機外靜壓檢核明細</summary>
 <div class="call warn"><b>「標稱冷量」與「實際顯冷量」落差</b>部分型錄以回風 37 °C、冰水 7 / 12 °C 標示最高冷量。當案場採用高溫冰水 15–20 °C 時，盤管溫差縮小，實際淨顯冷量可能僅剩標稱值的五至六成，務必以案場水溫重新輸出選型報告。</div>
+<dl class="spec">
+<dt>機外靜壓計入項目</dt><dd>EC 風扇必須在計入「機櫃前後網孔門、空氣濾網終期阻力（Dirty Filter）及通道阻尼」後的實質機外靜壓（ESP）下，仍能輸出設計風量。</dd>
+<dt>水側壓降與閥權度</dt><dd>控制閥（或 PICV）與盤管總壓降須回饋給一次側冰水泵揚程檢核，且控制閥在設計流量下須具備足夠閥權度以免低載控制震盪。</dd>
+</dl>
+</details>
 </section>
 
 <section><h3>圖面與白空間界面</h3>
+<p class="gist">檢核機台與機櫃切齊封條、前後門開啟半徑、閥網可維修性、逆止排水及環狀通訊線。</p>
 <ul class="chk">
 <li>In-Row 外形高度與深度與鄰近 IT 機櫃切齊，交界處有封條設計，無旁通縫隙</li>
 <li>前後維修門開啟半徑足夠（風扇、濾網、盤管抽換空間不與對面機櫃衝突）</li>
@@ -113,9 +209,16 @@ review:`
 <li>冷凝水泵排水管接至機房排水幹管，具逆止閥避免倒灌</li>
 <li>群組控制通訊線（RS-485 / Ethernet）採環狀或冗餘配線，單台斷電不影響其餘通訊</li>
 </ul>
+<details class="more"><summary>展開：白空間維修淨空與群組通訊冗餘圖面細節</summary>
+<dl class="spec">
+<dt>閥件可觸及性</dt><dd>高架地板下或機台內部的 Y 型過濾器與隔離閥，不得緊貼相鄰 IT 機櫃側板或被遮擋，須確保人員在不斷電、不拆鄰櫃的情況下可正常清網關閥。</dd>
+<dt>通訊線單點斷線容錯</dt><dd>若同列採 RS-485 串接（Daisy-chain），單台斷電或拔除接頭不應中斷整條匯流排通訊，建議採環狀（Ring）拓樸或雙迴路冗餘配線。</dd>
+</dl>
+</details>
 </section>
 
 <section><h3>控制、電氣與消防介面（另審）</h3>
+<p class="gist">確認冷通道遠端感測佈點、通道開門延時邏輯及漏液連鎖關閥；電氣與消防標註另審。</p>
 <ul class="chk">
 <li>冷通道溫度感測器（或機櫃進風感測器）安裝位置圖已附，非僅靠機內回風溫度控制</li>
 <li>通道壓差控制邏輯與<a href="#containment">通道封閉</a>設計一致，開門延時警報合理</li>
@@ -123,9 +226,29 @@ review:`
 <li>ATS 切換或復電後風扇與壓縮機重啟時間、突入電流限制<small>請電氣專業另行審查</small></li>
 <li>DX 機型之冷媒管穿越防火區劃封堵、冷媒偵測與排風連鎖<small>請消防專業另行審查</small></li>
 </ul>
+<details class="more"><summary>展開：開門延時、漏液關閥與跨專業審查界線</summary>
+<dl class="spec">
+<dt>通道開門延時警報</dt><dd>人員進出封閉通道開門時，冷熱通道壓差會瞬間歸零；控制邏輯須設合理延時（避免每次開門即觸發壓差警報或風扇劇烈暴衝）。</dd>
+<dt>電動閥失效安全位置</dt><dd>與漏液連鎖的電動二通閥建議具備斷電自動閉合或高水位強制關閥機制，防止漏水時冰水持續湧入白空間。</dd>
+</dl>
+</details>
 </section>
 
 <section><h3>常見缺漏與審查意見寫法</h3>
+<p class="gist">針對 7/12 °C 誤算、缺 N+1 覆蓋檢核、缺群組架構與上方無防滴，以業主立場要求補件。</p>
+${HV.fig.flow([
+  {t:'核高溫冰水', sub:'非 7/12 °C 標稱冷量'},
+  {t:'核 N+1 覆蓋', sub:'單台停機之分佈'},
+  {t:'核群組邏輯', sub:'斷線降級控制模式'},
+  {t:'核防滴與排水', sub:'托盤·逆止閥·關閥'},
+  {t:'劃分另審界線', sub:'電氣與消防另審'}
+],{label:'In-Row 送審常見缺漏五步把關'})}
+<div class="trap">
+  <div><b>錯誤</b>看到型錄冷量足夠即核可，未注意型錄是以 7/12 °C 低溫冰水而非案場 15–20 °C 計算。</div>
+  <div><b>後果</b>到場後在高溫冰水下淨顯冷量暴跌四至五成，夏季滿載時冷通道進風溫度全面超標。</div>
+  <div><b>正確</b>退回要求依案場設計冰水溫（如 15/21 °C）重新輸出淨顯冷量選型報告（扣風扇熱）。</div>
+</div>
+<details class="more"><summary>展開：六大常見缺漏與業主口吻審查意見範例表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>常見缺漏</th><th>意見範例（業主口吻）</th></tr></thead>
 <tbody>
@@ -136,12 +259,47 @@ review:`
 <tr><td>未附冷凝水排水與連鎖</td><td>未見冷凝水泵揚程計算及高水位連鎖關閉冰水閥之控制邏輯，請補充說明。</td></tr>
 <tr><td>電氣雙電源資料缺</td><td>請補充雙電源切換時間及復電啟動電流資料，電氣部分請相關專業另行審查。</td></tr>
 </tbody></table></div>
-<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.；AHRI Standard 410；ASHRAE Standard 15；業主方送審審查實務。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>審查高溫冰水（15–20 °C）案場的 In-Row 選型報告時，型錄上的「標稱冷量」通常會發生什麼問題？</p><div>型錄標稱冷量常以 7/12 °C 低溫冰水測試且可能未扣除風扇散熱；改用 15–20 °C 高溫冰水時，實際淨顯冷量可能僅剩標稱值的五至六成，必須以案場條件重算。</div></div>
+<div class="recall"><p>為什麼 In-Row 的群組控制通訊線（RS-485 / Ethernet）在審查時應要求採用環狀或冗餘配線？</p><div>為了防止其中一台設備斷電或維修拆線時導致整條匯流排通訊中斷，使同列所有 In-Row 失去協調而各自搶風震盪。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>選型報告須以案場高溫冰水條件重算淨顯冷量（已扣風扇熱且 SHR = 1.0）。</li>
+<li>機外靜壓須計入前後網孔門與濾網終阻，扣除 N+1 備援台後仍須滿足全列需求。</li>
+<li>圖面須確認與機櫃齊平封條、閥件可觸及維修、上方防滴托盤及冷凝水逆止閥。</li>
+<li>群組通訊須採冗餘配線並明確定義單台斷線降級模式，且以冷通道感測控溫。</li>
+<li>雙電源 ATS 切換與突入電流交電氣專業另審，DX 防火封堵與偵測交消防另審。</li>
+</ol>
+</section>
+<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.；AHRI Standard 410；ASHRAE Standard 15；業主方送審審查實務。</p>`,
 
 /* ============================== 施工安裝 ============================== */
 build:`
+<div class="keys">
+  <div><b>白區粉塵完才進場</b>高架地板補強與幹管就位、粉塵作業大致完成後，始得將精密空調移入就位。</div>
+  <div><b>CW 旁通 DX 充氮</b>CW 型沖洗務必關閉機台隔離閥走旁通；DX 型冷媒管焊接須全程微正壓充氮。</div>
+  <div><b>齊平封堵不留縫</b>就位須與相鄰機櫃拉線調平並裝齊櫃間封條，防熱風直接繞回冷通道。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>100% 旁通</b><span>CW 型幹管沖洗原則</span><small>嚴禁焊渣雜質進入機內盤管與控制閥（依規範）</small></div>
+  <div class="num"><b>微正壓充氮</b><span>DX 銅管焊接保護</span><small>防止內壁生成氧化銅皮堵塞膨脹閥（依 IOM）</small></div>
+</div>
+
 <section><h3>施工順序總覽</h3>
+<p class="gist">依放樣預留、進場檢驗、齊平封堵、獨立支撐接管、旁通沖洗或抽真空及保溫測漏推進。</p>
+${HV.fig.flow([
+  {t:'放樣與幹管', sub:'預留寬度·地板補強'},
+  {t:'進場檢查', sub:'鰭片·風扇·DX 保壓'},
+  {t:'就位調平', sub:'與機櫃齊平·裝封條', hold:true},
+  {t:'支管與排水', sub:'獨立支撐·逆止閥'},
+  {t:'沖洗 / 抽真', sub:'CW 旁通·DX 充氮試壓', hold:true},
+  {t:'保溫與配線', sub:'防結露·群組與漏液'}
+],{label:'In-Row 施工安裝六階段與停留點'})}
+<details class="more"><summary>展開：八步驟完整施工順序檢核內容</summary>
 <ol class="flow">
 <li><b>放樣與高架地板確認</b>核對機櫃列中心線、In-Row 預留寬度（300 / 600 mm）、地板開口與補強支架</li>
 <li><b>幹管與支管預留</b>冰水或冷媒幹管就位、吊架與保溫（進機前段）、預留各台支管接口</li>
@@ -152,9 +310,12 @@ build:`
 <li><b>保溫與漏水偵測</b>支管保溫防結露（依露點）、機台底部與管路下方佈設漏水偵測帶</li>
 <li><b>電氣與通訊接線</b>雙電源、群組通訊線、遠端進風感測器與 BMS 接線（電氣部分請相關專業另行審查）</li>
 </ol>
+</details>
 </section>
 
 <section><h3>進場檢查與就位</h3>
+<p class="gist">核對寬度與上下進管方向，查驗 DX 出廠保壓壓力，並與鄰櫃拉線調平確保頂板不漏風。</p>
+<details class="more"><summary>展開：進場開箱檢查、DX 保壓查驗與齊平調平要點</summary>
 <ul>
 <li>確認機型寬度、進出管方向（上 / 下）與該列位置圖一致，避免現場顛倒放置導致門開方向錯誤。</li>
 <li>開箱檢查盤管鰭片無壓傷倒伏、EC 風扇固定螺絲無鬆動、集水盤無破損。</li>
@@ -162,9 +323,13 @@ build:`
 <li>就位後調整調平腳，使機台頂部與前後門與鄰近 IT 機櫃完全齊平，避免通道封閉頂板出現高低差漏風。</li>
 <li>機台與高架地板結構或地面依耐震計算書進行固定。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>配管、冷凝水與防漏水施工</h3>
+<p class="gist">支管須獨立支撐、過濾器留於可維修處、上方接管設防滴托盤，且排水泵出口須裝逆止閥。</p>
+<div class="call memo"><b>白空間配管黃金原則</b>「管重不壓機台、濾網不被鄰櫃擋、接頭留在集水盤內或托盤上、冷凝水必加逆止閥。」</div>
+<details class="more"><summary>展開：獨立支撐、防滴托盤、冷凝水逆止與就位停留點</summary>
 <ul>
 <li><b>獨立支撐</b>：冰水或冷媒支管重量須由樓板吊架或地板下支架承受，不可由 In-Row 機體接頭承重。</li>
 <li><b>閥件與過濾器</b>：每台 CW 型 In-Row 進出口須設隔離閥與 Y 型過濾器，且位置必須在日常可維修處，不可被相鄰機櫃擋住。</li>
@@ -173,18 +338,39 @@ build:`
 <li><b>冷媒管（DX 型）</b>：銅管焊接時須全程充氮保護（避免產生氧化銅皮堵塞膨脹閥），並依原廠規範設置油封與存油彎。</li>
 </ul>
 <div class="call hold"><b>機台就位與接管前</b>高架地板補強、開孔與幹管位置經檢查確認，且白空間粉塵作業已大致完成，才可將精密空調移入就位。</div>
+</details>
 </section>
 
 <section><h3>試壓、沖洗（CW）與抽真空（DX）</h3>
+<p class="gist">CW 型關閉機台隔離閥走旁通沖洗清網，DX 型乾燥氮氣保壓後抽真空保持，施工期機台包覆防塵膜。</p>
+${HV.fig.compare(
+  {ok:null, title:'CW 冰水型施工重點', lines:['試壓勿超盤管與控制閥耐壓','關閉機台閥以臨時旁通沖洗至清澈','清完 Y 型過濾器始得開閥充水排氣']},
+  {ok:null, title:'DX 直膨型施工重點', lines:['銅管焊接全程通微正壓乾燥氮氣','乾燥氮氣分段試漏保壓（依 IOM）','抽真空並完成真空保持後定量充填']},
+  {label:'CW 型 vs DX 型 In-Row 管路試壓清潔對照'}
+)}
+<details class="more"><summary>展開：CW 旁通沖洗、DX 抽真空與保溫前停留點明細</summary>
 <ul>
 <li><b>CW 型試壓與旁通沖洗</b>：管路試壓時應注意壓力不超過機內盤管與控制閥額定耐壓（必要時隔離）。管路沖洗時<b>關閉 In-Row 進出口隔離閥</b>，由臨時旁通管沖洗至水質清澈，清理過濾器後才可開啟機台閥門充水排氣。</li>
 <li><b>DX 型試壓與抽真空</b>：冷媒管完成後以乾燥氮氣分段加壓試漏並保壓（時間與壓力依原廠 IOM）；試漏合格後以真空泵抽真空至原廠規定真空度並進行真空保持測試，合格後依管長計算追加冷媒充填量。</li>
 <li><b>機台防塵保護</b>：施工清潔完成前，In-Row 前後網孔門應包覆防塵膜，嚴禁在無濾網或機房滿佈粉塵時啟動 EC 風扇。</li>
 </ul>
 <div class="call hold"><b>保溫與充水前</b>冰水管路試壓與旁通沖洗合格紀錄、DX 管路保壓與真空紀錄、漏水偵測帶測試完成，經監造簽認後方可進行保溫與充水 / 充填冷媒。</div>
+</details>
 </section>
 
 <section><h3>常見施工缺失</h3>
+<p class="gist">常見施工地雷包含盤管參與沖洗、銅管未充氮焊接、未調平封堵、過濾器被擋及無排水逆止閥。</p>
+<div class="trap">
+  <div><b>錯誤</b>CW 型 In-Row 直接開閥參與冰水幹管沖洗，或 DX 銅管焊接時未通入乾燥氮氣。</div>
+  <div><b>後果</b>焊渣堵塞盤管細管與控制閥，或氧化銅屑堵死電子膨脹閥與壓縮機。</div>
+  <div><b>正確</b>CW 型沖洗務必關閥接臨時旁通；DX 型銅管焊接全程通微正壓乾燥氮氣。</div>
+</div>
+<div class="trap">
+  <div><b>錯誤</b>支管 Y 型過濾器緊貼相鄰 IT 機櫃安裝，或群組通訊線未裝終端電阻。</div>
+  <div><b>後果</b>試車或維運無法拆洗濾網被迫停機，且通訊斷線導致相鄰機台互相搶風。</div>
+  <div><b>正確</b>接管前先確認維修手部操作空間，依通訊架構圖配線並量測匯流排阻抗。</div>
+</div>
+<details class="more"><summary>展開：六大常見施工缺失、後果與預防對照表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>缺失</th><th>後果</th><th>預防</th></tr></thead>
 <tbody>
@@ -195,12 +381,46 @@ build:`
 <tr><td>冷凝水泵排水管未設逆止閥或坡度不足</td><td>幹管水倒灌回機台集水盤，引發漏水警報</td><td>依原廠要求加裝逆止閥並實測排水坡度</td></tr>
 <tr><td>群組通訊線接反或終端電阻未裝</td><td>通訊斷線，各台無法群組協調控制</td><td>依通訊架構圖接線，試車前量測匯流排阻抗</td></tr>
 </tbody></table></div>
-<p class="src">出處：原廠安裝操作維護手冊（IOM）通則；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」；SMACNA / ASHRAE 管路清潔與試壓實務。真空度、保壓與沖洗標準依原廠 IOM 與案場規範。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>為什麼 In-Row 就位時必須強調與鄰近 IT 機櫃「頂部與前後門完全齊平」並貼設封條？</p><div>因為若機台高度或深度與 IT 機櫃不齊平，通道封閉頂板與櫃間會出現旁通縫隙，導致熱通道高溫排氣直接繞回冷通道降低冷卻效率。</div></div>
+<div class="recall"><p>DX 型 In-Row 在冷媒銅管焊接時，若未全程通入微正壓乾燥氮氣會造成什麼後果？</p><div>管內高溫銅壁會與氧氣反應生成氧化銅皮，通冷媒後剝落堵塞電子膨脹閥與壓縮機。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>高架地板補強、幹管預留與白空間粉塵作業完成後，始得將 In-Row 移入就位。</li>
+<li>就位須與鄰櫃拉線調平並裝設櫃間與頂部封條，過濾器與閥件留於可觸及位置。</li>
+<li>支管須設獨立支撐不壓機體，上方接管加防滴托盤，冷凝水泵出口須裝逆止閥。</li>
+<li>CW 型沖洗須關機台閥走旁通；DX 型銅管焊接全程充氮並執行保壓與真空保持。</li>
+<li>保溫與充水前須簽認試壓沖洗/真空及漏液帶測試，施工期包覆防塵膜禁開風扇。</li>
+</ol>
+</section>
+<p class="src">出處：原廠安裝操作維護手冊（IOM）通則；ASHRAE Handbook—HVAC Applications「Data Centers and Telecommunication Facilities」；SMACNA / ASHRAE 管路清潔與試壓實務。真空度、保壓與沖洗標準依原廠 IOM 與案場規範。</p>`,
 
 /* ============================== 測試試車 ============================== */
 test:`
+<div class="keys">
+  <div><b>Pre-start 嚴禁空燒</b>確認正式濾網、機櫃盲板、CW 排氣或 DX 曲軸箱預熱完成後，始可送電啟動。</div>
+  <div><b>L4 實測群組與 N+1</b>改變設定檢驗風扇同步升降速，並於假負載下實測關閉一台時鄰機補償能力。</div>
+  <div><b>L5 巡測全列進風溫</b>量測各機櫃上中下層進風溫度（含列端與故障相鄰櫃），確保全數符合上限。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>±0.5–1.0 K</b><span>穩態送風控溫精度</span><small>穩定負載下送風溫度允許偏差（經驗值）</small></div>
+  <div class="num"><b>0–100%</b><span>控制閥與風扇測試</span><small>單機試車核對閥動作與風扇熱抽換（Cx L3）</small></div>
+</div>
+
 <section><h3>測試階段總覽（對應 Commissioning L1–L5）</h3>
+<p class="gist">從 L1 出廠氣密功能到 L5 假負載單台故障溫升與斷電復電逐級驗證，完整定義見 Cx L1–L5。</p>
+${HV.fig.timeline([
+  {t:'L1', d:'出廠氣密與控制'},
+  {t:'L2', d:'保壓齊平與封堵'},
+  {t:'L3', d:'風扇水閥排水泵'},
+  {t:'L4', d:'群組協調與漏閥'},
+  {t:'L5', d:'N+1 溫升與復電'}
+],{label:'In-Row 測試五階段 (L1–L5) 時間軸'})}
+<details class="more"><summary>展開：L1–L5 測試內容與見證分工表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>階段</th><th>In-Row 要測什麼</th><th>誰做 / 誰見證</th></tr></thead>
 <tbody>
@@ -210,9 +430,11 @@ test:`
 <tr><td><b>L4 系統功能測試</b></td><td>送風溫度 PID、壓差群組控制、單台故障補償、漏水關閥連鎖、BMS 點表</td><td>承包商 + 自控商，CxA 主持</td></tr>
 <tr><td><b>L5 整合測試（IST）</b></td><td>通道內假負載全載測試、單台停機溫升測試、斷電復電測試</td><td>全系統，業主見證</td></tr>
 </tbody></table></div>
+</details>
 </section>
 
 <section><h3>試車前條件（Pre-start）</h3>
+<p class="gist">白空間清潔、正式濾網與盲板完工，且 CW 排氣 / DX 曲軸箱預熱、電源及感測器確認後始可開機。</p>
 <ul class="chk">
 <li>機房白空間清潔完成，正式空氣濾網已安裝；機櫃空 U 位盲板與<a href="#containment">通道封閉</a>已完工</li>
 <li>CW 型：冰水管路沖洗合格、過濾器已清理、盤管充水並逐台完成排氣；中央冰水可穩定供水</li>
@@ -221,10 +443,25 @@ test:`
 <li>遠端冷通道溫度感測器、通道壓差計與漏水偵測帶已完成校正與點位確認</li>
 <li>冷凝水排水管路與排水泵測試確認可正常排水</li>
 </ul>
+<details class="more"><summary>展開：首次開機前停留點與空燒預防要點</summary>
 <div class="call hold"><b>首次開機前</b>完成 Pre-start 檢查表並經監造 / CxA 確認後方可送電啟動，避免空燒水泵、無水運轉或壓縮機缺油損壞。</div>
+<dl class="spec">
+<dt>DX 曲軸箱預熱檢查</dt><dd>DX 機型首次啟動前須確認壓縮機曲軸箱電熱器已提前通電（依原廠規定時數），確保冷媒未溶入冷凍油內引起開機液壓縮與失油。</dd>
+<dt>空氣側封閉確認</dt><dd>試車時若機櫃空 U 位未裝盲板或通道門未閉，壓差控制無法建立穩定訊號，將導致所有風扇全速空轉誤判。</dd>
+</dl>
+</details>
 </section>
 
 <section><h3>單機試車步驟與紀錄</h3>
+<p class="gist">依通電核對 ID、EC 風扇熱抽換檢查、冷量調節、注水測排水泵及手持儀表比對五步執行。</p>
+${HV.fig.flow([
+  {t:'核對參數 ID', sub:'群組編號與 BMS 位址'},
+  {t:'EC 風扇測試', sub:'轉向電流與拔除熱換'},
+  {t:'冷量調節測試', sub:'CW 閥行程 / DX 雙度'},
+  {t:'冷凝水泵測試', sub:'注水測一階與高水位'},
+  {t:'感測器比對', sub:'風溫水溫與壓差校正'}
+],{label:'In-Row 單機試車五步驟流程'})}
+<details class="more"><summary>展開：五步驟單機試車程序與四大類紀錄項目表</summary>
 <ol class="flow">
 <li><b>通電與參數確認</b>核對送風溫度設定、壓差 / ΔT 設定、群組編號（ID）與 BMS 通訊位址</li>
 <li><b>風扇啟動檢查</b>逐顆檢查 EC 風扇轉向、電流、轉速反應與異音；模擬單顆風扇拔除確認熱抽換與警報</li>
@@ -241,9 +478,11 @@ test:`
 <tr><td>冷媒側（DX）</td><td>壓縮機頻率、吸氣 / 排氣壓力與飽和溫度、過熱度、過冷度</td></tr>
 <tr><td>電氣與安全</td><td>A/B 電源電壓電流、漏水偵測連鎖、集水盤高水位連鎖</td></tr>
 </tbody></table></div>
+</details>
 </section>
 
 <section><h3>系統功能與整合測試（L4 / L5）</h3>
+<p class="gist">實測群組同步調速無搶風、假負載下關閉一台之 N+1 補償、全櫃上中下進風溫及斷電復電曲線。</p>
 <ul class="chk">
 <li><b>群組協調</b>：同列多台 In-Row 同時運轉，改變壓差或溫度設定，確認各台風扇同步升降速，無互相打架現象</li>
 <li><b>N+1 故障補償</b>：於假負載（load bank）運轉下，手動關閉其中一台 In-Row，驗證相鄰機台升速補償且各機櫃進風溫度仍在設計上限內</li>
@@ -252,9 +491,22 @@ test:`
 <li><b>斷電復電</b>：模擬市電中斷由發電機接手，記錄 In-Row 重啟時間、壓縮機延時啟動與機櫃進風溫升曲線</li>
 <li><b>BMS 點位</b>：逐點核對每台之送回風溫、閥開度、風扇個別轉速、漏水警報與群組狀態</li>
 </ul>
+<details class="more"><summary>展開：L4/L5 故障補償與斷電復電實測要點</summary>
+<dl class="spec">
+<dt>列端與相鄰櫃巡測</dt><dd>手動關閉一台 In-Row 後，須持續觀察至鄰近熱平衡（通常 15–30 分鐘以上），並重點量測「故障機左右兩側機櫃」及「機櫃列最末端」之上、中、下層進風溫度。</dd>
+<dt>復電延時與突入電流</dt><dd>斷電由發電機承接時，記錄群組控制器開機時間與風扇/壓縮機分批延時啟動（Staggered Start），確認冷通道溫升未觸及 IT 設備降頻上限。</dd>
+</dl>
+</details>
 </section>
 
 <section><h3>驗收標準</h3>
+<p class="gist">正常與單台故障下機櫃進風須符合 ASHRAE TC 9.9 或 BOD 上限，穩態控溫達 ±0.5–1.0 K 且漏水關閥確實。</p>
+<div class="trap">
+  <div><b>錯誤</b>L5 測試只看同列「平均進風溫度」合格就簽收，未單獨關閉一台測試 N+1 補償。</div>
+  <div><b>後果</b>真實運行發生單台跳機時，相鄰機櫃或列端機櫃上層進風迅速超溫告警。</div>
+  <div><b>正確</b>假負載滿載下逐一關閉關鍵位置機台，巡測各櫃上中下三層進風溫度皆須達標。</div>
+</div>
+<details class="more"><summary>展開：五大驗收標準與竣工移交文件明細</summary>
 <dl class="spec">
 <dt>機櫃進風溫度</dt><dd>正常與 N+1 單台故障情境下，所有機櫃進風量測點皆符合 ASHRAE TC 9.9（建議 18–27 °C）或案場 BOD 上限 <span class="tag">依案場</span></dd>
 <dt>熱平衡</dt><dd>滿載時空氣側與水側計算冷量（CW 型）誤差在量測不確定度內；水流量符合 TAB 設計平衡範圍</dd>
@@ -262,12 +514,40 @@ test:`
 <dt>漏水連鎖</dt><dd>集水盤高水位與漏水偵測均能確實觸發警報並關閉對應冰水閥</dd>
 <dt>竣工文件</dt><dd>原廠 Start-up 報告、L3/L4/L5 測試紀錄、群組控制參數備份表、BMS 點位測試報告與 O&amp;M 手冊</dd>
 </dl>
-<p class="src">出處：ASHRAE Guideline 0、Guideline 1.1；ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.；原廠 Start-up 程序。溫度控制精度為常見規格經驗值，依案場規範。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>In-Row 單機試車（L3）測試冷凝水排水系統時，除了注水啟動一階排水泵外，還必須繼續注水測試什麼連鎖功能？</p><div>必須持續注水至高水位浮球開關觸發，確認能正確發出高水位警報並連鎖關閉該台冰水控制閥（防止集水盤滿溢至白空間）。</div></div>
+<div class="recall"><p>L5 整合測試（IST）驗證 N+1 故障補償時，除了看故障機相鄰的機櫃外，還必須特別量測哪裡的上中下層進風溫度？</p><div>必須特別量測「機櫃列最末端（列端）」機櫃的上、中、下三層進風溫度，因為列端氣流補給最容易受單台停機影響而出現熱點。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>Pre-start 須確認白空間清潔、正式濾網與盲板完工、CW 排氣及 DX 曲軸箱預熱。</li>
+<li>單機試車依序檢驗群組 ID、EC 風扇熱抽換、閥/冷媒調節、高水位關閥及感測器比對。</li>
+<li>L4 實測同列群組同步升降速無搶風，並實液觸發漏液帶確認閥門關閉。</li>
+<li>L5 於假負載下實測單台停機 N+1 補償與斷電復電，巡測全列上中下進風溫。</li>
+<li>驗收須達穩態控溫 ±0.5–1.0 K 且水流量符合 TAB，並收回群組參數備份表。</li>
+</ol>
+</section>
+<p class="src">出處：ASHRAE Guideline 0、Guideline 1.1；ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.；原廠 Start-up 程序。溫度控制精度為常見規格經驗值，依案場規範。</p>`,
 
 /* ============================== 維運故障 ============================== */
 ops:`
+<div class="keys">
+  <div><b>同列比對抓飄移</b>比對同一群組各台的閥開度與風扇轉速，差異過大即代表通訊斷線、感測飄移或濾網堵塞。</div>
+  <div><b>清潔防滴必鋪布</b>白空間清 Y 型過濾器或排氣前，須先關閥洩壓並鋪吸水墊防水布，嚴防噴濺鄰近伺服器。</div>
+  <div><b>全台低速省電運轉</b>維持群組內所有健康機台共同低速分擔風量，勿設待機停機；熱點先查盲板再調水溫。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>4 週期</b><span>定期保養分級</span><small>每日巡檢·每月濾網·每季排水網·年檢（經驗值）</small></div>
+  <div class="num"><b>8/9 轉速</b><span>群組低速分擔策略</span><small>9 台共擔 8 台風量降耗電免冷啟（相似定律）</small></div>
+</div>
+
 <section><h3>日常監視與趨勢指標</h3>
+<p class="gist">觀察冷通道最高溫、同列各台閥開度與風扇轉速一致性、回風 ΔT、濾網壓差及排水泵動作頻率。</p>
+<div class="call memo"><b>同列一致性檢查法</b>「同一封閉通道內，正常各台 In-Row 的閥開度與風扇轉速應相近；若某台特別高或特別低，先查群組通訊、感測器或過濾器。」</div>
+<details class="more"><summary>展開：五大日常監視指標異常判讀明細</summary>
 <dl class="spec">
 <dt>冷通道進風溫度</dt><dd>觀察該列最高點與平均值；若特定機櫃進風逐漸升高，常為該櫃盲板缺失或鄰近 In-Row 異常</dd>
 <dt>同列各台閥開度與轉速</dt><dd>比較同一群組內各台的水閥開度與風扇轉速，差異過大代表群組通訊中斷、感測器飄移或過濾器阻塞</dd>
@@ -275,9 +555,18 @@ ops:`
 <dt>濾網壓差與水側壓差</dt><dd>濾網壓差達終阻需更換；CW 型水閥全開但冷量不足，優先檢查 Y 型過濾器前後壓差</dd>
 <dt>冷凝水泵動作頻率</dt><dd>正常顯熱運轉時不應頻繁抽水；若排水次數突增，檢查機房露點是否異常升高或冰水供水過低</dd>
 </dl>
+</details>
 </section>
 
 <section><h3>定期保養週期</h3>
+<p class="gist">依每日、每月、每季與每年四級週期執行濾網置換、清 Y 型過濾器、集水盤防生物膜及群組參數備份。</p>
+${HV.fig.timeline([
+  {t:'每日', d:'警報與一致趨勢'},
+  {t:'每月', d:'濾網壓差與封條'},
+  {t:'每季', d:'清過濾器與水盤'},
+  {t:'每年', d:'洗盤管檢漏備份'}
+],{label:'In-Row 定期保養四級週期'})}
+<details class="more"><summary>展開：定期保養四級週期明細表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>週期</th><th>項目</th></tr></thead>
 <tbody>
@@ -287,9 +576,17 @@ ops:`
 <tr><td>每年</td><td>盤管表面清潔、電氣端子紅外線測溫與鎖緊、控制閥行程校正、DX 型冷媒檢漏與壓縮機檢查、備份群組參數</td></tr>
 </tbody></table></div>
 <p>以上為一般建議週期 <span class="tag">經驗值</span>，實際應依原廠保養手冊、ASHRAE/ACCA Standard 180 及案場潔淨度條件調整。</p>
+</details>
 </section>
 
 <section><h3>故障排查表</h3>
+<p class="gist">依局部升溫、水閥全開冷量不足、集水盤積水、相鄰搶風、EC 扇故障及 DX 跳機六大現象排查。</p>
+<div class="trap">
+  <div><b>錯誤</b>在白空間清理 CW 型 In-Row 的 Y 型過濾器時，未先關閥洩壓或未在下方鋪設防水布與吸水墊。</div>
+  <div><b>後果</b>殘壓水花噴濺至相鄰高壓伺服器機櫃內，引發重大設備短路或停機事故。</div>
+  <div><b>正確</b>作業前務必關閉隔離閥、洩壓確認無壓，並在下方鋪設吸水墊與防水布防滴保護。</div>
+</div>
+<details class="more"><summary>展開：六大常見故障現象、可能原因與優先檢查表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>現象</th><th>可能原因</th><th>先檢查</th></tr></thead>
 <tbody>
@@ -301,22 +598,47 @@ ops:`
 <tr><td><b>DX 型高壓或低壓跳機</b></td><td>室外冷凝器散熱不良（高壓）、冷媒不足或膨脹閥堵塞（低壓）</td><td>室外機風扇與散熱片、冷媒過冷度 / 過熱度、電子膨脹閥</td></tr>
 </tbody></table></div>
 <div class="call warn"><b>白空間內更換元件的防滴與靜電防護</b>In-Row 位於 IT 機櫃旁，清理水側 Y 型過濾器或進行盤管排氣前，務必先關閉隔離閥、洩壓並於下方鋪設吸水墊與防水布，防止水花噴濺至相鄰伺服器機櫃。</div>
+</details>
 </section>
 
 <section><h3>EC 風扇、水泵熱抽換與備品管理</h3>
+<p class="gist">確認 N+1 餘裕充足後依 LOTO 規範熱抽換風扇，每季清集水盤防藻類堵浮球，並常備關鍵耗材。</p>
+<details class="more"><summary>展開：EC 風扇熱抽換規範、集水盤防藻與常備備品清單</summary>
 <ul>
 <li><b>熱抽換作業</b>：多數 In-Row 支援 EC 風扇與控制模組熱抽換。更換前確認同通道 N+1 餘裕充足，並依原廠手冊確認斷電或熱插拔安全規範（LOTO 原則）。</li>
 <li><b>冷凝水泵清潔</b>：集水盤長期潮濕易滋生藻類或生物膜，堵住浮球開關或小口徑排水管，每季保養時須清潔並投放適量防藻錠（依原廠規範）。</li>
 <li><b>關鍵備品</b>：因 In-Row 單台多、分布廣，現場應常備 EC 風扇模組、冷凝水泵、控制閥致動器、溫度 / 壓差感測器及各尺寸空氣濾網 <span class="tag">依案場</span>。</li>
 </ul>
+</details>
 </section>
 
 <section><h3>季節與節能操作</h3>
+<p class="gist">隨季節提高中央冰水溫度提升冰機效率、善用 N+1 全台低速分擔風量，熱點先查盲板不盲降送風溫。</p>
+${HV.fig.compare(
+  {ok:false, title:'待機停機（不推薦）', lines:['N 台全速運轉、1 台完全停機待機','風機總耗電高且備援台需冷啟動延遲','長期不動易發生風扇或閥件卡滯']},
+  {ok:true, title:'全台低速分擔（推薦）', lines:['N+1 台共同分擔風量，耗電降約兩成','單台故障時其餘立即平滑升速無斷層','搭配定期輪替平均設備運轉時數']},
+  {label:'N+1 群組運轉節能策略對照'}
+)}
+<details class="more"><summary>展開：提高冰水溫度、全台低速及避免盲降設定細節</summary>
 <ul>
 <li><b>提高冰水溫度</b>：當季節轉換或負載穩定時，在 IT 進風溫度與露點允許下提高中央冰水供水溫度，可提升<a href="#chiller">冰水機</a>效率並延長自然冷卻時數，同時減少結露風險。</li>
 <li><b>善用 N+1 全台低速運轉</b>：確認維運設定未將備援台長期設為「待機停機」，讓群組內所有健康機台共同低速分擔風量，可顯著降低風機耗電並減少啟動磨耗。</li>
 <li><b>避免過度降低送風設定</b>：發現局部熱點應先檢查盲板、封條與負載分佈，而非直接調低整列送風溫度設定。</li>
 </ul>
-<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.；ASHRAE/ACCA Standard 180；ASHRAE Handbook—HVAC Applications「Operation and Maintenance Management」；原廠保養手冊通則。保養週期與控制精度為經驗值。</p>
-</section>`
+</details>
+</section>
+
+<div class="recall"><p>為什麼正常採顯熱設計的 In-Row 空調，若維運時發現冷凝水泵動作頻率突然增加，就需要特別檢查？</p><div>因為正常顯熱運轉不應頻繁產生冷凝水；排水次數突增通常代表機房露點異常升高（如外氣除濕異常或開門過久）或冰水供水溫度過低。</div></div>
+<div class="recall"><p>當白空間某區域出現局部機櫃進風溫度偏高時，為什麼不建議直接調低整列 In-Row 的送風溫度設定？</p><div>因為局部熱點通常是機櫃盲板缺失、封條損壞或鄰近風扇異常所致；直接調低整列送風溫度不但浪費能源，還可能讓其餘區域過冷或逼近結露風險。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>每日比對同群組各台閥開度與風扇轉速一致性，抓出通訊斷線、感測飄移或濾網堵塞。</li>
+<li>每月換達終阻濾網與檢封條，每季清 Y 型過濾器與集水盤防生物膜，每年備份群組參數。</li>
+<li>白空間清濾網或排氣前必先關閥洩壓並鋪設吸水墊防水布，嚴防噴濺鄰櫃。</li>
+<li>EC 風扇熱抽換前確認 N+1 餘裕並遵守安全規範，現場常備風扇、排水泵與濾網備品。</li>
+<li>善用 N+1 全台低速分擔省電，隨季節調高冰水溫，遇局部熱點先查盲板而非降送風設定。</li>
+</ol>
+</section>
+<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》5th ed.；ASHRAE/ACCA Standard 180；ASHRAE Handbook—HVAC Applications「Operation and Maintenance Management」；原廠保養手冊通則。保養週期與控制精度為經驗值。</p>`
 });

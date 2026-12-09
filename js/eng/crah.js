@@ -1,10 +1,30 @@
-/* CRAH / CRAC 機房空調：工程分頁（設計選型 / 送審審查 / 施工安裝 / 測試試車 / 維運故障） */
+/* CRAH / CRAC 機房空調：工程分頁（設計選型 / 送審審查 / 施工安裝 / 測試試車 / 維運故障）
+   V4 樣板：圖解優先、重點先行、主動回想、重點收斂 */
 HV.eng('crah',{
 
 /* ============================== 設計選型 ============================== */
 design:`
+<div class="keys">
+  <div><b>只看淨顯熱冷量</b>IT 設備 SHF ≈ 1.0，選型須扣風扇熱與潛熱，不可只看型錄總冷量。</div>
+  <div><b>高溫冰水乾盤管</b>CHWS 12–20 °C 以上高於機房露點，可免除濕補濕能耗。</div>
+  <div><b>N+1 全部降速跑</b>備援台一起低速運轉，依相似定律大幅節省風扇三次方功耗。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>18–27 °C</b><span>IT 進風建議範圍</span><small>露點 −9 至 15 °C、RH ≤ 60%（ASHRAE TC 9.9）</small></div>
+  <div class="num"><b>10–15 K</b><span>封閉通道送回風 ΔT</span><small>開放式機房僅約 6–9 K（經驗值）</small></div>
+  <div class="num"><b>20–35 Pa</b><span>地板下靜壓</span><small>高架地板淨高建議 ≥ 600–900 mm（經驗值）</small></div>
+</div>
+
 <section><h3>設計條件：高顯熱、送回風溫差與露點隔離</h3>
-<p>資料中心 IT 設備幾乎只產生顯熱（SHF ≈ 1.0），機房空調的選型不能沿用舒適空調的參數。設計前必須先鎖定進風環境標準、露點與冰水溫度。</p>
+<p class="gist">IT 設備幾乎只產生顯熱，選型前須先鎖定進風標準、露點隔離與備援配置。</p>
+${HV.fig.compare(
+  {ok:false, title:'傳統低溫冰水（7/12 °C）', lines:['盤管表面低於機房露點','總冷量含 15–20% 潛熱除濕','機房偏乾須啟動加濕器耗水電','淨顯熱能力被潛熱吃掉']},
+  {ok:true, title:'高溫乾盤管（CHWS 12–20 °C+）', lines:['冰水供水高於機房露點不結露','100% 顯熱冷卻、機房濕度穩定','搭配通道封閉 ΔT 達 10–15 K','可提高冰水機出水溫度降 PUE']},
+  {label:'傳統低溫冰水與高溫乾盤管運轉對照'}
+)}
+<div class="call memo"><b>顯熱選型口訣</b>「高溫冰水過露點、淨顯熱扣風扇熱；N+1 全開一起慢轉，三次方省電最明顯。」</div>
+<details class="more"><summary>展開：設計條件明細（TC 9.9、冰水溫、ESP 與備援）</summary>
 <dl class="spec">
 <dt>IT 進風溫濕度</dt><dd>ASHRAE TC 9.9（5th ed., 2021）建議範圍：乾球 18–27 °C、露點 −9 °C 至 15 °C（相對濕度不超過 60%）；A1 允許範圍 15–32 °C <span class="tag">依案場 BOD</span></dd>
 <dt>冰水供 / 回水（CRAH）</dt><dd>傳統設計 7 / 12 °C 易導致盤管過度除濕；現代資料中心建議採用高溫冰水（CHWS 12–20 °C 以上、高於機房露點），讓盤管以 100% 乾盤管運轉 <span class="tag">經驗值</span></dd>
@@ -12,9 +32,12 @@ design:`
 <dt>備援配置</dt><dd>通常採 N+1 或 N+2（例如 5 台運轉 4 台能力、或 5 台全開各跑 80% 風量）；注意在「N 台運轉（其中 1 台故障或保養）」下仍需滿足 100% 機房顯熱與風量</dd>
 <dt>機外靜壓（ESP）</dt><dd>下吹式高架地板系統常見 20–35 Pa 地板下靜壓，加上機組內部濾網（初/中效）與盤管壓損；總靜壓依風路計算與型錄而定</dd>
 </dl>
+</details>
 </section>
 
 <section><h3>選型計算（風量、顯熱冷量與水流量）</h3>
+<p class="gist">盤管淨顯熱須涵蓋 IT 負載、圍護得熱與風扇發熱，並以空氣與水側雙式檢核流量。</p>
+<details class="more"><summary>展開：風量、冰水量算例與總冷量陷阱說明</summary>
 <p>機房空調選型的核心是「顯熱冷量（Sensible Cooling Capacity）」必須 ≥ IT 負載 + 風扇自發熱 + 圍護結構得熱（若冰水溫度低於露點，還需扣除潛熱除濕消耗的冷量，不可只看總冷量 Total Capacity）。</p>
 <ul>
 <li><b>空氣側風量</b>：<code>V<sub>air</sub> [m³/s] = Q<sub>sensible</sub> [kW] / (1.21 × ΔT<sub>air</sub> [K])</code>（標準海平面空氣；高溫或高海拔應依實際密度修正）。<br>例：250 kW IT 顯熱負載、送風 22 °C、回風 34 °C（ΔT = 12 K）→ <code>V<sub>air</sub> = 250 / (1.21 × 12) × 3,600 ≈ 61,983 CMH</code>。</li>
@@ -22,9 +45,17 @@ design:`
 <li><b>風扇自發熱扣除</b>：下吹式風扇位於盤管後方（Draw-through）時，風扇軸功率會直接變成熱量加在送風上，選型時盤管顯熱能力必須涵蓋「IT 負載 + 風扇耗電」。</li>
 </ul>
 <div class="call tip"><b>別被總冷量（Total Capacity）騙了</b>若選型條件給 7 °C 冰水、回風 24 °C / 50% RH，型錄上的「總冷量」可能包含 15–20% 的潛熱除濕。審查與選型時一定要核對「淨顯熱冷量（Net Sensible Capacity）」。</div>
+</details>
 </section>
 
-<section><h3>CRAH 與 CRAC 選用與氣流型式比較</h3>
+<section><h3>CRAH 與 CRAC 選用與氣流型式</h3>
+<p class="gist">大型資料中心優先採用 CRAH 配合高溫冰水降低 PUE，獨立小機房或擴建選 CRAC。</p>
+${HV.fig.tree({
+  q:'案場有無集中冰水冷源？',
+  yes:{q:'高架地板或無地板封閉？', yes:{t:'下吹式 CRAH',sub:'配高架地板 ≥ 600–900 mm'}, no:{t:'前吹 / 上吹式 CRAH',sub:'配通道封閉 · 濕度穩定'}},
+  no:{t:'選用直膨式 CRAC',sub:'獨立冷媒 · 留意低濕除濕加濕'}
+},{label:'CRAH 與 CRAC 選型決策樹'})}
+<details class="more"><summary>展開：CRAH 與 CRAC 冷源、送風、濕度與 PUE 比較表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>型式 / 項目</th><th>CRAH（冰水式）</th><th>CRAC（直膨 DX 式）</th></tr></thead>
 <tbody>
@@ -33,17 +64,37 @@ design:`
 <tr><td><b>濕度影響</b></td><td>高溫冰水時不除濕，機房濕度穩定</td><td>蒸發溫度低，運轉時持續除濕；若未加裝電熱/電極加濕器易造成低濕靜電風險</td></tr>
 <tr><td><b>PUE 與擴充性</b></td><td>大型機房 PUE 最低，易配合自然冷卻</td><td>獨立性高，適合分期小量擴建或無冰水支援的電力/通訊間</td></tr>
 </tbody></table></div>
+</details>
 </section>
 
-<section><h3>機房配置、漏水防護與控制邏輯界面</h3>
+<section><h3>機房配置、漏水防護與控制界面</h3>
+<p class="gist">確保高架地板下送風淨空、下方設集水盤與自動關閥，並以群控防止鄰機互搶。</p>
+<details class="more"><summary>展開：地板淨高、防漏水與群控介面明細</summary>
 <ul>
 <li><b>高架地板高度與障礙物</b>：下吹式 CRAH 靜壓箱下方不可堆滿冰水管與電纜橋架，否則出口靜壓損失大、氣流分佈不均。一般建議高架地板淨高 ≥ 600–900 mm（依總風量與機櫃密度而定 <span class="tag">經驗值</span>）。</li>
 <li><b>防漏水與雙電源</b>：CRAH 下方設集水盤與線型漏水偵測器（Leak detection），冰水支管加裝電動隔離閥與自動切換電源（ATS 或雙路供電，電氣部分依設計）。</li>
 <li><b>群控（Group Control）</b>：相鄰多台機組應以通訊互連，統一控制送風溫度與壓差，避免一台在加熱/加濕、隔壁台卻在強力製冷除濕的「互搶打架」現象。</li>
 </ul>
+<dl class="spec">
+<dt>線型漏水偵測配置</dt><dd>感測線須沿 CRAH 集水盤周邊與冰水閥件下方佈設，觸發警報時除了通知 BMS，亦應連鎖關閉該台冰水電動隔離閥，防止漏水擴大至高架地板下。</dd>
+<dt>雙電源與 ATS 切換</dt><dd>關鍵機房 CRAH 常採雙路供電或 ATS 切換，選型時須確認風扇與控制器於電源瞬斷切換後之自動重啟時間，避免機房斷風過久。</dd>
+</dl>
+</details>
 </section>
 
 <section><h3>常見設計錯誤</h3>
+<p class="gist">設計雷區集中在誤用總冷量、封閉後仍定風量控回溫，以及停掉備援機浪費節能。</p>
+<div class="trap">
+  <div><b>錯誤</b>採用型錄「總冷量」選機，忽略顯熱比與風扇自發熱。</div>
+  <div><b>後果</b>潛熱與風扇熱扣除後顯熱不足，導致機房 IT 進風超溫。</div>
+  <div><b>正確</b>以「淨顯熱冷量（已扣風扇發熱）」≥ IT 顯熱選型。</div>
+</div>
+<div class="trap">
+  <div><b>錯誤</b>N+1 機組平時停掉備援台，僅開 N 台運轉。</div>
+  <div><b>後果</b>白白浪費風扇轉速三次方下降的大量節能潛力。</div>
+  <div><b>正確</b>N+1 台全部開啟、共同低速運轉並設自動故障升速邏輯。</div>
+</div>
+<details class="more"><summary>展開：四大常見設計錯誤與正確做法對照表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>錯誤</th><th>後果</th><th>正確做法</th></tr></thead>
 <tbody>
@@ -52,12 +103,38 @@ design:`
 <tr><td>N+1 機組平時停掉備援台，僅開 N 台</td><td>白白浪費風扇三次方省電潛力</td><td>N+1 台全部開啟、共同低速運轉（並設自動故障升速邏輯）</td></tr>
 <tr><td>CRAH 冰水溫度設 7 °C 卻未檢討除濕補濕能耗</td><td>盤管邊冷卻邊除濕，加濕器頻繁啟動耗電耗水</td><td>將冰水供水提高至高於機房露點（乾盤管設計），或改以 MAU 獨立控制露點</td></tr>
 </tbody></table></div>
-<p class="src">出處：ASHRAE TC 9.9《Thermal Guidelines for Data Processing Environments》(5th ed., 2021)；ASHRAE TC 9.9《Datacom Equipment Power Trends and Cooling Applications》；ASHRAE Standard 127（Rating Computer and Data Processing Room Unitary Air Conditioners）。經驗值部分依實務設計通則。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>為什麼下吹式 CRAH 選型時不能直接拿型錄「總冷量」比對 IT 負載？</p><div>型錄總冷量可能包含低溫冰水下的潛熱除濕量，且抽風式風扇發熱會加在送風上；必須確認「淨顯熱冷量（已扣除風扇熱）」大於 IT 顯熱。</div></div>
+<div class="recall"><p>通道封閉後，CRAH 的水閥與 EC 風扇應分別控制什麼變數？</p><div>冰水閥控制送風溫度（或最熱點溫度），EC 風扇則同步追蹤地板下靜壓或冷熱通道壓差，不應再以回風溫度定風量運轉。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>IT 幾乎全為顯熱（SHF ≈ 1.0），選型必看扣除風扇熱後的「淨顯熱冷量」。</li>
+<li>CRAH 採高溫冰水（12–20 °C+ 高於露點）乾盤管運轉，可免除濕與補濕浪費。</li>
+<li>空氣風量 <code>V = Q / (1.21 × ΔT)</code>，封閉通道 ΔT 約 10–15 K、開放僅 6–9 K。</li>
+<li>N+1 台機組平時應全部低速並聯運轉，並透過群控同步防打架。</li>
+<li>機組下方須設集水盤、線型漏水偵測與冰水電動隔離閥連鎖。</li>
+</ol>
+</section>
+<p class="src">出處：ASHRAE TC 9.9（5th ed., 2021）《Thermal Guidelines》與《Datacom Equipment Power Trends》；ASHRAE 127。經驗值依實務通則。</p>`,
 
 /* ============================== 送審審查 ============================== */
 review:`
+<div class="keys">
+  <div><b>必查淨顯熱與終阻</b>選型須在案場工況輸出，計入風扇發熱與濾網髒污壓損。</div>
+  <div><b>N 台須扛 100% 載</b>扣除 1 台故障或保養後，總風量與顯熱仍須滿足全額負載。</div>
+  <div><b>防打架與漏水連鎖</b>控制說明須寫明群控同步機制與漏水自動關閉隔離閥。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>0 kW</b><span>乾盤管潛熱要求</span><small>CHWS 高於露點時選型潛熱應為零（依案場）</small></div>
+  <div class="num"><b>35 °C+</b><span>CRAC 室外降額基準</span><small>不可只看 35 °C 標稱值，須依案場高溫重算（依案場）</small></div>
+</div>
+
 <section><h3>送審文件清單</h3>
+<p class="gist">缺少淨顯熱計算、風扇曲線或雙電源諧波資料即無法完成介面審查，應退回補件。</p>
 <ul class="chk">
 <li>設備型錄與原廠選型軟體計算書（清楚區分總冷量、<b>淨顯熱冷量</b>、潛熱冷量與風扇耗電）</li>
 <li>機組外觀尺寸圖、操作重量、維修空間（前/後/側門開門空間與盤管/風扇抽換空間）</li>
@@ -68,9 +145,26 @@ review:`
 <li>電氣資料：雙電源切換（ATS 如有）、滿載電流（FLA）、短路耐受電流（SCCR）與諧波資料<small>電氣部分請相關專業另行審查</small></li>
 <li>控制邏輯說明書（送風/回風控制切換、靜壓控制、群控防打架邏輯、漏水連動關閥）與 BMS 點表</li>
 </ul>
+<details class="more"><summary>展開：送審文件核對細節與電氣介面邊界</summary>
+<dl class="spec">
+<dt>選型軟體輸出格式</dt><dd>不可僅附型錄封面標稱表，須由原廠選型軟體以案場回風乾濕球、機外靜壓、冰水溫差及濾網終阻條件輸出，清楚列出總冷量、淨顯熱冷量與風扇軸功率。</dd>
+<dt>控制閥與閥權度</dt><dd>CRAH 二通比例閥須核對 Cv 值與設計壓降，確保閥權度足夠（避免全開壓降過小導致低載控制失靈），並確認關閉壓差大於系統水泵關斷壓差。</dd>
+<dt>風扇性能與 N+1 曲線</dt><dd>EC 風扇性能曲線須明確標示正常設計運轉點及單顆風扇故障時（N+1）的升速工作點、轉速百分比與輸入功率，確認不超出馬達額定電流。</dd>
+<dt>濾網規格與壓損</dt><dd>須載明初/中效濾網過濾等級（如 MERV 或 ISO 16890）、尺寸數量、潔淨初阻及設計終阻，並確認風扇選型已計入濾網髒污壓損。</dd>
+<dt>電氣與諧波審查邊界</dt><dd>EC 風扇總諧波失真（THD）、FLA、SCCR 與雙電源 ATS 切換時間對控制盤之影響，空調專業核對資料齊全後，標註「電氣部分請相關專業另行審查」。</dd>
+</dl>
+</details>
 </section>
 
 <section><h3>選型報告逐項核對</h3>
+<p class="gist">依序檢核回風條件、淨顯熱、濾網終阻靜壓、乾盤管零潛熱與 N 台備援能力。</p>
+${HV.fig.flow([
+  {t:'回風與露點', sub:'符合案場 BOD'},
+  {t:'淨顯熱能力', sub:'扣風扇熱與潛熱'},
+  {t:'終阻靜壓', sub:'含濾網髒污壓損'},
+  {t:'水側與閥權', sub:'壓降回饋水力'},
+  {t:'N 台備援', sub:'扣 1 台仍滿載', hold:true}
+],{label:'CRAH/CRAC 選型報告五步核對'})}
 <ul class="chk">
 <li>選型條件之回風乾球 / 濕球（或露點）與設計條件一致</li>
 <li><b>淨顯熱冷量（Net Sensible Capacity）</b>已扣除風扇馬達發熱，且大於設計要求</li>
@@ -80,10 +174,19 @@ review:`
 <li>N 台運轉（扣除 1 台故障或保養）時之總風量與總顯熱能力仍滿足 100% 機房設計負載</li>
 <li>CRAC 機組須核對室外高溫降額後之能力（不可只看 35 °C 標稱值）</li>
 </ul>
+<details class="more"><summary>展開：ASHRAE 127 測試基準與案場工況差異說明</summary>
 <div class="call std"><b>ASHRAE 127 標準測試參考</b>機房精密空調之標稱額定條件通常依 ASHRAE Standard 127，但案場高回風、高溫冰水或高架地板靜壓皆與標準條件不同，送審必須以<b>案場工況</b>輸出選型報告。</div>
+<dl class="spec">
+<dt>CRAC 室外降額檢核</dt><dd>台灣夏季室外乾球常高於 35 °C（若設於屋頂或通風不良處更高），送審須以案場最高室外設計溫度重跑壓縮機能力與高壓保護極限，確認不降額不足或高壓跳機。</dd>
+<dt>濾網終阻 vs 初阻</dt><dd>選型報告應以規格書規定之濾網設計終阻（或半阻塞壓損）檢核風扇轉速與功率餘裕，同時確認潔淨初阻時風扇不致過電流。</dd>
+<dt>N 台運轉備援檢核</dt><dd>須核對扣除 1 台故障或保養機組後，剩餘 N 台運轉之總風量與總淨顯熱冷量仍滿足 100% 機房設計負載，不可僅以全數台數加總驗算。</dd>
+<dt>高溫乾盤管潛熱檢核</dt><dd>採 12–20 °C 以上高溫冰水時，選型報告輸出之潛熱冷量須為 0 kW（或極微），且原廠須確認盤管表面高於機房露點無結露風險。</dd>
+</dl>
+</details>
 </section>
 
 <section><h3>圖面與界面檢查</h3>
+<p class="gist">核對四面維修淨空、地板底座齊平、正負壓存水彎與漏水自動關閥連鎖。</p>
 <ul class="chk">
 <li>機組四周維修淨空（含電氣盤開門、濾網更換、風扇馬達吊換、盤管抽出方向）未與柱位或機櫃衝突</li>
 <li>下吹式底座（Floor stand）高度與高架地板完工面齊平，且預留避震與風道導流空間</li>
@@ -92,9 +195,27 @@ review:`
 <li>CRAC 冷媒管徑、回油彎（Oil trap）與最大高差/等效長度標示清楚</li>
 <li>線型漏水偵測與自動關閉冰水隔離閥之連鎖邏輯已標示於控制圖</li>
 </ul>
+<details class="more"><summary>展開：底座介面、存水彎與冷媒管審查細節</summary>
+<dl class="spec">
+<dt>底座與地板下空間</dt><dd>下吹式底座須獨立錨固於結構樓板，且出口下方不可有橫樑、主幹管或線槽擋住送風流道；底座周邊須預留氣密收邊細部。</dd>
+<dt>存水彎水封方向</dt><dd>集水盤位於風扇吸入負壓側時，存水彎須有足夠負壓水封高度防空氣倒吸積水；若為正壓段則防噴霧溢流，圖面須標註水封高度尺寸。</dd>
+</dl>
+</details>
 </section>
 
 <section><h3>常見缺漏與審查意見寫法</h3>
+<p class="gist">審查意見須明確要求補齊淨顯熱、終阻風量、群控防打架與漏水關閥連鎖。</p>
+${HV.fig.compare(
+  {ok:false, title:'送審退件高頻問題', lines:['僅列總冷量未扣風扇發熱','以潔淨濾網初阻算風機靜壓','漏寫群控防互搶機制','缺漏水觸發關閉電動閥連鎖']},
+  {ok:true, title:'業主方意見寫法重點', lines:['要求輸出案場工況淨顯熱冷量','要求依濾網終阻重核風量與功耗','要求補充多台群控防打架邏輯','電氣 THD 與雙電源請相關專業另審']},
+  {label:'CRAH/CRAC 送審缺漏與意見重點對照'}
+)}
+<div class="trap">
+  <div><b>錯誤</b>審查選型時只看風扇在潔淨濾網（初阻）下風量有達標就核可。</div>
+  <div><b>後果</b>濾網微髒壓損上升後風量立刻不足，且 N+1 故障時無力升速補償。</div>
+  <div><b>正確</b>要求依規格書「濾網終阻」及 N 台運轉工況重新核算風量與靜壓。</div>
+</div>
+<details class="more"><summary>展開：五大常見缺漏與業主口吻審查意見範例表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>常見缺漏</th><th>意見範例（業主口吻）</th></tr></thead>
 <tbody>
@@ -104,12 +225,50 @@ review:`
 <tr><td>漏水偵測與電動閥連鎖未明確</td><td>請於控制說明及點表中明確納入集水盤/地板下漏水偵測觸發後，自動關閉該台冰水電動隔離閥之連鎖邏輯。</td></tr>
 <tr><td>電氣雙電源或諧波資料不足</td><td>請補充 EC 風扇總諧波失真（THD）及雙電源切換時間對控制盤之影響，電氣部分請相關專業另行審查。</td></tr>
 </tbody></table></div>
-<p class="src">出處：ASHRAE Standard 127；業主方機電送審審查實務；ASHRAE TC 9.9 相關設計指南。</p>
-</section>`,
+<dl class="spec">
+<dt>審查意見追蹤與補件要求</dt><dd>若退件或條件核可，應要求廠商於下次送審檢附「審查意見回覆對照表」，逐條載明修正頁次、淨顯熱數值變化與控制點表更新內容，避免漏項反覆補件。</dd>
+<dt>群控與 BMS 點表核對</dt><dd>點表須明確列出每台 CRAH 的送/回風溫度、濾網壓差警報、EC 風扇轉速與故障狀態、二通閥開度回饋及漏水連鎖關閥狀態。</dd>
+</dl>
+</details>
+</section>
+
+<div class="recall"><p>審查 CRAH 高溫乾盤管選型報告時，潛熱冷量欄位應該呈現什麼數值？</p><div>因冰水供水高於機房露點，選型報告之潛熱冷量應為 0（或極微），且須標註盤管表面無結露。</div></div>
+<div class="recall"><p>審查 EC 風扇諧波（THD）與雙電源切換時間時，空調專業的審查邊界為何？</p><div>空調專業僅核對資料齊全性與控制盤介面，並在審查意見明確標註「電氣部分請相關專業另行審查」。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>選型報告必以案場條件輸出，明確列出扣除風扇熱後的「淨顯熱冷量」。</li>
+<li>風扇選型須以「濾網終阻」檢核，且 N 台運轉（扣 1 台）須滿足 100% 負載。</li>
+<li>高溫乾盤管須確認潛熱冷量為 0；CRAC 須檢核室外高溫降額能力。</li>
+<li>圖面核對底座齊平、抽換空間、正負壓存水彎及漏水自動關閥連鎖。</li>
+<li>EC 風扇 THD 諧波與雙電源切換資料齊全後，標註請電氣專業另行審查。</li>
+</ol>
+</section>
+<p class="src">出處：ASHRAE Standard 127；業主方機電送審審查實務；ASHRAE TC 9.9 相關設計指南。</p>`,
 
 /* ============================== 施工安裝 ============================== */
 build:`
+<div class="keys">
+  <div><b>底座錨固結構板</b>下吹式機組必須坐落於獨立鋼構底座並錨固樓板，不可壓在地板面板。</div>
+  <div><b>靜壓取樣避直吹</b>取壓管不可插在出風口正下方，應拉至冷通道中間並加靜壓頭。</div>
+  <div><b>盤管走旁通沖洗</b>細銅管盤管極易被焊渣堵死，總管沖洗時必關機組閥走旁通。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>≥ 600–900 mm</b><span>高架地板建議淨高</span><small>確保底座下出風靜壓空間（經驗值）</small></div>
+  <div class="num"><b>24 hr</b><span>CRAC 冷媒管保壓</span><small>充氮焊接後氮氣保壓壓降檢核（依規範）</small></div>
+</div>
+
 <section><h3>施工順序總覽</h3>
+<p class="gist">先做結構防水與獨立底座，完成地板下封堵、旁通沖洗與保溫後才蓋高架地板。</p>
+${HV.fig.flow([
+  {t:'防水與底座', sub:'獨立錨固結構板'},
+  {t:'進場就位', sub:'避震與底座氣密'},
+  {t:'封堵與管線', sub:'試壓保溫·漏水線', hold:true},
+  {t:'旁通沖洗', sub:'CRAC 充氮保壓', hold:true},
+  {t:'排水與配線', sub:'存水彎·靜壓取樣'}
+],{label:'CRAH / CRAC 施工安裝五階段與停留點'})}
+<details class="more"><summary>展開：七步驟完整施工順序明細</summary>
 <ol class="flow">
 <li><b>地面防水與支架安裝</b>機組下方樓板塗刷防水層、預埋或固定高架地板底座（Floor stand）並調整水平</li>
 <li><b>機組進場與就位</b>檢查外觀、型號、風扇轉動；吊裝/搬運就位並鎖固避震墊片</li>
@@ -119,29 +278,57 @@ build:`
 <li><b>冷凝水排水與漏水偵測</b>接出集水盤排水管（含存水彎），鋪設機組內與地板下漏水感測線</li>
 <li><b>電氣與控制配線</b>雙電源、通訊群控線、靜壓感測管（取樣點設於代表性冷通道地板下）</li>
 </ol>
+</details>
 </section>
 
 <section><h3>底座、氣密與抗震安裝要點</h3>
+<p class="gist">封閉蓋板前須檢核樓板防水、底座錨固、地板下線孔毛刷封堵與靜壓取樣管位置。</p>
+<details class="more"><summary>展開：底座支撐、氣密封堵、取樣點與蓋板前 Hold Point</summary>
 <ul>
 <li><b>底座獨立支撐</b>：下吹式 CRAH/CRAC 重量大，必須坐落在獨立的鋼構底座（Floor stand）上並錨固於原結構樓板，<b>不可直接壓在高架地板面板上</b>。</li>
 <li><b>地板下氣密封堵</b>：高架地板四周牆邊、線纜貫穿孔（Cable cutout）及機組底座周邊未封堵的縫隙，都會成為靜壓漏風點（Bypass），施工完成前必須確實加裝毛刷封條或氣密擋板。</li>
 <li><b>靜壓感測點位置</b>：壓差感測器（DP sensor）的取樣管不可放在 CRAH 出風口正下方（動壓干擾極大），應拉至機櫃冷通道中間的地板下代表性位置，且管口加裝靜壓頭。</li>
 </ul>
 <div class="call hold"><b>高架地板蓋板封閉前 Hold Point</b>結構樓板防水、地板下所有冰水管試壓與保溫、底座錨栓固定與線型漏水偵測線位置均已檢查合格。</div>
+<dl class="spec">
+<dt>底座水平與減振墊片</dt><dd>鋼構底座高度須與高架地板完工面精準齊平，底座與機組間須依原廠圖說設置防振墊片，並確認底座內部氣流導流空間無任何管線阻擋。</dd>
+<dt>線型漏水偵測佈設</dt><dd>漏水感測線須緊貼結構樓板防水層或集水盤低點，避開可能被高架地板支撐腳座壓斷的路徑，並於地板蓋板封閉前完成分段導通與模擬滴水測試。</dd>
+</dl>
+</details>
 </section>
 
 <section><h3>配管、沖洗與排水細節</h3>
+<p class="gist">CRAH 須旁通沖洗並清網，CRAC 須充氮焊接與抽真空，排水管須依壓差設存水彎。</p>
+${HV.fig.compare(
+  {ok:false, title:'錯誤：直接沖洗或無水封排水', lines:['總管焊渣直接衝入細銅管盤管','CRAC 焊接未充氮產生氧化銅皮','排水未設存水彎造成吸氣積水']},
+  {ok:true, title:'正確：旁通隔離與規範施工', lines:['關閉 CRAH 閥走旁通並清過濾器','CRAC 充微正壓氮氣焊接與抽真空','依正負壓設計足夠水封高存水彎']},
+  {label:'CRAH/CRAC 管路沖洗與排水施工對照'}
+)}
+<details class="more"><summary>展開：旁通沖洗、充氮焊接、存水彎與保溫前 Hold Point</summary>
 <ul>
 <li><b>CRAH 旁通沖洗</b>：冰水盤管銅管管徑細、易堵塞，總管沖洗時必須關閉 CRAH 進出口隔離閥並走臨時旁通，沖洗清澈並清洗 Y 型過濾器後才可通水進入盤管。</li>
 <li><b>CRAC 充氮焊接與抽真空</b>：分體式 CRAC 現場冷媒配管焊接時必須全程通入微正壓氮氣防氧化皮；保壓測漏與深度抽真空合格後再依管長計算追加冷媒量。</li>
 <li><b>排水管存水彎（P-trap）</b>：若集水盤位於風扇負壓側（吸入段）或正壓側，排水管必須依壓力差設計足夠水封高度的存水彎，避免空氣倒吸造成積水無法排出或直接噴出水霧。</li>
 </ul>
 <div class="call hold"><b>保溫與試車前 Hold Point</b>CRAH 冰水管路已完成試壓、旁通沖洗與保溫；CRAC 冷媒管已完成氮氣保壓（常見 24 小時壓降檢核 <span class="tag">依規範</span>）與抽真空紀錄。</div>
+</details>
 </section>
 
-<section><h3>常見施工缺失與後果</h3>
+<section><h3>常見施工缺失</h3>
+<p class="gist">漏封線纜開孔、靜壓管插在出風口下方與盤管參與沖洗，是最常見的現場地雷。</p>
+<div class="trap">
+  <div><b>錯誤</b>將地板下靜壓取樣管直接插在 CRAH 出風口正下方。</div>
+  <div><b>後果</b>感測器讀到局部劇烈動壓與亂流，導致 EC 風扇轉速震盪不穩。</div>
+  <div><b>正確</b>取樣管拉至機櫃冷通道中間地板下代表位置，並加裝靜壓頭。</div>
+</div>
+<div class="trap">
+  <div><b>錯誤</b>高架地板線纜開孔與底座周邊未裝毛刷封條或氣密擋板。</div>
+  <div><b>後果</b>大量冷風從機櫃後方或牆邊旁通漏走，冷通道缺風且 CRAH 低 ΔT。</div>
+  <div><b>正確</b>高架地板蓋板封閉前完成所有開孔、牆邊與底座氣密封堵查驗。</div>
+</div>
+<details class="more"><summary>展開：五大常見施工缺失與後果對照表</summary>
 <div class="scroll"><table class="stack">
-<thead><tr><th>施工缺失</th><th>後果</th></tr></thead>
+<thead><tr><th>缺失</th><th>後果</th></tr></thead>
 <tbody>
 <tr><td>高架地板線纜開孔未做毛刷氣密</td><td>大量冷風直接從機櫃後方或牆邊漏走，冷通道風量不足、CRAH 低 ΔT</td></tr>
 <tr><td>靜壓取樣管直接插在機組出風口正下方</td><td>讀到局部亂流與動壓，導致 EC 風扇轉速劇烈震盪</td></tr>
@@ -149,12 +336,47 @@ build:`
 <tr><td>CRAC 冷媒管焊接未充氮</td><td>管內產生氧化銅皮，運轉後堵塞膨脹閥與壓縮機濾網</td></tr>
 <tr><td>集水盤排水未設存水彎或坡度不足</td><td>冷凝水排不出而滿溢至高架地板下，觸發漏水警報甚至設備跳電</td></tr>
 </tbody></table></div>
-<p class="src">出處：原廠安裝操作維護手冊（IOM）通則；ASHRAE Handbook—HVAC Systems and Equipment；資料中心施工品質管理實務。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>為什麼高架地板線纜開孔與機組底座縫隙一定要在施工期全數封堵？</p><div>未封堵的開孔與縫隙會造成地板下靜壓大量旁通漏風（Bypass），導致冷通道風量不足與機房回風偏低（低 ΔT）。</div></div>
+<div class="recall"><p>分體式 CRAC 現場冷媒管焊接時若未通入氮氣會有什麼後果？</p><div>管內高溫會產生氧化銅皮，運轉後隨冷媒循環堵塞膨脹閥與壓縮機濾網，造成系統異常或壓縮機損毀。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>下吹式 CRAH/CRAC 須坐落於錨固結構樓板的獨立底座，不可壓在地板面板。</li>
+<li>高架地板封閉前須完成樓板防水、試壓保溫、漏水偵測線與全區氣密封堵。</li>
+<li>地板下靜壓取樣管應設於冷通道中間代表性位置並加靜壓頭，避開出風直吹。</li>
+<li>CRAH 總管沖洗必走旁通並清過濾器；CRAC 冷媒管必充氮焊接與 24 小時保壓。</li>
+<li>集水盤排水管須依風扇正負壓設計足夠水封高度的存水彎（P-trap）。</li>
+</ol>
+</section>
+<p class="src">出處：原廠安裝操作維護手冊（IOM）通則；ASHRAE Handbook—HVAC Systems and Equipment；資料中心施工品質管理實務。</p>`,
 
 /* ============================== 測試試車 ============================== */
 test:`
+<div class="keys">
+  <div><b>先備妥冰水與氣密</b>開機前須完成管路沖洗、乾淨濾網安裝與高架地板孔洞封堵。</div>
+  <div><b>L4 必測斷電與漏水</b>實測單台故障升速補償、漏水自動關閥及消防連鎖。</div>
+  <div><b>L5 假負載驗熱點</b>以 Load bank 滿載測試驗證冷熱通道 ΔT 與無熱點超標。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>±0.5–1.0 K</b><span>送風溫度穩態精度</span><small>穩定負載下維持設定值範圍（常見規格）</small></div>
+  <div class="num"><b>±5–10 %</b><span>TAB 風量平衡容許</span><small>實測總風量達設計值誤差內（依規範）</small></div>
+  <div class="num"><b>±5 %</b><span>CRAH 水側流量誤差</span><small>二通閥全關時須無明顯內漏（依規範）</small></div>
+</div>
+
 <section><h3>測試階段總覽（對應 Commissioning L1–L5）</h3>
+<p class="gist">從 L1 氣密耐壓到 L5 假負載滿載與 N+1 斷電測試，逐層驗證單機與系統功能。</p>
+${HV.fig.timeline([
+  {t:'L1', d:'氣密與模擬測'},
+  {t:'L2', d:'外觀保壓清點'},
+  {t:'L3', d:'單機風水平衡'},
+  {t:'L4', d:'群控與漏水測'},
+  {t:'L5', d:'假負載整合測'}
+],{label:'CRAH / CRAC 測試五階段 (L1–L5) 時間軸'})}
+<details class="more"><summary>展開：L1–L5 測試內容與見證分工表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>階段</th><th>內容</th><th>誰做 / 誰見證</th></tr></thead>
 <tbody>
@@ -164,9 +386,11 @@ test:`
 <tr><td><b>L4 系統功能測試</b></td><td>送風溫度 PID、靜壓控制迴路、群控輪替與故障切換、漏水連動關閥、BMS 點位</td><td>控制廠商 + 原廠，CxA 主持</td></tr>
 <tr><td><b>L5 整合測試（IST）</b></td><td>搭配假負載（Load bank）模擬 IT 滿載、N+1 單台斷電/故障測試、雙電源切換</td><td>全系統，業主見證</td></tr>
 </tbody></table></div>
+</details>
 </section>
 
 <section><h3>試車前條件（Pre-start）</h3>
+<p class="gist">確認水系統穩定、地板封堵完成、乾淨濾網就位且漏水與相序測試正常才開機。</p>
 <ul class="chk">
 <li>冰水一次/二次側系統已沖洗完成、充水排氣且水溫穩定（CRAH）；CRAC 冷媒管路已依原廠要求完成抽真空與定量充填</li>
 <li>高架地板已鋪設完成，開孔地板位置依設計配置，非送風孔洞已封堵氣密</li>
@@ -174,10 +398,27 @@ test:`
 <li>線型漏水偵測系統已測試正常，集水盤排水暢通</li>
 <li>雙電源（如有）相序正確、控制盤電壓正常</li>
 </ul>
+<details class="more"><summary>展開：L3 開機前停留點與前置查驗重點</summary>
 <div class="call hold"><b>L3 開機前</b>確認冰水系統已建壓循環（CRAH），或室外冷凝器風扇/泵浦已備妥（CRAC），且高架地板下無人員作業。</div>
+<dl class="spec">
+<dt>濾網與機室清潔</dt><dd>切勿在機房內尚有水泥粉塵或未裝濾網狀態下啟動風扇，否則粉塵將直接卡死盤管鰭片並吹入機櫃區。</dd>
+<dt>雙電源與相序</dt><dd>送電前確認主備電源相序一致、ATS 切換測試正常，避免切換瞬間造成風扇反轉或控制盤重啟時間過長。</dd>
+<dt>TAB 測試前置準備</dt><dd>高架地板開孔面板須依設計圖擺放於冷通道，非送風區域與機櫃線纜開孔須完成封堵，否則 TAB 風量與地板下靜壓量測將嚴重失真。</dd>
+<dt>感測器校正確認</dt><dd>送/回風溫度、露點及地板下微壓差感測器須於試車前完成校正比對並留存校正紀錄，確保後續 PID 控制測試基準正確。</dd>
+</dl>
+</details>
 </section>
 
 <section><h3>單機試車與功能測試步驟</h3>
+<p class="gist">依序完成轉向與三段調速、水閥與冷媒平衡、PID 控制、N+1 故障切換與假負載驗證。</p>
+${HV.fig.flow([
+  {t:'風扇點動', sub:'轉向與 30/60/100%'},
+  {t:'水側/冷媒', sub:'流量壓降與行程'},
+  {t:'溫壓 PID', sub:'送風溫與靜壓追隨'},
+  {t:'N+1 與連鎖', sub:'故障升速·漏水關閥'},
+  {t:'L5 假負載', sub:'滿載 ΔT 與無熱點'}
+],{label:'CRAH / CRAC 單機試車與功能測試五步驟'})}
+<details class="more"><summary>展開：六步驟詳細測試程序</summary>
 <ol class="flow">
 <li><b>單機點檢與風扇測試</b>確認 EC 風扇轉向正確、逐段調速（30 / 60 / 100%）無共振異音，記錄各段風速/風量（TAB）與電流</li>
 <li><b>水側平衡與閥門測試（CRAH）</b>確認單台設計冰水流量、量測二通閥 0–100% 行程與全關無內漏；或測試 CRAC 壓縮機過熱度/過冷度與高低壓</li>
@@ -186,31 +427,81 @@ test:`
 <li><b>安全連鎖測試</b>模擬漏水偵測警報觸發，確認 CRAH 立即停機並關閉冰水電動隔離閥；模擬消防極早期煙霧/火警訊號連動停機（依設計）</li>
 <li><b>假負載整合測試（L5）</b>使用電熱假負載箱（Load bank）加載至設計負載，確認冷熱通道實際 ΔT、無明顯熱點（Hot spot）且 PUE/耗電趨勢合理</li>
 </ol>
+</details>
 </section>
 
 <section><h3>驗收標準與紀錄項目</h3>
+<p class="gist">驗證穩態 ±0.5–1.0 K 控溫、TAB 風水量誤差及完整交付文件，嚴防跳過 N+1 實測。</p>
+<div class="trap">
+  <div><b>錯誤</b>試車只測單台風扇轉動與靜態點位，沒模擬「運轉中斷電 1 台」的 N+1 切換。</div>
+  <div><b>後果</b>無法驗證群控是否真的能自動升速補償靜壓，上線後單台故障即釀熱點跳機。</div>
+  <div><b>正確</b>L4/L5 必實測切斷 1 台電源，確認其餘台數升速且冷通道進風不超標。</div>
+</div>
+<details class="more"><summary>展開：四大驗收基準與交付文件明細</summary>
 <dl class="spec">
 <dt>送風溫度穩定度</dt><dd>穩定負載下送風溫度維持在設定值 ±0.5–1.0 K 以內 <span class="tag">常見規格</span></dd>
 <dt>風量平衡（TAB）</dt><dd>各台機組實測總風量達設計值 ±5%（或 ±10%）以內，且開孔地板出風分佈均勻 <span class="tag">依規範</span></dd>
 <dt>水側流量（CRAH）</dt><dd>實測冰水流量達設計值 ±5% 以內，二通閥全關時無明顯溫降內漏</dd>
 <dt>交付文件</dt><dd>TAB 風量與水量平衡報告、原廠 Start-up 報告、L4/L5 測試紀錄、群控參數設定清單</dd>
+<dt>L5 假負載驗證重點</dt><dd>假負載測試須於滿載運轉下實測冷熱通道實際 ΔT、確認無明顯熱點超標，並記錄單台斷電故障時其餘台數升速補償後的最高機櫃進風溫度。</dd>
 </dl>
-<p class="src">出處：ASHRAE Guideline 0、Guideline 1.1；NEBB / AABC TAB 測試調整平衡通則；ASHRAE Standard 127。控制精度與平衡容許誤差依案場規範。</p>
-</section>`,
+</details>
+</section>
+
+<div class="recall"><p>試車測試 CRAH 群控的 N+1 故障切換時，應觀察哪兩項核心結果？</p><div>觀察其餘運轉台數是否自動升速補償地板下靜壓，以及冷通道機櫃進風溫度是否仍維持在設計上限內。</div></div>
+<div class="recall"><p>進行 L4 安全連鎖測試時，模擬線型漏水偵測觸發後系統應有什麼反應？</p><div>該台 CRAH 應立即發出警報並停機，同時自動關閉該台支管的冰水電動隔離閥，防止漏水擴大。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>L3 開機前必完成水系統充水穩定、乾淨濾網就位、地板氣密封堵與相序確認。</li>
+<li>單機試車須逐段測試 EC 風扇 30/60/100% 調速、二通閥行程全關無內漏。</li>
+<li>L4 必實測送風 PID、靜壓追隨、群控輪替及漏水觸發自動關閥連鎖。</li>
+<li>L5 以假負載滿載實測 N+1 單台斷電故障補償，驗證冷通道無熱點超溫。</li>
+<li>驗收標準：送風 ±0.5–1.0 K、TAB 風量 ±5–10%、水量 ±5% 並收回完整報告。</li>
+</ol>
+</section>
+<p class="src">出處：ASHRAE Guideline 0、Guideline 1.1；NEBB / AABC TAB 測試調整平衡通則；ASHRAE Standard 127。控制精度與平衡容許誤差依案場規範。</p>`,
 
 /* ============================== 維運故障 ============================== */
 ops:`
+<div class="keys">
+  <div><b>看 ΔT 與轉速趨勢</b>負載沒變但 ΔT 縮小或轉速爬升，代表地板未蓋、缺盲板或濾網髒。</div>
+  <div><b>嚴禁多片掀開地板</b>拉線時同時掀開多片高架地板不蓋回，會瞬間毀掉靜壓造成熱點。</div>
+  <div><b>年度校正防互搶</b>溫濕度與靜壓感測器須每年校正，避免偏差引發鄰近機組打架。</div>
+</div>
+
+<div class="nums">
+  <div class="num"><b>&lt; 30 % RH</b><span>過濕除濕警戒線</span><small>高溫乾盤管不應排水，持續低濕須查露點（經驗值）</small></div>
+  <div class="num"><b>每年 1 次</b><span>感測器校正週期</span><small>溫濕度與微壓差感測器定期校正（經驗值）</small></div>
+</div>
+
 <section><h3>日常監控與關鍵指標</h3>
-<p>機房空調維運的重點是確保<b>「冷通道進風達標」</b>與<b>「不讓冷熱風混流拖垮效率」</b>，每日/每週應追蹤：</p>
+<p class="gist">透過追蹤送回風 ΔT、靜壓與風扇轉速、水閥開度及排水乾燥狀態，提早抓出旁通與阻塞。</p>
+${HV.fig.compare(
+  {ok:null, title:'回風 ΔT 縮小（同負載）', lines:['現象：IT 負載未變但回風溫下降','原因：地板掀開未蓋、機櫃缺盲板','結果：冷風短路旁通、效率下降','對策：巡檢地板蓋板與盲板完整性']},
+  {ok:null, title:'風扇轉速逐月爬升', lines:['現象：地板靜壓正常但轉速升高','原因：初/中效濾網髒污壓損增加','或新增未封堵地板開孔大量漏風','對策：查濾網壓差與新增開孔毛刷']},
+  {label:'CRAH 日常兩大關鍵趨勢判讀'}
+)}
+<div class="call memo"><b>維運判讀口訣</b>「水閥全開溫降不下來查氣塞或過濾器；乾盤管排水管滴水查露點滲入或冰水太冷。」</div>
+<details class="more"><summary>展開：四大日常監控指標明細</summary>
 <dl class="spec">
 <dt>送回風溫差 ΔT</dt><dd>若機櫃負載沒變，但 CRAH 回風溫度突然下降、ΔT 縮小，通常代表高架地板被打開未蓋回，或機櫃盲板（Blanking panel）脫落造成冷風短路旁通</dd>
 <dt>地板下靜壓與風扇轉速</dt><dd>若靜壓正常但風扇轉速逐月爬升，代表濾網髒污壓損增加，或新增了未封堵的地板開孔漏風</dd>
 <dt>冰水閥開度與水側 ΔT（CRAH）</dt><dd>水閥開度 100% 但送風溫度仍壓不下來，代表冰水溫太高、流量不足或盤管氣塞/結垢；若水閥開度小、水側 ΔT 極小，可能是三通/二通閥內漏或低 ΔT 症候群</dd>
 <dt>冷凝水排水與濕度</dt><dd>高溫乾盤管 CRAH 的排水管平時應為乾燥無水；若突然持續滴水，代表機房露點升高（外氣滲入）或冰水供水過低</dd>
 </dl>
+</details>
 </section>
 
 <section><h3>定期保養週期</h3>
+<p class="gist">依日、月、季與半年/年週期巡檢與清潔，裝修初期粉塵多時須大幅縮短濾網更換期。</p>
+${HV.fig.timeline([
+  {t:'日/週', d:'巡檢趨勢與漏水'},
+  {t:'每月', d:'查濾網壓差水盤'},
+  {t:'每季', d:'EC 電流與水閥'},
+  {t:'半年/年', d:'清盤管與校正'}
+],{label:'CRAH / CRAC 四級保養週期'})}
+<details class="more"><summary>展開：定期保養週期明細表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>週期</th><th>保養項目</th></tr></thead>
 <tbody>
@@ -220,9 +511,17 @@ ops:`
 <tr><td>每半年 / 每年</td><td>徹底吸塵清潔盤管鰭片與機組內部、檢查高架地板氣密封條、校正溫濕度與靜壓感測器；CRAC 需檢查冷媒視窗、高低壓、乾燥過濾器壓差與壓縮機絕緣</td></tr>
 </tbody></table></div>
 <p>以上週期為一般經驗值 <span class="tag">經驗值</span>，新建機房初期裝修粉塵多時，濾網更換週期應大幅縮短。</p>
+</details>
 </section>
 
 <section><h3>故障排查表</h3>
+<p class="gist">遇高溫先查地板掀開、盲板與水側氣塞，遇低濕查露點除濕，遇互搶查群控與校正。</p>
+<div class="trap">
+  <div><b>錯誤</b>機房拉線施工時同時掀開多片高架地板且未即時蓋回。</div>
+  <div><b>後果</b>瞬間破壞地板下靜壓，遠端高熱機櫃斷風過熱，多台風扇狂轉無效。</div>
+  <div><b>正確</b>嚴禁隨意多片掀開高架地板，隨掀隨蓋並以冷通道進風警報管控。</div>
+</div>
+<details class="more"><summary>展開：五大常見異常現象、原因與優先檢查表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>異常現象</th><th>可能原因</th><th>先檢查什麼</th></tr></thead>
 <tbody>
@@ -233,14 +532,35 @@ ops:`
 <tr><td><b>CRAC 壓縮機頻繁啟停或高壓跳機</b></td><td>室外冷凝器鰭片積灰、冷凝風扇故障、冷媒過量、膨脹閥異常</td><td>清洗室外機鰭片、檢查室外風扇轉速與冷媒高壓錶值</td></tr>
 </tbody></table></div>
 <div class="call warn"><b>機房內禁止隨意掀開多片高架地板</b>維修人員在機房拉線時若同時掀開多片地板未蓋回，會瞬間破壞地板下靜壓，導致遠端高熱機櫃斷風過熱。</div>
+</details>
 </section>
 
 <section><h3>備援輪替與設備升級管理</h3>
+<p class="gist">維持每週自動輪替運轉防閥件卡死，舊機可評估改裝 EC 風扇陣列並每年校正感測器。</p>
+<details class="more"><summary>展開：輪替、EC 改裝與感測器校正管理細節</summary>
 <ul>
 <li><b>自動輪替（Auto-rotation）</b>：若有備援台或定期休眠機制，應設定每週自動輪替運轉時數，避免某台水閥或壓縮機長期不動而卡死。</li>
 <li><b>EC 風扇改裝（Retrofit）</b>：舊式機房若仍使用皮帶傳動 AC 風機，改裝為 EC 風扇陣列並搭配通道封閉與送風/靜壓解耦控制，通常可大幅降低風扇耗電（依相似定律）。</li>
 <li><b>感測器定期校正</b>：溫濕度與微壓差感測器隨時間會飄移，每年應至少校正一次，避免控制系統誤判。</li>
 </ul>
-<p class="src">出處：ASHRAE Handbook—HVAC Applications（Data Centers and Telecommunication Facilities）；ASHRAE/ACCA Standard 180；原廠保養手冊通則。</p>
-</section>`
+<dl class="spec">
+<dt>感測器飄移影響</dt><dd>回風或送風溫度感測器若飄移 1–2 K，將導致鄰近機組各自調整水閥與加濕器而發生互搶（Fighting），每年校正並比對標準表是維持群控穩定的關鍵。</dd>
+<dt>高架地板異動管控</dt><dd>機房維運期間任何拉線掀開高架地板作業，皆須規定隨掀隨蓋，並於巡檢時確認開孔地板未被誤移至熱通道。</dd>
+</dl>
+</details>
+</section>
+
+<div class="recall"><p>高溫乾盤管 CRAH 的冷凝水排水管平時應該乾燥，若突然持續滴水代表什麼異常？</p><div>代表機房露點升高（例如外氣滲入）或冰水供水溫度過低，導致盤管表面低於露點開始除濕結露。</div></div>
+<div class="recall"><p>鄰近兩台 CRAH 出現一台全力製冷、另一台同時加熱或加濕的「互搶」現象，應優先檢查什麼？</p><div>優先檢視兩台機組的回風/送風溫濕度感測器讀值是否偏差過大，並檢查群控通訊網路與群控模式設定。</div></div>
+
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>同負載下回風 ΔT 縮小代表地板未蓋或缺盲板；轉速爬升代表濾網髒或新增漏風孔。</li>
+<li>乾盤管排水管突然滴水代表露點升高或水溫過低；閥全開仍熱查氣塞與過濾器。</li>
+<li>機房嚴禁隨意同時掀開多片高架地板，以免瞬間破壞靜壓造成遠端機櫃過熱。</li>
+<li>定期依壓差更換濾網、清潔盤管與集水盤，每年至少校正一次溫濕與靜壓感測器。</li>
+<li>設定備援台每週自動輪替運轉防卡死，舊皮帶 AC 機組可改裝 EC 風扇降耗電。</li>
+</ol>
+</section>
+<p class="src">出處：ASHRAE Handbook—HVAC Applications（Data Centers and Telecommunication Facilities）；ASHRAE/ACCA Standard 180；原廠保養手冊通則。</p>`
 });
