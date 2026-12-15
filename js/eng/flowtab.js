@@ -42,7 +42,7 @@ ${HV.fig.compare(
 ${HV.fig.flow([
   {t:'選平直幹管段',sub:'避開彎頭三通變徑'},
   {t:'留足上下游長度',sub:'上游 7.5–10 / 下游 2.5–3 De'},
-  {t:'矩形 Log-Tchebycheff',sub:'每邊 5–7 點 (25–49 點)'},
+  {t:'矩形風管測點',sub:'Log-Tchebycheff 每邊 5–7 點'},
   {t:'空間不足替代',sub:'改設整流網格 AFMS'}
 ],{label:'風管 Traverse 測點與直管段設計流程'})}
 <details class="more"><summary>展開：矩形／圓形風管測點分佈與直管段估算範例</summary>

@@ -58,35 +58,57 @@ ${HV.fig.flow([
 <section><h3>從循環風量推 DCC 冷量：熱從哪來、空氣線圖怎麼走</h3>
 <p class="gist">室內所有顯熱都進了循環風；DCC 要拿掉的 = 總顯熱 − MAU 帶走的顯熱。在空氣線圖上 DCC 是一條「往左的水平線」：只降溫、含濕量不變。</p>
 ${HV.fig.flow([
-  {t:'加總顯熱', sub:'機台＋FFU 馬達＋照明＋人員'},
-  {t:'扣 MAU 顯熱', sub:'1.21×V_MAU×(T排−T_MAU)'},
-  {t:'得 DCC 冷量', sub:'Q_DCC'},
-  {t:'算溫降', sub:'ΔT = Q_DCC / (1.21×V_DCC)'},
-  {t:'核對露點', sub:'冰水 > 室內露點 + 2 K', hold:true}
+  {t:'加總顯熱', sub:'機台、FFU、照明、人員'},
+  {t:'扣 MAU 顯熱', sub:'MAU 外氣帶走的熱'},
+  {t:'得 DCC 冷量', sub:'總熱 − MAU 熱'},
+  {t:'算溫降', sub:'ΔT = Q ÷ (1.21 × V)'},
+  {t:'核對露點', sub:'冰水 > 露點 + 2 K', hold:true}
 ],{label:'DCC 冷量推算流程'})}
-<div class="chartbox"><div class="scroll"><svg viewBox="0 0 560 290" style="width:100%;min-width:480px;height:auto" role="img" aria-label="無塵室循環空氣在空氣線圖上的狀態點：回風、DCC 出風、混合、FFU 出風">
-  <defs><marker id="dcc-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="currentColor"/></marker></defs>
-  <path d="M50 40V260H520" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
-  <g font-size="11" fill="var(--mute)" text-anchor="middle"><text x="50" y="275">10</text><text x="167.5" y="275">14</text><text x="285" y="275">18</text><text x="402.5" y="275">22</text><text x="520" y="275">26 °C</text></g>
-  <g font-size="11" fill="var(--mute)" text-anchor="end"><text x="44" y="263">6</text><text x="44" y="208">7</text><text x="44" y="153">8</text><text x="44" y="98">9</text><text x="44" y="43">10</text></g>
-  <text x="56" y="34" font-size="11" fill="var(--mute)">含濕量 W (g/kg)</text>
-  <path d="M50 168.7 L64.7 153.9 L79.4 138.5 L108.8 106 L138.1 71.4 L161.6 41.7" fill="none" stroke="var(--cold)" stroke-width="2.2"/>
-  <text x="168" y="52" font-size="11" fill="var(--cold)">飽和線（RH 100%）</text>
-  <line x1="64.7" y1="155.5" x2="473" y2="155.5" stroke="var(--line)" stroke-width="1.4" stroke-dasharray="4 4"/>
-  <circle cx="64.7" cy="155.5" r="4" fill="var(--cold)"/><text x="58" y="190" font-size="11" fill="var(--cold)">露點 10.5 °C</text>
-  <line x1="138.1" y1="71.4" x2="138.1" y2="260" stroke="var(--ok)" stroke-width="1.6" stroke-dasharray="6 4"/>
-  <text x="144" y="96" font-size="11" fill="var(--ok)">冰水 13 °C（高於露點→乾盤管）</text>
-  <line x1="470" y1="128" x2="400" y2="128" stroke="var(--cold)" stroke-width="2.4" marker-end="url(#dcc-ar)" color="var(--cold)"/>
-  <text x="435" y="119" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--cold)">DCC −2.6 K（W 不變）</text>
-  <line x1="405" y1="186" x2="468" y2="186" stroke="var(--hot)" stroke-width="2.4" marker-end="url(#dcc-ar)" color="var(--hot)"/>
-  <text x="437" y="202" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--hot)">室內顯熱 +2.4 K</text>
-  <line x1="343.8" y1="161" x2="395.5" y2="155.5" stroke="var(--v)" stroke-width="1.4" stroke-dasharray="3 3"/>
-  <circle cx="473" cy="155.5" r="5" fill="var(--hot)"/><text x="473" y="147" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">R</text>
-  <circle cx="395.5" cy="155.5" r="4.5" fill="var(--cold)"/><text x="388" y="147" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">D</text>
-  <circle cx="402.5" cy="155.5" r="4.5" fill="var(--brand)"/><text x="410" y="147" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">S</text>
-  <circle cx="391.3" cy="157" r="3.5" fill="var(--v)"/><text x="386" y="173" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">M</text>
-  <circle cx="343.8" cy="161" r="4.5" fill="var(--v)"/><text x="336" y="178" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--v)">O（MAU 20 °C）</text>
-  <g font-size="11" fill="var(--ink)"><text x="172" y="212">R 回風 24.4 °C</text><text x="172" y="227">D DCC 出風 21.8 °C</text><text x="172" y="242">M 混入 MAU 後 21.6 °C</text><text x="172" y="257">S FFU 出風 22.0 °C（馬達 +0.4 K）</text></g>
+<p><b>圖 1：空氣走一圈，溫度怎麼變</b>（500 m² 算例，數字見下方展開）</p>
+<div class="chartbox"><div class="scroll"><svg viewBox="0 0 600 300" style="width:100%;min-width:500px;height:auto" role="img" aria-label="無塵室循環空氣一圈的溫度：FFU 出風 22.0、室內吸熱到回風 24.4、DCC 冷卻到 21.76、混入 MAU 外氣到 21.62、FFU 馬達加熱回到 22.0 °C">
+${(()=>{const Y=t=>232-(t-20)*42;
+const P=[[70,22.0],[190,24.4],[330,21.76],[420,21.62],[530,22.0]];
+let s='<path d="M50 20V232H580" fill="none" stroke="var(--ink)" stroke-width="1.2"/>';
+s+='<g font-size="11" fill="var(--mute)" text-anchor="end">'+[20,21,22,23,24,25].map(t=>'<text x="44" y="'+(Y(t)+4)+'">'+t+(t===25?' °C':'')+'</text>').join('')+'</g>';
+s+='<path d="M50 '+Y(22)+'H580" stroke="var(--line)" stroke-dasharray="3 4"/>';
+const seg=(i,c)=>'<path d="M'+P[i][0]+' '+Y(P[i][1])+'L'+P[i+1][0]+' '+Y(P[i+1][1])+'" stroke="'+c+'" stroke-width="3.2"/>';
+s+=seg(0,'var(--hot)')+seg(1,'var(--cold)')+seg(2,'var(--v)')+seg(3,'var(--warn)');
+s+=P.map(([x,t])=>'<circle cx="'+x+'" cy="'+Y(t)+'" r="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>').join('');
+s+='<text x="70" y="'+(Y(22)+22)+'" font-size="11" font-weight="700" fill="var(--ink)" text-anchor="middle">S 22.0</text>';
+s+='<text x="190" y="'+(Y(24.4)-10)+'" font-size="11" font-weight="700" fill="var(--ink)" text-anchor="middle">R 回風 24.4</text>';
+s+='<text x="330" y="'+(Y(21.76)+22)+'" font-size="11" font-weight="700" fill="var(--ink)" text-anchor="middle">D 21.76</text>';
+s+='<text x="420" y="'+(Y(21.62)+22)+'" font-size="11" font-weight="700" fill="var(--ink)" text-anchor="middle">M 21.62</text>';
+s+='<text x="530" y="'+(Y(22)+22)+'" font-size="11" font-weight="700" fill="var(--ink)" text-anchor="middle">S 22.0</text>';
+s+='<text x="140" y="'+Y(22.7)+'" font-size="11.5" font-weight="700" fill="var(--hot)">室內 +2.4 K</text><text x="140" y="'+(Y(22.7)+14)+'" font-size="10.5" fill="var(--mute)">吸收 158.3 kW</text>';
+s+='<text x="268" y="'+Y(23.6)+'" font-size="11.5" font-weight="700" fill="var(--cold)">DCC −2.64 K</text><text x="268" y="'+(Y(23.6)+14)+'" font-size="10.5" fill="var(--mute)">拿掉 161 kW</text>';
+s+='<text x="375" y="'+(Y(21.62)+44)+'" font-size="11.5" font-weight="700" fill="var(--v)" text-anchor="middle">混入 MAU −0.14 K</text><text x="375" y="'+(Y(21.62)+58)+'" font-size="10.5" fill="var(--mute)" text-anchor="middle">20 °C 外氣 4.17 m³/s</text>';
+s+='<text x="475" y="'+(Y(22)-28)+'" font-size="11.5" font-weight="700" fill="var(--warn)" text-anchor="middle">FFU 馬達 +0.38 K</text><text x="475" y="'+(Y(22)-14)+'" font-size="10.5" fill="var(--mute)" text-anchor="middle">24.8 kW</text>';
+s+='<g font-size="11" fill="var(--mute)" text-anchor="middle"><text x="130" y="252">無塵室</text><text x="260" y="252">回風夾道 DCC</text><text x="375" y="252">混合</text><text x="475" y="252">FFU</text></g>';
+s+='<g stroke="var(--line)"><path d="M190 236V244M330 236V244M420 236V244"/></g>';
+s+='<text x="50" y="282" font-size="11" fill="var(--ink)">一圈回到原點：DCC 拿掉的 161 kW ＝ 室內 158.3 ＋ FFU 24.8 − MAU 外氣帶走 22.2</text>';
+return s})()}
+</svg></div></div>
+<p><b>圖 2：為什麼在空氣線圖上是「水平線」</b>（只畫出關鍵的幾條線）</p>
+<div class="chartbox"><div class="scroll"><svg viewBox="0 0 600 270" style="width:100%;min-width:500px;height:auto" role="img" aria-label="空氣線圖：冰水 13 °C 高於露點 10.5 °C，DCC 過程是 W 不變的水平線；若用 7 °C 冰水會往左下除濕">
+${(()=>{const X=t=>60+(t-8)*27,Y=w=>220-(w-6.5)*60,ws=t=>{const p=0.61094*Math.exp(17.625*t/(t+243.04));return 622*p/(101.325-p)};
+let sat='';for(let t=8;t<=16;t+=0.25){const w=ws(t);if(w>9.6)break;sat+=(sat?'L':'M')+X(t).toFixed(1)+' '+Y(w).toFixed(1)}
+let s='<defs><marker id="dcc-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="currentColor"/></marker></defs>';
+s+='<path d="M60 20V220H546" fill="none" stroke="var(--ink)" stroke-width="1.2"/>';
+s+='<g font-size="11" fill="var(--mute)" text-anchor="middle">'+[8,12,16,20,24].map(t=>'<text x="'+X(t)+'" y="236">'+t+'</text>').join('')+'<text x="546" y="236">26 °C</text></g>';
+s+='<g font-size="11" fill="var(--mute)" text-anchor="end">'+[7,8,9].map(w=>'<text x="54" y="'+(Y(w)+4)+'">'+w+'</text>').join('')+'</g>';
+s+='<text x="64" y="14" font-size="11" fill="var(--mute)">含濕量 W (g/kg)</text>';
+s+='<path d="'+sat+'" fill="none" stroke="var(--cold)" stroke-width="2.2"/><text x="'+X(8.3)+'" y="'+Y(9.2)+'" font-size="10.5" fill="var(--cold)">飽和線（會結露）</text>';
+s+='<path d="M'+X(10.5)+' '+Y(7.9)+'H'+X(24.4)+'" stroke="var(--line)" stroke-dasharray="4 4"/>';
+s+='<circle cx="'+X(10.5)+'" cy="'+Y(7.9)+'" r="4.5" fill="var(--cold)"/><text x="'+(X(10.5)+8)+'" y="'+(Y(7.9)+18)+'" font-size="11" fill="var(--cold)">露點 10.5 °C</text>';
+s+='<path d="M'+X(13)+' 30V220" stroke="var(--ok)" stroke-width="1.8" stroke-dasharray="6 4"/><text x="'+(X(13)+6)+'" y="44" font-size="11" fill="var(--ok)">冰水 13 °C</text><text x="'+(X(13)+6)+'" y="58" font-size="10.5" fill="var(--ok)">比露點高 2.5 K → 盤管表面不結露</text>';
+s+='<path d="M'+X(24.4)+' '+Y(7.9)+'L'+X(15.5)+' '+Y(7.15)+'" stroke="var(--mute)" stroke-width="1.6" stroke-dasharray="5 4" color="var(--mute)" marker-end="url(#dcc-ar)"/>';
+s+='<text x="'+X(15.8)+'" y="'+(Y(7.15)+20)+'" font-size="10.5" fill="var(--mute)">對照：7 °C 冰水會往左下（除濕、滴水），那就不是 DCC</text>';
+s+='<path d="M'+X(24.4)+' '+Y(7.9)+'H'+(X(21.76)+8)+'" stroke="var(--cold)" stroke-width="3" color="var(--cold)" marker-end="url(#dcc-ar)"/>';
+s+='<circle cx="'+X(24.4)+'" cy="'+Y(7.9)+'" r="5" fill="var(--hot)"/><text x="'+X(24.4)+'" y="'+(Y(7.9)-10)+'" font-size="11" font-weight="700" fill="var(--ink)" text-anchor="middle">R 24.4</text>';
+s+='<circle cx="'+X(21.76)+'" cy="'+Y(7.9)+'" r="5" fill="var(--cold)"/><text x="'+X(21.76)+'" y="'+(Y(7.9)-10)+'" font-size="11" font-weight="700" fill="var(--ink)" text-anchor="middle">D 21.76</text>';
+s+='<text x="'+X(23.1)+'" y="'+(Y(7.9)-30)+'" font-size="11.5" font-weight="700" fill="var(--cold)" text-anchor="middle">DCC：只降溫，W 不變</text>';
+s+='<text x="60" y="258" font-size="11" fill="var(--ink)">室內加熱（D → R 方向）也在同一條水平線上；含濕量 W 只由 MAU 的露點決定。</text>';
+return s})()}
 </svg></div></div>
 <div class="call memo"><b>口訣：左平線、右平線，濕度交給 MAU</b>DCC 往左水平降溫、室內發熱往右水平升溫，兩條線都在同一個含濕量上；含濕量（露點）只由 MAU 決定。</div>
 <details class="more"><summary>展開：500 m² ISO 6 無塵室完整算例（循環風量 → DCC 冷量 → 溫降 → 冰水量）</summary>

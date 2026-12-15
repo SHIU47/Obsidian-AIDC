@@ -294,7 +294,7 @@ ${HV.fig.flow([
   {t:'L1 FAT 見證',sub:'性能過關准出貨',hold:true},
   {t:'開箱與試壓沖洗',sub:'建 Asset Tag 清網'},
   {t:'L2 IVC 查驗',sub:'解除 Red-Tag 才送電',hold:true},
-  {t:'L3 Start-up & TAB',sub:'原廠啟動與平衡',hold:true}
+  {t:'L3 啟動與 TAB',sub:'原廠啟動與平衡',hold:true}
 ],{label:'L1 至 L3 預試連鎖與 Hold Point 管制流程'})}
 <details class="more"><summary>展開：L1 至 L3 現場執行五步驟明細</summary>
 <ol class="flow">

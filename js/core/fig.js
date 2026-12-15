@@ -4,6 +4,20 @@ HV.fig=(()=>{
   const wrap=(w,h,lbl,body,cls)=>`<svg${cls?` class="${cls}"`:""} viewBox="0 0 ${w} ${h}" role="img" aria-label="${E(lbl)}">${body}</svg>`;
 
   /* 1. 流程圖：steps=[{t,sub,hold}], opts={dir:'h'|'v', label} */
+  /* 估計字寬（px，12px 字）：中日文約 12、英數約 7.2；橫式流程框可用寬約 114 px */
+  function textW(t){return [...t].reduce((a,c)=>a+(c.charCodeAt(0)>0x2E80?12:7.2),0)}
+  /* 副標太長就在「、，＋×=→/· 空白」附近拆兩行，讓兩行長度最接近 */
+  function subLines(t){
+    if(textW(t)<=118)return [t];
+    const cs=[...t];let best=null;
+    for(let i=1;i<cs.length;i++){
+      if(!/[\s、，,＋+×=→\/·（(＝÷]/.test(cs[i-1])&&!/[\s（(＝=÷×＋+]/.test(cs[i]))continue;
+      const a=cs.slice(0,i).join('').trim(),b=cs.slice(i).join('').trim(),m=Math.max(textW(a),textW(b));
+      if(a&&b&&(!best||m<best.m))best={a,b,m};
+    }
+    if(!best){const h=Math.ceil(cs.length/2);best={a:cs.slice(0,h).join(''),b:cs.slice(h).join('')}}
+    return [best.a,best.b];
+  }
   function flow(steps,o={}){
     const dir=o.dir||'h',n=steps.length,lbl=o.label||'流程圖';
     if(dir==='v'){
@@ -26,8 +40,11 @@ HV.fig=(()=>{
     steps.forEach((st,i)=>{
       const x=ox+i*(bw+gap),c=st.hold?'var(--warn)':'var(--brand)';
       s+=`<rect x="${x}" y="22" width="${bw}" height="62" rx="9" fill="var(--bg)" stroke="${c}" stroke-width="${st.hold?2.2:1.6}"/>`;
-      s+=`<text x="${x+bw/2}" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">${i+1}. ${E(st.t)}</text>`;
-      if(st.sub)s+=`<text x="${x+bw/2}" y="66" text-anchor="middle" font-size="12" fill="var(--mute)">${E(st.sub)}</text>`;
+      const sl=st.sub?subLines(st.sub):[];
+      const tl=(i+1)+". "+st.t,tws=textW(tl)*1.04,tfs=tws*12.5/12<=118?12.5:Math.max(10.5,Math.floor(118*12/tws*10)/10);
+      s+=`<text x="${x+bw/2}" y="${sl.length>1?42:46}" text-anchor="middle" font-size="${tfs}" font-weight="700" fill="var(--ink)">${i+1}. ${E(st.t)}</text>`;
+      if(sl.length===1)s+=`<text x="${x+bw/2}" y="66" text-anchor="middle" font-size="12" fill="var(--mute)">${E(sl[0])}</text>`;
+      if(sl.length>1)s+=`<text x="${x+bw/2}" y="60" text-anchor="middle" font-size="11.5" fill="var(--mute)">${E(sl[0])}</text><text x="${x+bw/2}" y="75" text-anchor="middle" font-size="11.5" fill="var(--mute)">${E(sl[1])}</text>`;
       if(st.hold)s+=`<text x="${x+bw/2}" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">Hold Point</text>`;
       if(i<n-1)s+=`<line x1="${x+bw}" y1="53" x2="${x+bw+gap-2}" y2="53" stroke="var(--mute)" stroke-width="2" marker-end="url(#fh-ar)"/>`;
     });
