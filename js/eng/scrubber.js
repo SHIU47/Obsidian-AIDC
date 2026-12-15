@@ -56,6 +56,72 @@ ${HV.fig.tree({
 </details>
 </section>
 
+<section><h3>洗滌塔怎麼算：塔徑、填充高度、循環水量、加藥與排放</h3>
+<p class="gist">先用風量和氣速定塔徑，用去除率定填充高度，再用液氣比定循環水量；加藥量和排放水量都從「吸進來多少酸」推出來。</p>
+${HV.fig.flow([
+  {t:'塔徑 D', sub:'D = √(4Q / πv)'},
+  {t:'填充高度 Z', sub:'NTU × HTU'},
+  {t:'循環水量 L', sub:'L/G × Q'},
+  {t:'加藥量', sub:'吸收的酸 × 化學計量'},
+  {t:'排放與補水', sub:'鹽生成量 ÷ 允許濃度'}
+],{label:'洗滌塔五步計算順序'})}
+<div class="chartbox"><div class="scroll"><svg viewBox="0 0 600 332" style="width:100%;min-width:500px;height:auto" role="img" aria-label="AEX 洗滌塔算例示意：塔徑、填充高度、循環水量、加藥、補水與排放">
+  <defs><marker id="scr-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="currentColor"/></marker>
+  <pattern id="scr-pk" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10L10 0M-2 2L2 -2M8 12L12 8" stroke="var(--brand)" stroke-width="1" opacity=".55"/></pattern></defs>
+  <rect x="220" y="40" width="120" height="240" rx="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.6"/>
+  <path d="M280 40V28H480" fill="none" stroke="var(--hot)" stroke-width="2.4" color="var(--hot)" marker-end="url(#scr-ar)"/>
+  <text x="300" y="20" font-size="11" fill="var(--ink)">出口 HCl 0.5 ppmv → 下游風機（塔內負壓）</text>
+  <text x="352" y="46" font-size="10.5" fill="var(--mute)">含蒸發水 0.22 m³/h（出塔接近飽和）</text>
+  <rect x="226" y="58" width="108" height="12" fill="var(--mute)" fill-opacity=".25"/>
+  <text x="352" y="68" font-size="11" fill="var(--ink)">除霧器 ≈ 150 Pa</text>
+  <path d="M232 86H328" stroke="var(--cold)" stroke-width="3"/>
+  <g stroke="var(--cold)" stroke-width="1.6">${[244,262,280,298,316].map(x=>`<path d="M${x} 89v6"/>`).join('')}</g>
+  <text x="352" y="90" font-size="11" fill="var(--ink)">噴淋 L = 180 m³/h</text>
+  <rect x="226" y="100" width="108" height="100" fill="url(#scr-pk)" stroke="var(--brand)" stroke-width="1.2"/>
+  <path d="M346 100H354M350 100V200M346 200H354" fill="none" stroke="var(--brand)" stroke-width="1.4"/>
+  <text x="360" y="146" font-size="11" fill="var(--ink)">填充層 Z = 1.8 m</text>
+  <text x="360" y="162" font-size="10.5" fill="var(--mute)">NTU 3.0 × HTU 0.5 m ＋ 餘裕</text>
+  <path d="M20 222H218" stroke="var(--hot)" stroke-width="2.4" color="var(--hot)" marker-end="url(#scr-ar)"/>
+  <text x="20" y="240" font-size="11" fill="var(--ink)">排氣 60,000 CMH</text>
+  <text x="20" y="255" font-size="11" fill="var(--ink)">HCl 10 ppmv</text>
+  <rect x="222" y="240" width="116" height="38" fill="var(--cold)" fill-opacity=".28"/>
+  <text x="280" y="264" font-size="11" fill="var(--ink)" text-anchor="middle">循環水槽</text>
+  <path d="M220 268H150V86H230" fill="none" stroke="var(--cold)" stroke-width="2" color="var(--cold)" marker-end="url(#scr-ar)"/>
+  <circle cx="150" cy="170" r="9" fill="var(--panel)" stroke="var(--cold)" stroke-width="2"/>
+  <text x="136" y="174" font-size="10.5" fill="var(--mute)" text-anchor="end">循環泵 1+1</text>
+  <path d="M352 250H340" stroke="var(--ok)" stroke-width="2" color="var(--ok)" marker-end="url(#scr-ar)"/>
+  <text x="356" y="254" font-size="11" fill="var(--ink)">補水 0.49 m³/h</text>
+  <text x="356" y="268" font-size="10.5" fill="var(--mute)">＋ NaOH 25% ≈ 3.7 kg/h</text>
+  <path d="M340 278H352" stroke="var(--hot)" stroke-width="2" color="var(--hot)" marker-end="url(#scr-ar)"/>
+  <text x="356" y="290" font-size="11" fill="var(--ink)">排放 0.27 m³/h（電導度控制）</text>
+  <path d="M220 304H340M220 298V310M340 298V310" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="280" y="326" font-size="11" fill="var(--ink)" text-anchor="middle">D = 3.3 m（v = 1.95 m/s）</text>
+</svg></div></div>
+<div class="call memo"><b>排放量不能抄冷卻水塔公式</b>冷卻水塔的鹽來自補水，所以用 <code>B = E / (COC − 1)</code>；洗滌塔的鹽主要是酸鹼中和「生出來的」，要用 <code>B = 鹽生成量 ÷ 槽內允許濃度</code>。</div>
+<details class="more"><summary>展開：AEX 洗滌塔六步算例（60,000 CMH、HCl 10 ppmv、去除率 95%）</summary>
+<p>條件：AEX 排氣 <b>Q = 60,000 CMH = 16.67 m³/s</b>，入口 HCl <b>10 ppmv</b>、目標去除率 <b>95%</b>，NaOH 鹼洗。</p>
+<p>濃度與去除率為示範值 <span class="tag est">⚠ 示範值</span>，實際依製程排放清單與環保法規。</p>
+<ol>
+<li><b>塔徑</b>：取空塔氣速 v = 2.0 m/s（本章 1.5–2.5 m/s 中間值）→ <code>A = 16.67 / 2.0 = 8.33 m²</code>，<code>D = √(4 × 8.33 / π) = 3.26 m</code>，取 <b>3.3 m</b>。回算實際截面 8.55 m²、氣速 <b>1.95 m/s</b>。還要向填充材廠商確認：這個氣速在 60–75% 液泛速度以下。</li>
+<li><b>填充高度</b>：<code>Z = NTU × HTU</code>。NaOH 過量時 HCl 幾乎沒有平衡背壓，傳質單元數簡化為 <code>NTU = ln(y_in / y_out) = ln(1 / 0.05) = 3.0</code>。HTU 示範取 0.5 m <span class="tag est">⚠ 依型錄</span>（隨填充材、液氣負荷而變）→ <code>Z = 1.5 m</code>，設計加 20% 餘裕 <span class="tag">經驗值</span> 取 <b>1.8 m</b>。去除率要 99% 時 NTU = ln 100 = 4.6，高度約增加 1.5 倍：去除率越高，每多一個「9」要付出的高度越貴。</li>
+<li><b>循環水量</b>：取 L/G = 3.0 L/m³ → <code>L = 3.0 × 60,000 = 180,000 L/h = 180 m³/h</code>；噴淋密度 180 / 8.55 ≈ <b>21 m³/(m²·h)</b>，要落在填充材的最小潤濕量以上，否則填料局部乾燥、效率掉。</li>
+<li><b>塔體壓損</b>：填充層 1.8 m × 400 Pa/m（本章 200–600 Pa/m 中間值）= 720 Pa，加除霧器約 150 Pa、進出口與分配段約 100 Pa <span class="tag est">⚠ 依型錄</span> → 乾淨約 <b>970 Pa</b>。風機要用廠商提供的結垢後終期壓損，下面製程排氣章的算例示範取 1,300 Pa。</li>
+<li><b>加藥量</b>：HCl 濃度換算 <code>10 × 36.46 / 24.45 = 14.9 mg/m³</code>（25 °C、1 atm）→ 進塔 <code>14.9 × 60,000 = 0.895 kg/h</code>，吸收 95% 為 0.850 kg/h = 0.0233 kmol/h。<code>HCl + NaOH → NaCl + H₂O</code> 為 1:1 → 純 NaOH <code>0.0233 × 40.0 = 0.93 kg/h</code>，換算 25% 液鹼約 <b>3.7 kg/h（約 90 kg/日）</b>。這是化學計量下限；實際耗鹼量會更高，原因之一是 pH 越高，空氣中的 CO₂ 也被鹼液吸收 <span class="tag est">⚠ 推測：增加幅度依 pH 設定與現場實測</span>，這也是 pH 不要設太高的理由。</li>
+<li><b>排放與補水</b>：
+  <ul>
+  <li>鹽生成量：NaCl <code>0.0233 × 58.44 = 1.36 kg/h</code>。</li>
+  <li>槽內 NaCl 允許濃度示範取 5,000 mg/L <span class="tag est">⚠ 示範值：實際由廠商依結晶與腐蝕限制訂電導度設定點</span> → 排放 <code>B = 1.36 kg/h ÷ 5 kg/m³ = 0.27 m³/h</code>。補水若用自來水（TDS 約 200 mg/L），排放量略增到約 0.29 m³/h。</li>
+  <li>蒸發量：進塔空氣 22 °C、45% RH（W ≈ 7.4 g/kg）在塔內絕熱加濕到接近飽和（濕球約 14.6 °C，W ≈ 10.4 g/kg），ΔW ≈ 3.0 g/kg；空氣質量流量 16.67 × 1.2 = 20 kg/s → <code>E = 20 × 0.003 = 0.06 kg/s ≈ 0.22 m³/h</code>。</li>
+  <li>補水 <code>M = E + B ≈ 0.22 + 0.27 = 0.49 m³/h（約 12 m³/日）</code>；除霧器正常時液滴帶出量很小，這裡不計。</li>
+  </ul></li>
+</ol>
+<p>出塔空氣接近飽和、溫度約 14–15 °C。下游風管或煙囪若外壁更冷，內部會結露，所以 AEX 風管要有坡度和排液點（見 <a href="#exhaust/build">製程排氣 › 施工安裝</a>）。</p>
+</details>
+</section>
+
+<div class="recall"><p>洗滌塔去除率從 95% 提高到 99%，填充層大約要變高多少？為什麼？</p><div>酸鹼中和、幾乎沒有平衡背壓時 NTU = ln(進口濃度 ÷ 出口濃度)：95% 為 ln 20 = 3.0，99% 為 ln 100 = 4.6。HTU 不變時高度約為 1.5 倍。</div></div>
+<div class="recall"><p>洗滌塔的排放量為什麼不能用冷卻水塔的 B = E / (COC − 1)？</p><div>冷卻水塔的鹽來自補水被蒸發濃縮；洗滌塔的鹽主要是酸鹼中和生成的（例如 HCl + NaOH → NaCl），所以排放量 = 鹽生成量 ÷ 槽內允許濃度，和蒸發量關係不大。</div></div>
+
 <section><h3>沸石轉輪 + RTO 設計要點</h3>
 <p class="gist">轉輪前要裝 F8 / F9 過濾和降溫；濃縮後進 RTO 的氣體要嚴格控制在 25% LEL 以下，並裝阻火器和高溫旁通。</p>
 ${HV.fig.flow([
@@ -112,7 +178,7 @@ ${HV.fig.flow([
 <li>RTO 陶瓷蓄熱體熱回收達 90–95% 以上，高濃下可達自持燃燒，入口須設阻火器。</li>
 </ol>
 </section>
-<p class="src">出處：USEPA Wet Scrubbers；ACGIH《Industrial Ventilation》；NFPA 86。氣速、L/G 與 pH 為經驗值，依型錄。</p>`,
+<p class="src">出處：USEPA Wet Scrubbers、Cost Manual（Gas Absorbers）；ACGIH《Industrial Ventilation》；NFPA 86。氣速、L/G 與 pH 為經驗值，依型錄。</p>`,
 
 /* ============================== 送審審查 ============================== */
 review:`

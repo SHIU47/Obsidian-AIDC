@@ -14,7 +14,7 @@ design:`
   <div class="num"><b>10–15 Pa</b><span>實務級間壓差</span><small>ISO 14644-4 建議 5–20 Pa（經驗值）</small></div>
   <div class="num"><b>≤ 30–35 Pa</b><span>單門壓差上限</span><small>避免推門費力與哨音（經驗值）</small></div>
   <div class="num"><b>150–250 CMH</b><span>單開氣密門漏風</span><small>15 Pa 基準快速估算（經驗值）</small></div>
-  <div class="num"><b>350–500 CMH</b><span>雙開氣密門漏風</span><small>15 Pa 基準含中縫（經驗值）</small></div>
+  <div class="num"><b>300–500 CMH</b><span>雙開氣密門漏風</span><small>15 Pa、縫寬 2.5–4 mm 含中縫（經驗值）</small></div>
 </div>
 
 <section><h3>壓差梯度與氣閘室（Airlock）原則：「幾 Pa」怎麼定出來？</h3>
@@ -79,7 +79,7 @@ ${HV.fig.flow([
 <li><b>實戰算例（以單一潔淨室為例）</b>：假設某 ISO 6 製程室設定 <b>+30 Pa</b>，與相鄰氣閘室（+15 Pa，隔 2 扇單開氣密門）、一般區（+15 Pa，隔 1 扇雙開門）相連，室內另有製程排氣 <code>Q_exhaust = 8,000 CMH</code>：
   <ol style="margin:6px 0;padding-left:20px">
   <li><b>計算門縫面積 A</b>：單開門縫隙周長約 6.2 m × 縫寬 2.5 mm ≈ 0.0155 m²（2 扇共 0.031 m²）；雙開門含中縫周長約 10.4 m × 2.5 mm ≈ 0.026 m²；傳遞窗＋庫板接縫估計加計約 0.023 m² <span class="tag">經驗值</span> → <b>總等效滲漏面積 A = 0.080 m²</b>。</li>
-  <li><b>算出維持 ΔP = 15 Pa 的漏風量</b>：<code>Q_leak = 3,020 × 0.080 × √15 ≈ 241.6 × 3.873 ≈ <b>936 CMH</b></code>（即「每差 15 Pa、這 3 扇門＋庫板一共會漏出 936 CMH 的風」）。</li>
+  <li><b>算出維持 ΔP = 15 Pa 的漏風量</b>：<code>Q_leak = 3,020 × 0.080 × √15 ≈ 241.6 × 3.873 ≈ <b>936 CMH</b></code>（即「每差 15 Pa、這 3 扇門＋庫板一共會漏出 936 CMH 的風」）。拆開看：單開門每扇 3,020 × 0.0155 × 3.873 ≈ <b>181 CMH</b>、雙開門 3,020 × 0.026 × 3.873 ≈ <b>304 CMH</b>、傳遞窗＋庫板約 269 CMH。這就是下一節快速值的由來：縫寬 2.5 mm 落在下緣；縫寬 3 mm 時雙開門約 365 CMH，4 mm 約 487 CMH，所以雙開門快速值寫 300–500 CMH。</li>
   <li><b>算出 MAU 總補風量</b>：<code>Q_MAU = 8,000（排氣） + 936（維持 15 Pa 滲漏） ≈ 8,936 CMH</code>；若在 MAU 選型加計 10% 風量裕度（只加一層），取約 <b>9,800–10,000 CMH</b>。</li>
   </ol>
 </li>
@@ -92,10 +92,10 @@ ${HV.fig.flow([
 <p class="gist">房間體積和門縫漏風沒有比例關係，直接抓 1 ACH，大空間會浪費冷量，小氣閘室反而壓差不夠。</p>
 ${HV.fig.compare(
   {ok:false, title:'無腦抓 1 ACH 估算 MAU', lines:['有 15,000 CMH 排氣時直接變大負壓','8,000 m³ 大室少門白耗 140 kW 冷量','60 m³ 小氣閘僅 60 CMH 撐不起正壓','把循環 ACH 與外氣補風混為一談']},
-  {ok:true, title:'雙迴路精算分工（數門扇法）', lines:['40–300+ ACH 潔淨度交給 FFU / RCU','MAU 只補排氣 + 門縫滲漏 + 人員新風','15 Pa 單開 150–250 / 雙開 350–500 CMH','外氣精準，大室省電且小氣閘不失壓']},
+  {ok:true, title:'雙迴路精算分工（數門扇法）', lines:['40–300+ ACH 潔淨度交給 FFU / RCU','MAU 只補排氣 + 門縫滲漏 + 人員新風','15 Pa 單開 150–250 / 雙開 300–500 CMH','外氣精準，大室省電且小氣閘不失壓']},
   {label:'MAU 1 ACH 粗估與雙迴路精算對照'}
 )}
-<div class="call memo"><b>數門扇 30 秒快速公式</b><code>Q_MAU = max(總製程排氣 + 門扇數 × 每扇漏風量 + 10–15% 裕度, 人員新風 ASHRAE 62.1)</code>。單開氣密門抓 150–250 CMH/扇、雙開氣密門抓 350–500 CMH/扇（15 Pa 基準，經驗值）。</div>
+<div class="call memo"><b>數門扇 30 秒快速公式</b><code>Q_MAU = max(總製程排氣 + 門扇數 × 每扇漏風量 + 10–15% 裕度, 人員新風 ASHRAE 62.1)</code>。單開氣密門抓 150–250 CMH/扇、雙開氣密門抓 300–500 CMH/扇（15 Pa 基準，經驗值；縫寬 2.5 mm 約 300、4 mm 約 490，見上節算例）。</div>
 <details class="more"><summary>展開：三大 1 ACH 踩雷情境與雙迴路實務分工</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>情境</th><th>無腦抓 1 ACH 會發生什麼事？</th><th>正確工程處理方式</th></tr></thead>
@@ -188,7 +188,7 @@ ${HV.fig.tree({
 <ol>
 <li>級間壓差實務取 10–15 Pa（防逆流 2.6–3.2 m/s），單門壓差上限 ≤ 30–35 Pa，靠氣閘分級疊加。</li>
 <li>FFU / RCU 內部循環不影響正壓，MAU 補風只算「製程排氣 + 門縫滲漏 + 裕度」。</li>
-<li>快速估算（15 Pa）：單開氣密門 150–250 CMH/扇、雙開門 350–500 CMH/扇，不可無腦抓 1 ACH。</li>
+<li>快速估算（15 Pa）：單開氣密門 150–250 CMH/扇、雙開門 300–500 CMH/扇，不可無腦抓 1 ACH。</li>
 <li>排氣頻繁變動區須採「風量差前饋追蹤 + 壓差微調」，純正壓區須配機械餘壓閥防爆板。</li>
 <li>大型廠房須設中央穩壓參考管網，取壓口避開送回風直吹與門扇氣流。</li>
 </ol>
