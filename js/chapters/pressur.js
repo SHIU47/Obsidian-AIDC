@@ -68,6 +68,58 @@ html:`<div class="band">
 </div>
 
 <div class="sec">
+<h3>另一種做法：開放式膨脹水箱（屋頂水箱）</h3>
+<p class="lead">開放式膨脹水箱就是一個「通大氣的水桶」放在整個系統的最高處，用水箱水面的高度（靜水頭）決定系統壓力。它和囊式水箱做的是同一件事：固定零壓點、吸收膨脹量；差別在壓力來源是「水柱高度」，不是「氮氣預充」。</p>
+<div class="chartbox"><div class="scroll"><svg viewBox="0 0 600 340" style="width:100%;min-width:500px;height:auto" role="img" aria-label="開放式膨脹水箱示意：屋頂水箱低水位比系統最高點高 3 m，膨脹管接到地下室泵浦吸入口；最高點靜壓 29 kPa(g)，泵浦吸入口 225 kPa(g)">
+    <path d="M20 304H520" stroke="var(--mute)" stroke-width="1.2"/>
+  <text x="24" y="320" font-size="10.5" fill="var(--mute)">地下室（z = 0）</text>
+  <path d="M140 290H120V90H380V290H170" fill="none" stroke="var(--brand)" stroke-width="3"/>
+  <circle cx="155" cy="290" r="13" fill="var(--panel)" stroke="var(--brand)" stroke-width="2.4"/><path d="M161 284L147 290L161 296Z" fill="var(--brand)"/>
+  <text x="155" y="276" font-size="11" fill="var(--ink)" text-anchor="middle">泵浦</text>
+  <rect x="196" y="76" width="70" height="28" rx="4" fill="var(--panel)" stroke="var(--brand)" stroke-width="1.6"/><text x="231" y="94" font-size="10.5" fill="var(--ink)" text-anchor="middle">最高設備</text>
+  <rect x="236" y="250" width="80" height="36" rx="4" fill="var(--panel)" stroke="var(--brand)" stroke-width="1.6"/><text x="276" y="272" font-size="10.5" fill="var(--ink)" text-anchor="middle">冰水主機</text>
+  <circle cx="320" cy="90" r="5" fill="var(--hot)"/>
+  <text x="372" y="110" font-size="11" font-weight="700" fill="var(--hot)" text-anchor="end">最高點 z = 20 m</text>
+  <text x="372" y="126" font-size="10.5" fill="var(--ink)" text-anchor="end">靜壓 3 m → 29 kPa(g)</text>
+  <rect x="420" y="26" width="100" height="44" rx="3" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.6"/>
+  <rect x="421" y="44" width="98" height="25" fill="var(--cold)" fill-opacity=".35"/>
+  <path d="M421 44H519" stroke="var(--cold)" stroke-width="1.6"/>
+  <text x="470" y="20" font-size="11" font-weight="700" fill="var(--ink)" text-anchor="middle">開放式膨脹水箱</text>
+  <path d="M510 26V12" stroke="var(--mute)" stroke-width="1.6"/><text x="515" y="12" font-size="9.5" fill="var(--mute)">通氣口</text>
+  <path d="M519 36H548" stroke="var(--ok)" stroke-width="1.8"/><text x="552" y="40" font-size="9.5" fill="var(--ok)">補水</text>
+  <path d="M519 50H548V64" stroke="var(--mute)" stroke-width="1.6"/><text x="552" y="60" font-size="9.5" fill="var(--mute)">溢流</text>
+  <path d="M470 70V300H180V292" fill="none" stroke="var(--cold)" stroke-width="2.4" stroke-dasharray="7 4"/>
+  <text x="478" y="190" font-size="10.5" fill="var(--cold)">膨脹管</text>
+  <text x="478" y="204" font-size="10" fill="var(--mute)">（不裝閥、不裝止回閥）</text>
+  <circle cx="180" cy="290" r="5" fill="var(--warn)"/>
+  <text x="176" y="326" font-size="11" font-weight="700" fill="var(--warn)">零壓點：泵浦吸入口 23 m → 225 kPa(g)</text>
+  <g stroke="var(--ink)" stroke-width="1" fill="none"><path d="M410 44V90M405 44H415M405 90H415"/><path d="M590 90V290M585 90H595M585 290H595"/></g>
+  <text x="402" y="72" font-size="10.5" fill="var(--ink)" text-anchor="end">3 m</text>
+  <text x="586" y="256" font-size="10.5" fill="var(--ink)" text-anchor="end">20 m</text>
+  <text x="470" y="39" font-size="10" fill="var(--mute)" text-anchor="middle">水面＝大氣壓</text>
+</svg></div></div>
+<p class="hint">任何一點的冷態壓力 ＝ 水箱水面到該點的高差 × 9.8 kPa/m。水箱放多高，就決定了全系統的壓力。</p>
+${HV.fig.compare(
+  {ok:null, title:'開放式膨脹水箱', lines:['壓力來源：水箱水面高度','必須放在系統最高點之上','水面接觸空氣，水會吸收氧氣','構造簡單：浮球閥補水、溢流排水']},
+  {ok:null, title:'密閉囊式水箱／定壓機組', lines:['壓力來源：氮氣預充或泵浦補壓','可放在任何高度（常在地下室）','水不接觸空氣、壓力可自由設定','資料中心、高樓與新案的主流']},
+  {label:'開放式與密閉式定壓比較'}
+)}
+<div class="doc">
+<p><b>同一個例子用開放式水箱算</b>（系統 40 m³、7 → 35 °C、最高點在泵浦上方 20 m）</p>
+<ol class="flow">
+<li><b>膨脹量</b>和上面一樣，Ve 約 <b>241 L</b>。</li>
+<li><b>水箱有效容積</b>開放式水箱常用 <code>V = 2 × Ve</code>，係數 2 是預留餘裕 <span class="tag est">⚠ 依 Engineering ToolBox 整理之開式水箱公式，引用前請對照 ASHRAE Handbook—HVAC Systems and Equipment</span> → 2 × 241 ≈ <b>482 L</b>。這是「低水位到溢流口」之間要有的容積，另外還要加底部沉積和溢流口上方的空間。</li>
+<li><b>水箱要放多高</b>本章建議最高點冷態要有 30–50 kPa 正壓，換成水柱就是 3–5 m。所以水箱低水位要比最高點再高 <b>3–5 m</b>；圖中取 3 m，最高點約 <b>29 kPa(g)</b>，泵浦吸入口 20 + 3 = 23 m，約 <b>225 kPa(g)</b>。</li>
+<li><b>和囊式水箱比</b>囊式水箱要 500 L、放在地下室、充氮 231 kPa(g)；開放式水箱約 0.5 m³ 有效容積，但要搬到屋頂再墊高 3–5 m，而且最高點的壓力裕度被屋頂高度綁死，加不上去。</li>
+</ol>
+<div class="call warn"><b>一樣要接在泵浦吸入口</b>開放式水箱的接點同樣是零壓點。接到泵浦吐出口，吸入口會被扣掉泵浦揚程，例如揚程 30 m（294 kPa）時吸入口變成 225 − 294 ≈ −69 kPa(g)，吸氣、氣蝕的問題和囊式水箱接錯一模一樣。</div>
+<div class="call memo"><b>不要搞混：「開放式膨脹水箱」和「開放式系統」</b>開放式膨脹水箱是「密閉循環＋一個通大氣的水箱」，循環水平常不碰空氣。開放式系統則是循環水本身流經大氣，例如冷卻水塔：塔底水盤就扮演膨脹水箱的角色，所以冷卻水系統不需要另裝膨脹水箱，但泵浦要靠水盤水位維持吸入壓力（NPSH）。</div>
+</div>
+<div class="recall"><p>開放式膨脹水箱的系統壓力是怎麼決定的？為什麼一定要放在最高點之上？</p><div>由水箱水面到各點的高差決定，每公尺約 9.8 kPa。水箱水面是大氣壓；如果水箱比系統最高點低，最高點就會是負壓，會吸進空氣甚至汽化。</div></div>
+<div class="recall"><p>為什麼現在資料中心幾乎都用密閉囊式水箱或定壓機組，不用開放式水箱？</p><div>開放式水箱要放在最高點上方 3–5 m，屋頂常放不下；水面接觸空氣會帶進氧氣加速腐蝕；壓力裕度被高度綁死。密閉式可以放在地下室、含氧低、壓力可以自由設定。</div></div>
+</div>
+
+<div class="sec">
 <div class="work" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
 <div class="card" style="background:var(--bg)">
   <h3 style="font-size:20px;margin-bottom:8px">密閉系統膨脹量與膨脹水箱計算器</h3>
