@@ -41,6 +41,7 @@ ${HV.fig.layers([
 
 <section><h3>設計參數：風速、靜壓與風量基準</h3>
 <p class="gist">含霧滴的支管至少 8 m/s，避免液滴沉積；安全餘裕只加一次；總排風量要回饋給 MAU 和壓差平衡。</p>
+<p class="src">靜壓、動壓、全壓與壓損／壓降的定義見 <a href="#piping/design">管路章「風壓與水壓基礎」</a>。</p>
 <div class="call memo"><b>排氣選型口訣</b>「支管八米防沉積、主管摩阻一到四百、終期壓損算進去、裕度一層不疊乘」。</div>
 <details class="more"><summary>展開：風速、摩阻、定靜壓與軸功率算式明細</summary>
 <dl class="spec">

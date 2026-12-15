@@ -55,6 +55,62 @@ ${HV.fig.flow([
 </details>
 </section>
 
+<section><h3>從循環風量推 DCC 冷量：熱從哪來、空氣線圖怎麼走</h3>
+<p class="gist">室內所有顯熱都進了循環風；DCC 要拿掉的 = 總顯熱 − MAU 帶走的顯熱。在空氣線圖上 DCC 是一條「往左的水平線」：只降溫、含濕量不變。</p>
+${HV.fig.flow([
+  {t:'加總顯熱', sub:'機台＋FFU 馬達＋照明＋人員'},
+  {t:'扣 MAU 顯熱', sub:'1.21×V_MAU×(T排−T_MAU)'},
+  {t:'得 DCC 冷量', sub:'Q_DCC'},
+  {t:'算溫降', sub:'ΔT = Q_DCC / (1.21×V_DCC)'},
+  {t:'核對露點', sub:'冰水 > 室內露點 + 2 K', hold:true}
+],{label:'DCC 冷量推算流程'})}
+<div class="chartbox"><div class="scroll"><svg viewBox="0 0 560 290" style="width:100%;min-width:480px;height:auto" role="img" aria-label="無塵室循環空氣在空氣線圖上的狀態點：回風、DCC 出風、混合、FFU 出風">
+  <defs><marker id="dcc-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="currentColor"/></marker></defs>
+  <path d="M50 40V260H520" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+  <g font-size="11" fill="var(--mute)" text-anchor="middle"><text x="50" y="275">10</text><text x="167.5" y="275">14</text><text x="285" y="275">18</text><text x="402.5" y="275">22</text><text x="520" y="275">26 °C</text></g>
+  <g font-size="11" fill="var(--mute)" text-anchor="end"><text x="44" y="263">6</text><text x="44" y="208">7</text><text x="44" y="153">8</text><text x="44" y="98">9</text><text x="44" y="43">10</text></g>
+  <text x="56" y="34" font-size="11" fill="var(--mute)">含濕量 W (g/kg)</text>
+  <path d="M50 168.7 L64.7 153.9 L79.4 138.5 L108.8 106 L138.1 71.4 L161.6 41.7" fill="none" stroke="var(--cold)" stroke-width="2.2"/>
+  <text x="168" y="52" font-size="11" fill="var(--cold)">飽和線（RH 100%）</text>
+  <line x1="64.7" y1="155.5" x2="473" y2="155.5" stroke="var(--line)" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <circle cx="64.7" cy="155.5" r="4" fill="var(--cold)"/><text x="58" y="190" font-size="11" fill="var(--cold)">露點 10.5 °C</text>
+  <line x1="138.1" y1="71.4" x2="138.1" y2="260" stroke="var(--ok)" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="144" y="96" font-size="11" fill="var(--ok)">冰水 13 °C（高於露點→乾盤管）</text>
+  <line x1="470" y1="128" x2="400" y2="128" stroke="var(--cold)" stroke-width="2.4" marker-end="url(#dcc-ar)" color="var(--cold)"/>
+  <text x="435" y="119" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--cold)">DCC −2.6 K（W 不變）</text>
+  <line x1="405" y1="186" x2="468" y2="186" stroke="var(--hot)" stroke-width="2.4" marker-end="url(#dcc-ar)" color="var(--hot)"/>
+  <text x="437" y="202" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--hot)">室內顯熱 +2.4 K</text>
+  <line x1="343.8" y1="161" x2="395.5" y2="155.5" stroke="var(--v)" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <circle cx="473" cy="155.5" r="5" fill="var(--hot)"/><text x="473" y="147" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">R</text>
+  <circle cx="395.5" cy="155.5" r="4.5" fill="var(--cold)"/><text x="388" y="147" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">D</text>
+  <circle cx="402.5" cy="155.5" r="4.5" fill="var(--brand)"/><text x="410" y="147" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">S</text>
+  <circle cx="391.3" cy="157" r="3.5" fill="var(--v)"/><text x="386" y="173" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">M</text>
+  <circle cx="343.8" cy="161" r="4.5" fill="var(--v)"/><text x="336" y="178" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--v)">O（MAU 20 °C）</text>
+  <g font-size="11" fill="var(--ink)"><text x="172" y="212">R 回風 24.4 °C</text><text x="172" y="227">D DCC 出風 21.8 °C</text><text x="172" y="242">M 混入 MAU 後 21.6 °C</text><text x="172" y="257">S FFU 出風 22.0 °C（馬達 +0.4 K）</text></g>
+</svg></div></div>
+<div class="call memo"><b>口訣：左平線、右平線，濕度交給 MAU</b>DCC 往左水平降溫、室內發熱往右水平升溫，兩條線都在同一個含濕量上；含濕量（露點）只由 MAU 決定。</div>
+<details class="more"><summary>展開：500 m² ISO 6 無塵室完整算例（循環風量 → DCC 冷量 → 溫降 → 冰水量）</summary>
+<p><b>已知條件</b>（示意算例，數值為教學假設）：</p>
+<ul>
+<li>面積 500 m²、淨高 3 m；FFU 105 台、總循環風量 <code>V_FFU = 54.6 m³/s</code>（約 196,600 CMH，算法見 <a href="#ffu/design">FFU 章</a>）。</li>
+<li>室內顯熱：機台 150 kW、照明 7.5 kW（15 W/m² <span class="tag">假設</span>）、人員 10 人 × 80 W = 0.8 kW <span class="tag">ASHRAE Fundamentals 人體散熱表，輕度工作</span> → 合計 <b>158.3 kW</b>。</li>
+<li>FFU 馬達：105 台 × 236 W ≈ <b>24.8 kW</b>（電功率幾乎 100% 變成空氣顯熱）。</li>
+<li>MAU：<code>V_MAU = 4.17 m³/s</code>（15,000 CMH），送風 20 °C，含濕量已處理到室內設計點（23 °C / 45% RH，W ≈ 7.9 g/kg，露點約 10.5 °C）。</li>
+<li>FFU 出風（送入室內）S = 22.0 °C；空氣顯熱係數 <code>1.21 kW/(m³/s·K)</code>。</li>
+</ul>
+<p><b>步驟 1：室內升溫</b>　<code>ΔT_室 = 158.3 / (1.21 × 54.6) = 2.40 K</code> → 回風 R = 22.0 + 2.4 = <b>24.4 °C</b>。</p>
+<p><b>步驟 2：FFU 馬達升溫</b>　<code>ΔT_FFU = 24.8 / (1.21 × 54.6) = 0.38 K</code> → 進 FFU 前的混合點 M = 22.0 − 0.38 = <b>21.62 °C</b>。</p>
+<p><b>步驟 3：通過 DCC 的風量</b>　MAU 打進來多少，就有多少從排氣與門縫離開，所以回到 DCC 的只有 <code>V_DCC = 54.6 − 4.17 = 50.4 m³/s</code>。</p>
+<p><b>步驟 4：DCC 出風溫度</b>（混合能量平衡）　<code>50.4 × T_D + 4.17 × 20 = 54.6 × 21.62</code> → T_D = <b>21.76 °C</b>。</p>
+<p><b>步驟 5：DCC 冷卻多少</b>　<code>ΔT_DCC = 24.40 − 21.76 = 2.64 K</code>；<code>Q_DCC = 1.21 × 50.4 × 2.64 ≈ 161 kW</code>。</p>
+<p><b>交叉檢核（總能量平衡）</b>：總顯熱 158.3 + 24.8 = 183.1 kW；MAU 帶走 <code>1.21 × 4.17 × (24.4 − 20) = 22.2 kW</code>；183.1 − 22.2 = <b>160.9 kW</b> ≈ 步驟 5 ✓。所以快速公式是 <code>Q_DCC = Σ室內顯熱 + FFU 馬達 − 1.21 × V_MAU × (T_回風 − T_MAU)</code>。</p>
+<p><b>步驟 6：冰水量與露點</b>　冰水 13 / 18 °C：<code>V_w = 161 / (1.163 × 5) ≈ 27.7 m³/h</code>；冰水 13 °C 高於室內露點 10.5 °C 約 2.5 K，盤管表面不結露，空氣線圖上維持水平線。若改用 7 °C 冰水，盤管表面低於露點，過程線會往左下偏（開始除濕、滴水），就不是 DCC 了。</p>
+<p><b>為什麼 DCC 溫降只有 2–3 K？</b>因為循環風量是為了潔淨度定的（本例 131 ACH），遠大於帶走熱量所需；同樣的熱量除以很大的風量，溫差自然小。這也是 DCC 盤管面積大、面風速低（1.5–2.2 m/s）、排數少的原因。</p>
+</details>
+<div class="recall"><p>無塵室循環空氣通過 DCC，在空氣線圖上是什麼樣的線？為什麼？</p><div>往左的水平線：冰水溫度高於露點，盤管只降溫不除濕，含濕量不變；濕度由 MAU 控制。</div></div>
+<div class="recall"><p>DCC 冷量的快速算法？</p><div>Q_DCC = 室內顯熱（機台＋照明＋人員）＋ FFU 馬達電功率 − 1.21 × V_MAU × (T_回風 − T_MAU)。</div></div>
+</section>
+
 <section><h3>中溫冰水冷源架構比較</h3>
 <p class="gist">最好用獨立的高溫冰水機供 DCC，蒸發溫度高、COP 好；用三通混水的做法，一旦故障就會把低溫水灌進盤管。</p>
 ${HV.fig.tree({

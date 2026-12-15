@@ -39,8 +39,41 @@ ${HV.fig.bars([
 </details>
 </section>
 
+<section><h3>潔淨等級、覆蓋率、換氣次數怎麼互推</h3>
+<p class="gist">ISO 等級定「允許多少粒子」，覆蓋率 × 面風速定「多少乾淨風」，ACH 只是把風量除以房間體積的結果。</p>
+<div class="keys">
+  <div><b>ISO 等級公式</b>C<sub>n</sub> = 10<sup>N</sup> × (0.1 / D)<sup>2.08</sup> [個/m³]，D 為粒徑 µm（ISO 14644-1:2015）。等級每升 1 級，允許粒子數 ×10。</div>
+  <div><b>覆蓋率</b>FFU 外框總面積 ÷ 天花板面積。決定「天花板有多少比例在出乾淨風」。</div>
+  <div><b>換氣次數</b>ACH = 總循環風量 [m³/h] ÷ 房間體積 [m³]。</div>
+</div>
+<div class="call memo"><b>一條式串起三者</b>ACH ≈ 覆蓋率 × 面風速 × (有效面積/外框面積) × 3600 ÷ 淨高。覆蓋率 30%、0.40 m/s、淨高 3 m → 約 130 ACH。</div>
+<details class="more"><summary>展開：ISO 等級表、500 m² ISO 6 完整算例、ISO 5 單向流的差別、恢復時間估算</summary>
+<div class="scroll"><table class="stack"><thead><tr><th>ISO 等級</th><th>≥ 0.1 µm</th><th>≥ 0.5 µm</th><th>≥ 5 µm</th><th>舊 FS 209E</th></tr></thead><tbody>
+<tr><td>ISO 5</td><td>100,000</td><td>3,520</td><td>—（不列）</td><td>Class 100</td></tr>
+<tr><td>ISO 6</td><td>1,000,000</td><td>35,200</td><td>293</td><td>Class 1,000</td></tr>
+<tr><td>ISO 7</td><td>—</td><td>352,000</td><td>2,930</td><td>Class 10,000</td></tr>
+<tr><td>ISO 8</td><td>—</td><td>3,520,000</td><td>29,300</td><td>Class 100,000</td></tr>
+</tbody></table></div>
+<p>驗算：ISO 5、0.5 µm → <code>10⁵ × (0.1/0.5)^2.08 = 10⁵ × 0.0352 ≈ 3,520</code> ✓。表中「—」為標準未列或不適用之欄位，請以 ISO 14644-1:2015 原文為準。</p>
+<p><b>算例：500 m² ISO 6（非單向流）</b>，淨高 3 m，覆蓋率取 30%（本章設計條件表 ISO 6 為 25–50% <span class="tag">經驗值</span>），採 1200×1200 mm 模組（外框 1.44 m²、有效過濾面積 1.30 m² <span class="tag">依型錄</span>），面風速 0.40 m/s：</p>
+<ol>
+<li>台數：<code>⌈500 × 0.30 / 1.44⌉ = ⌈104.2⌉ = 105 台</code></li>
+<li>單台風量：<code>1.30 × 0.40 × 3,600 = 1,872 CMH</code>（0.52 m³/s）</li>
+<li>總循環風量：<code>105 × 1,872 = 196,560 CMH ≈ 54.6 m³/s</code></li>
+<li>換氣次數：<code>196,560 ÷ (500 × 3) ≈ 131 ACH</code>（落在 ISO 6 常見 60–150 ACH 內）</li>
+<li>房間平均下吹速度：<code>54.6 ÷ 500 ≈ 0.11 m/s</code></li>
+<li>FFU 耗電：<code>0.52 × 250 Pa ÷ 0.55 ≈ 236 W/台</code> → 105 台 ≈ 24.8 kW，全部算進 <a href="#dcc/design">DCC 冷量</a>。</li>
+</ol>
+<p><b>ISO 5 單向流不一樣</b>：覆蓋率接近 80–100%，設計指標是<b>斷面風速</b>（本章 0.30–0.45 m/s <span class="tag">經驗值</span>），ACH 只是算出來的結果，常達 300–600 次/h；不要用 ACH 去規定單向流。</p>
+<p><b>恢復時間估算</b>（理想完全混合）：濃度降到 1/100 所需時間 <code>t ≈ ln(100) / ACH = 4.6 / 131 h ≈ 2.1 分鐘</code>。實測依 ISO 14644-3 的 100:1 恢復試驗；實際會比理想值長（混合不完全、死角）。</p>
+</details>
+<div class="recall"><p>500 m²、淨高 3 m，總循環風量 196,560 CMH，換氣次數多少？</p><div>196,560 ÷ 1,500 ≈ 131 ACH。</div></div>
+<div class="recall"><p>ISO 6 與 ISO 5 的 ≥ 0.5 µm 允許濃度差幾倍？</p><div>10 倍（35,200 vs 3,520 個/m³）；ISO 每差一級差 10 倍。</div></div>
+</section>
+
 <section><h3>風量、台數、靜壓與功耗計算</h3>
 <p class="gist">風量要用扣掉邊框後的有效出風面積來算才正確；靜壓要包含濾網變髒後的壓損和回風路徑，耗電則要算進 DCC 負荷。</p>
+<p class="src">靜壓、動壓、全壓與壓損／壓降的定義見 <a href="#piping/design">管路章「風壓與水壓基礎」</a>。</p>
 <div class="call memo"><b>靜壓與熱負荷口訣</b>「有效面積算風量、兩倍初壓算終靜壓、百趴電功進乾盤管」，避免風量虛胖或後期缺風。</div>
 <details class="more"><summary>展開：單台風量、總靜壓、功耗公式與 1,000 m² 算例</summary>
 <p>選型時不能只看濾網初壓損，必須把<b>回風路徑壓損（高架地板、回風豎井、DCC 乾盤管、AMC 化學濾網）</b>與<b>濾網積塵終壓損</b>計入總靜壓餘裕，否則濾網壽命後期風量會掉出規格。</p>

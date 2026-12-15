@@ -81,6 +81,7 @@ ${HV.fig.layers([
 
 <section><h3>風機選型：風機牆、靜壓與 FEI</h3>
 <p class="gist">風機牆本身就有部分備援；靜壓要照規格算到濾網終壓損，FEI 要用實際運轉點來評估。</p>
+<p class="src">靜壓、動壓、全壓與壓損／壓降的定義見 <a href="#piping/design">管路章「風壓與水壓基礎」</a>。</p>
 <details class="more"><summary>展開：風機牆、靜壓組成、FEI 門檻與 46 kW 功率算例</summary>
 <ul>
 <li><b>型式</b>：大型 MAU 多用直驅插入式風機（plenum fan）或多台並聯的風機牆（fan array），以 VFD 控制；風機牆單台故障時其餘可提高轉速補償，等於內建部分備援。</li>

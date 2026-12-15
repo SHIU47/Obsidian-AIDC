@@ -111,6 +111,28 @@ ${HV.fig.compare(
 </details>
 </section>
 
+<section><h3>人員新風怎麼估，和「排氣＋滲漏」比誰大</h3>
+<p class="gist">MAU 外氣量取「排氣＋門縫滲漏＋裕度」與「人員新風」兩者的大值；無塵室通常是前者遠大，人員新風只在無排氣的小空間才會主導。</p>
+${HV.fig.compare(
+  {title:'製程區（有排氣）', lines:['排氣 12,800 + 滲漏 800 CMH','× 1.10 裕度 → 約 15,000 CMH','人員新風僅 630 CMH','→ 排氣主導，MAU 取 15,000']},
+  {title:'控制室／更衣（無排氣）', lines:['門縫滲漏約 400 CMH','30 人新風 486 CMH','→ 人員新風主導','MAU 取 486 CMH 以上']},
+  {label:'MAU 外氣量由哪一項主導'}
+)}
+<div class="call memo"><b>口訣：兩個算完取大的，不要相加</b><code>Q_MAU = max(排氣 + 滲漏 + 裕度, 人員新風)</code>。排出去的外氣本來就是新鮮外氣補進來的，人員已經在呼吸它，不必再疊一次。</div>
+<details class="more"><summary>展開：ASHRAE 62.1 人員新風公式、算例與 CO₂ 交叉檢核</summary>
+<dl class="spec">
+<dt>呼吸區外氣量</dt><dd><code>V_bz = R_p × P_z + R_a × A_z</code>（人員項 + 面積項）<span class="tag">ASHRAE 62.1 換氣率法</span></dd>
+<dt>示範數值</dt><dd>辦公空間 <code>R_p = 2.5 L/s·人</code>、<code>R_a = 0.3 L/s·m²</code>（ASHRAE 62.1 Table 6-1 辦公類）。<b>⚠ 62.1 沒有「無塵室」類別</b>，此處僅示範算法，實際依業主規範或當地法規。</dd>
+<dt>配送效率</dt><dd>天花板送冷風、天花板回風時 <code>E_z = 1.0</code>，<code>V_oz = V_bz / E_z</code>。</dd>
+</dl>
+<p><b>算例 1：製程區</b> 500 m²、10 人：<code>2.5 × 10 + 0.3 × 500 = 25 + 150 = 175 L/s ≈ 630 CMH</code>。同區製程排氣 12,800 CMH、4 扇單門滲漏約 4 × 200 = 800 CMH（本章單門快速值 150–250 CMH 取中值 <span class="tag">經驗值</span>），加 10% 裕度：<code>(12,800 + 800) × 1.10 ≈ 15,000 CMH</code>。<code>max(15,000, 630) = 15,000 CMH</code> → 排氣主導，人員新風只占約 4%。</p>
+<p><b>算例 2：控制室</b> 200 m²、30 人、無排氣、2 扇單門滲漏約 2 × 200 = 400 CMH：人員新風 <code>2.5 × 30 + 0.3 × 200 = 135 L/s ≈ 486 CMH</code> → <b>人員新風主導</b>，MAU 至少 486 CMH；多出來的外氣會使該室正壓偏高，要用餘壓閥或回風調整。</p>
+<p><b>CO₂ 交叉檢核</b>（穩態）：<code>每人外氣量 = 每人 CO₂ 產生率 ÷ (室內 − 室外濃度)</code>。以輕度活動約 0.005 L/s·人 <span class="tag">⚠ 推測值，依 ASHRAE 62.1 附錄核對</span>、室內上限 1,000 ppm（環境部室內空氣品質標準，8 小時平均）、室外約 420 ppm：<code>0.005 ÷ (580 × 10⁻⁶) ≈ 8.6 L/s ≈ 31 CMH/人</code>。人多的空間可用這個值快速檢查。</p>
+</details>
+<div class="recall"><p>製程區排氣 + 滲漏需要 15,000 CMH、人員新風 630 CMH，MAU 外氣量取多少？</p><div>15,000 CMH。取兩者大值，不相加；排氣補風本身就是新鮮外氣。</div></div>
+<div class="recall"><p>ASHRAE 62.1 呼吸區外氣量公式？</p><div>V_bz = R_p × 人數 + R_a × 面積（辦公類 2.5 L/s·人、0.3 L/s·m²）。</div></div>
+</section>
+
 <section><h3>壓差控制架構與感測器配置</h3>
 <p class="gist">依排氣變動的快慢，選擇壓差 PID、風量追蹤或文氏管閥，並用中央穩壓管網作為參考基準。</p>
 ${HV.fig.tree({

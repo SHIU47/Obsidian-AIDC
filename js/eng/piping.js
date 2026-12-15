@@ -17,6 +17,55 @@ design:`
   <div class="num"><b>N ≥ 0.40</b><span>調節閥目標閥權度</span><small>避免低開度即全流震盪（經驗值）</small></div>
 </div>
 
+<section><h3>風壓與水壓基礎：靜壓、動壓、全壓；壓損與壓降差在哪</h3>
+<p class="gist">全壓 = 靜壓 + 動壓；壓損是全壓被「吃掉」的部分，壓降只是兩個錶的讀數差——斷面與高程相同時兩者才相等。</p>
+<div class="keys">
+  <div><b>靜壓 SP</b>流體推擠管壁的壓力，壓力錶與風管靜壓孔量到的就是它；可正可負（負壓段）。</div>
+  <div><b>動壓 VP</b>流速帶來的壓力，VP = ρv²/2；空氣（ρ ≈ 1.2 kg/m³）可記成 VP ≈ 0.6 v² [Pa]。</div>
+  <div><b>全壓 TP</b>TP = SP + VP，代表流體實際帶著的能量；沿流動方向只會越來越小。</div>
+</div>
+<div class="chartbox"><div class="scroll"><svg viewBox="0 0 560 270" style="width:100%;min-width:460px;height:auto" role="img" aria-label="風管三個斷面的靜壓、動壓、全壓堆疊比較">
+  <line x1="40" y1="230" x2="540" y2="230" stroke="var(--ink)" stroke-width="1.5"/>
+  <rect x="80" y="68" width="90" height="162" fill="var(--brand)" opacity=".55"/><rect x="80" y="50" width="90" height="18" fill="var(--hot)" opacity=".8"/>
+  <rect x="235" y="79" width="90" height="151" fill="var(--brand)" opacity=".55"/><rect x="235" y="68" width="90" height="11" fill="var(--hot)" opacity=".8"/>
+  <rect x="390" y="75" width="90" height="155" fill="var(--brand)" opacity=".55"/><rect x="390" y="70" width="90" height="5" fill="var(--hot)" opacity=".8"/>
+  <polyline points="125,50 280,68 435,70" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="125" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">TP 600</text>
+  <text x="280" y="60" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">TP 540</text>
+  <text x="435" y="62" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">TP 532</text>
+  <text x="125" y="150" text-anchor="middle" font-size="12" fill="var(--ink)">SP 540</text><text x="125" y="166" text-anchor="middle" font-size="11" fill="var(--ink)">VP 60</text>
+  <text x="280" y="155" text-anchor="middle" font-size="12" fill="var(--ink)">SP 502</text><text x="280" y="171" text-anchor="middle" font-size="11" fill="var(--ink)">VP 38</text>
+  <text x="435" y="153" text-anchor="middle" font-size="12" fill="var(--ink)">SP 517</text><text x="435" y="169" text-anchor="middle" font-size="11" fill="var(--ink)">VP 15</text>
+  <text x="125" y="248" text-anchor="middle" font-size="11.5" fill="var(--ink)">風機出口 10 m/s</text>
+  <text x="280" y="248" text-anchor="middle" font-size="11.5" fill="var(--ink)">主風管 8 m/s</text>
+  <text x="435" y="248" text-anchor="middle" font-size="11.5" fill="var(--ink)">漸擴後 5 m/s</text>
+  <text x="202" y="30" text-anchor="middle" font-size="11" fill="var(--hot)">直管＋彎頭 壓損 60</text>
+  <text x="358" y="30" text-anchor="middle" font-size="11" fill="var(--hot)">漸擴 壓損 8／靜壓回升 +15</text>
+  <text x="40" y="264" font-size="10.5" fill="var(--mute)">單位 Pa；藍＝靜壓、紅＝動壓（示意算例）</text>
+</svg></div></div>
+<div class="trap">
+  <div><b>錯誤</b>風管漸擴後靜壓錶讀數變高，就認定這段「沒有壓損」或「壓損為負」。</div>
+  <div><b>後果</b>系統壓損少算，風機選小，濾網積塵後風量不足。</div>
+  <div><b>正確</b>那是動壓轉回靜壓（靜壓回升）；壓損一律用全壓差判斷，算例中全壓仍降 8 Pa。</div>
+</div>
+<details class="more"><summary>展開：公式、壓損與壓降的分辨、水側與風機選型算例</summary>
+<dl class="spec">
+<dt>動壓</dt><dd><code>VP = ρv²/2</code>；空氣 ρ = 1.2 kg/m³ → <code>VP ≈ 0.6 v²</code> [Pa]；反推風速 <code>v = √(2VP/ρ) ≈ 1.29√VP</code>（皮托管量 TP 與 SP，相減得 VP）<span class="tag">ASHRAE Fundamentals「Duct Design」</span></dd>
+<dt>全壓</dt><dd><code>TP = SP + VP</code>（水側另有高程項 ρgh，即白努利式）</dd>
+<dt>風機全壓／靜壓</dt><dd><code>FTP = TP出口 − TP入口</code>；<code>FSP = FTP − VP出口</code> <span class="tag">AMCA 210 定義</span></dd>
+</dl>
+<div class="scroll"><table class="stack"><thead><tr><th>名詞</th><th>意思</th><th>特性</th></tr></thead><tbody>
+<tr><td><b>壓損</b>（pressure loss）</td><td>流體經過管段、彎頭、濾網、盤管時，因摩擦與渦流<b>消耗掉的能量</b>，以全壓差表示</td><td>永遠為正、不可回收；風機／泵浦要補的就是它</td></tr>
+<tr><td><b>壓降</b>（pressure drop）</td><td>兩個量測點的<b>讀數差</b>（通常是靜壓錶）</td><td>含速度變化與高程差，可能比壓損大、小，甚至為負</td></tr>
+</tbody></table></div>
+<p><b>什麼時候兩者相等？</b>前後斷面相同（動壓相同）且同高程。型錄上的「盤管水側壓降」「濾網壓損」都是在同口徑進出口量的，所以實務上可互換；但<b>跨不同斷面或不同樓層</b>時不能直接把錶差當壓損。</p>
+<p><b>水側算例</b>：管內流速 2 m/s，動壓 <code>0.5 × 998 × 2² ≈ 2.0 kPa</code>（約 0.2 m 水柱），只占一般管段比摩阻 100–400 Pa/m 累積壓損的一小部分；但兩個壓力錶若相差 30 m 高，靜壓差多了 <code>998 × 9.81 × 30 ≈ 294 kPa</code>，這是高程不是壓損。閉式系統的泵浦揚程只需克服壓損，<b>不用</b>加高程（虹吸平衡）。</p>
+<p><b>風機選型算例</b>：濾網終阻 250 Pa ＋ 盤管 150 Pa ＋ 直管 80 m × 1 Pa/m ＋ 局部（彎頭、風門、出風口）70 Pa → 系統全壓損 <b>550 Pa</b>。若風機出口 10 m/s（VP 60 Pa），型錄若以靜壓標示則 <code>FSP = 550 − 60 = 490 Pa</code>。審查時先確認型錄寫的是全壓還是靜壓，兩者混用會差一個出口動壓。</p>
+</details>
+<div class="recall"><p>風管漸擴後靜壓錶讀數上升 15 Pa，可以說這段「壓損為負」嗎？</p><div>不行。動壓下降轉成靜壓（靜壓回升），但全壓仍下降；壓損要用全壓差判斷，這段壓損仍為正（算例 8 Pa）。</div></div>
+<div class="recall"><p>空氣流速 10 m/s 的動壓大約多少？</p><div>VP ≈ 0.6 × 10² = 60 Pa（ρ = 1.2 kg/m³）。</div></div>
+</section>
+
 <section><h3>管材與接頭選用</h3>
 <p class="gist">FWS 和 TCS 的管材要求完全不同：TCS 不能用鍍鋅管，不鏽鋼和碳鋼交界一定要用絕緣法蘭。</p>
 <details class="more"><summary>展開：碳鋼、不鏽鋼、鍍鋅鋼管與 HDPE/PPR 選用對照表</summary>
