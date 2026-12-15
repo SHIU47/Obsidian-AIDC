@@ -117,6 +117,61 @@ ${HV.fig.compare(
 </div>
 <div class="recall"><p>開放式膨脹水箱的系統壓力是怎麼決定的？為什麼一定要放在最高點之上？</p><div>由水箱水面到各點的高差決定，每公尺約 9.8 kPa。水箱水面是大氣壓；如果水箱比系統最高點低，最高點就會是負壓，會吸進空氣甚至汽化。</div></div>
 <div class="recall"><p>為什麼現在資料中心幾乎都用密閉囊式水箱或定壓機組，不用開放式水箱？</p><div>開放式水箱要放在最高點上方 3–5 m，屋頂常放不下；水面接觸空氣會帶進氧氣加速腐蝕；壓力裕度被高度綁死。密閉式可以放在地下室、含氧低、壓力可以自由設定。</div></div>
+
+<h4 style="margin-top:22px">把水箱拆開看：每根管做什麼、水位怎麼定</h4>
+<p class="lead">開放式水箱看起來只是一個桶子，但每根管、每條水位線都有用途。下面用同一個 40 m³ 例子，水箱平面取 1.0 × 0.8 m（0.8 m²）。</p>
+<div class="chartbox"><div class="scroll"><svg viewBox="0 0 600 340" style="width:100%;min-width:500px;height:auto" role="img" aria-label="開放式膨脹水箱剖面：沉積區 0.10 m、冷態水位 0.15 m（浮球閥設定）、熱態水位 0.45 m、溢流口 0.75 m、箱頂 0.90 m；補水、溢流、通氣、膨脹管、排水各接管位置">
+  <defs><marker id="ot2-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="currentColor"/></marker></defs>
+  <rect x="170" y="65" width="240" height="225" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>
+  <rect x="171" y="177.5" width="238" height="75" fill="var(--cold)" fill-opacity=".14"/>
+  <rect x="171" y="252.5" width="238" height="37" fill="var(--cold)" fill-opacity=".4"/>
+  <rect x="171" y="265" width="238" height="24" fill="var(--mute)" fill-opacity=".25"/>
+  <g stroke-dasharray="5 4" stroke-width="1.4"><path d="M170 102.5H410" stroke="var(--hot)"/><path d="M170 177.5H410" stroke="var(--cold)"/><path d="M170 252.5H410" stroke="var(--ok)"/></g>
+  <g font-size="11" text-anchor="end"><text x="162" y="69" fill="var(--mute)">箱頂 0.90 m</text><text x="162" y="106" fill="var(--hot)" font-weight="700">溢流口 0.75 m</text><text x="162" y="181" fill="var(--cold)" font-weight="700">熱態 35 °C 0.45 m</text><text x="162" y="250" fill="var(--ok)" font-weight="700">冷態 7 °C 0.15 m</text><text x="162" y="264" fill="var(--ok)">（浮球閥設定點）</text><text x="162" y="283" fill="var(--mute)">沉積區 0.10 m</text></g>
+  <path d="M250 250V182" stroke="var(--cold)" stroke-width="2" color="var(--cold)" marker-end="url(#ot2-ar)"/>
+  <text x="258" y="214" font-size="11" font-weight="700" fill="var(--cold)">+241 L（升 0.30 m）</text>
+  <path d="M250 175V107" stroke="var(--hot)" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <text x="258" y="142" font-size="10.5" fill="var(--hot)">再留 0.30 m 餘裕</text>
+  <path d="M590 84H392" stroke="var(--ok)" stroke-width="2.4"/><path d="M392 84V96" stroke="var(--ok)" stroke-width="2.4"/>
+  <path d="M392 96L388 242" stroke="var(--ok)" stroke-width="1.4"/><circle cx="388" cy="250" r="8" fill="var(--panel)" stroke="var(--ok)" stroke-width="2"/>
+  <text x="430" y="76" font-size="11" fill="var(--ok)" font-weight="700">補水（浮球閥）</text>
+  <text x="430" y="62" font-size="10" fill="var(--mute)">進水口高於溢流口：空氣間隙防逆流</text>
+  <path d="M410 102.5H470V300" fill="none" stroke="var(--hot)" stroke-width="2.4"/><path d="M458 300H482L476 312H464Z" fill="none" stroke="var(--hot)" stroke-width="1.4"/>
+  <text x="478" y="160" font-size="11" fill="var(--hot)" font-weight="700">溢流管</text><text x="478" y="175" font-size="10" fill="var(--mute)">接到看得到的</text><text x="478" y="188" font-size="10" fill="var(--mute)">間接排水</text>
+  <path d="M230 65V42H252V50" fill="none" stroke="var(--mute)" stroke-width="2"/><text x="258" y="50" font-size="10.5" fill="var(--mute)">通氣口（加防蟲網、加蓋防日照落塵）</text>
+  <path d="M330 268V325" stroke="var(--brand)" stroke-width="3"/><text x="338" y="322" font-size="11" fill="var(--brand)" font-weight="700">膨脹管 → 泵浦吸入口</text><text x="338" y="335" font-size="10" fill="var(--mute)">管口略高於箱底，沉積物不會被吸進系統</text>
+  <path d="M195 290V318" stroke="var(--mute)" stroke-width="2"/><path d="M189 306L201 314M189 314L201 306" stroke="var(--mute)" stroke-width="1.6"/><text x="188" y="330" font-size="10.5" fill="var(--mute)" text-anchor="end">排水閥</text>
+  <g font-size="9.5" fill="var(--warn)"><text x="176" y="118">高水位警報</text><text x="176" y="245">低水位警報</text></g>
+</svg></div></div>
+<div class="doc">
+<p><b>水箱尺寸怎麼一步步定</b></p>
+<ol class="flow">
+<li><b>膨脹量</b>40 m³ 從 7 °C 到 35 °C → 241 L。在 0.8 m² 的水箱裡，水位會升 <code>0.241 ÷ 0.8 ≈ 0.30 m</code>。</li>
+<li><b>冷態水位</b>系統最冷時（7 °C）水縮得最少，這時的水位就是浮球閥設定點。示範取箱底上 0.15 m，底下 0.10 m 留給沉積物 <span class="tag">經驗值</span>。</li>
+<li><b>溢流口</b>有效容積取 2 × 241 ≈ 482 L，換成高度 <code>0.482 ÷ 0.8 ≈ 0.60 m</code> → 溢流口在 0.15 + 0.60 = <b>0.75 m</b>。正常熱態只到 0.45 m，還留 0.30 m 給量測誤差、水溫超出預期或系統水量算少。</li>
+<li><b>箱頂</b>溢流口上方再留約 0.15 m，補水進水口裝在這段，比溢流口高 <span class="tag">經驗值</span>，箱高約 <b>0.90 m</b>，總容積約 0.72 m³。</li>
+<li><b>結構荷重</b>滿水約 0.72 t 加箱體，放在屋頂要請結構確認；再加上要高出最高點 3–5 m 的支架，往往才是真正的難點。</li>
+</ol>
+<div class="call warn"><b>最常見的錯：浮球閥設在熱態水位</b>如果在系統溫溫的時候（例如 25 °C 注水完）就把浮球閥調到當下水位，系統降到 7 °C 時水縮，浮球閥補進新水；停機回溫到 35 °C 時水又脹回來，從溢流口流掉。每循環一次就流掉一批處理過的水、補進一批含氧生水。<b>浮球閥要對應系統最低水溫時的水位</b>，熱脹的水留在水箱裡，冷縮時再流回系統。</div>
+<p><b>氧氣是怎麼跑進去的</b></p>
+<ul>
+<li>水箱水面接觸空氣，水箱裡的水溶氧接近飽和，25 °C 約 8.3 mg/L <span class="tag est">⚠ 依溶氧飽和表</span>。</li>
+<li>膨脹管平常幾乎不流動，系統主循環水不會直接和空氣接觸；真正帶進氧氣的是「冷縮時從水箱流回系統的水」和「補水」。</li>
+<li>以本例完整冷縮一次 241 L 估算：<code>241 L × 8.3 mg/L ≈ 2 g 氧氣</code>。量不大，但每天反覆、加上浮球閥設錯造成的溢流補水，長期就會在管內產生鏽水和沉積，這是開放式水箱最大的缺點，水處理加藥要把它算進去（見 <a href="#watertreat">水質處理</a>）。</li>
+</ul>
+<div class="scroll"><table class="stack">
+<thead><tr><th>接管</th><th>位置</th><th>做什麼</th><th>做錯會怎樣</th></tr></thead>
+<tbody>
+<tr><td><b>膨脹管</b></td><td>箱底（管口略高於箱底）</td><td>連通系統零壓點（泵浦吸入口），讓水雙向進出</td><td>裝了止回閥或被關閉 → 熱脹無處去、壓力失控；管口貼底 → 沉積物被吸進系統</td></tr>
+<tr><td><b>補水管＋浮球閥</b></td><td>箱頂附近，進水口高於溢流口</td><td>水位低於冷態水位時自動補水</td><td>浮球閥設太高 → 每次熱脹都溢流；進水口泡在水裡 → 髒水可能倒灌回給水管</td></tr>
+<tr><td><b>溢流管</b></td><td>有效容積上緣</td><td>浮球閥故障或水位過高時排掉</td><td>接到看不到的地方 → 浮球閥壞掉長期溢流沒人發現，水費和藥劑一直流失</td></tr>
+<tr><td><b>通氣口</b></td><td>箱頂</td><td>讓水面維持大氣壓</td><td>沒有防蟲網、沒加蓋 → 落塵、蚊蟲、藻類</td></tr>
+<tr><td><b>排水閥</b></td><td>箱底最低點</td><td>清洗、排沉積物</td><td>沒有排水閥 → 沉積物只能往膨脹管走</td></tr>
+<tr><td><b>水位警報</b></td><td>冷態水位下方、溢流口下方</td><td>低水位＝漏水或補水失效；高水位＝浮球閥故障</td><td>沒有警報 → 水箱乾掉時系統最高點變負壓才發現</td></tr>
+</tbody></table></div>
+</div>
+<div class="recall"><p>開放式水箱的浮球閥要設在哪個水位？設錯會怎樣？</p><div>設在系統最低水溫（冷態）時的水位。設在熱態水位的話，冷縮時浮球閥補進新水、熱脹時又從溢流口流掉，處理過的水一直流失、含氧生水一直補進來。</div></div>
+<div class="recall"><p>開放式水箱的補水進水口為什麼要比溢流口高？</p><div>保持空氣間隙：就算溢流管堵住、水位漲到溢流口，進水口也不會泡在水箱水裡，髒水不會倒灌回給水管。</div></div>
 </div>
 
 <div class="sec">
