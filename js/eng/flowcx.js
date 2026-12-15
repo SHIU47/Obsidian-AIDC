@@ -5,9 +5,9 @@ HV.eng('flowcx',{
 /* ============================== 設計選型（OPR/BOD 與計畫） ============================== */
 design:`
 <div class="keys">
-  <div><b>OPR 轉譯量化門檻</b>設計階段須將抽象業主需求轉為可量測、有 Pass/Fail 門檻的驗收標準。</div>
-  <div><b>預留假負載與旁通</b>冷源旁通法蘭、液冷快接頭與臨時電盤須於設計圖留設，否則 L5 無法滿載測試。</div>
-  <div><b>分期採雙閥加盲板</b>一期營運與二期施工介面須設 Double Block and Bleed 或盲板，嚴禁單顆蝶閥隔離。</div>
+  <div><b>把 OPR 寫成量化門檻</b>設計階段就要把抽象的業主需求，轉成能量測、有 Pass/Fail 門檻的驗收標準。</div>
+  <div><b>預留假負載和旁通</b>冷源旁通法蘭、液冷快接頭和臨時電盤要畫進設計圖，不然 L5 沒辦法做滿載測試。</div>
+  <div><b>分期用雙閥加盲板</b>一期營運和二期施工的界面要用雙重隔離加中間洩水（Double Block and Bleed）或盲板，不能只靠一顆蝶閥。</div>
 </div>
 
 <div class="nums">
@@ -17,7 +17,7 @@ design:`
 </div>
 
 <section><h3>OPR 業主需求轉譯為可測試的驗收標準</h3>
-<p class="gist">Cx 始於專案定義階段，須透過 BOD 將 OPR 轉譯為可重複驗證且有量化門檻的驗收指標。</p>
+<p class="gist">Cx 從專案定義就開始，要透過 BOD 把 OPR 轉成能重複驗證、有量化門檻的驗收指標。</p>
 ${HV.fig.flow([
   {t:'OPR 業主需求',sub:'可用度 / 韌性 / 能效'},
   {t:'BOD 設計轉譯',sub:'雙迴路 / TES / 液冷 W'},
@@ -56,7 +56,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>可測試性設計（Design for Testability）：旁通與假負載介面</h3>
-<p class="gist">設計圖須預留冷源測試旁通、液冷假負載快接法蘭與無塵室模擬排氣介面。</p>
+<p class="gist">設計圖要預留冷源測試旁通、液冷假負載的快接法蘭，以及無塵室的模擬排氣接口。</p>
 <details class="more"><summary>展開：冷源旁通、液冷 TCS 介面與無塵室替代邊界設計</summary>
 <ul>
   <li><b>冷源測試旁通迴路</b>：冰水主機與散熱系統若須在機房尚未完工或 IT 機櫃未進場前單獨進行高負載測試，設計階段須於一次側或二次側幹管預留熱源接入法蘭（含隔離閥與盲板），避免現場臨時切管動火。</li>
@@ -67,7 +67,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>假負載（Load Bank）容量規劃與臨時電水界面</h3>
-<p class="gist">依氣冷、液冷與冷源測試需求規劃假負載，並於設計階段鎖定臨時電源與電纜路徑。</p>
+<p class="gist">依氣冷、液冷和冷源測試的需求規劃假負載，並在設計階段就定好臨時電源和電纜路徑。</p>
 <div class="call memo"><b>臨時電力容量先鎖定</b>2,000 kW 電熱假負載（PF ≈ 1.0）等同滿載實功，設計須確認臨時盤、PDU 與發電機在 L5 斷電時可安全承載（配電請電氣專業審查）。</div>
 <details class="more"><summary>展開：三類假負載型式、驗證對象與設計審查重點表</summary>
 <div class="scroll"><table class="stack">
@@ -100,7 +100,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>分期施工隔離（Phased Commissioning）與邊界設計</h3>
-<p class="gist">分期投產案場須設雙隔離閥加中間洩水閥或盲板，確保二期試壓沖洗不干擾一期營運。</p>
+<p class="gist">分期投產的案場要用雙隔離閥加中間洩水閥或盲板，確保二期試壓沖洗不影響一期營運。</p>
 ${HV.fig.compare(
   {ok:false, title:'錯誤：分期介面只裝單顆蝶閥', lines:['二期進行管路試壓與化學沖洗','蝶閥內漏或誤操作風險極高','試壓水滲入一期營運管網','導致一期水質污染或系統失壓跳機']},
   {ok:true, title:'正確：Double Block and Bleed', lines:['串聯兩顆隔離閥＋中間洩水閥','必要時加裝實體法蘭盲板隔離','一期 L5 帶電燒機／營運零干擾','二期獨立試壓沖洗與 L2/L3 預試']},
@@ -115,7 +115,7 @@ ${HV.fig.compare(
 </section>
 
 <section><h3>業主方 Cx 設計審查常見錯誤與對策</h3>
-<p class="gist">未留假負載介面、單閥分期隔離與 SOO 邏輯矛盾，會導致 L4/L5 無法滿載驗收。</p>
+<p class="gist">沒留假負載接口、分期只用單閥隔離、SOO 邏輯互相矛盾，都會讓 L4/L5 沒辦法做滿載驗收。</p>
 <div class="trap">
   <div><b>錯誤</b>圖面未預留假負載臨時電源盤與接管盲板法蘭。</div>
   <div><b>後果</b>L5 現場無法拉高至 100% 設計熱負載，只能低載草率驗收。</div>
@@ -169,9 +169,9 @@ ${HV.fig.compare(
 /* ============================== 送審審查（測試程序書審查） ============================== */
 review:`
 <div class="keys">
-  <div><b>腳本須有量化門檻</b>絕不接受「運轉正常」字樣，每項 FPT 必含前置、步驟、反應與量化限值。</div>
-  <div><b>異常工況不可省略</b>須涵蓋感測器斷線、通訊中斷、主機跳脫接管與斷電復歸測試。</div>
-  <div><b>L5 必備中止準則</b>執行 Pull-the-Plug 前須先核可 Cause &amp; Effect 矩陣與 Abort Criteria。</div>
+  <div><b>腳本要有量化門檻</b>不接受「運轉正常」這種寫法；每項 FPT 都要有前置條件、步驟、預期反應和量化限值。</div>
+  <div><b>異常工況不能省</b>要測感測器斷線、通訊中斷、主機跳脫後備機接管，以及斷電後復歸。</div>
+  <div><b>L5 一定要有中止準則</b>做斷電測試（Pull-the-Plug）前，要先核可因果矩陣（Cause &amp; Effect）和中止準則（Abort Criteria）。</div>
 </div>
 
 <div class="nums">
@@ -180,7 +180,7 @@ review:`
 </div>
 
 <section><h3>Cx 總體計畫書與 L1–L5 送審文件清單</h3>
-<p class="gist">測試展開前須先鎖定權責矩陣、L1–L5 程序書與 Issues Log 規則，杜絕現場降標準。</p>
+<p class="gist">測試開始前先定好權責矩陣、L1–L5 程序書和 Issues Log 規則，避免現場臨時降低標準。</p>
 ${HV.fig.timeline([
   {t:'L1',d:'FAT 出廠見證'},
   {t:'L2',d:'IVC 靜態查驗'},
@@ -199,7 +199,7 @@ ${HV.fig.timeline([
 </section>
 
 <section><h3>L1–L4 測試腳本（Test Scripts）審查重點</h3>
-<p class="gist">腳本須具備四要素與異常故障工況，並附帶有效校正證書的輔助驗證儀器。</p>
+<p class="gist">腳本要有四個要素，並涵蓋異常和故障工況，驗證用的儀器要附有效的校正證書。</p>
 <ul class="chk">
   <li>每份測試腳本皆須具備結構化四要素：<b>前置入場條件、逐條操作步驟、預期系統反應、量化合格門檻（Pass/Fail Criteria）</b></li>
   <li>異常與故障工況必須完整納入<small>不可只測「按鈕開機／關機」，須涵蓋「感測器斷線或超限、DDC 通訊中斷、主運轉設備跳脫、電源瞬斷後自動復歸」</small></li>
@@ -209,7 +209,7 @@ ${HV.fig.timeline([
 </section>
 
 <section><h3>L5 IST 整合測試程序書與 Risk &amp; Contingency 審查</h3>
-<p class="gist">IST 程序書須涵蓋跨專業連動矩陣、時間軸觀察點及紅線中止準則（Abort Criteria）。</p>
+<p class="gist">IST 程序書要有跨專業的連動矩陣、時間軸上的觀察點，以及紅線中止準則（Abort Criteria）。</p>
 <ul class="chk">
   <li><b>跨專業連動矩陣（Cause &amp; Effect Matrix）</b><small>清楚列出火警偵測、EPO 緊急斷電、市電雙迴路全斷、CDU 漏液警報觸發時，空調、液冷、電力與消防系統之精確動作順序（電力與消防邏輯請相關專業另行審查）</small></li>
   <li><b>時間軸模擬腳本</b><small>明確定義斷電測試時從 T=0 s 斷電至復電穩態各節點的預期秒數／分鐘數與觀察指標</small></li>
@@ -218,7 +218,7 @@ ${HV.fig.timeline([
 </section>
 
 <section><h3>假負載佈置陷阱審查：短路回風與排熱不均</h3>
-<p class="gist">假負載佈置圖須標註冷熱進排風方向、臨時盲板、分區功率密度與防漏防超溫連鎖。</p>
+<p class="gist">假負載佈置圖要標出進排風方向、臨時盲板、分區功率密度，以及防漏和防超溫的連鎖。</p>
 ${HV.fig.compare(
   {ok:false, title:'退件：造成短路與局部過熱', lines:['進排風未對齊冷熱通道、缺盲板','全部集中堆放角落或單台 CRAH 前','高溫排風直吹電纜橋架或灑水頭','液冷負載車缺低流量與超溫跳脫']},
   {ok:true, title:'核可：真實還原設計熱場', lines:['冷通道進風、熱通道排風＋盲板','依設計機櫃功率密度均勻分佈','排風口避開低耐溫橋架與灑水頭','液冷負載車設防漏盤與安全連鎖']},
@@ -233,7 +233,7 @@ ${HV.fig.compare(
 </section>
 
 <section><h3>業主方常見退審缺漏與審查意見範例</h3>
-<p class="gist">缺故障切換腳本、無量化合格標準或缺少 Abort Criteria 皆應明確退審補件。</p>
+<p class="gist">缺故障切換腳本、沒有量化合格標準，或缺中止準則，都應該明確退審補件。</p>
 <details class="more"><summary>展開：四大常見 Cx 程序書缺漏與業主審查意見範例表</summary>
 <div class="scroll"><table class="stack">
 <thead>
@@ -278,9 +278,9 @@ ${HV.fig.compare(
 /* ============================== 施工安裝（L1–L3 預試連鎖） ============================== */
 build:`
 <div class="keys">
-  <div><b>嚴格執行 Hold Point</b>L1 FAT、L2 IVC（Red-Tag 解除）與 L3 Start-up/TAB 須逐關簽認，嚴禁跳級偷開。</div>
-  <div><b>沖洗完畢才准啟動</b>L2 管路未徹底沖洗清網就啟動水泵或冰機，異物會瞬間打傷葉輪或堵死板熱。</div>
-  <div><b>缺失三級透明列管</b>所有異常須登錄 Issues Log；Class A 缺失未 100% 關閉不得解除 Hold Point。</div>
+  <div><b>嚴格執行 Hold Point</b>L1 FAT、L2 IVC（解除 Red-Tag）和 L3 試運轉與 TAB 要逐關簽認，不能跳關偷開機。</div>
+  <div><b>沖洗完才准啟動</b>L2 管路還沒沖洗、濾網沒清就啟動水泵或冰機，異物會馬上打傷葉輪或堵死板熱。</div>
+  <div><b>缺失分三級透明列管</b>所有異常都要登錄 Issues Log；Class A 缺失沒有 100% 關閉，不能解除 Hold Point。</div>
 </div>
 
 <div class="nums">
@@ -289,7 +289,7 @@ build:`
 </div>
 
 <section><h3>L1 出廠（FAT）→ L2 靜態查驗（IVC）→ L3 預試（Pre-Cx）執行流程</h3>
-<p class="gist">L1 至 L3 採階段門檻（Hold Point）串聯管制，前一關未簽認通過絕不放行下一關。</p>
+<p class="gist">L1 到 L3 用 Hold Point 串起來管制，前一關沒簽認通過，就不放行下一關。</p>
 ${HV.fig.flow([
   {t:'L1 FAT 見證',sub:'性能過關准出貨',hold:true},
   {t:'開箱與試壓沖洗',sub:'建 Asset Tag 清網'},
@@ -308,7 +308,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>L1–L3 各階段「入場前提」與「退場／簽認門檻」</h3>
-<p class="gist">每一階段皆須核對 Entry Prerequisites 才准進場，並達 Exit Gate 才准簽認放行。</p>
+<p class="gist">每一個階段都要先核對入場前提（Entry Prerequisites）才能開始，達到退場門檻（Exit Gate）才能簽認。</p>
 <details class="more"><summary>展開：L1 FAT、L2 IVC 與 L3 Pre-Cx 入場前提與退場門檻表</summary>
 <div class="scroll"><table class="stack">
 <thead>
@@ -336,7 +336,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>L2 靜態安裝查驗（IVC / Red-Tag）現場查核要點</h3>
-<p class="gist">送電前須核實避震、配管獨立吊架、套管導熱介質、絕緣力矩及環境清潔度。</p>
+<p class="gist">送電前要確認避震、配管有獨立吊架、溫度計套管有導熱介質、接線鎖緊扭力和環境清潔度。</p>
 <details class="more"><summary>展開：機械水路、電氣控盤與安全清潔度 L2 現場查核清單</summary>
 <ul>
   <li><b>機械與水路查核</b>：設備水平度、避震彈簧壓縮量與防震限位（Snubber）間隙正確；配管具獨立吊架支撐（不壓迫設備法蘭）；測溫套管已注入導熱介質；Y 型過濾器與平衡閥流向箭頭正確且有檢修空間。</li>
@@ -347,7 +347,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>Hold Point 停檢點管制與 Issues Log 缺失分級追蹤</h3>
-<p class="gist">所有異常統一登錄 Issues Log 並分 Class A/B/C 三級管理，A 級未清零禁過關。</p>
+<p class="gist">所有異常統一登錄 Issues Log，分 Class A/B/C 三級管理，A 級沒清零就不能過關。</p>
 <div class="call memo"><b>Issues Log 三級管理</b>Class A 影響安全／備援／冷力（未關閉禁過 Hold Point）；Class B 影響維運或點位（限期移交前關）；Class C 外觀文件微調（列管結案）。</div>
 <details class="more"><summary>展開：Hold Point 紅線管制與 Issues Log 三級定義明細</summary>
 <div class="call hold">
@@ -364,7 +364,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>施工期常見 Cx 配合缺失與搶工後果</h3>
-<p class="gist">跳過沖洗偷開機、套管缺導熱膏與口頭交代缺失不登錄，必在 L4/L5 爆發嚴重重工。</p>
+<p class="gist">跳過沖洗偷開機、套管沒上導熱膏、缺失只口頭交代沒登錄，最後一定在 L4/L5 爆出來重做。</p>
 <div class="trap">
   <div><b>錯誤</b>L2 管路未徹底沖洗清網、IVC 未簽認，即私自送電啟動 CDU 或冰水機。</div>
   <div><b>後果</b>焊渣與鐵屑瞬間堵塞板熱或晶片冷板微流道、打傷葉輪甚至設備報廢。</div>
@@ -419,9 +419,9 @@ ${HV.fig.flow([
 /* ============================== 測試試車（L4–L5 功能與 IST） ============================== */
 test:`
 <div class="keys">
-  <div><b>L4 先過才准進 L5</b>L4 FPT 須驗證 BMS P2P、多負載 PID、群控輪替與 CDU 切換且 Class A 歸零。</div>
-  <div><b>斷電測試看時間軸</b>Pull-the-Plug 須調閱高頻 Trend Log 波形，驗證蓄冷真實放冷接軌冰機快重啟。</div>
-  <div><b>假負載熱場不作弊</b>熱風不可直吹回風感測器，熱通道須嚴密封閉並以熱像儀掃描溫場。</div>
+  <div><b>L4 過了才能進 L5</b>L4 FPT 要驗證 BMS 點對點、多段負載的 PID、群控輪替和 CDU 切換，而且 Class A 要歸零。</div>
+  <div><b>斷電測試看時間軸</b>斷電測試要調高頻 Trend Log 波形，確認蓄冷真的有放冷，撐到冰機快速重啟接手。</div>
+  <div><b>假負載的熱場不能作弊</b>熱風不能直接吹回風感測器，熱通道要封好，並用熱像儀掃描溫度分布。</div>
 </div>
 
 <div class="nums">
@@ -431,7 +431,7 @@ test:`
 </div>
 
 <section><h3>L4 FPT 與 L5 IST 入場前提與簽認門檻</h3>
-<p class="gist">L4 須以 HP3 通過為前提，L5 則須 L4 100% 簽認且假負載與應變計畫就位始得開測。</p>
+<p class="gist">L4 要以 HP3 通過為前提；L5 要 L4 100% 簽認，而且假負載和應變計畫都到位才能開測。</p>
 <details class="more"><summary>展開：L4 FPT 與 L5 IST 入場前提與退場簽認門檻表</summary>
 <div class="scroll"><table class="stack">
 <thead>
@@ -454,7 +454,7 @@ test:`
 </section>
 
 <section><h3>L4 功能性能測試（FPT）檢查清單</h3>
-<p class="gist">逐項驗證 BMS P2P、25–100% 階躍 PID、冷源群控與 CDU／無塵室關鍵切換控制。</p>
+<p class="gist">逐項驗證 BMS 點對點、25–100% 負載階躍的 PID、冷源群控，以及 CDU 和無塵室的關鍵切換。</p>
 <ul class="chk">
   <li><b>BMS 點對點（Point-to-Point）與 HMI 核對</b><small>現場感測器實測值與 BMS 顯示誤差在容許內，所有 DI/DO/AI/AO、硬接點連鎖與警報延時正確</small></li>
   <li><b>多負載階躍 PID 穩定度測試</b><small>於 25% / 50% / 75% / 100% 負載變化下，冰水供水、CDU 二次側供水、送風溫度與管網壓差無持續震盪</small></li>
@@ -464,7 +464,7 @@ test:`
 </section>
 
 <section><h3>L5 整合系統測試（IST）檢查清單與現場風險管制</h3>
-<p class="gist">透過滿載燒機、雙迴路全斷、單點故障與消防 EPO 連動，驗證全系統極限韌性。</p>
+<p class="gist">用滿載燒機、雙迴路全斷電、單點故障和消防 EPO 連動，驗證整個系統的極限韌性。</p>
 <ul class="chk">
   <li><b>滿載熱負載燒機（Heat Load / Soak Test）</b><small>以假負載維持目標設計負載（如 100%）連續穩定運轉（常見 4–24 小時 <span class="tag">依案場</span>），確認熱像儀溫場無局部過熱與設備散熱極限</small></li>
   <li><b>全廠雙迴路斷電測試（Pull-the-Plug）</b><small>模擬市電雙迴路全斷，驗證電力、蓄冷放冷與冰水機快重啟全自動無縫銜接</small></li>
@@ -474,7 +474,7 @@ test:`
 </section>
 
 <section><h3>實戰劇本：全廠雙迴路斷電（Pull-the-Plug）時間軸與觀察重點</h3>
-<p class="gist">從 T=0 s 斷電、發電機併聯、蓄冷放冷到冰機步階快重啟，須全程驗證冷量無斷層。</p>
+<p class="gist">從 T=0 秒斷電、發電機併聯、蓄冷放冷到冰機分段快速重啟，全程都要確認冷量沒有中斷。</p>
 ${HV.fig.timeline([
   {t:'T=0s',d:'雙迴路斷電 UPS 撐'},
   {t:'10–30s',d:'發電機 ATS 切換'},
@@ -495,7 +495,7 @@ ${HV.fig.timeline([
 </section>
 
 <section><h3>假負載佈置陷阱與高頻率趨勢紀錄（Trend Log）判讀</h3>
-<p class="gist">開測前巡檢熱風吹向與通道封閉，事後必調 10–30 秒高頻波形與完整蓄冷放冷紀錄。</p>
+<p class="gist">開測前巡檢熱風方向和通道封閉；測完一定要調 10–30 秒一筆的高頻波形和完整的蓄冷放冷紀錄。</p>
 ${HV.fig.compare(
   {ok:false, title:'錯誤：只測 2 分鐘與單張截圖', lines:['斷電 2 分鐘即手動恢復市電','蓄冷槽尚未經歷真實放冷極限','事後只交測試結束單一截圖','看不到瞬間溫度過衝與水錘突波']},
   {ok:true, title:'正確：放冷接管＋高頻波形', lines:['真實放冷至冰機快重啟 100% 接管','BMS 以 10–30 秒高頻全程紀錄','完整判讀最大溫度過衝與壓力突波','確認熱通道無漏風且不吹感測器']},
@@ -514,7 +514,7 @@ ${HV.fig.compare(
 </section>
 
 <section><h3>驗收合格標準、Class A 缺失歸零與移交門檻</h3>
-<p class="gist">環境溫濕壓差達標、Class A 缺失 100% 關閉且彙整完整報告，始得簽發移交證書。</p>
+<p class="gist">環境溫濕度和壓差達標、Class A 缺失 100% 關閉，而且報告彙整完整，才能簽發移交證書。</p>
 <details class="more"><summary>展開：量化驗收基準、缺失關閉鐵律與最終 Cx 報告內容</summary>
 <dl class="spec">
   <dt>量化驗收基準</dt>
@@ -544,9 +544,9 @@ ${HV.fig.compare(
 /* ============================== 維運故障（季後測試與結案） ============================== */
 ops:`
 <div class="keys">
-  <div><b>封存 Day-1 黃金基準</b>將 L5 高頻波形、實測 PUE 與設備 Approach 封存為維運對照與 SOP 依據。</div>
-  <div><b>季節性測試須寫入合約</b>交機後首個夏／冬季須補測高濕球極限或 Free Cooling 切換，並綁定尾款。</div>
-  <div><b>保固期滿前 1–2 月體檢</b>調閱全年 Trend Log 與警報歷史執行 End-of-Warranty Review，期限前要求免費修復。</div>
+  <div><b>封存 Day-1 基準</b>把 L5 的高頻波形、實測 PUE 和設備 Approach 封存起來，當作維運對照和 SOP 的依據。</div>
+  <div><b>季節性測試寫進合約</b>交機後第一個夏季和冬季，要補測高濕球極限或 Free Cooling 切換，並和尾款綁在一起。</div>
+  <div><b>保固期滿前 1–2 個月體檢</b>調出全年 Trend Log 和警報歷史做保固期滿檢討，在期限前要求廠商免費修好。</div>
 </div>
 
 <div class="nums">
@@ -554,7 +554,7 @@ ops:`
 </div>
 
 <section><h3>Cx 結案移交與 Day-1 運轉基準線建立</h3>
-<p class="gist">L5 簽認非任務結束，維運團隊須透過跟隨學習並將 L5 數據封存為 Day-1 Baseline。</p>
+<p class="gist">L5 簽認不是結束；維運團隊要跟著測試一起學，並把 L5 數據封存成 Day-1 基準。</p>
 ${HV.fig.flow([
   {t:'O&M 跟隨學習',sub:'參與 L4/L5 演練復歸'},
   {t:'封存 Day-1 基準',sub:'頻率壓差溫差 PUE'},
@@ -570,7 +570,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>季節性延後測試（Seasonal / Off-Season Testing）計畫與執行</h3>
-<p class="gist">受限交機季節未能驗證的夏季高濕球或冬季 Free Cooling，須列入延後測試並綁定尾款。</p>
+<p class="gist">交機季節沒辦法驗證的夏季高濕球或冬季 Free Cooling，要列入延後測試並綁定尾款。</p>
 <details class="more"><summary>展開：季節性延後測試物理必要性與合約控管重點</summary>
 <ul>
   <li><b>為何需要季節性測試</b>：資料中心若於冬季完工交機，室外濕球溫度遠低於夏季設計極值，冷卻水塔與冰水機無法驗證高濕球散熱極限；反之若於夏季交機，則無法在現場實測冬季低溫環境下「水側自然冷卻（Water-side Economizer）自動切換與防凍保護」。</li>
@@ -580,7 +580,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>Cx Issues Log 結案追蹤與保固期滿前檢核（End-of-Warranty Review）</h3>
-<p class="gist">每週追蹤暫緩之 Class B/C 缺失，並於保固期滿前 1–2 個月執行全年趨勢總體檢。</p>
+<p class="gist">每週追蹤暫緩的 Class B/C 缺失，並在保固期滿前 1–2 個月做一次全年趨勢總體檢。</p>
 <details class="more"><summary>展開：移交後缺失追蹤與 End-of-Warranty Review 執行明細</summary>
 <ul>
   <li><b>移交後缺失追蹤</b>：對於移交時允許暫緩之 Class B/C 缺失，業主主管須每週追蹤包商進場銷案進度，未完成前不得核退工程保留款。</li>
@@ -590,7 +590,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>Re-commissioning 與 Ongoing Cx（持續性調適）</h3>
-<p class="gist">機房擴容改液冷時須執行 Re-Cx，日常則透過 BMS 結合 FDD 執行持續性調適。</p>
+<p class="gist">機房擴容或改液冷時要做 Re-Cx；平常則用 BMS 搭配 FDD 做持續性調適。</p>
 <details class="more"><summary>展開：Re-commissioning 觸發條件與 Ongoing Cx FDD 應用</summary>
 <ul>
   <li><b>Re-commissioning（重新調適）</b>：系統投入營運後，若發生大規模 IT 機櫃擴容、氣冷機房局部改裝液冷（CDU/TCS）、BMS 控管策略大改版或 PUE 持續惡化，須針對受影響範圍重新執行簡化版 L4/L5 驗證。</li>
@@ -600,7 +600,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>常見 Cx 遺留問題與維運對策</h3>
-<p class="gist">測試 Override 未復原、殘留盲板、換季震盪與無效警報疲勞，須於接管初期徹底清零。</p>
+<p class="gist">測試時的 Override 沒復原、盲板沒拆、換季時震盪，以及無效警報太多，都要在接管初期清乾淨。</p>
 ${HV.fig.tree({
   q:'接管初期系統無法自動節能或局部無流量？',
   yes:{q:'BMS 點位顯示部分設備處於 Manual 鎖定？', yes:{t:'執行全點位 Override 歸零',sub:'L5 後全部 Release to Auto'}, no:{t:'核對 L5 復原檢查表',sub:'現場查殘留盲板與未復位閥'}},

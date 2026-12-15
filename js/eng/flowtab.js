@@ -5,9 +5,9 @@ HV.eng('flowtab',{
 /* ============================== 設計選型（測孔與平衡設計） ============================== */
 design:`
 <div class="keys">
-  <div><b>可平衡性先寫進圖</b>圖面未預留平衡閥、直管段與檢修口，現場只能關小閥門猜測開度。</div>
-  <div><b>關鍵案場採 ±5%</b>一般空調容許 ±10%；資料中心關鍵末端、冰機、CDU 與無塵室常要求 ±5%。</div>
-  <div><b>獨立第三方執行</b>關鍵案場由業主直委或核可之 NEBB / AABC 機構執行，避免統包球員兼裁判。</div>
+  <div><b>圖上先留可平衡的條件</b>圖面沒預留平衡閥、直管段和檢修口，現場只能關小閥門猜開度。</div>
+  <div><b>關鍵案場用 ±5%</b>一般空調容許 ±10%；資料中心關鍵末端、冰機、CDU 和無塵室常要求 ±5%。</div>
+  <div><b>由獨立第三方執行</b>關鍵案場由業主直接委託或核可的 NEBB / AABC 機構執行，避免統包球員兼裁判。</div>
 </div>
 
 <div class="nums">
@@ -18,7 +18,7 @@ design:`
 </div>
 
 <section><h3>設計可平衡性與業主方容許誤差基準</h3>
-<p class="gist">TAB 必須從設計階段埋入可測試性與可平衡性，確保最不利迴路全開且系統能耗最低。</p>
+<p class="gist">TAB 要從設計就把可測試和可平衡的條件埋進去，讓最不利迴路全開、系統耗電最低。</p>
 ${HV.fig.compare(
   {ok:null, title:'一般舒適空調基準', lines:['風量與水量容許誤差 ±10%（經驗值）','手動平衡閥與分支風門搭配調校','維持最不利迴路全開以降低壓損','可由核可 TAB 機構依標準執行']},
   {ok:null, title:'資料中心與無塵室基準', lines:['關鍵末端、冰機、CDU 常見 ±5%（依案場）','須設 DPCV / PICV 與固定流量計','需預留 PG25 液冷物性補償介面','由獨立第三方（NEBB / AABC）執行']},
@@ -38,7 +38,7 @@ ${HV.fig.compare(
 </section>
 
 <section><h3>ASHRAE 111 / NEBB 風管 Traverse 測點與直管段設計</h3>
-<p class="gist">皮託管多點斷面量測是風側總量仲裁基準，直管段不足會使單點讀值失真逾 20%。</p>
+<p class="gist">皮託管多點斷面量測是風側總量的仲裁基準；直管段不夠，單點讀值會失真超過 20%。</p>
 ${HV.fig.flow([
   {t:'選平直幹管段',sub:'避開彎頭三通變徑'},
   {t:'留足上下游長度',sub:'上游 7.5–10 / 下游 2.5–3 De'},
@@ -60,7 +60,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>風側平衡元件與系統效應（System Effect）防範</h3>
-<p class="gist">分支須設可鎖定調節風門，風機出口留 2.5–3 De 直管段並保留 10–15% 轉速裕度。</p>
+<p class="gist">分支要設可以鎖定的調節風門；風機出口留 2.5–3 De 直管段，並保留 10–15% 的轉速裕度。</p>
 <details class="more"><summary>展開：分支調節風門、AMCA 系統效應與風機轉速裕度規定</summary>
 <ul>
   <li><b>分支調節風門（Volume Damper, VD）</b>：每條分支幹管與每個末端風口前（送風箱頸部）應設手動對開／平行葉片調整風門，並附可鎖定之開度指示柄；<b>嚴禁只靠出風口擴散器（Diffuser）葉片節流</b>，否則將產生高頻哨音且導致靜壓分佈失控。</li>
@@ -71,7 +71,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>水側平衡閥選型：手動、動態、DPCV 與 PICV</h3>
-<p class="gist">依定流量或變流量選配平衡閥，變流量控制閥全開壓降須占迴路總壓降 30–50%。</p>
+<p class="gist">依定流量或變流量選平衡閥；變流量的控制閥全開壓降要占迴路總壓降的 30–50%。</p>
 <details class="more"><summary>展開：四類水側平衡閥比較表與閥權度（Valve Authority）檢核</summary>
 <div class="scroll"><table class="stack">
 <thead>
@@ -112,7 +112,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>水側量測點位、液冷修正與檢修空間</h3>
-<p class="gist">水側元件須留足直管段與保溫外露延伸桿，PG25 液冷須明訂濃度與溫度補償。</p>
+<p class="gist">水側元件要留足直管段，保溫要讓延伸桿露出來；PG25 液冷要寫明濃度和溫度補償。</p>
 <div class="call memo"><b>水側熱平衡交叉檢核</b>每台冰水機、CDU、板熱與集分水器設獨立測溫套管與 P/T Port，以純水熱量式 Q<sub>th</sub> = 1.163 × V × ΔT 交叉驗證流量計。</div>
 <details class="more"><summary>展開：水側直管段、流體修正與可及性設計要求</summary>
 <ul>
@@ -124,7 +124,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>業主方設計審查常見地雷與對策</h3>
-<p class="gist">四大設計地雷集中於風機直管段不足、缺少壓差控制閥與漏計平衡元件起步壓損。</p>
+<p class="gist">四大設計地雷：風機直管段不夠、缺壓差控制閥，以及漏算平衡元件本身的起始壓損。</p>
 <div class="trap">
   <div><b>錯誤</b>主幹管彎頭緊接風機出口，未保留直管段或導流葉片。</div>
   <div><b>後果</b>AMCA System Effect 使風量少 15–25%，且 Traverse 讀值跳動無法驗收。</div>
@@ -183,9 +183,9 @@ ${HV.fig.flow([
 /* ============================== 送審審查（TAB 計畫審查） ============================== */
 review:`
 <div class="keys">
-  <div><b>執行機構須獨立</b>審查 NEBB / AABC 資格與主任技師證照，確認與統包無隸屬關係。</div>
-  <div><b>儀器適配且有效</b>皮託管低於 3 m/s 須換熱線風速計，全套證書須在 12 個月效期內。</div>
-  <div><b>表格防假造設計</b>Traverse 表必須含逐點原始動壓 P<sub>v</sub> 與風速 v<sub>i</sub>，不可只填平均值。</div>
+  <div><b>確認執行機構獨立</b>審查 NEBB / AABC 資格和主任技師證照，並確認和統包沒有隸屬關係。</div>
+  <div><b>儀器要適用且有效</b>風速低於 3 m/s 時皮託管不準，要改用熱線風速計；全套儀器的校正證書要在 12 個月內。</div>
+  <div><b>表格要防造假</b>Traverse 表要有每一點的原始動壓 P<sub>v</sub> 和風速 v<sub>i</sub>，不能只填平均值。</div>
 </div>
 
 <div class="nums">
@@ -195,7 +195,7 @@ review:`
 </div>
 
 <section><h3>TAB 機構獨立性與送審文件清單</h3>
-<p class="gist">審查核心是確認執行者獨立、儀器有效且適用、測孔圖面可執行與表格無造假空間。</p>
+<p class="gist">審查重點是執行者獨立、儀器有效又適用、測孔圖面做得到，以及表格沒有造假空間。</p>
 <ul class="chk">
   <li>TAB 執行機構與主任技師（TAB Supervisor）資格證明<small>如 NEBB、AABC 或規範指定之獨立認證資格，且與機電承商無隸屬關係</small></li>
   <li>TAB 執行計畫書（Method Statement）<small>涵蓋風側、水側、設備清單、分區測試順序、比例法步驟與誤差容許表</small></li>
@@ -207,7 +207,7 @@ review:`
 </section>
 
 <section><h3>量測儀器適用邊界與校正審查</h3>
-<p class="gist">低風速區須用熱線風速計、風罩須具背壓補償、超音波流量計須明訂壁厚與 PG25 音速設定。</p>
+<p class="gist">低風速區要用熱線風速計；風罩要有背壓補償；超音波流量計要寫明管壁厚和 PG25 的音速設定。</p>
 ${HV.fig.tree({
   q:'量測對象為風側還是水側？',
   yes:{q:'主支風管且風速 ≥ 3 m/s？', yes:{t:'標準皮託管＋微壓計',sub:'解析度 0.1–1 Pa · 逐點 Traverse'}, no:{t:'熱線風速計或背壓補償風罩',sub:'適用 FFU 面風速 / 末端風口'}},
@@ -260,7 +260,7 @@ ${HV.fig.tree({
 </section>
 
 <section><h3>施工圖可測試性（Testability）與測孔佈點審查</h3>
-<p class="gist">審查圖面須確認測孔編號、直管段實長、無塵室風量平衡與檢修空間均無死角。</p>
+<p class="gist">確認圖面上的測孔編號、直管段實際長度、無塵室風量平衡和檢修空間都沒有死角。</p>
 <ul class="chk">
   <li>風管平面圖已標示全部 Traverse 測孔位置，並逐點註記上游／下游直管段長度<small>標出未達 7.5 D<sub>e</sub> 之位置與加密測點或替代方案</small></li>
   <li>每台冰水機、冷卻水塔、水泵、CDU、CRAH/FWU 與各層分支幹管均設有獨立平衡閥或流量計量測點</li>
@@ -270,7 +270,7 @@ ${HV.fig.tree({
 </section>
 
 <section><h3>比例法平衡程序與表格範本審查</h3>
-<p class="gist">程序書須寫明比例法順序，且空白表格必須留出逐點動壓、初測與最終開度欄位。</p>
+<p class="gist">程序書要寫明比例法的順序；空白表格要留逐點動壓、初測值和最終開度的欄位。</p>
 <ul class="chk">
   <li>送審程序書明確採用「比例法（Proportional Balancing）」，包含鎖定最不利支管（Index Terminal）全開、逐支節流對齊、及最終調降總風機／泵浦 VFD 頻率之步驟</li>
   <li>空白風管 Traverse 計算表確實包含「每個測點之原始動壓 P<sub>v</sub> 與換算風速 v<sub>i</sub>」，而非僅留單一平均風量欄位（防範假報告）</li>
@@ -279,7 +279,7 @@ ${HV.fig.tree({
 </section>
 
 <section><h3>業主方常見退審缺漏與審查意見範例</h3>
-<p class="gist">缺校正序號、無測孔圖、未修正 PG25、無逐點表或未模擬濾網終壓損皆應退審。</p>
+<p class="gist">缺校正序號、沒有測孔圖、沒做 PG25 修正、沒有逐點表，或沒模擬濾網終壓損，都應退審。</p>
 ${HV.fig.compare(
   {ok:false, title:'退件：易造假之空白表', lines:['僅列平均風速與總風量欄位','未附 Log-Tchebycheff 逐點 Pv / vi','未說明潔淨濾網壓損模擬方式','缺 PG25 密度與黏度修正依據']},
   {ok:true, title:'核可：可稽核之空白表', lines:['含 25–49 點原始動壓 Pv 與風速 vi','列 Initial / Final / 偏差 % / 開度','記錄 VFD 頻率與馬達實測電流','附 12 個月內校正證書與序號對照']},
@@ -333,9 +333,9 @@ ${HV.fig.compare(
 /* ============================== 施工安裝（現場前置查核） ============================== */
 build:`
 <div class="keys">
-  <div><b>先試壓清網再保溫</b>管路須完成試壓、化學沖洗與拆洗 Y 型過濾器，且保溫前確認延伸桿外露。</div>
-  <div><b>全系統鎖定 100% 開度</b>TAB 進場前所有 FD、SD、控制閥與平衡閥須強制置於 100% 全開。</div>
-  <div><b>過 Hold Point 才開測</b>未封冷熱通道、未裝盲板或未過 Pre-TAB 停檢點，數據一律不採計。</div>
+  <div><b>先試壓清網再保溫</b>管路要完成試壓、化學沖洗和 Y 型過濾器拆洗；保溫前確認平衡閥的延伸桿有露出來。</div>
+  <div><b>全部先鎖在 100% 全開</b>TAB 進場前，所有防火風門、排煙風門、控制閥和平衡閥都要強制放在 100% 全開。</div>
+  <div><b>Pre-TAB 停檢點過了才開測</b>冷熱通道沒封、盲板沒裝，或 Pre-TAB 停檢點沒過，量到的數據一律不算。</div>
 </div>
 
 <div class="nums">
@@ -345,7 +345,7 @@ build:`
 </div>
 
 <section><h3>Pre-TAB 系統就緒查核流程</h3>
-<p class="gist">Pre-TAB 五階段就緒查核是避免測試商空轉或量出垃圾數據的施工把關防線。</p>
+<p class="gist">Pre-TAB 五階段就緒查核，是避免測試商空等或量出垃圾數據的施工把關。</p>
 ${HV.fig.flow([
   {t:'試壓沖洗清網',sub:'拆洗 Y 型過濾器'},
   {t:'保溫前查延伸桿',sub:'P/T 孔與測孔外露'},
@@ -365,7 +365,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>水側平衡閥、Y 型過濾器與流量計安裝查核</h3>
-<p class="gist">核對閥體流向、見證 Y 型過濾器拆網清洗，並確認頂平偏心異徑管與高點排氣。</p>
+<p class="gist">核對閥體流向、見證 Y 型過濾器拆網清洗，並確認偏心異徑管頂平安裝和高點排氣。</p>
 <details class="more"><summary>展開：水側平衡元件、過濾器拆洗與排氣消氣鎖查核要點</summary>
 <ul>
   <li><b>閥體流向與讀錶空間</b>：核對所有手動平衡閥、動態閥與 PICV 本體箭頭必須與實際水流方向一致；測壓孔（P/T Port）須朝向走道或操作側，不可緊貼牆面、樓板或另一支平行管。</li>
@@ -376,7 +376,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>風管 Traverse 測孔、檢修門與氣密查核</h3>
-<p class="gist">開孔依 Log-Tchebycheff 比例並設氣密塞蓋，同時核對風門外露軸心標記線。</p>
+<p class="gist">測孔依 Log-Tchebycheff 比例開孔並裝氣密塞蓋，同時核對風門軸心外露的標記線。</p>
 <details class="more"><summary>展開：風管測孔精度、保溫塞蓋、無塵室集塵與風門軸心檢查</summary>
 <ul>
   <li><b>測孔開孔精準度</b>：矩形風管依 Log-Tchebycheff 比例在對應邊開孔，孔徑符合皮託管外徑並加裝專用氣密橡膠塞或金屬滑門；測孔周圍鐵皮毛邊須修整，避免刮傷皮託管或造成洩漏。</li>
@@ -387,7 +387,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>Hold Point 管制：未達成就緒條件嚴禁開測</h3>
-<p class="gist">沖洗排氣、真實氣流邊界、控制閥鎖定 100% 與模擬濾網四項缺一即禁開測。</p>
+<p class="gist">沖洗排氣、真實的氣流邊界、控制閥鎖在 100%、模擬濾網壓損，四項缺一項就不能開測。</p>
 <div class="call memo"><b>Pre-TAB 放行四紅線</b>① 沖洗清網排氣定壓完成、② 門窗地板盲板氣流邊界就位、③ 控制閥與風門鎖定 100%、④ 臨時濾網或模擬壓損片就位；未過不予採計。</div>
 <details class="more"><summary>展開：Pre-TAB 停檢點（Hold Point）完整簽認條文</summary>
 <div class="call hold">
@@ -403,7 +403,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>現場常見施工缺失與搶水隱患</h3>
-<p class="gist">未清濾網、控制閥處於 Auto 模式與未裝機櫃盲板，會讓現場平衡數據徹底失真。</p>
+<p class="gist">濾網沒清、控制閥還在 Auto 模式、機櫃盲板沒裝，都會讓現場平衡數據完全失真。</p>
 <div class="trap">
   <div><b>錯誤</b>Y 型過濾器沖洗後未拆洗即進行水側平衡。</div>
   <div><b>後果</b>壓降虛高、流量嚴重偏低；日後維運一清濾網，該支管瞬間暴衝搶水。</div>
@@ -462,9 +462,9 @@ ${HV.fig.flow([
 /* ============================== 測試試車（量測與比例平衡） ============================== */
 test:`
 <div class="keys">
-  <div><b>先對比例再調頻率</b>保持最不利支管 100% 全開，其餘支管對齊比例後再一次調降 VFD。</div>
-  <div><b>量測必做物性修正</b>高溫回風須修正空氣密度，PG25 液冷須修正密度、比熱與黏度。</div>
-  <div><b>識破完美假報告</b>逐點動壓缺席、Index 卻被節流、或熱量與電表對不上者一律退件。</div>
+  <div><b>先對比例再調頻率</b>最不利支管保持 100% 全開，其他支管對齊比例後，再一次調整 VFD。</div>
+  <div><b>量測一定要做物性修正</b>高溫回風要修正空氣密度；PG25 液冷要修正密度、比熱和黏度。</div>
+  <div><b>識破完美的假報告</b>沒有逐點動壓、Index 支管反而被節流，或熱量和電表對不上的報告，一律退件。</div>
 </div>
 
 <div class="nums">
@@ -474,7 +474,7 @@ test:`
 </div>
 
 <section><h3>Pre-TAB 現場條件與模擬邊界確認</h3>
-<p class="gist">開測前須現場確認水質濃度、濾網壓損模擬、VFD 手動模式與空間邊界皆已到位。</p>
+<p class="gist">開測前到現場確認水的濃度、濾網壓損模擬、VFD 手動模式和空間邊界都已到位。</p>
 <ul class="chk">
   <li>水側管路沖洗、清網、排氣完成，膨脹定壓系統穩定，乙二醇／PG25 濃度經折射計實測確認符合設計</li>
   <li>風側空調箱、FWU、CRAH、FFU 濾網就位<small>若規格要求模擬設計終期／中期壓損，已依核可方式加裝模擬節流或換算基準</small></li>
@@ -485,7 +485,7 @@ test:`
 </section>
 
 <section><h3>風側與水側比例法（Proportional Balancing）實戰步驟</h3>
-<p class="gist">鎖定最不利支管全開為基準，逐支對齊相同比例後，最後由主機 VFD 同步調頻達標。</p>
+<p class="gist">鎖定最不利支管全開當基準，逐支對齊相同比例，最後由主機 VFD 一起調頻到設計值。</p>
 ${HV.fig.flow([
   {t:'總量初測',sub:'落在 90–120% 區間'},
   {t:'鎖定 Index 全開',sub:'R 最低支管不動'},
@@ -531,7 +531,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>儀器量測修正與系統效應現場處置</h3>
-<p class="gist">高海拔與高溫回風須修空氣密度，PG25 液冷與新舊濾網壓差須於計算書明確補償。</p>
+<p class="gist">高海拔和高溫回風要修正空氣密度；PG25 液冷和新舊濾網的壓差，要在計算書裡寫明補償。</p>
 <details class="more"><summary>展開：空氣密度、System Effect、PG25 物性與濾網壓差修正表</summary>
 <div class="scroll"><table class="stack">
 <thead>
@@ -564,7 +564,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>業主抓假指南：如何識破「100.0% 完美假報告」</h3>
-<p class="gist">實測值過於完美、Index 被節流、幹支管總和差逾 10% 或熱電不符，皆屬假報告破綻。</p>
+<p class="gist">數字太完美、Index 被節流、幹管和支管總和差超過 10%，或熱量和電表對不上，都是假報告的破綻。</p>
 <div class="trap">
   <div><b>錯誤</b>報告全數支管皆落在 99.2%–100.6%，且最不利支管開度僅 50–70%。</div>
   <div><b>後果</b>實為 Excel 亂數偽造或 VFD 過高白白耗電，系統並未完成比例平衡。</div>
@@ -583,7 +583,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>業主見證抽測與鎖定標記（Memory Stop / Match Mark）</h3>
-<p class="gist">見證盲測須達 10–25% 末端與 100% 主幹管，並鎖定 Memory Stop 與 Match Mark。</p>
+<p class="gist">見證盲測要抽 10–25% 的末端和 100% 的主幹管，並鎖定 Memory Stop 和 Match Mark。</p>
 <ul class="chk">
   <li>業主／CxA 現場盲測抽驗<small>常見抽測 10–25% 末端風口／支管與 100% 主幹管及主要設備 <span class="tag">依案場</span>，複測誤差須與報告數據一致（常見 ±5% 內）</small></li>
   <li>所有手動風門轉軸以不易脫落之油漆筆劃設 <b>Match Mark 對位線</b>，並鎖緊軸心固定螺帽</li>
@@ -593,7 +593,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>TAB 報告驗收與退件紅線</h3>
-<p class="gist">出現假報告特徵、盲測超差未解或未鎖定 Memory Stop 者，應立即退件凍結請款。</p>
+<p class="gist">出現假報告特徵、盲測超差沒解決，或沒鎖 Memory Stop，就要立刻退件並凍結請款。</p>
 <details class="more"><summary>展開：業主方 TAB 報告退件紅線條款</summary>
 <div class="call warn">
   <b>業主方退件紅線</b>
@@ -622,9 +622,9 @@ ${HV.fig.flow([
 /* ============================== 維運故障（季後再平衡與異常） ============================== */
 ops:`
 <div class="keys">
-  <div><b>TAB 是健康基準線</b>將竣工頻率、電流、壓差與流量封存為指紋，異常時第一時間比對偏移。</div>
-  <div><b>搶水搶風先查阻力</b>近端閥門誤調、濾網半堵、高點氣鎖或盲板缺失，皆會破壞比例平衡。</div>
-  <div><b>嚴禁拉高總壓掩蓋</b>單區不足應先查堵塞或閥位，盲目拉高 VFD 只會讓正常支管全數過流耗電。</div>
+  <div><b>TAB 是健康基準</b>把竣工時的頻率、電流、壓差和流量封存成指紋，有異常時第一時間比對偏移多少。</div>
+  <div><b>搶水搶風先查阻力</b>近端閥門被誤調、濾網半堵、高點氣鎖或盲板沒裝，都會破壞比例平衡。</div>
+  <div><b>不能拉高總壓來掩蓋</b>單區不夠時先查堵塞或閥位；盲目拉高 VFD，只會讓正常的支管全部過流耗電。</div>
 </div>
 
 <div class="nums">
@@ -633,7 +633,7 @@ ops:`
 </div>
 
 <section><h3>把 TAB 報告建立為運轉指紋基準線（Baseline）</h3>
-<p class="gist">竣工 TAB 的操作頻率、電流與進出口壓差是系統健康指紋，可早期預警堵塞或皮帶打滑。</p>
+<p class="gist">竣工 TAB 的運轉頻率、電流和進出口壓差是系統的健康指紋，可以提早發現堵塞或皮帶打滑。</p>
 ${HV.fig.compare(
   {ok:null, title:'水側堵塞 / 閥門誤關指紋', lines:['同頻率下泵浦進出口壓差升高','主幹管或支管實測流量下降','馬達運轉電流同步略降','常見為 Y 型濾網堵塞或閥未開']},
   {ok:null, title:'風側濾網滿載 / 打滑指紋', lines:['同頻率下風機風量明顯不足','濾網壓差飆高或皮帶打滑','風機電流低於 TAB Baseline','須查濾網壽命與傳動皮帶張力']},
@@ -651,7 +651,7 @@ ${HV.fig.compare(
 </section>
 
 <section><h3>不平衡「搶水／搶風」成因與診斷邏輯</h3>
-<p class="gist">搶水搶風多源自 Memory Stop 遭誤調、高點氣鎖、濾網半堵或機櫃盲板未復歸。</p>
+<p class="gist">搶水搶風多半是 Memory Stop 被誤調、高點氣鎖、濾網半堵，或機櫃盲板沒裝回去。</p>
 ${HV.fig.tree({
   q:'單區或單排機櫃過熱／流量不足？',
   yes:{q:'該支管平衡閥前後壓差異常高？', yes:{t:'查 Y 型過濾器與 PICV 濾網',sub:'半堵致壓降飆高並讓水給他路'}, no:{t:'查近端閥位、氣鎖與盲板',sub:'近端誤全開搶水或高點積氣'}},
@@ -668,7 +668,7 @@ ${HV.fig.tree({
 </section>
 
 <section><h3>季後再平衡（Seasonal Re-balancing）與變動調適</h3>
-<p class="gist">換季切換自然冷卻、濾網積塵或機櫃擴容改液冷，皆須重新檢核或執行 Re-TAB。</p>
+<p class="gist">換季切到自然冷卻、濾網積塵，或機櫃擴容改液冷，都要重新檢核或做 Re-TAB。</p>
 <details class="more"><summary>展開：換季水路切換、濾網壓損漂移與擴容觸發 Re-TAB 條件</summary>
 <ul>
   <li><b>換季水路切換再平衡</b>：當系統由夏季冰水模式切換至冬季水側自然冷卻（Free Cooling，板熱串聯或旁通切換）時，冷卻水與冰水阻力路徑改變，須依 Seasonal Cx 計畫確認各泵浦曲線與旁通閥開度是否仍維持流量平衡。</li>
@@ -679,7 +679,7 @@ ${HV.fig.tree({
 </section>
 
 <section><h3>日常巡檢與平衡元件保全管理</h3>
-<p class="gist">每次保養拆洗後須復歸 Memory Stop 與 Match Mark，並定期校核固定式流量計零點。</p>
+<p class="gist">每次保養拆洗後都要復歸 Memory Stop 和 Match Mark，並定期校正固定式流量計的零點。</p>
 <div class="trap">
   <div><b>錯誤</b>單區冷量不足時，直接把總泵浦或風機 VFD 頻率與壓差設定點（DP Setpoint）拉高。</div>
   <div><b>後果</b>正常支管全部過流耗電、末端風門產生刺耳哨音，真正堵塞點仍缺流。</div>
@@ -695,7 +695,7 @@ ${HV.fig.tree({
 </section>
 
 <section><h3>常見失衡異常排查表</h3>
-<p class="gist">依過熱搶水、滿頻欠流、風口哨音與正壓驟降四類現象，快速定位排查步驟。</p>
+<p class="gist">依過熱搶水、滿頻欠流、風口哨音和正壓突然下降四類現象，快速找到排查步驟。</p>
 <div class="call memo"><b>復歸鐵律</b>清洗 Y 型過濾器或拆修風門後，復歸必核對 Memory Stop 止擋與 Match Mark 對位線，嚴禁直接全開。</div>
 <details class="more"><summary>展開：四大失衡異常現象、原因與優先檢查步驟表</summary>
 <div class="scroll"><table class="stack">

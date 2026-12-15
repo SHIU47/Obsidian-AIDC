@@ -8,6 +8,11 @@ html:`<div class="band">
 <p>壓差不是憑空產生的，而是<b>「進風大於排風（含滲漏）」</b>的結果。潔淨室透過從高潔淨區往低潔淨區遞減的正壓階梯，確保微粒在開門或結構縫隙處只出不進；同時利用氣閘室（Airlock）緩衝，避免單次開門造成主區失壓。</p></div>
 <div style="display:flex;justify-content:flex-end"><div class="seg" id="prs-seg"><button data-s="norm" aria-pressed="true">正常閉門運轉</button><button data-s="door" aria-pressed="false">單門開啟瞬間</button><button data-s="exh" aria-pressed="false">製程排氣突增</button></div></div>
 </div>
+<div class="keys" style="margin-top:18px">
+  <div><b>壓差靠「補進來比排出去多」</b>無塵室的正壓，是 MAU 補進來的外氣比排氣和門縫漏掉的空氣多一點點撐出來的。FFU、RCU 的循環風量不算在內。</div>
+  <div><b>一級差 10–15 Pa</b>壓差太小，開門時髒空氣會倒灌；太大，門推不開、門縫會嘯叫。所以相鄰兩區通常差 10–15 Pa。</div>
+  <div><b>壓差建不起來，多半是漏風</b>現場壓差上不去，八成不是風量算錯，而是庫板接縫、穿牆孔、門底封條在漏。</div>
+</div>
 <div class="work">
 <div class="chartbox"><div class="scroll"><svg id="prs-svg" viewBox="0 0 760 310" style="width:100%;min-width:560px;height:auto" role="img" aria-label="潔淨室壓差階梯與氣流方向示意圖"></svg></div><p class="hint" id="prs-hint"></p></div>
 <div class="card">
@@ -20,6 +25,33 @@ html:`<div class="band">
 </div>
 </div>
 <div class="sec">
+<h3>先把幾個名詞講白話</h3>
+<p class="lead">壓差這一章的數字都很小，但每一個都和「空氣往哪裡跑」有關。</p>
+<div class="grid3">
+<div class="lc" style="--c:var(--cold)"><h4>壓差梯度</h4><div class="dir">由內往外一級一級降低</div><p>最乾淨的核心區壓力最高，往走道、更衣室、外面一級一級降。這樣門縫的空氣永遠從乾淨的地方往髒的地方吹。</p></div>
+<div class="lc" style="--c:var(--hot)"><h4>等效洩漏面積 A</h4><div class="dir">所有縫隙加起來有多大</div><p>門縫、庫板接縫、穿牆孔、天花板縫，全部加總成一個等效的開口面積。上方預設 0.04 m²，大約是一張 20 × 20 cm 的開口。</p></div>
+<div class="lc" style="--c:var(--wb)"><h4>門縫流速</h4><div class="dir">空氣從門縫擠出去的速度</div><p>壓差越大，門縫流速越快。15 Pa 時約 3.2 m/s。流速夠快，微粒就跑不進來，這也是 10–15 Pa 的由來之一。</p></div>
+<div class="lc" style="--c:var(--brand)"><h4>滲漏風量</h4><div class="dir">從縫隙漏出去的風</div><p>Q ＝ Cd × A × √(2ΔP / ρ)。要維持壓差，MAU 就要一直補這些漏掉的風。</p></div>
+<div class="lc" style="--c:var(--h)"><h4>MAU 補風量</h4><div class="dir">要補多少外氣</div><p>MAU 補風 ＝（製程排氣 ＋ 門縫滲漏）× 餘裕。不是隨便抓 1 次換氣，因為房間大小和門縫多少不成正比。</p></div>
+<div class="lc" style="--c:var(--cold)"><h4>氣閘室 Airlock</h4><div class="dir">兩扇門中間的小房間</div><p>放在壓差差很多的兩區之間，兩扇門互鎖不能同時開，讓開門時的壓力衝擊只影響這個小空間。</p></div>
+</div>
+<div class="call memo" style="margin-top:16px"><b>一句話記住</b>MAU 補進的外氣要等於排氣加門縫漏風，再加一點餘裕，壓差才撐得住；縫隙越少，需要補的風越少。</div>
+</div>
+<div class="sec">
+<h3>算一次給你看：要維持 15 Pa 需要多少 MAU</h3>
+<p class="lead">用上方計算機的預設值。</p>
+<div class="doc">
+<ol class="flow">
+<li><b>算門縫漏多少風</b>洩漏面積 0.04 m²、流量係數 0.65、壓差 15 Pa。門縫流速 √(2 × 15 ÷ 1.2) ≈ 5 m/s，乘上 Cd 後約 <b>3.25 m/s</b>，漏風 0.65 × 0.04 × 5 × 3,600 ≈ <b>468 CMH</b>。</li>
+<li><b>加上製程排氣</b>排氣 8,000 CMH ＋ 漏風 468 CMH ＝ 8,468 CMH。</li>
+<li><b>加餘裕</b>乘 1.1，給開門和縫隙老化用 → MAU 外氣約 <b>9,315 CMH</b>，其中餘裕約 847 CMH。</li>
+<li><b>看看開門會怎樣</b>一扇 2.1 m² 的門全開時，這 847 CMH 的餘裕分到整個門口，風速只有約 <b>0.17 m/s</b>，擋不住倒灌。這就是為什麼高差壓區之間要做氣閘室和門互鎖。</li>
+</ol>
+<div class="call warn"><b>漏風面積多一倍會怎樣</b>把洩漏面積拉到 0.08 m²，漏風就變成約 940 CMH。如果 MAU 只照 0.04 m² 設計，餘裕會被吃光，壓差就掉下來。所以現場先把縫封好，比加大 MAU 有用。</div>
+</div>
+</div>
+
+<div class="sec">
 <h3>壓差與風量平衡核心公式</h3>
 <p class="lead">潔淨室的壓力控制本質上是質量守恆：任何空間的 MAU 補給風量必須等於製程排氣、回風排氣與圍護結構滲漏風量之和。</p>
 <div class="grid3" style="margin-top:14px">
@@ -27,6 +59,27 @@ html:`<div class="band">
 <div class="lc" style="--c:var(--brand)"><h4>門縫滲漏公式</h4><p>孔口流動（空氣 ρ ≈ 1.2 kg/m³）：<br><code>Q_leak = 3,600 × Cd × A × √(2·ΔP / ρ)</code>（CMH）。<br>通用冪次關係 <code>Q = C·A·ΔPⁿ</code> 中，縫隙流指數 n 約 0.5–0.65；代表壓差加倍，滲漏量約增為 √2 ≈ 1.41 倍。</p></div>
 <div class="lc" style="--c:var(--hot)"><h4>氣閘室與開門防逆流</h4><p>當兩區之間的門全開時，壓差會瞬間趨近於 0 Pa。此時改以通過門洞的<b>外吹面風速</b>（常見 0.2–0.5 m/s）阻擋污染逆流，因此潔淨室對外必須設置互鎖氣閘（Airlock）降低同時開門風險。</p></div>
 </div></div>
+<div class="sec">
+<h3>這些觀念在工作裡用在哪</h3>
+<p class="lead">原理頁講為什麼，後面五個分頁講怎麼做。看完這頁，可以照你手上的工作直接跳過去。</p>
+<div class="doc">
+<div class="scroll"><table class="stack">
+<thead><tr><th>工作</th><th>會用到的觀念</th><th>去哪一頁</th></tr></thead>
+<tbody><tr><td><b>設計選型</b></td><td>由外往內一級差 10–15 Pa；MAU 補風＝排氣＋門縫滲漏＋餘裕；排氣變動大的區域用風量追蹤</td><td><a href="#pressure/design">設計選型</a></td></tr><tr><td><b>送審審查</b></td><td>要有門縫滲漏計算書；排氣最大和最小兩種工況都要檢查；傳送器量程要配合壓差大小</td><td><a href="#pressure/review">送審審查</a></td></tr><tr><td><b>施工安裝</b></td><td>庫板接縫和穿牆孔封實；門底自動密封條要觸地；引壓管不能折、高低壓不能接反</td><td><a href="#pressure/build">施工安裝</a></td></tr><tr><td><b>測試試車</b></td><td>先完成風量 TAB 再調壓差 PID；煙霧測試確認門縫往外吹；測開門後多久恢復</td><td><a href="#pressure/test">測試試車</a></td></tr><tr><td><b>維運故障</b></td><td>壓差緩降是漏風或濾網塞，突升是排氣阻塞；夜間和歲修也要維持至少 5–10 Pa 正壓</td><td><a href="#pressure/ops">維運故障</a></td></tr></tbody></table></div>
+<div class="recall"><p>FFU 循環風量有 100 萬 CMH，為什麼對正壓沒幫助？</p><div>循環風是從無塵室抽出去又送回來，進出相等。只有 MAU 補進來比排出去多的那部分，才能撐起正壓。</div></div>
+<div class="recall"><p>壓差設定 15 Pa 卻一直只有 5 Pa，第一步該查什麼？</p><div>先查漏風：庫板接縫、天花板上方穿牆孔、門底封條有沒有觸地。八成問題在這裡，不是 MAU 風量不夠。</div></div>
+<div class="recall"><p>壓差傳送器為什麼不能選 0–500 Pa 的量程？</p><div>實際只量 10–15 Pa，用 0–500 Pa 量程，誤差可能就有好幾 Pa，控制會不穩。要選 0–50 Pa 或 ±50 Pa。</div></div>
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>正壓來自 MAU 補風比排氣多，循環風量不算。</li>
+<li>相鄰兩區通常差 10–15 Pa：夠防倒灌，又推得開門。</li>
+<li>MAU 補風＝（製程排氣＋門縫滲漏）× 餘裕，不要直接抓 1 ACH。</li>
+<li>壓差建不起來，先查漏風，再查風量。</li>
+<li>非生產時段可以降風量，但正壓不能歸零。</li>
+</ol>
+</section>
+</div>
+</div>
 </div>`,
 init(){
   let scen='norm';

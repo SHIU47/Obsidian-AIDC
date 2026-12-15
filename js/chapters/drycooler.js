@@ -6,6 +6,11 @@ html:`<div class="band">
 <p>流體在鰭片盤管內流動，風扇把外氣吹過鰭片，熱量全部以顯熱交給空氣，沒有蒸發、沒有水耗。代價是出水溫度只能逼近<b>外氣乾球</b>，而夏季設計乾球常比設計濕球高 5–10 K（潮濕地區小、乾燥地區大）<span class="tag">經驗值</span>，所以乾式冷卻器只適合供水溫度夠高的系統，例如液冷 FWS（W32–W45）或自然冷卻預冷段。調整外氣、負載、風扇與設計 Approach，看出水溫度能不能滿足供水需求。</p></div>
 <div style="display:flex;justify-content:flex-end"><div class="seg" id="dry-fl"><button data-f="w" aria-pressed="true">以水選型、灌水</button><button data-f="pg" aria-pressed="false">以水選型、改灌 PG25</button></div></div>
 </div>
+<div class="keys" style="margin-top:18px">
+  <div><b>出水只能逼近外氣乾球</b>乾式冷卻器沒有蒸發，出水溫度 ＝ 外氣乾球 ＋ Approach。夏天乾球比濕球高 5–10 K，所以只適合供水溫度夠高的系統，例如液冷 W32–W45。</div>
+  <div><b>Approach 越小，設備越大</b>Approach 從 8 K 壓到 5 K，盤管面積約要 1.6 倍。再壓到 4 K 以下就不划算，應改用絕熱預冷或冷卻水塔。</div>
+  <div><b>灌乙二醇要用溶液重算</b>PG/EG 比熱較低、黏度較高，換熱能力和泵浦揚程都會變。選型報告一定要用實際溶液和濃度，不能用水的物性。</div>
+</div>
 <div class="work">
 <div>
 <div class="chartbox"><div class="scroll"><svg id="dry-pc" class="lad" viewBox="0 0 640 320" role="img" aria-label="乾式冷卻器出水溫度與外氣乾球關係"></svg></div>
@@ -21,15 +26,31 @@ html:`<div class="band">
 </div>
 <div class="grp"><h4>設計條件</h4>
 <label class="sl"><span class="r"><span>設計外氣乾球</span><output id="dry-o4"></output></span><input type="range" id="dry-dbd" min="28" max="45" step="0.5" value="35"></label>
-<label class="sl"><span class="r"><span>設計 Approach（出水 − 乾球）</span><output id="dry-o5"></output></span><input type="range" id="dry-ad" min="3" max="15" step="0.5" value="6"></label>
+<label class="sl"><span class="r"><span>設計 Approach（出水 − 乾球）</span><output id="dry-o5"></output></span><input type="range" id="dry-ad" min="3" max="15" step="0.5" value="5"></label>
 <label class="sl"><span class="r"><span>流體溫差 Range</span><output id="dry-o6"></output></span><input type="range" id="dry-rg" min="4" max="15" step="0.5" value="10"></label>
 <label class="sl"><span class="r"><span>供水需求（FWS 供水上限）</span><output id="dry-o7"></output></span><input type="range" id="dry-sp" min="20" max="50" step="0.5" value="40"></label>
-<div class="tg" style="margin:4px 0 0"><button class="chip" data-dry="35,100,100,35,6,10,40">W40 夏季設計</button><button class="chip" data-dry="35,100,100,35,6,10,32">W32 夏季（不足）</button><button class="chip" data-dry="24,90,55,35,6,10,40">過渡季降頻</button><button class="chip" data-dry="12,60,30,35,6,10,40">冬季低載</button></div>
+<div class="tg" style="margin:4px 0 0"><button class="chip" data-dry="35,100,100,35,5,10,40">W40 夏季設計（剛好達標）</button><button class="chip" data-dry="35,100,100,35,5,10,32">W32 夏季（不足）</button><button class="chip" data-dry="24,90,55,35,5,10,40">過渡季降頻</button><button class="chip" data-dry="12,60,30,35,5,10,40">冬季低載</button></div>
 </div>
 <div class="grp"><h4>計算結果</h4><div id="dry-res"></div></div>
 </div>
 </div>
 <p class="note">模型：交叉流 ε-NTU（兩側不混合），以設計點校正 UA；空氣側主導換熱，UA 以風量的 0.6 次方示意，設計點空氣熱容量流率取流體的 1.25 倍。改灌 PG25 時以 ρ·cp × 0.96、UA × 0.9 示意（<span class="tag est">⚠ 推測</span>，實際降額依型錄以實際流體重新選型）。只用來看趨勢，不能取代原廠選型軟體。</p>
+
+<div class="sec">
+<h3>算一次給你看：W40 液冷系統、夏季設計點</h3>
+<p class="lead">用上方計算機的預設值（W40 夏季設計）。</p>
+<div class="doc">
+<ol class="flow">
+<li><b>條件</b>設計外氣乾球 35 °C、供水上限 40 °C、流體溫差 Range 10 K。</li>
+<li><b>出水</b>出水 ＝ 乾球 35 ＋ Approach 5 ＝ <b>40.0 °C</b>，剛好等於供水上限，餘裕 0 K。</li>
+<li><b>進水與 ITD</b>回水 ＝ 40 ＋ 10 ＝ 50 °C；ITD ＝ 50 − 35 ＝ <b>15 K</b>。型錄能力一定要對這個 ITD 看。</li>
+<li><b>面積代價</b>Approach 5 K 的盤管面積約是 8 K 的 <b>1.61 倍</b>；如果放寬到 6 K，只要 1.34 倍，但出水會變 41 °C，超過 W40。</li>
+<li><b>全速上限</b>滿載全速時，這台設備單獨能撐到乾球約 <b>35 °C</b>；更熱的日子要靠絕熱預冷、補充冷源或多一台。</li>
+</ol>
+<div class="call warn"><b>按「W32 夏季（不足）」看看</b>同一台設備出水還是 40 °C，比 W32 的上限高 8 K。全速只能撐到乾球約 27 °C，台灣夏天大部分時間都不夠，W32 系統不能只靠乾式冷卻器。</div>
+<div class="call ok"><b>按「過渡季降頻」和「冬季低載」</b>乾球 24 °C、風扇 55% 時，出水 33.7 °C，還有 6.3 K 餘裕，風扇耗電只剩約 17%。冬天 12 °C、風扇 30% 就夠，耗電約 3%。乾式冷卻器的省電來自一年大部分時間能降速。</div>
+</div>
+</div>
 
 <div class="sec">
 <h3>構造：V 型與平放型</h3>
@@ -109,6 +130,27 @@ html:`<div class="band">
 <div class="lc" style="--c:var(--warn)"><h4>噪音</h4><p>風扇數量多，是屋頂噪音的主要來源。夜間、周界噪音管制要用聲功率位準（依 ISO 3744 / 3746 等方法量測）計算到邊界；低噪音風扇、降速運轉與隔音屏是常見對策，隔音屏要同時檢討對進風的影響。</p></div>
 <div class="lc" style="--c:var(--ok)"><h4>佔地與載重</h4><p>同排熱量下，乾式冷卻器佔地遠大於冷卻水塔，屋頂面積常是能否採用的決定因素。結構要檢討運轉重量、風載、耐震與維修通道；機組之間與牆面的最小距離依原廠配置指引。</p></div>
 </div></div>
+<div class="sec">
+<h3>這些觀念在工作裡用在哪</h3>
+<p class="lead">原理頁講為什麼，後面五個分頁講怎麼做。看完這頁，可以照你手上的工作直接跳過去。</p>
+<div class="doc">
+<div class="scroll"><table class="stack">
+<thead><tr><th>工作</th><th>會用到的觀念</th><th>去哪一頁</th></tr></thead>
+<tbody><tr><td><b>設計選型</b></td><td>先定供水上限，再用含熱回流修正的設計乾球算 Approach；Approach 低於 5 K 就評估絕熱預冷或水塔；用實際溶液選型</td><td><a href="#drycooler/design">設計選型</a></td></tr><tr><td><b>送審審查</b></td><td>進風乾球要含熱回流修正；溶液種類濃度和壓降要回饋泵浦；噪音要算全場和夜間；要有部分負載表</td><td><a href="#drycooler/review">送審審查</a></td></tr><tr><td><b>施工安裝</b></td><td>用展開梁吊裝、不碰鰭片；保壓歸零先問原廠；管架電纜架不能擋進風面；溶液迴路不用鍍鋅管</td><td><a href="#drycooler/build">施工安裝</a></td></tr><tr><td><b>測試試車</b></td><td>逐顆 EC 風扇驗轉向和通訊；各台水量先平衡；實測工況換算回設計點比對選型報告</td><td><a href="#drycooler/test">測試試車</a></td></tr><tr><td><b>維運故障</b></td><td>同工況 Approach 變大或風扇轉速變高就該洗鰭片；逆氣流低壓沖洗；補液量增加要查洩漏</td><td><a href="#drycooler/ops">維運故障</a></td></tr></tbody></table></div>
+<div class="recall"><p>設計乾球 35 °C、供水上限 32 °C，乾式冷卻器能單獨滿足嗎？</p><div>不能。出水最低也要乾球加 Approach，至少約 40 °C；要靠絕熱預冷、冷卻水塔或補充冷源。</div></div>
+<div class="recall"><p>選型報告的進風乾球直接用氣象站的 35 °C，有什麼問題？</p><div>屋頂機組之間有熱回流，實際進風會比氣象值高（設計選型分頁的例題加了 +1 K）。沒加修正，夏天就會超溫。</div></div>
+<div class="recall"><p>系統灌 PG25，選型卻用水的物性，會發生什麼？</p><div>溶液比熱較低、黏度較高，換熱能力下降、壓降變大。出水會比報告高，泵浦揚程也可能不夠。</div></div>
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>出水 ＝ 外氣乾球 ＋ Approach，沒有濕球可以靠。</li>
+<li>能力和 ITD 成正比，型錄要看在哪個 ITD 下。</li>
+<li>Approach 壓得越小，盤管面積增加越快。</li>
+<li>乙二醇溶液要用實際物性重算換熱和泵浦。</li>
+<li>進風乾球要加熱回流修正，噪音要算全場。</li>
+</ol>
+</section>
+</div>
+</div>
 </div>`,
 init(){
 const eps=(N,Cr)=>1-Math.exp(Math.pow(N,0.22)/Cr*(Math.exp(-Cr*Math.pow(N,0.78))-1));

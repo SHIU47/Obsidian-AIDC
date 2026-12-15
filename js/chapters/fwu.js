@@ -8,6 +8,11 @@ html:`<div class="band">
 <p>風牆（Fan Wall Unit）把冷卻盤管與數顆到十多顆 EC 風扇做成一面牆，放在機房側邊的設備廊道，直接對整個機房送風。IT 負載幾乎全是顯熱，所以盤管用高溫冰水、維持<b>乾盤管</b>（不結露），送風量由 IT 顯熱與送回風溫差決定。調整下方條件，看風量、風扇負載率、冰水量與露點檢核如何變化。</p></div>
 <div class="key">Q [kW] = 1.21 × V [m³/s] × ΔT [K]</div>
 </div>
+<div class="keys" style="margin-top:18px">
+  <div><b>回風溫度由氣流管理決定</b>送回風溫差取決於 IT 出風和通道封閉；旁通一多，溫差變小，風量就暴增。</div>
+  <div><b>乾盤管加終阻選風扇</b>冰水供水要高於機房露點，盤管才不結露；風扇全壓要用濾網終阻計算，不是初阻。</div>
+  <div><b>N+1 全部並聯降速</b>風扇陣列 N+1、台數 N+1 和負載裕度不要三層疊加；正常時全部風扇一起低速跑最省電。</div>
+</div>
 <div class="work">
 <div class="chartbox">
 <div class="scroll"><svg id="fwu-sec" viewBox="0 0 640 300" role="img" aria-label="風牆與冷熱通道剖面示意"></svg></div>
@@ -37,6 +42,22 @@ html:`<div class="band">
 <div class="grp"><h4>計算結果</h4><div id="fwu-ro"></div></div>
 <div class="grp"><h4>檢核</h4><div class="prot" id="fwu-chk"></div>
 <p class="note">檢核門檻為教學示意（盤管 approach、風扇負載率），實際以原廠選型軟體與規格為準。</p></div>
+</div>
+</div>
+
+<div class="sec">
+<h3>算一次給你看：1,600 kW 機房、5 台風牆</h3>
+<p class="lead">用上方計算機的預設值（高溫冰水設計）。</p>
+<div class="doc">
+<ol class="flow">
+<li><b>風量</b>送風 25 °C、回風 37 °C，ΔT 12 K：1,600 ÷（1.21 × 12）＝ 110 m³/s，約 <b>397,000 m³/h</b>（計算機用實際空氣密度算約 402,000）。</li>
+<li><b>每台</b>5 台平均分擔，每台約 80,400 m³/h、320 kW。</li>
+<li><b>風扇負載率</b>每台 10 顆、每顆最大 12,000 m³/h，共 120,000 m³/h，負載率 <b>67%</b>，有餘裕。</li>
+<li><b>冰水</b>20 °C 供、30 °C 回，冰水量 1,600 ÷（1.163 × 10）＝ <b>137.6 m³/h</b>。供水 20 °C 比露點 12 °C 高 8 K，是乾盤管。</li>
+<li><b>盤管 approach</b>送風 25 − 供水 20 ＝ 5 K，大於 3 K，盤管大小合理。</li>
+</ol>
+<div class="call warn"><b>按「傳統 7/12 °C 冰水」看看</b>冰水 7 °C 低於露點 12 °C，盤管會結露除濕，不再是乾盤管。冰水溫差只有 5 K，冰水量也加倍到約 275 m³/h。</div>
+<div class="call warn"><b>按「風量不足」</b>2,400 kW、ΔT 只有 10 K、4 台每台 8 顆，風扇負載率要 113%，做不到。要加台數、加風扇，或想辦法把送回風溫差拉大。</div>
 </div>
 </div>
 
@@ -71,6 +92,27 @@ html:`<div class="band">
 <div class="lc" style="--c:var(--cold)"><h4>風量</h4><div class="eq">V [m³/s] = Q [kW] / (1.21 × ΔT<sub>air</sub>)<br>V [m³/h] = 2,975 × Q / ΔT<sub>air</sub></div><p style="margin-top:8px">1.21 = ρ·cp（20 °C、海平面）。熱空氣密度較低，以送風狀態實際比容換算時風量會再多約 1–3%（本頁計算結果同時列出）。</p></div>
 <div class="lc" style="--c:var(--ok)"><h4>冰水量</h4><div class="eq">V<sub>w</sub> [m³/h] = Q [kW] / (1.163 × ΔT<sub>w</sub>)</div><p style="margin-top:8px">1,000 kW、ΔT 10 K → 86 m³/h。水側 ΔT 從 5 K 拉到 10 K，冰水量減半。</p></div>
 <div class="lc" style="--c:var(--h)"><h4>盤管溫差（逆流）</h4><div class="eq">ΔT₁ = Tra − CHWR，ΔT₂ = Tsa − CHWS<br>LMTD = (ΔT₁ − ΔT₂) / ln(ΔT₁/ΔT₂)<br>UA = Q / LMTD</div><p style="margin-top:8px">ΔT₂ 就是送風端的 approach。approach 越小，UA 越大，代表排數越多或面積越大。</p></div>
+</div>
+</div>
+<div class="sec">
+<h3>這些觀念在工作裡用在哪</h3>
+<p class="lead">原理頁講為什麼，後面五個分頁講怎麼做。看完這頁，可以照你手上的工作直接跳過去。</p>
+<div class="doc">
+<div class="scroll"><table class="stack">
+<thead><tr><th>工作</th><th>會用到的觀念</th><th>去哪一頁</th></tr></thead>
+<tbody><tr><td><b>設計選型</b></td><td>先向 IT 和氣流管理確認顯熱負載和三個溫度；冰水高於露點；N+1 不要層層疊加；濾網用終阻選風扇；廊道留抽換深度</td><td><a href="#fwu/design">設計選型</a></td></tr><tr><td><b>送審審查</b></td><td>要有案場條件的淨顯冷量；風扇曲線要含停一顆風扇且濾網終阻的工作點；尺寸圖標出抽換空間</td><td><a href="#fwu/review">送審審查</a></td></tr><tr><td><b>施工安裝</b></td><td>分段接縫和牆面穿孔全部密封；沖洗時盤管走旁通；施工期間不能無濾網運轉，清潔後才裝正式濾網</td><td><a href="#fwu/build">施工安裝</a></td></tr><tr><td><b>測試試車</b></td><td>FAT 實測單顆風扇停機補償；單機試車比對空氣側和水側冷量；L5 假負載測停一台和斷電復電</td><td><a href="#fwu/test">測試試車</a></td></tr><tr><td><b>維運故障</b></td><td>空氣 ΔT 變小代表旁通變大，盤管 approach 變大代表積塵結垢；濾網看壓差換；補盲板比加大風量省電</td><td><a href="#fwu/ops">維運故障</a></td></tr></tbody></table></div>
+<div class="recall"><p>1,600 kW、送回風溫差從 12 K 掉到 8 K，風量要增加多少？</p><div>風量和溫差成反比，要增加 50%，風扇耗電依三次方約變 3.4 倍。</div></div>
+<div class="recall"><p>10 顆風扇裡 1 顆是備援，正常時應該 9 顆全速還是 10 顆一起轉？</p><div>10 顆一起降速。每顆約 90% 風量，總耗電約省 19%，壞一顆時其他升速補上。</div></div>
+<div class="recall"><p>冰水供水 7 °C、機房露點 12 °C，風牆會怎樣？</p><div>盤管結露除濕，冷量被潛熱吃掉，機房變乾；應提高冰水溫度做乾盤管。</div></div>
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>風量 ＝ 顯熱 ÷（1.21 × ΔT），ΔT 越小風量越大。</li>
+<li>冰水供水高於機房露點，維持乾盤管。</li>
+<li>風扇選型用濾網終阻，不是初阻。</li>
+<li>N+1 全部風扇一起低速運轉最省電。</li>
+<li>廊道要留盤管和風扇的抽換空間。</li>
+</ol>
+</section>
 </div>
 </div>
 </div>`,

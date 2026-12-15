@@ -9,6 +9,11 @@ html:`<div class="band">
 <div class="key"><span><i style="background:var(--cold)"></i>EBCT 滯留時間</span><span><i style="background:var(--hot)"></i>初始壓損 ΔP</span></div>
 </div>
 
+<div class="keys" style="margin-top:18px">
+  <div><b>HEPA 擋得住微粒，擋不住氣體</b>AMC 是空氣中的化學分子，比微粒小幾千倍，HEPA 完全攔不住，要用化學濾網吸附。</div>
+  <div><b>先講清楚要擋哪一種氣體</b>酸、鹼、有機物、摻雜劑四類要用不同的濾材。規格只寫「裝化學濾網」，等於沒寫。</div>
+  <div><b>濾網飽和了，壓差也不會變</b>化學濾網吸飽之後，阻力幾乎不變。要知道何時換，只能靠上下游採樣量濃度。</div>
+</div>
 <div class="work">
 <div class="chartbox"><div class="scroll"><svg id="amc-chart" class="chart" viewBox="0 0 700 430" role="img" aria-label="化學濾網面風速與壓損、EBCT關係圖"></svg></div><p class="hint">曲線為示意模型（以 610×610 mm 單片模組、潔淨初始壓損 ΔP ∝ v<sup>1.6</sup> 估算；實際壓損與壽命依原廠等溫吸附曲線及測試報告）。</p></div>
 <div class="card">
@@ -16,6 +21,34 @@ html:`<div class="band">
 <label class="sl"><span class="r"><span>等效介質床厚 L<sub>eff</sub></span><output id="amc-lo"></output></span><input type="range" id="amc-l" min="20" max="150" step="5" value="50"></label>
 <label class="sl"><span class="r"><span>進氣目標氣體濃度 C<sub>in</sub></span><output id="amc-co"></output></span><input type="range" id="amc-c" min="5" max="100" step="5" value="30"></label>
 <div id="amc-res"></div>
+</div>
+</div>
+
+<div class="sec">
+<h3>先把幾個名詞講白話</h3>
+<p class="lead">AMC 的數字單位很小（ppbv、毫秒），但影響的是晶圓良率。先把這幾個詞弄懂。</p>
+<div class="grid3">
+<div class="lc" style="--c:var(--hot)"><h4>AMC</h4><div class="dir">空氣中的分子污染物</div><p>Airborne Molecular Contamination。會腐蝕金屬線、讓光阻失效（T-topping）、讓晶圓表面霧化。濃度單位常用 ppbv，十億分之一。</p></div>
+<div class="lc" style="--c:var(--cold)"><h4>四類 MA / MB / MC / MD</h4><div class="dir">酸、鹼、有機物、摻雜劑</div><p><b>MA</b> 酸（SOx、HF、HCl）、<b>MB</b> 鹼（NH₃、胺類）、<b>MC</b> 會凝結的有機物、<b>MD</b> 摻雜劑（硼、磷）。微影區最怕 MB，金屬製程最怕 MA。</p></div>
+<div class="lc" style="--c:var(--wb)"><h4>EBCT 接觸時間</h4><div class="dir">空氣在濾材裡停留多久</div><p>Empty Bed Contact Time ＝ 濾材厚度 ÷ 面風速。時間越長，吸附越完全。上方預設 50 mm ÷ 1.5 m/s ≈ 33 毫秒。</p></div>
+<div class="lc" style="--c:var(--brand)"><h4>穿透曲線</h4><div class="dir">濾網一天天變差的過程</div><p>新濾網可以擋下 90–95% 以上，隨著吸附位置被佔滿，出口濃度慢慢上升。降到設定的門檻（例如 50–70%）就要換。</p></div>
+<div class="lc" style="--c:var(--h)"><h4>單次去除率 η</h4><div class="dir">進出口濃度差多少</div><p>η ＝（進口 − 出口）÷ 進口。驗收和維運都靠上下游同步採樣算出這個數字。</p></div>
+<div class="lc" style="--c:var(--cold)"><h4>Outgassing 釋氣</h4><div class="dir">濾網本身會不會放出污染</div><p>框體、密封膠、墊片如果含矽膠或可塑劑，自己就會釋出有機物。所以化學濾網的所有材料都要通過釋氣測試。</p></div>
+</div>
+<div class="call memo" style="margin-top:16px"><b>一句話記住</b>化學濾網靠吸附，看的是接觸時間和穿透曲線，而且飽和時壓差不會變，只能用採樣判斷。</div>
+</div>
+<div class="sec">
+<h3>算一次給你看：一片 610 × 610 mm 的化學濾網</h3>
+<p class="lead">用上方計算機的預設值。</p>
+<div class="doc">
+<ol class="flow">
+<li><b>接觸時間</b>等效濾材厚度 50 mm、面風速 1.5 m/s → EBCT ＝ 0.05 ÷ 1.5 ≈ <b>33 毫秒</b>。</li>
+<li><b>每片風量</b>610 × 610 mm 約 0.372 m²，× 1.5 m/s × 3,600 ≈ <b>2,009 CMH</b>。</li>
+<li><b>壓損和耗電</b>初始壓損約 <b>120 Pa</b>，等於每片讓風機多耗約 <b>103 W</b>。一台 MAU 裝幾十片，就是幾 kW。</li>
+<li><b>大概多久要換</b>以進口 30 ppbv 估算，示意更換週期約 <b>9 個月</b>。這只是推估，實際要以採樣畫出的衰減曲線為準。</li>
+</ol>
+<div class="call tip"><b>拉面風速滑桿看看</b>面風速從 1.5 降到 1.0 m/s，EBCT 變成 50 毫秒，去除率和壽命都會變好，但同樣風量要多裝 50% 的濾網面積。反過來風速拉高，壓損大約以 1.5–1.8 次方上升，FFU 或 MAU 的靜壓要跟著加。</div>
+<div class="call warn"><b>最容易被忽略的事</b>只要邊框有 1–2% 的空氣繞過濾網，去除率就上不去。所以框體要滿打低釋氣密封膠，壓扣要壓緊。另外，濕度超過 70% RH 或盤管帶水打濕濾網，吸附能力會大幅下降。</div>
 </div>
 </div>
 
@@ -54,6 +87,27 @@ html:`<div class="band">
 <li><b>物理吸附會脫附</b>：未改質活性碳遇高溫、高濕或進氣濃度驟降時，已吸附的有機物可能重新釋放（desorption）造成二次污染。</li>
 </ul>
 </div>
+</div>
+</div>
+<div class="sec">
+<h3>這些觀念在工作裡用在哪</h3>
+<p class="lead">原理頁講為什麼，後面五個分頁講怎麼做。看完這頁，可以照你手上的工作直接跳過去。</p>
+<div class="doc">
+<div class="scroll"><table class="stack">
+<thead><tr><th>工作</th><th>會用到的觀念</th><th>去哪一頁</th></tr></thead>
+<tbody><tr><td><b>設計選型</b></td><td>先定 MA / MB / MC / MD 目標氣體和濃度；MAU 擋外氣、FFU / RCU 擋室內；用 EBCT 和穿透曲線估壽命；壓損算進終期靜壓</td><td><a href="#amc/design">設計選型</a></td></tr><tr><td><b>送審審查</b></td><td>要全尺寸模組的目標氣體穿透報告，不接受只附碘值；加速測試換算要寫清楚假設；上下游預留採樣口；材料通過釋氣測試</td><td><a href="#amc/review">送審審查</a></td></tr><tr><td><b>施工安裝</b></td><td>油漆、EPOXY 和風管吹掃完才拆封；框體滿打低釋氣密封膠防旁通；照氣流箭頭方向安裝；採樣管用 PTFE / SUS</td><td><a href="#amc/build">施工安裝</a></td></tr><tr><td><b>測試試車</b></td><td>先吹掃再採樣；MA / MB 用衝擊瓶＋離子層析，MC 用吸附管＋GC-MS；新網去除率常見 ≥ 90–95%</td><td><a href="#amc/test">測試試車</a></td></tr><tr><td><b>維運故障</b></td><td>不能用壓差判斷飽和；每季到半年採樣畫衰減曲線；周邊有火災或化學品洩漏時立刻調降外氣</td><td><a href="#amc/ops">維運故障</a></td></tr></tbody></table></div>
+<div class="recall"><p>化學濾網的壓差一年都沒變，可以繼續用嗎？</p><div>不一定。吸附飽和時壓差幾乎不變，要看上下游採樣的去除率。壓差有變化，反而多半是預過濾失效或濾材受潮結塊。</div></div>
+<div class="recall"><p>新裝的化學濾網，出口濃度卻還是很高，第一步查什麼？</p><div>先查邊框有沒有旁通，再查是不是太早拆封，在施工期間就吸飽了油漆和溶劑的 VOC。</div></div>
+<div class="recall"><p>為什麼 MAU 和 FFU 都要裝化學濾網？</p><div>MAU 在外氣進來時就攔截，處理外界的突波；FFU / RCU 在室內末端，處理製程和人員在室內逸散出來的氣體。</div></div>
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>AMC 是氣體分子，HEPA 擋不住，要用化學濾網吸附。</li>
+<li>先講清楚目標氣體是 MA、MB、MC 還是 MD，再選濾材。</li>
+<li>EBCT（濾材厚度 ÷ 面風速）決定去除率和壽命。</li>
+<li>飽和時壓差不變，換網要靠採樣畫出的衰減曲線。</li>
+<li>施工完、溶劑揮發後才拆封，邊框旁通 1–2% 就會失效。</li>
+</ol>
+</section>
 </div>
 </div>
 </div>`,

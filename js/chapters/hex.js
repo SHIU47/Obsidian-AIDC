@@ -12,6 +12,11 @@ html:`<div class="band">
 
 <div class="sec">
 <h3>互動一：板熱 LMTD、NTU 與熱負荷計算器</h3>
+<div class="keys" style="margin-top:18px">
+  <div><b>板熱只能傳熱，不能把水變得更冷</b>板熱沒有壓縮機，熱側出水最低也只能接近冷側進水溫度，不可能比它低。</div>
+  <div><b>Approach 越小，板熱越大</b>Approach 是熱側出水比冷側進水高幾度。從 2 K 降到 1 K，板片面積大約要加倍，要用全年節能來判斷值不值得。</div>
+  <div><b>自然冷卻看外氣濕球</b>外氣夠冷時，冷卻水塔的水經過板熱就能直接冷卻冰水，冰機可以停機或減載。冰水溫度設得越高，能自然冷卻的時間越長。</div>
+</div>
 <div class="work">
 <div class="chartbox">
 <div class="scroll"><svg id="hex-svg" class="chart" viewBox="0 0 640 360" role="img" aria-label="板熱逆流溫度分佈圖"></svg></div>
@@ -32,6 +37,42 @@ html:`<div class="band">
 </div></div>
 <div class="grp"><h4>熱力計算結果</h4><div id="hex-ro"></div></div>
 </div>
+</div>
+</div>
+
+<div class="sec">
+<h3>先把幾個名詞講白話</h3>
+<p class="lead">這一章的計算只用到這幾個觀念。</p>
+<div class="grid3">
+<div class="lc" style="--c:var(--brand)"><h4>Approach</h4><div class="dir">熱側出水比冷側進水高幾度</div><p>T<sub>h,out</sub> − T<sub>c,in</sub>。板熱可以做到 1–2 K，是它最大的優點。一定要大於 0。</p></div>
+<div class="lc" style="--c:var(--cold)"><h4>LMTD</h4><div class="dir">兩側平均溫差</div><p>板熱傳熱的推動力。兩端溫差不一樣時要用對數平均，不能直接相加除以二。設計選型時用 UA ＝ Q ÷ LMTD 算需要多少傳熱能力。</p></div>
+<div class="lc" style="--c:var(--h)"><h4>ε-NTU</h4><div class="dir">已有板熱，條件變了怎麼算</div><p>板熱買好了，UA 就固定。流量或進水溫度改變時，用 ε-NTU 可以直接算出兩側出水溫度，不用反覆試誤。</p></div>
+<div class="lc" style="--c:var(--ok)"><h4>溫度交叉</h4><div class="dir">熱側出水比冷側出水還冷</div><p>純逆流的板熱可以做到，並流或一般管殼式做不到。這也是板熱 Approach 能這麼小的原因。</p></div>
+<div class="lc" style="--c:var(--wb)"><h4>WSE</h4><div class="dir">水側自然冷卻</div><p>Water-side Economizer。用冷卻水塔的低溫冷卻水，透過板熱冷卻冰水，減少冰機運轉時數。</p></div>
+<div class="lc" style="--c:var(--warn)"><h4>三種運轉模式</h4><div class="dir">依外氣濕球切換</div><p><b>全自然</b>：冰機停機。<b>部分自然</b>：回水先經板熱預冷，再進冰機。<b>全機械</b>：板熱旁通，只用冰機。</p></div>
+</div>
+<div class="call memo" style="margin-top:16px"><b>一句話記住</b>熱側出水最低只到冷側進水；冷卻水塔 Approach 加板熱 Approach，決定外氣濕球要多低才能自然冷卻。</div>
+</div>
+<div class="sec">
+<h3>算一次給你看：板熱換熱和 WSE 切換點</h3>
+<p class="lead">用上方兩個計算機的預設值。</p>
+<div class="doc">
+<p><b>板熱換熱（WSE 自然冷卻）</b></p>
+<ol class="flow">
+<li><b>溫度條件</b>熱側（冰水）24 °C 進、18 °C 出；冷側（冷卻水）16 °C 進、22 °C 出；熱側流量 200 m³/h。</li>
+<li><b>熱量</b>1.163 × 200 × 6 ≈ <b>1,396 kW</b>。</li>
+<li><b>Approach</b>18 − 16 ＝ <b>2 K</b>；兩端溫差都是 2 K，所以 LMTD ＝ 2 K。</li>
+<li><b>需要的傳熱能力</b>UA ＝ 1,396 ÷ 2 ≈ <b>698 kW/K</b>，效能 ε 75%。熱側出水 18 °C 比冷側出水 22 °C 還冷，就是溫度交叉，只有純逆流做得到。</li>
+</ol>
+<div class="call tip"><b>按「PCW 製程冷卻」比較</b>Approach 放寬到 8 K，UA 只要約 87 kW/K，板熱小很多。Approach 是成本最敏感的參數。</div>
+<p><b>WSE 什麼時候能用</b></p>
+<ol class="flow">
+<li><b>總 Approach</b>冷卻水塔 4 K ＋ 板熱 2 K ＝ 6 K。</li>
+<li><b>全自然冷卻</b>外氣濕球 ≤ 冰水供水 18 °C − 6 K ＝ <b>12 °C</b>，冰機可以停。</li>
+<li><b>部分自然冷卻</b>濕球 ≤ 冰水回水 24 °C − 6 K ＝ <b>18 °C</b>，板熱可以先預冷。</li>
+<li><b>預設濕球 14 °C</b>冷卻水 18 °C，板熱把回水從 24 °C 預冷到 20 °C，承擔 <b>67%</b>（約 2,667 kW），冰機只要再降到 18 °C。</li>
+</ol>
+<div class="call warn"><b>按「傳統 7 °C 冰水」看看</b>冰水 7 / 12 °C 時，全自然要濕球 ≤ 1 °C、部分自然要 ≤ 6 °C，台灣幾乎用不到。這就是 AIDC 把冰水提高到 18 °C 以上的原因。</div>
 </div>
 </div>
 
@@ -92,6 +133,27 @@ html:`<div class="band">
 <tr><td><b>釬焊式 Brazed</b></td><td>不鏽鋼板片以純銅或純鎳真空釬焊；耐壓高（可達 30–45 bar）<span class="tag">依型錄</span></td><td>不可拆洗，僅能化學清洗；堵塞即需更換</td><td>小型 CDU、冰水機蒸發器/冷凝器、空間受限且水質極潔淨的迴路</td></tr>
 <tr><td><b>半焊式 Semi-welded</b></td><td>兩片雷射焊成一對流道，對與對之間用墊片；耐高壓與腐蝕性流體</td><td>一側可拆洗（水側），另一側密封焊接</td><td>氨製冷、腐蝕性製程液體或高壓側介面</td></tr>
 </tbody></table></div>
+</div>
+<div class="sec">
+<h3>這些觀念在工作裡用在哪</h3>
+<p class="lead">原理頁講為什麼，後面五個分頁講怎麼做。看完這頁，可以照你手上的工作直接跳過去。</p>
+<div class="doc">
+<div class="scroll"><table class="stack">
+<thead><tr><th>工作</th><th>會用到的觀念</th><th>去哪一頁</th></tr></thead>
+<tbody><tr><td><b>設計選型</b></td><td>冷側進水是熱側出水的下限；Approach 依全年節能決定；積垢係數和面積裕度只加一處；接成純逆流</td><td><a href="#hex/design">設計選型</a></td></tr><tr><td><b>送審審查</b></td><td>核對 AHRI 400 認證、清潔和結垢的 U 值、壓降和耐壓；進口過濾網目要配合板間距；留拆板空間</td><td><a href="#hex/review">送審審查</a></td></tr><tr><td><b>施工安裝</b></td><td>吊裝只用框架吊耳；進場量夾緊尺寸 A；活動板側留可拆短管；沖洗時板熱要旁通</td><td><a href="#hex/build">施工安裝</a></td></tr><tr><td><b>測試試車</b></td><td>先靜態查漏再建流排氣；四端溫度和流量算熱平衡 ±5%；模擬濕球測試 WSE 切換</td><td><a href="#hex/test">測試試車</a></td></tr><tr><td><b>維運故障</b></td><td>Approach 和壓降一起看，分辨結垢或堵塞；重組依原 A 值對角鎖緊；停用時防死水和防凍</td><td><a href="#hex/ops">維運故障</a></td></tr></tbody></table></div>
+<div class="recall"><p>冷卻水進水 16 °C，板熱能把冰水降到 15 °C 嗎？</p><div>不能。熱側出水最低只能接近冷側進水溫度，板熱沒有壓縮機。</div></div>
+<div class="recall"><p>Approach 慢慢變大但壓降正常，是什麼問題？</p><div>板片表面結垢，換熱變差。可以安排 CIP 化學清洗。壓降暴增才是流道被堵。</div></div>
+<div class="recall"><p>為什麼冰水溫度提高，自然冷卻時數會大幅增加？</p><div>全自然冷卻的濕球上限 ＝ 冰水供水溫度 − 總 Approach。冰水溫度提高幾度，能用自然冷卻的濕球上限就跟著提高幾度。</div></div>
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>板熱的熱側出水最低只能接近冷側進水溫度。</li>
+<li>Approach 從 2 K 降到 1 K，板片面積大約加倍。</li>
+<li>積垢係數和面積裕度只加一處，流速太低反而容易結垢。</li>
+<li>WSE 的切換點 ＝ 冰水溫度 − 冷卻水塔 Approach − 板熱 Approach。</li>
+<li>Approach 和壓降一起看，分辨結垢和堵塞。</li>
+</ol>
+</section>
+</div>
 </div>
 </div>`,
 init(){

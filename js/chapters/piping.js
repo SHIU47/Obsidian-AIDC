@@ -12,6 +12,11 @@ html:`<div class="band">
 <div class="key"><span><i style="background:var(--brand)"></i>建議區間 100–400 Pa/m</span><span><i style="background:var(--hot)"></i>過高 (&gt;400 Pa/m)</span><span><i style="background:var(--cold)"></i>偏低 (&lt;100 Pa/m)</span></div>
 </div>
 
+<div class="keys" style="margin-top:18px">
+  <div><b>管徑看比摩阻</b>壓降用 Darcy-Weisbach 算，水和乙二醇都適用；比摩阻一般控制在 100–400 Pa/m，太高耗泵電、太低管子太大。</div>
+  <div><b>Common Pipe 不能裝閥</b>一次側和二次側的解耦共管要短、壓損小、完全不裝閥；二次供水比一次供水熱，代表有逆流。</div>
+  <div><b>保溫看最嚴苛的露點</b>保溫外表面溫度要高於環境露點；厚度用非空調管道間最潮濕的條件算，並和節能厚度取大值。</div>
+</div>
 <div class="work">
 <div class="chartbox">
   <div class="seg" style="margin-bottom:10px">
@@ -27,6 +32,34 @@ html:`<div class="band">
   <label class="sl"><span class="r"><span>公稱管徑 DN（Sch 40 碳鋼）</span><output id="pp-dno"></output></span><input type="range" id="pp-dn" min="0" max="8" step="1" value="3"></label>
   <label class="sl"><span class="r"><span>管內壁粗糙度 ε</span><output id="pp-eo"></output></span><input type="range" id="pp-e" min="0.015" max="0.15" step="0.005" value="0.045"></label>
   <div id="pp-res"></div>
+</div>
+</div>
+
+<div class="sec">
+<h3>先把幾個名詞講白話</h3>
+<p class="lead">這一章的計算只用到這幾個觀念。</p>
+<div class="grid3">
+<div class="lc" style="--c:var(--brand)"><h4>比摩阻</h4><div class="dir">每公尺直管的壓降</div><p>單位 Pa/m。流速越快，比摩阻越大，大約和流速平方成正比。泵浦揚程就是由它乘管長，再加上設備和閥件壓降。</p></div>
+<div class="lc" style="--c:var(--warn)"><h4>Hazen-Williams</h4><div class="dir">只適合常溫純水的舊公式</div><p>沒有考慮黏度，用在乙二醇或低溫水會低估壓降。本章一律用 Darcy-Weisbach。</p></div>
+<div class="lc" style="--c:var(--cold)"><h4>Common Pipe</h4><div class="dir">一次側和二次側中間的連通管</div><p>讓一次泵和二次泵各自定流量、變流量而不互相干擾。兩端溫度一比，就知道水往哪個方向流。</p></div>
+<div class="lc" style="--c:var(--ok)"><h4>PICV</h4><div class="dir">壓力獨立型控制閥</div><p>閥內自帶壓差調節，前後壓差變了流量也不變。變流量末端首選，不要再和定流量閥串在一起。</p></div>
+<div class="lc" style="--c:var(--hot)"><h4>閥權度 N</h4><div class="dir">調節閥壓降佔整條支路的比例</div><p>N 至少 0.4，閥才控得準。所以調節閥常比管徑小 1–2 號，不能直接選同口徑。</p></div>
+<div class="lc" style="--c:var(--h)"><h4>冷橋</h4><div class="dir">保溫斷開、熱直接傳進冷管的地方</div><p>最常出現在管架。冷水管要用隔熱管托，否則管架處結露、滴水、生鏽。</p></div>
+</div>
+<div class="call memo" style="margin-top:16px"><b>一句話記住</b>管徑定流速和泵耗，閥件定控得準不準，保溫定會不會滴水。</div>
+</div>
+<div class="sec">
+<h3>算一次給你看：120 m³/h 冰水管</h3>
+<p class="lead">用上方計算機的預設值（純水 10 °C、碳鋼 Sch 40）。</p>
+<div class="doc">
+<ol class="flow">
+<li><b>DN100</b>流速 4.06 m/s、比摩阻 <b>1,438 Pa/m</b>，超過 400 Pa/m 很多，泵耗大、沖蝕也快。</li>
+<li><b>DN125</b>流速 2.58 m/s、比摩阻約 460 Pa/m，還是略高。</li>
+<li><b>DN150</b>流速 1.79 m/s、比摩阻約 183 Pa/m，落在 100–400 Pa/m 的建議區間。這條管選 DN150。</li>
+<li><b>保溫</b>冰水 7 °C、環境 28 °C、RH 75%：露點 23.2 °C，外表面要 ≥ 24.2 °C。DN100 算出最少 15.8 mm，選商用 <b>19 mm</b>。</li>
+</ol>
+<div class="call warn"><b>按「PG25 25 °C」看看</b>同管徑換成乙二醇溶液，黏度變大、比摩阻上升。乙二醇系統一定要用溶液物性重算，不能用水的數字。</div>
+<div class="call"><b>RH 怎麼取</b>保溫算例用 75%。非空調的管道間或半戶外，計算機建議 RH 取 85–90% 檢核，厚度會明顯增加。</div>
 </div>
 </div>
 
@@ -55,6 +88,27 @@ html:`<div class="band">
   </tbody></table>
   <p class="note">本估算器使用目前選定之公稱管徑外徑計算圓管熱傳曲率效應（小管徑因曲率散熱面積放大，所需厚度略小於平板；大管徑趨近平板）。計算結果已含 1 °C 露點安全餘度。</p>
 </div>
+</div>
+</div>
+<div class="sec">
+<h3>這些觀念在工作裡用在哪</h3>
+<p class="lead">原理頁講為什麼，後面五個分頁講怎麼做。看完這頁，可以照你手上的工作直接跳過去。</p>
+<div class="doc">
+<div class="scroll"><table class="stack">
+<thead><tr><th>工作</th><th>會用到的觀念</th><th>去哪一頁</th></tr></thead>
+<tbody><tr><td><b>設計選型</b></td><td>用 Darcy-Weisbach 算壓降；Common Pipe 不裝閥、長度 ≥ 3–5D；變流量末端用 PICV 或能量閥；調節閥算 Cv 和閥權度；保溫用最嚴苛露點</td><td><a href="#piping/design">設計選型</a></td></tr><tr><td><b>送審審查</b></td><td>水力計算要含乙二醇修正和閥件最低啟動壓差；變流量支路不能有定流量閥；保溫和節能厚度取大值</td><td><a href="#piping/review">送審審查</a></td></tr><tr><td><b>施工安裝</b></td><td>不鏽鋼背面充氬、不和碳鋼共用砂輪片；Y 型過濾器網口朝下；能量閥避開管頂氣袋；試壓合格才包保溫</td><td><a href="#piping/build">施工安裝</a></td></tr><tr><td><b>測試試車</b></td><td>高低點雙錶、排盡空氣再持壓；沖洗流速 1.5–2.0 m/s 以上並隔離精密閥；最低冰水溫和高濕時用熱像儀掃冷橋</td><td><a href="#piping/test">測試試車</a></td></tr><tr><td><b>維運故障</b></td><td>二次供水比一次高 0.5 K 以上代表逆流；ΔT 一直掉先查盤管、濾網和感溫棒；電動閥關閉行程調慢防水錘</td><td><a href="#piping/ops">維運故障</a></td></tr></tbody></table></div>
+<div class="recall"><p>乙二醇管路的壓降可以用 Hazen-Williams 算嗎？</p><div>不行。它沒有考慮黏度，會低估乙二醇的壓降，要用 Darcy-Weisbach。</div></div>
+<div class="recall"><p>二次供水溫度比一次供水高 0.8 K，代表什麼？</p><div>Common Pipe 有逆流，二次側回水混進供水；一次側流量不夠，要加開冰機或一次泵。</div></div>
+<div class="recall"><p>DN150 的管子，調節閥能直接選 DN150 嗎？</p><div>通常不行。要用設計流量和目標壓降算 Cv，閥權度 N ≥ 0.4，常比管徑小 1–2 號。</div></div>
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>比摩阻控制在 100–400 Pa/m。</li>
+<li>乙二醇和低溫水用 Darcy-Weisbach，不用 Hazen-Williams。</li>
+<li>Common Pipe 完全不裝閥，兩端溫差看逆流。</li>
+<li>調節閥算 Cv 和閥權度，不直接選同口徑。</li>
+<li>保溫用最潮濕的條件算，管架要防冷橋。</li>
+</ol>
+</section>
 </div>
 </div>
 </div>`,

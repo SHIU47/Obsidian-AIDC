@@ -6,6 +6,11 @@ html:`<div class="band">
 <p>從同一個起點出發：加熱往右、冷卻往左、蒸汽加濕往上、絕熱加濕沿等濕球線往左上、冷卻除濕往 ADP 左下、轉輪除濕往右下。選一個過程，調整參數，右側即時算出負荷與水量。起點 O 可直接拖曳。</p></div>
 <div class="key"><span><i style="background:var(--hot)"></i>起點 O</span><span><i style="background:var(--cold)"></i>終點 / 過程</span><span><i style="background:var(--wb)"></i>等濕球參考線</span></div>
 </div>
+<div class="keys" style="margin-top:18px">
+  <div><b>每種設備是一個方向</b>在線圖上，加熱往右、冷卻往左、蒸汽加濕往上、絕熱加濕沿等濕球線往左上、冷卻除濕往左下、轉輪除濕往右下。</div>
+  <div><b>有濕度變化就用比焓差</b>只要有除濕或加濕，負荷要用 ṁ × Δh 算；套 1.2 × 1.006 × ΔT 只算到顯熱，會低估容量。</div>
+  <div><b>除濕要控露點，不要控 RH</b>RH 會跟著溫度變；用 RH 控制，冷卻盤管和再熱會互相追著跑，兩頭浪費能源。</div>
+</div>
 <div class="work">
 <div>
 <div class="chartbox">
@@ -25,6 +30,23 @@ html:`<div class="band">
 <div class="pt4" id="p-text"></div>
 
 <div class="sec">
+<h3>算一次給你看：10,000 CMH 外氣冷卻除濕</h3>
+<p class="lead">在上方選「冷卻除濕」，用預設值。</p>
+<div class="doc">
+<ol class="flow">
+<li><b>入口 O</b>外氣 32 °C、RH 65%：含濕量 19.6 g/kg、比焓 82.3 kJ/kg、露點 24.6 °C。</li>
+<li><b>盤管</b>裝置露點 ADP 10 °C、旁通因數 BF 0.08：出口 E ＝ 10 ＋ 0.08 ×（32 − 10）≈ <b>11.8 °C</b>，接近飽和，含濕量 8.6 g/kg、比焓 33.5 kJ/kg。</li>
+<li><b>質量流率</b>用入口比容換算，10,000 CMH 約 3.12 kg/s。</li>
+<li><b>總冷量</b>3.12 ×（82.3 − 33.5）≈ <b>152 kW</b>，約 43 RT。</li>
+<li><b>顯熱和潛熱</b>顯熱 66.5 kW、潛熱 85.7 kW，SHF 只有 <b>0.44</b>。外氣處理一半以上的冷量花在除濕。</li>
+<li><b>冷凝水</b>3.12 ×（19.6 − 8.6）÷ 1000 × 3600 ≈ <b>123 kg/h</b>，滴水盤和水封要照這個量設計。</li>
+</ol>
+<div class="call warn"><b>如果只用顯熱公式</b>1.2 × 1.006 × 2.78 m³/s × 20.2 K ≈ 68 kW，只有實際 152 kW 的四成多。外氣盤管這樣選一定不夠。</div>
+<div class="call"><b>換選「絕熱加濕」看看</b>35 °C、RH 30% 的空氣經 η 85% 加濕後變 23.5 °C，比焓幾乎不變（62.3 → 62.7 kJ/kg）。溫度降了，但總熱沒有被帶走，所以 SHF 數字看起來很怪，這是正常的。</div>
+</div>
+</div>
+
+<div class="sec">
 <h3>噴水室的通則：接觸的水溫決定過程方向</h3>
 <p class="lead">空氣與水（或盤管表面）充分接觸時，終點永遠沿直線朝向「飽和線上、溫度等於水溫的那一點」。選上方的「噴水室：水溫決定方向」並拖動水溫，會依序經過下表七種過程，這是把所有濕式處理串起來的關鍵觀念。</p>
 <div class="scroll"><table class="stack">
@@ -38,6 +60,27 @@ html:`<div class="band">
 <tr><td>Tw = DP</td><td>等濕冷卻（顯熱冷卻）</td><td class="n">↓</td><td class="n">＝</td><td class="n">↓</td><td>乾盤管 DCC、高溫冰水 FWU</td></tr>
 <tr><td>Tw &lt; DP</td><td>冷卻除濕</td><td class="n">↓</td><td class="n">↓</td><td class="n">↓</td><td>冰水盤管、DX 蒸發器</td></tr>
 </tbody></table></div>
+</div>
+<div class="sec">
+<h3>這些觀念在工作裡用在哪</h3>
+<p class="lead">原理頁講為什麼，後面五個分頁講怎麼做。看完這頁，可以照你手上的工作直接跳過去。</p>
+<div class="doc">
+<div class="scroll"><table class="stack">
+<thead><tr><th>工作</th><th>會用到的觀念</th><th>去哪一頁</th></tr></thead>
+<tbody><tr><td><b>設計選型</b></td><td>先畫過程線再選設備；有除濕或加濕一律用比焓差；檢核蒸汽吸收距離、混合起霧和蒸發冷卻的濕球極限</td><td><a href="#process/design">設計選型</a></td></tr><tr><td><b>送審審查</b></td><td>先審外氣設計條件（DP 配 MCDB）和外氣量；抽查狀態點是否自洽；除濕要用露點或含濕量控制</td><td><a href="#process/review">送審審查</a></td></tr><tr><td><b>施工安裝</b></td><td>外氣感測器加輻射遮罩、避開水塔飄水和排氣口；負壓段水封高度大於最大負壓；封箱前做內部 Hold Point</td><td><a href="#process/build">施工安裝</a></td></tr><tr><td><b>測試試車</b></td><td>逐點由 DB 和 RH 算出 W 和 h 再平均；空氣側 ṁ × Δh 和水側 1.163 × V × ΔT 要吻合；近飽和用冷鏡露點儀</td><td><a href="#process/test">測試試車</a></td></tr><tr><td><b>維運故障</b></td><td>把 BMS 溫濕度換成含濕量 W，純顯熱段 W 變了就是感測器漂移或漏水；追蹤盤管 approach；避免過度除濕再熱</td><td><a href="#process/ops">維運故障</a></td></tr></tbody></table></div>
+<div class="recall"><p>外氣盤管有除濕，可以用 1.2 × 1.006 × ΔT 算冷量嗎？</p><div>不行。那只算到顯熱，潛熱漏掉了；要用 ṁ × Δh。</div></div>
+<div class="recall"><p>加熱盤管前後量到的含濕量 W 不一樣，代表什麼？</p><div>顯熱加熱 W 應該不變；W 變了，九成是溫濕度感測器漂移，或有漏水、加濕器漏開。</div></div>
+<div class="recall"><p>冷盤後 RH 95%，用手持電容式溫濕度計量可靠嗎？</p><div>近飽和時誤差大。要用校正過的冷鏡露點儀或通風乾濕球計複核。</div></div>
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>每種處理設備在線圖上都是一個方向。</li>
+<li>有除濕或加濕，負荷用 ṁ × Δh。</li>
+<li>冷卻除濕的出口落在入口和 ADP 的連線上。</li>
+<li>絕熱加濕的極限是濕球溫度，比焓幾乎不變。</li>
+<li>除濕控制用露點或含濕量，不用 RH。</li>
+</ol>
+</section>
+</div>
 </div>
 </div>`,
 init(){

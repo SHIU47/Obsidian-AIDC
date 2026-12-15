@@ -11,6 +11,11 @@ html:`<div class="band">
 <div class="key"><span><i style="background:var(--mute)"></i>調整前 %</span><span><i style="background:var(--cold)"></i>比例平衡後</span><span><i style="background:var(--wb)"></i>調總量後 100%</span></div>
 </div>
 
+<div class="keys" style="margin-top:18px">
+  <div><b>先對比例，最後才調總量</b>找出流量比例最低的支管（Index），其他支管節流到同樣的比例，最後一次調高風機或泵浦轉速，全部一起到 100%。</div>
+  <div><b>最不利支管保持全開</b>Index 支管的閥門不動、保持 100% 全開，這樣系統總阻力最低，風機和泵浦的耗電也最低。</div>
+  <div><b>數據要能被查核</b>報告要有逐點原始讀值、儀器校正序號和最終閥位；業主見證抽測，對不上就退件。</div>
+</div>
 <div class="seg" id="ft-mode" role="tablist" aria-label="TAB 互動工具切換" style="margin-bottom:14px">
   <button type="button" class="on" data-m="prop">比例法平衡計算</button>
   <button type="button" data-m="trav">風管 Traverse 測點</button>
@@ -82,6 +87,42 @@ html:`<div class="band">
       </div>
     </div>
   </div>
+</div>
+<div class="sec">
+<h3>算一次給你看：比例法怎麼調</h3>
+<p class="lead">用上方比例法計算的預設值，四條支管設計總流量 4,000。</p>
+<div class="doc">
+<ol class="flow">
+<li><b>初測</b>A 118%、B 76%、C 105%、D 92%。總流量 3,968，幾乎等於設計的 4,000，看起來沒問題，但其實是近端搶走、遠端不夠。</li>
+<li><b>找 Index</b>比例最低的是支管 B（76%），它就是最不利支管。B 的閥門保持全開，不要動。</li>
+<li><b>對齊比例</b>把 A、C、D 節流到和 B 一樣的 76%，也就是 A 760、C 912、D 760。這時四條支管比例相同，總流量是 3,040（76%）。</li>
+<li><b>調總量</b>因為比例都一樣，只要把轉速放大 100 ÷ 76 ＝ 1.32 倍：VFD 從 42.0 Hz 調到 <b>55.3 Hz</b>，四條支管就一起到 100%。</li>
+<li><b>耗電</b>依相似定律，功率跟轉速三次方成正比，1.32³ ≈ <b>2.28 倍</b>（和對齊比例後、42 Hz 時相比）。</li>
+</ol>
+<div class="call warn"><b>現場比計算多一步</b>節流 A、C、D 時，系統壓力會上升，B 的流量也會跟著變大一點。所以現場是讓每條支管對齊「和 Index 相同的比例」，每調一支就回頭量一次 Index，不是死守 76% 這個數字。如果算出來的頻率超過 60 Hz，代表風機或泵浦本身不夠，要回頭查阻力或設計，不能硬拉。</div>
+</div>
+</div>
+
+<div class="sec">
+<h3>這些觀念在工作裡用在哪</h3>
+<p class="lead">原理頁講為什麼，後面五個分頁講怎麼做。看完這頁，可以照你手上的工作直接跳過去。</p>
+<div class="doc">
+<div class="scroll"><table class="stack">
+<thead><tr><th>工作</th><th>會用到的觀念</th><th>去哪一頁</th></tr></thead>
+<tbody><tr><td><b>設計選型</b></td><td>圖面要預留平衡閥、直管段和測孔；關鍵末端用 ±5%；風機出口留 2.5–3 De 直管段；變流量控制閥全開壓降占迴路 30–50%</td><td><a href="#flowtab/design">設計選型</a></td></tr><tr><td><b>送審審查</b></td><td>確認 TAB 機構獨立（NEBB / AABC）；儀器要適用且在 12 個月校正效期內；表格要有逐點讀值欄位；PG25 要修正物性</td><td><a href="#flowtab/review">送審審查</a></td></tr><tr><td><b>施工安裝</b></td><td>先試壓、沖洗、拆洗 Y 型過濾器再保溫；所有風門和閥門鎖在 100% 全開；Pre-TAB 停檢點沒過不開測</td><td><a href="#flowtab/build">施工安裝</a></td></tr><tr><td><b>測試試車</b></td><td>Index 全開，其他支管對齊比例後再調 VFD；做密度和 PG25 修正；業主見證抽測 10–25% 末端並鎖 Memory Stop</td><td><a href="#flowtab/test">測試試車</a></td></tr><tr><td><b>維運故障</b></td><td>TAB 數據封存成運轉基準；搶水搶風先查閥位、濾網、氣鎖和盲板；不要拉高總壓掩蓋單區不足</td><td><a href="#flowtab/ops">維運故障</a></td></tr></tbody></table></div>
+<div class="recall"><p>總流量量起來剛好是設計值，是不是就不用平衡了？</p><div>不是。總量對但分配可能不對，像這次總流量 99%，但 A 多了 18%、B 少了 24%。要看每一條支管的比例。</div></div>
+<div class="recall"><p>Index 支管的流量不夠，可以把它的閥門再開大一點嗎？</p><div>它本來就是全開，開不了更大。正確做法是把其他支管節流到同樣比例，再一起調高總轉速。</div></div>
+<div class="recall"><p>有一區風量不夠，直接把風機頻率拉高可以嗎？</p><div>不行。先查那一區有沒有濾網堵、閥位被動過或盲板沒裝。盲目拉高頻率，正常的支管會一起過流，白白多耗電。</div></div>
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>比例法：先對齊比例，最後才調總量。</li>
+<li>最不利支管保持全開，系統耗電最低。</li>
+<li>總量對不代表分配對，要看每條支管。</li>
+<li>報告要有逐點原始讀值，業主要見證抽測。</li>
+<li>TAB 數據就是之後維運的健康基準。</li>
+</ol>
+</section>
+</div>
 </div>
 </div>`,
 init(){

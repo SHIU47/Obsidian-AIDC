@@ -6,6 +6,11 @@ html:`<div class="band">
 <p>水與空氣接觸時，熱量主要以蒸發潛熱帶走，驅動力是「水溫下的飽和空氣焓 − 實際空氣焓」。所以出水溫度只能逼近外氣濕球，永遠到不了。調整濕球、負載、水量與風扇轉速，看 Approach 怎麼變。</p></div>
 <div style="display:flex;justify-content:flex-end"><div class="seg" id="tw-type"><button data-t="open" aria-pressed="true">開放式</button><button data-t="closed" aria-pressed="false">密閉式</button></div></div>
 </div>
+<div class="keys" style="margin-top:18px">
+  <div><b>冷卻水塔靠蒸發排熱</b>水和空氣接觸時，少量的水蒸發帶走大量的熱。所以塔看的是外氣濕球溫度，不是乾球溫度。</div>
+  <div><b>出水溫度永遠到不了濕球</b>出水只能逼近濕球。出水比濕球高幾度叫 Approach，代表塔的大小；Approach 每再縮小 1 K，塔和風量都要大很多。</div>
+  <div><b>開放式和密閉式差在水有沒有碰到空氣</b>開放式直接把冷卻水灑在填料上，Approach 小、便宜，但水會髒；密閉式讓水走盤管，主迴路乾淨，適合液冷和水冷 DX。</div>
+</div>
 <div class="work">
 <div>
 <div class="chartbox"><div class="scroll"><svg id="tw-mk" class="lad" viewBox="0 0 640 420" role="img" aria-label="Merkel 焓差圖"></svg></div>
@@ -26,6 +31,21 @@ html:`<div class="band">
 <div class="tg" style="margin:4px 0 0"><button class="chip" data-tw="28,100,100,100">台灣夏季設計</button><button class="chip" data-tw="24,70,100,60">過渡季降頻</button><button class="chip" data-tw="15,50,100,30">冬季低載</button><button class="chip" data-tw="28,100,75,100">水量不足</button></div>
 </div>
 <div class="grp"><h4>計算結果（設計點：WB 28°C、32 → 37°C、Approach 4 K）</h4><div id="tw-res"></div></div>
+</div>
+</div>
+
+<div class="sec">
+<h3>算一次給你看：台灣夏季設計點</h3>
+<p class="lead">用上方計算機的預設值（濕球 28 °C、循環水 800 m³/h）。</p>
+<div class="doc">
+<ol class="flow">
+<li><b>溫度</b>冷卻水 37 °C 進塔、32 °C 出塔，Range 5 K；出水比濕球高 4 K，Approach ＝ <b>4 K</b>。</li>
+<li><b>排熱量</b>800 m³/h × 5 K → 約 <b>4,651 kW</b>。記得排熱 ＝ 冰水機冷量 ＋ 壓縮機耗電，只算冷量會少估 15–20%。</li>
+<li><b>有效度</b>Range ÷（Range ＋ Approach）＝ 5 ÷ 9 ≈ 0.56。</li>
+<li><b>水量平衡</b>蒸發約 5.9 噸/小時；COC 5 時排放約 1.4 噸/小時，補水約 <b>7.3 噸/小時</b>，一天約 176 噸。</li>
+</ol>
+<div class="call tip"><b>按「過渡季降頻」看看</b>濕球 24 °C、負載 70%，風扇降到 60%，耗電只剩約 22%（風扇耗電和轉速的三次方成正比），出水仍有 30.1 °C。這時省風扇電，比再把水溫壓低更划算。</div>
+<div class="call warn"><b>按「水量不足」看看</b>水量剩 75%，出水溫度看起來差不多（31.7 °C），但進塔水溫升到 38.4 °C，Range 變 6.7 K。這代表冰水機冷凝器裡的水流量不足、冷凝溫度變高，耗電增加，嚴重時高壓跳機。</div>
 </div>
 </div>
 
@@ -99,6 +119,27 @@ html:`<div class="band">
 <div class="lc" style="--c:var(--warn)"><h4>周邊排氣與干擾</h4><p>避開廚房、鍋爐、製程排氣口與發電機排氣；也要避免水塔飄水被空調外氣口吸入（退伍軍人菌風險）。</p></div>
 <div class="lc" style="--c:var(--ok)"><h4>液冷高溫水系統</h4><p>液冷 W40–W45 等高溫水系統，冷卻水溫可遠高於濕球，可改用乾式冷卻塔（以乾球為極限、零水耗）或絕熱噴霧式冷卻塔；仍需蒸發冷卻時，密閉式可保持 FWS 迴路乾淨，或以開放式加熱交換器隔離。</p></div>
 </div></div>
+<div class="sec">
+<h3>這些觀念在工作裡用在哪</h3>
+<p class="lead">原理頁講為什麼，後面五個分頁講怎麼做。看完這頁，可以照你手上的工作直接跳過去。</p>
+<div class="doc">
+<div class="scroll"><table class="stack">
+<thead><tr><th>工作</th><th>會用到的觀念</th><th>去哪一頁</th></tr></thead>
+<tbody><tr><td><b>設計選型</b></td><td>排熱要含壓縮機功率；進風濕球要加再循環裕度；Approach 依全系統全年耗電決定；多塔要設平衡管</td><td><a href="#tower/design">設計選型</a></td></tr><tr><td><b>送審審查</b></td><td>核對濕球裕度和排熱量；分清楚 CTI 認證和 ATC-105 現場測試；進水壓力要回饋給水泵計算</td><td><a href="#tower/review">送審審查</a></td></tr><tr><td><b>施工安裝</b></td><td>動火作業要在裝填料前做完；集水盆要水平；沖洗時冷凝器要旁通；新鍍鋅塔要鈍化</td><td><a href="#tower/build">施工安裝</a></td></tr><tr><td><b>測試試車</b></td><td>先確認風扇轉向和共振跳頻；ATC-105 熱性能 ≥ 100%；驗證停用 cell 連鎖和平衡管水位</td><td><a href="#tower/test">測試試車</a></td></tr><tr><td><b>維運故障</b></td><td>用進風口實測濕球看 Approach 趨勢；依 ASHRAE 188 管理退伍軍人菌；低載時關部分 cell</td><td><a href="#tower/ops">維運故障</a></td></tr></tbody></table></div>
+<div class="recall"><p>冷卻水塔的出水溫度，可以降到比外氣濕球還低嗎？</p><div>不行。蒸發冷卻的極限就是濕球溫度，出水只能逼近它。</div></div>
+<div class="recall"><p>選冷卻水塔時，排熱量要怎麼算？</p><div>冰水機冷量加上壓縮機的輸入功率。只算冷量，塔會小 15–20%。</div></div>
+<div class="recall"><p>同樣工況下 Approach 慢慢變大，可能是什麼原因？</p><div>填料堵塞、布水不均、風扇轉速或皮帶問題，或是進風濕球因為再循環變高。要用進風口的實測濕球來判斷。</div></div>
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>冷卻水塔靠蒸發排熱，極限是外氣濕球溫度。</li>
+<li>Range 由排熱量和水量決定，Approach 代表塔的大小。</li>
+<li>排熱量要加上壓縮機功率；進風濕球要加再循環裕度。</li>
+<li>風扇耗電和轉速三次方成正比，低載時降頻很省電。</li>
+<li>開放式要管水質和退伍軍人菌；密閉式主迴路乾淨。</li>
+</ol>
+</section>
+</div>
+</div>
 </div>`,
 init(){
 const CPW=4.186,N=0.6,LGd=1.2,WBd=28,Rd=5,Ad=4;

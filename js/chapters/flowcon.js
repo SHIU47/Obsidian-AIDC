@@ -24,6 +24,11 @@ html:`<div class="band">
 
 <div class="sec">
 <h3>水壓試驗壓力與元件耐壓衝突檢核計算器</h3>
+<div class="keys" style="margin-top:18px">
+  <div><b>先畫對再施工</b>CSD/SEM 套繪要把保溫外徑、抽管和拆濾網的空間都畫進去，協調完就凍結，現場不再邊畫邊改。</div>
+  <div><b>照系統移交倒排工序</b>不是一層一層往上做，而是依哪個機房先要送電、先要冷卻，切成獨立子系統，從機械完工（MC）日往回排。</div>
+  <div><b>停留點沒簽就不往下做</b>預埋、隱蔽、試壓、沖洗後開閥、送電前這幾個 Hold Point，沒拿到書面放行就不能覆蓋或開閥。</div>
+</div>
 <div class="work">
 <div class="card">
 <div class="grp"><h4>試壓參數設定</h4>
@@ -41,6 +46,21 @@ html:`<div class="band">
 </div>
 
 <div class="sec">
+<h3>算一次給你看：試壓壓力會不會壓壞元件</h3>
+<p class="lead">用上方試壓計算器的預設值。</p>
+<div class="doc">
+<ol class="flow">
+<li><b>工作壓力</b>這段管路最低點的工作壓力是 6.5 bar(g)。高樓層立管每往下 10 m 大約多 1 bar，所以一定要用區段最低點來算。</li>
+<li><b>試壓壓力</b>6.5 × 1.5 倍 ＝ <b>9.75 bar(g)</b>（975 kPa）。</li>
+<li><b>對照規範下限</b>規範要求至少 8.5 bar(g)，9.75 有達到。</li>
+<li><b>對照元件耐壓</b>這段管上耐壓最低的元件是 10.0 bar(g)，餘裕只剩 0.25 bar。</li>
+<li><b>壓力錶</b>錶的量程取試壓壓力的 1.5–2 倍，也就是 14.6–19.5 bar(g)，讀數才會落在錶的中段。</li>
+</ol>
+<div class="call warn"><b>餘裕只有 0.25 bar 時怎麼辦</b>加壓時稍微超過一點，或是溫度上升讓壓力漲上去，就可能超過元件耐壓。實務上會用盲板把這類低耐壓元件（像板熱、CDU、部分閥件）隔離在試壓範圍外，另外依廠商條件單獨測試。</div>
+</div>
+</div>
+
+<div class="sec">
 <h3>CSD / SEM 空間避讓優先順序通則</h3>
 <div class="scroll"><table class="stack">
 <thead><tr><th>優先序</th><th>管線 / 系統類型</th><th>空間避讓原因</th></tr></thead>
@@ -50,6 +70,27 @@ html:`<div class="band">
 <tr><td><b>3</b></td><td>電氣匯流排（Busway）與高壓電纜橋架</td><td>須位於水管上方或採獨立垂直通道，嚴禁設於水管正下方（防滴水風險）</td></tr>
 <tr><td><b>4</b></td><td>小管徑支管、儀控管槽、消防支管</td><td>管徑小、繞行彈性高，配合主幹管與結構樑閃避調整</td></tr>
 </tbody></table></div>
+</div>
+<div class="sec">
+<h3>這些觀念在工作裡用在哪</h3>
+<p class="lead">原理頁講為什麼，後面五個分頁講怎麼做。看完這頁，可以照你手上的工作直接跳過去。</p>
+<div class="doc">
+<div class="scroll"><table class="stack">
+<thead><tr><th>工作</th><th>會用到的觀念</th><th>去哪一頁</th></tr></thead>
+<tbody><tr><td><b>設計選型</b></td><td>CSD/SEM 守重力排水優先、電氣在水管上方；抽管、拆濾網、轉閥和保溫外徑都要建進模型；依 MC 倒排工序；試壓分區算靜水頭</td><td><a href="#flowcon/design">設計選型</a></td></tr><tr><td><b>送審審查</b></td><td>八類施工圖和計畫書核定才開工；ITP 要寫數值和停留點；查吊裝總重、試壓盲板和溫補、清洗後鈍化和排放</td><td><a href="#flowcon/review">送審審查</a></td></tr><tr><td><b>施工安裝</b></td><td>進場比對核定送審；不鏽鋼和碳鋼分開放；TIG 焊充氮；冷管用高密度管托；試壓簽認後才保溫</td><td><a href="#flowcon/build">施工安裝</a></td></tr><tr><td><b>測試試車</b></td><td>加壓後拆掉補水管、封條鎖邊界閥、用記錄器錄溫壓；沖洗時精密設備關閥走旁通，流速 1.5–2.0 m/s</td><td><a href="#flowcon/test">測試試車</a></td></tr><tr><td><b>維運故障</b></td><td>零 P1 缺失才簽 MC 和 LOTO 移交；P1/P2/P3 由原開立方複查；運轉中擴建守 MOP；保固期滿前 60–90 天走檢</td><td><a href="#flowcon/ops">維運故障</a></td></tr></tbody></table></div>
+<div class="recall"><p>試壓保壓 24 小時，壓力掉了 0.2 bar，就一定是漏嗎？</p><div>不一定。水溫下降也會讓壓力下降，所以要用連續溫壓記錄器對照溫度曲線判讀，再加上沿線目視檢查有沒有滲漏。</div></div>
+<div class="recall"><p>沖洗時為什麼不能讓水直接流過冰機和 CDU？</p><div>焊渣和鐵屑會卡在板熱、蒸發器管束和 CDU 濾網裡。要關掉設備主閥改走臨時旁通，沖到水質合格才開閥。</div></div>
+<div class="recall"><p>冰水管可以用鐵吊箍直接夾在管子上嗎？</p><div>不行。鐵吊箍會變成冷橋，外面結露，水滲進保溫層造成保溫下腐蝕（CUI）。冷管要用高密度絕熱管托，防潮層要完整連續。</div></div>
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>CSD/SEM 要把保溫、抽管和維修空間畫進去，協調完就凍結。</li>
+<li>工序依系統移交倒排，不是依樓層。</li>
+<li>Hold Point 沒簽放行，不能覆蓋或開閥。</li>
+<li>試壓用區段最低點算，低耐壓元件用盲板隔離。</li>
+<li>零 P1 缺失才簽 MC 移交。</li>
+</ol>
+</section>
+</div>
 </div>
 </div>`,
 init(){

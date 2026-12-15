@@ -23,6 +23,11 @@ html:`<div class="band">
   <div id="fc-stage-detail"></div>
 </div>
 
+<div class="keys" style="margin-top:18px">
+  <div><b>Cx 從設計就開始</b>先把業主需求（OPR）寫成能量測、有合格門檻的驗收標準；旁通、假負載接口和臨時電盤也要在設計圖就留好。</div>
+  <div><b>L1 到 L5 一關一關過</b>出廠測試、靜態查驗、預試、功能測試、整合測試依序進行，前一關沒簽認，下一關就不能開始。</div>
+  <div><b>測試數據就是維運基準</b>L5 的高頻趨勢、實測 PUE 和設備 Approach 要封存成 Day-1 基準，之後維運都拿來對照。</div>
+</div>
 <div class="sec">
 <div class="work" style="grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr)">
   <div class="card" style="background:var(--bg)">
@@ -44,6 +49,42 @@ html:`<div class="band">
       <tr><td>電力與配電提示</td><td>假負載為純電阻性負載（PF ≈ 1.0），須確認臨時配電盤、電纜載流量與 UPS／發電機接點協調</td></tr>
     </tbody></table>
   </div>
+</div>
+</div>
+<div class="sec">
+<h3>算一次給你看：L5 滿載測試要準備多少假負載</h3>
+<p class="lead">用上方假負載試算的預設值。</p>
+<div class="doc">
+<ol class="flow">
+<li><b>目標熱負載</b>IT 設計負載 2000 kW，滿載（100%）測試。</li>
+<li><b>假負載台數</b>2000 ÷ 每台 250 kW ＝ <b>8 台</b>。</li>
+<li><b>空氣側風量</b>2000 kW 的熱，用 14 K 的進出風溫差帶走，大約需要 <b>425,000 m³/h</b>（約 118 m³/s）。這就是 CRAH 或 FWU 要在測試時真正送出的風量。</li>
+<li><b>水側流量</b>同樣 2000 kW，用 8 K 的冰水溫差帶走，大約需要 <b>215 m³/h</b>。可以拿來對照泵浦和 CDU 在滿載時的實際流量。</li>
+<li><b>測試耗電</b>2000 kW × 4 小時 ＝ <b>8000 kWh</b>，臨時電源和電費都要先排好。</li>
+</ol>
+<div class="call warn"><b>假負載擺錯位置，測試就白做</b>熱風如果直接吹回空調的回風感測器，或熱通道沒封好，量到的溫度不是真實工況。8 台要平均擺在模擬的機櫃列位，開測前用熱像儀掃一遍溫場，並裝好超溫跳脫和漏水偵測連動。</div>
+</div>
+</div>
+
+<div class="sec">
+<h3>這些觀念在工作裡用在哪</h3>
+<p class="lead">原理頁講為什麼，後面五個分頁講怎麼做。看完這頁，可以照你手上的工作直接跳過去。</p>
+<div class="doc">
+<div class="scroll"><table class="stack">
+<thead><tr><th>工作</th><th>會用到的觀念</th><th>去哪一頁</th></tr></thead>
+<tbody><tr><td><b>設計選型</b></td><td>把 OPR 寫成有 Pass/Fail 門檻的指標；設計圖留冷源旁通、液冷快接頭和臨時電盤；分期案場用雙閥加中間洩水或盲板</td><td><a href="#flowcx/design">設計選型</a></td></tr><tr><td><b>送審審查</b></td><td>Cx 計畫先定權責和 Issues Log 規則；每個腳本要有前置、步驟、預期反應和量化門檻；L5 要有因果矩陣和中止準則</td><td><a href="#flowcx/review">送審審查</a></td></tr><tr><td><b>施工安裝</b></td><td>L1 FAT、L2 IVC、L3 預試和 TAB 逐關簽認；管路沒沖洗完不准啟動泵浦或冰機；所有異常登錄 Issues Log</td><td><a href="#flowcx/build">施工安裝</a></td></tr><tr><td><b>測試試車</b></td><td>L4 驗 BMS 點對點、PID 階躍、群控輪替和 CDU 切換；L5 做滿載燒機和斷電測試，調高頻 Trend Log 看時間軸</td><td><a href="#flowcx/test">測試試車</a></td></tr><tr><td><b>維運故障</b></td><td>封存 Day-1 基準；首個夏季和冬季補做季節性測試並綁尾款；保固期滿前 1–2 個月做全年趨勢體檢</td><td><a href="#flowcx/ops">維運故障</a></td></tr></tbody></table></div>
+<div class="recall"><p>腳本寫「系統運轉正常」可以接受嗎？</p><div>不行。每一項 FPT 都要寫清楚前置條件、操作步驟、系統預期反應和量化限值，例如「主機跳脫後 X 秒內備機接管，出水溫度不超過 Y °C」。</div></div>
+<div class="recall"><p>L4 還有一項 Class A 缺失沒關，可以先開始 L5 嗎？</p><div>不行。L5 的入場前提是 L4 100% 簽認、Class A 歸零，而且假負載和應變計畫都已就位。</div></div>
+<div class="recall"><p>交機時是冬天，夏季高濕球的工況怎麼驗？</p><div>列成季節性延後測試，在交機後第一個夏季補測，並在合約裡把它和尾款綁在一起。</div></div>
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>OPR 要寫成能量測、有合格門檻的指標。</li>
+<li>設計時就要留假負載、旁通和臨時電的接口。</li>
+<li>L1 到 L5 前一關沒簽認，下一關不能開始。</li>
+<li>Class A 缺失沒有歸零，不能過 Hold Point。</li>
+<li>L5 數據封存成 Day-1 基準，季節性測試綁尾款。</li>
+</ol>
+</section>
 </div>
 </div>
 </div>`,

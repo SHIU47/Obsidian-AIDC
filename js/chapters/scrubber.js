@@ -8,6 +8,11 @@ html:`<div class="band">
 <p>無機酸鹼排氣（AEX/BEX）採用<b>濕式填充洗滌塔（Packed Bed Wet Scrubber）</b>以氣液逆流接觸進行中和吸收；大風量低濃度的有機溶劑排氣（VEX）則多採用<b>沸石轉輪濃縮＋蓄熱式焚化爐（RTO）</b>，大幅縮小焚化設備尺寸並降低輔助燃料耗量。</p></div>
 <div style="display:flex;justify-content:flex-end"><div class="seg" id="scr-seg"><button data-m="wet" aria-pressed="true">濕式洗滌塔</button><button data-m="voc" aria-pressed="false">沸石轉輪 + RTO</button></div></div>
 </div>
+<div class="keys" style="margin-top:18px">
+  <div><b>依廢氣種類選設備</b>酸、鹼排氣用濕式洗滌塔，把氣體溶進水裡中和；有機溶劑 VEX 濃度低、風量大，先用沸石轉輪濃縮，再進 RTO 燒掉。</div>
+  <div><b>洗滌塔最怕結晶堵塞</b>循環水裡的鹽越積越多會結晶，把填料堵死。所以要看電導度，自動排掉一部分舊水（Blowdown）補新水。</div>
+  <div><b>RTO 最怕濃度太高</b>濃縮後的 VOC 進 RTO 前要控制在 25% LEL 以下，再加上阻火器和高溫旁通，避免爆炸。</div>
+</div>
 <div class="work">
 <div class="chartbox"><div class="scroll"><svg id="c-scr" class="chart" viewBox="0 0 700 440" role="img" aria-label="洗滌塔與 VOC 處理特性曲線"></svg></div><p class="hint" id="scr-hint"></p></div>
 <div class="card">
@@ -27,12 +32,67 @@ html:`<div class="band">
 </div>
 </div>
 <div class="sec">
+<h3>先把幾個名詞講白話</h3>
+<p class="lead">尾氣處理設備是排氣系統的最後一站。這幾個詞弄懂，選型報告就看得懂了。</p>
+<div class="grid3">
+<div class="lc" style="--c:var(--cold)"><h4>濕式洗滌塔</h4><div class="dir">用水把酸鹼氣體洗掉</div><p>廢氣從下往上走，洗滌液從上往下噴淋，在填料表面接觸。酸性氣體用鹼液中和，鹼性氣體用酸液中和。</p></div>
+<div class="lc" style="--c:var(--wb)"><h4>空塔氣速</h4><div class="dir">氣體在塔裡往上走多快</div><p>風量 ÷ 塔截面積。常見 1.5–2.5 m/s。太快，液體會被氣體頂住往上衝（液泛），塔就失效；太慢，塔要做得很粗。</p></div>
+<div class="lc" style="--c:var(--brand)"><h4>液氣比 L/G</h4><div class="dir">每 1 m³ 氣體配幾公升水</div><p>水量太少，氣體洗不乾淨；太多，泵浦耗電和壓損都上升。上方預設 3 L/m³。</p></div>
+<div class="lc" style="--c:var(--hot)"><h4>電導度與 Blowdown</h4><div class="dir">水有多「鹹」、何時換水</div><p>中和產生的鹽溶在循環水裡，電導度會一直上升。到設定值就自動排掉一部分、補新水，避免鹽類結晶堵塞。</p></div>
+<div class="lc" style="--c:var(--h)"><h4>沸石轉輪</h4><div class="dir">把稀的 VOC 收集變濃</div><p>大風量的低濃度 VOC 直接燒太浪費燃料。轉輪先吸附，再用小風量熱風把它脫附出來，濃度變成 5–20 倍，風量只剩 1/5–1/20。</p></div>
+<div class="lc" style="--c:var(--cold)"><h4>RTO 與 LEL</h4><div class="dir">蓄熱式焚化爐與爆炸下限</div><p>RTO 在約 800 °C 把 VOC 燒成 CO₂ 和水，用陶瓷蓄熱磚回收熱量。LEL 是可燃氣體能被點燃的最低濃度，進 RTO 的濃度要壓在 25% LEL 以下。</p></div>
+</div>
+<div class="call memo" style="margin-top:16px"><b>一句話記住</b>酸鹼用水洗，VOC 用轉輪濃縮後燒掉；洗滌塔盯電導度防結晶，RTO 盯 LEL 防爆炸。</div>
+</div>
+<div class="sec">
+<h3>算一次給你看：兩種設備各算一次</h3>
+<p class="lead">用上方計算機的預設值。上方按鈕可以切換濕式洗滌塔和沸石轉輪 ＋ RTO。</p>
+<div class="doc">
+<p><b>濕式洗滌塔：30,000 CMH 的酸排</b></p>
+<ol class="flow">
+<li><b>塔截面積</b>內徑 2.2 m，截面積約 <b>3.80 m²</b>。</li>
+<li><b>空塔氣速</b>30,000 ÷ 3,600 ÷ 3.80 ≈ <b>2.19 m/s</b>，在常見範圍內。</li>
+<li><b>液氣比</b>循環水 90 m³/h ＝ 90,000 L/h，÷ 30,000 m³/h ＝ <b>3.0 L/m³</b>。</li>
+<li><b>停留時間</b>填料高 2.4 m ÷ 2.19 m/s ≈ <b>1.1 秒</b>，氣體和液體接觸的時間。</li>
+</ol>
+<p><b>沸石轉輪 ＋ RTO：40,000 CMH、120 ppmv 的 VOC</b></p>
+<ol class="flow">
+<li><b>濃縮後風量</b>濃縮 10 倍，進 RTO 的脫附風量只剩 <b>4,000 CMH</b>。RTO 只要做 1/10 大，燃料也省很多。</li>
+<li><b>濃縮後濃度</b>120 × 95% × 10 ≈ <b>1,140 ppmv</b>，以 10,000 ppmv 當 LEL 參考，約 11.4% LEL，低於 25% 上限。</li>
+<li><b>直接排出的部分</b>轉輪沒吸附到的 5%，出口約 <b>6 ppmv</b>。</li>
+</ol>
+<div class="call warn"><b>濃縮倍數拉高要小心</b>把濃縮倍數拉到 20 倍，進 RTO 的濃度會變成約 2,280 ppmv（約 23% LEL），已經很接近 25% 上限。製程溶劑的 LEL 各不相同，實際要用混合溶劑的 LEL 來算。</div>
+</div>
+</div>
+
+<div class="sec">
 <h3>核心計算式與化學控制要點</h3>
 <div class="grid3">
 <div class="lc" style="--c:var(--cold)"><h4>空塔氣速與液氣比</h4><p>空塔氣速 <code>vs = (Qg / 3600) / A</code>（A = πD²/4），常用 1.5–2.5 m/s（經驗值）；過高易液泛（Flooding）與帶水。液氣比 <code>L/G = QL [L/h] / Qg [m³/h]</code>，一般酸鹼洗滌常見 2.0–4.0 L/m³（依氣體溶解度與型錄）。</p></div>
 <div class="lc" style="--c:var(--wb)"><h4>pH、ORP 與濃縮排放</h4><p>酸塔以 NaOH 控制 pH 鹼性（中和 HCl/HF）；鹼塔以 H₂SO₄ 控制 pH 酸性（吸收 NH₃）。循環水鹽類隨反應累積，須依電導度執行 <b>Blowdown 排放與補水</b>，防止填充材結垢阻塞。</p></div>
 <div class="lc" style="--c:var(--hot)"><h4>轉輪濃縮與 LEL 安全</h4><p>脫附風量 <code>Q_des = Q_in / CR</code>，濃縮後濃度 <code>C_des = C_in · CR · η_rot</code>。進 RTO 前濃度一般須嚴格控管於 <b>&lt; 25% LEL</b>（爆炸下限）以確保運轉安全；高沸點物質（如矽氧烷）需高溫脫附或前處理。</p></div>
 </div></div>
+<div class="sec">
+<h3>這些觀念在工作裡用在哪</h3>
+<p class="lead">原理頁講為什麼，後面五個分頁講怎麼做。看完這頁，可以照你手上的工作直接跳過去。</p>
+<div class="doc">
+<div class="scroll"><table class="stack">
+<thead><tr><th>工作</th><th>會用到的觀念</th><th>去哪一頁</th></tr></thead>
+<tbody><tr><td><b>設計選型</b></td><td>依排氣種類選洗滌塔或轉輪＋RTO；空塔氣速避開液泛；電導度自動排鹽；RTO 前濃度 ≤ 25% LEL</td><td><a href="#scrubber/design">設計選型</a></td></tr><tr><td><b>送審審查</b></td><td>液泛餘裕、泵浦 NPSHa、終期壓損回饋排氣風機；每日補水和排水量；滿水重的基礎錨栓計算；HF 不用玻璃纖維</td><td><a href="#scrubber/review">送審審查</a></td></tr><tr><td><b>施工安裝</b></td><td>FRP / PP 塔體吊裝用展開梁和軟吊帶；管路沖乾淨再裝噴嘴；封人孔前拍照確認除霧器沒有縫</td><td><a href="#scrubber/build">施工安裝</a></td></tr><tr><td><b>測試試車</b></td><td>滿水靜置 24 小時試漏；先記乾淨時的壓降；RTO 照曲線烘爐；用標準氣體測 LEL 連鎖</td><td><a href="#scrubber/test">測試試車</a></td></tr><tr><td><b>維運故障</b></td><td>壓降高於基準就是結垢；電導度飆高查排鹽閥；酸洗前先排空舊液，避免產生氯氣</td><td><a href="#scrubber/ops">維運故障</a></td></tr></tbody></table></div>
+<div class="recall"><p>空塔氣速太高，洗滌塔會出什麼問題？</p><div>液體被氣流頂住往上衝，叫做液泛。洗滌液被帶出塔外，處理效率大降，煙囪還會帶水。</div></div>
+<div class="recall"><p>為什麼 VOC 不直接進 RTO 燒，要先經過沸石轉輪？</p><div>原本 40,000 CMH 只有 120 ppmv，直接燒要把大量空氣加熱到 800 °C，燃料很浪費。濃縮 10 倍後只要燒 4,000 CMH。</div></div>
+<div class="recall"><p>洗滌塔的電導度一直往上飆，代表什麼？</p><div>自動排鹽（Blowdown）閥可能故障，循環水裡的鹽越來越濃，很快就會結晶堵塞填料和噴嘴。</div></div>
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>酸鹼氣體用濕式洗滌塔，低濃度大風量 VOC 用沸石轉輪濃縮後進 RTO。</li>
+<li>空塔氣速常見 1.5–2.5 m/s，太快會液泛。</li>
+<li>洗滌塔用電導度控制自動排鹽，避免結晶堵塞。</li>
+<li>RTO 進口濃度控制在 25% LEL 以下，並有稀釋、阻火和旁通保護。</li>
+<li>乾淨時的壓降要記下來當基準，之後用來判斷結垢。</li>
+</ol>
+</section>
+</div>
+</div>
 </div>`,
 init(){
 let mode='wet';

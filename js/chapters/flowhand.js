@@ -10,6 +10,11 @@ html:`<div class="band">
 <p>機電系統試車完成並不代表專案結束；若缺少準確的竣工圖（As-Built）、完整的操作維護手冊（O&M）、經簽認的 TAB/Cx 報告、備品與教育訓練，業主維運團隊將無法接手日常保養與緊急應變。點選下方交機階段並勾選文件包檢核項目，模擬實質完工與保固起算判定。</p></div>
 <div class="key">Systems Manual · Turnover Package</div>
 </div>
+<div class="keys" style="margin-top:18px">
+  <div><b>完工不等於交機</b>竣工圖、O&amp;M 手冊、試車報告、備品、教育訓練和保固書都要到位，維運團隊才接得起來。</div>
+  <div><b>編號要四個地方一致</b>竣工圖、O&amp;M 手冊、設備清冊和 BMS 點表的設備編號要完全一致，現場找設備、報修和保養才不會對錯。</div>
+  <div><b>關鍵項沒齊就不簽移交</b>關鍵文件和訓練沒完成就不簽移交證書，保固也不起算；用保留款確保廠商會補完。</div>
+</div>
 <div class="work">
 <div class="chartbox">
 <div class="scroll"><svg id="fh-svg" class="chart" viewBox="0 0 680 230" role="img" aria-label="交機移交四階段流程圖"></svg></div>
@@ -36,6 +41,20 @@ html:`<div class="band">
 </div>
 
 <div class="sec">
+<h3>算一次給你看：文件包差什麼就不能移交</h3>
+<p class="lead">用上方檢核清單的預設勾選（資料中心）。</p>
+<div class="doc">
+<ol class="flow">
+<li><b>這次要交的項目</b>資料中心案共 7 項：竣工圖、O&amp;M 手冊、TAB/Cx 報告、備品清冊、教育訓練、保固書、BMS 程式與權限。其中 5 項是關鍵 Hold 項。</li>
+<li><b>目前已交</b>竣工圖、O&amp;M 手冊、TAB/Cx 報告 3 項，齊備率 3 ÷ 7 ＝ <b>43%</b>。</li>
+<li><b>還缺的關鍵項</b>教育訓練、保固書與報修 SLA，共 <b>2 項</b>。</li>
+<li><b>判定</b>只要還有關鍵項沒交，就不能簽正式移交，保固也不能起算。備品和 BMS 權限雖然是一般項，但通常會和保留款綁在一起。</li>
+</ol>
+<div class="call warn"><b>齊備率不是重點，缺哪一項才是</b>就算一般項全交、齊備率到 70% 以上，只要缺一項關鍵項還是不能移交。反過來，關鍵項全齊、一般項還在補時，可以評估有條件移交，未完成的項目列進 Punch List 限期補件並扣保留款。按「只勾關鍵項」可以看到這個情況（齊備率 71%）。</div>
+</div>
+</div>
+
+<div class="sec">
 <h3>交機文件包六大核心支柱（ASHRAE Guideline 4 / 業主實務）</h3>
 <div class="grid3">
 <div class="lc" style="--c:var(--cold)"><h4>1. 竣工圖（As-Built / Record）</h4>
@@ -50,6 +69,27 @@ html:`<div class="band">
 <p>分課堂理論（系統架構與控制邏輯）與現場實操（手動操作、保養拆裝、故障復歸）。須留存簽到表、教材簡報與操作錄影供後續輪班人員複習。</p></div>
 <div class="lc" style="--c:var(--hot)"><h4>6. 保固書與保固起算證明</h4>
 <p>明載設備與系統保固起迄日、原廠聯保承諾、緊急報修 SLA（到場時限）及「未完成缺失清單（Punch List）」之改善期限與保留款條件。</p></div>
+</div>
+</div>
+<div class="sec">
+<h3>這些觀念在工作裡用在哪</h3>
+<p class="lead">原理頁講為什麼，後面五個分頁講怎麼做。看完這頁，可以照你手上的工作直接跳過去。</p>
+<div class="doc">
+<div class="scroll"><table class="stack">
+<thead><tr><th>工作</th><th>會用到的觀念</th><th>去哪一頁</th></tr></thead>
+<tbody><tr><td><b>設計選型</b></td><td>招標就定好 Systems Manual 和 O&amp;M 架構；合約寫明可搜尋 PDF、完工前 30–60 天預審、四方編號一致；PLC/DDC 原始碼和最高權限要歸業主</td><td><a href="#flowhand/design">設計選型</a></td></tr><tr><td><b>送審審查</b></td><td>帶紅線圖到現場抽驗閥門和隱蔽管線；抽查四方序號；O&amp;M 刪掉無關型號並附繁中緊急 SOP；訓練要有實作考核</td><td><a href="#flowhand/review">送審審查</a></td></tr><tr><td><b>施工安裝</b></td><td>開箱就拍銘牌、封板前拍隱蔽照、每週更新紅線圖；銘牌、閥牌和帶載禁關標籤在實質完工前點交；備品依特性分櫃存放</td><td><a href="#flowhand/build">施工安裝</a></td></tr><tr><td><b>測試試車</b></td><td>移交證書前文件、程式備份、備品和法檢都要到位；值班人員通過筆試和實機考核；缺失分三級並扣保留款</td><td><a href="#flowhand/test">測試試車</a></td></tr><tr><td><b>維運故障</b></td><td>清冊匯入 CMMS 產生 PM 工單；封存試車數據當基準；追報修 SLA，重複故障 2 次要 RCA；保固期滿前 1–2 個月總體檢</td><td><a href="#flowhand/ops">維運故障</a></td></tr></tbody></table></div>
+<div class="recall"><p>廠商交來一箱沒有書籤、不能搜尋的 PDF，算交機文件嗎？</p><div>不算，應該退審。合約要寫明可搜尋的 PDF、有書籤的資料夾結構和固定檔名，完工前 30–60 天先預審。</div></div>
+<div class="recall"><p>教育訓練有簽到表和照片，就算完成了嗎？</p><div>不算。值班人員要通過筆試、親自操作泵浦和 CDU 切換，並實地演練四大緊急 SOP，全程錄影。</div></div>
+<div class="recall"><p>還沒正式移交就要先帶載運轉，要先做什麼？</p><div>帶載前先把關鍵項目測完，並用書面切分操作權限、耗材保養、保固起算和延後測試的責任。</div></div>
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>完工不等於交機，維運接得起來才算。</li>
+<li>竣工圖要帶到現場抽驗，不能只看圖框蓋章。</li>
+<li>四個地方的設備編號要完全一致。</li>
+<li>訓練要實機考核，不是簽到拍照。</li>
+<li>關鍵項沒齊不簽移交，保固不起算。</li>
+</ol>
+</section>
 </div>
 </div>
 </div>`,

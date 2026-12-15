@@ -11,6 +11,11 @@ html:`<div class="band">
 <div class="key"><span><i style="background:var(--mute)"></i>理想立方律 P∝N³</span><span><i style="background:var(--brand)"></i>含靜揚程 / 定壓差實際功率</span><span><i style="background:var(--hot)"></i>節能損失差距</span></div>
 </div>
 
+<div class="keys" style="margin-top:18px">
+  <div><b>立方律只在沒有靜揚程時成立</b>P ∝ N³ 的前提是系統曲線通過原點。冷卻水塔有高差，二次冰水有末端定壓差，降頻時都有一段「保底壓力」，省電沒有立方律那麼多。</div>
+  <div><b>VFD 自己也會發熱、產生諧波</b>VFD 會把 2–4% 的馬達功率變成電氣室的熱，整流器會讓電流變形。多台加起來，要在全廠的 PCC 點檢查 IEEE 519。</div>
+  <div><b>PWM 會傷馬達的絕緣和軸承</b>電纜太長會讓馬達端電壓疊到兩倍；高頻共模電壓會在軸承放電，形成搓衣板狀的蝕紋。要用濾波器、軸接地和絕緣軸承防護。</div>
+</div>
 <div class="work">
 <div class="chartbox">
   <div class="scroll"><svg id="c-vfd" class="chart" viewBox="0 0 700 400" role="img" aria-label="VFD降頻與靜揚程功率曲線"></svg></div>
@@ -21,6 +26,38 @@ html:`<div class="band">
   <label class="sl"><span class="r"><span>靜揚程 / 定壓差占比（Hs / Hdesign）</span><output id="vf-hso"></output></span><input type="range" id="vf-hs" min="0" max="60" step="5" value="20"></label>
   <label class="sl"><span class="r"><span>馬達額定功率 Pdesign</span><output id="vf-po"></output></span><input type="range" id="vf-p" min="15" max="200" step="5" value="75"></label>
   <div id="vf-res"></div>
+</div>
+</div>
+
+<div class="sec">
+<h3>先把幾個名詞講白話</h3>
+<p class="lead">這一章的計算和判斷只用到這幾個觀念。</p>
+<div class="grid3">
+<div class="lc" style="--c:var(--brand)"><h4>相似定律</h4><div class="dir">轉速和流量、揚程、功率的關係</div><p>純摩擦系統裡，流量 ∝ N、揚程 ∝ N²、功率 ∝ N³。轉速 80%，功率約剩 51%。</p></div>
+<div class="lc" style="--c:var(--warn)"><h4>靜揚程 / 定壓差</h4><div class="dir">降頻也降不掉的壓力</div><p>水塔的高差、末端要維持的壓差，不管流量多少都要克服。占比越大，降頻時流量掉得越快，省電越少。</p></div>
+<div class="lc" style="--c:var(--hot)"><h4>失速頻率</h4><div class="dir">低於這個頻率就打不出水</div><p>泵浦在這個頻率的截止揚程剛好等於靜揚程，再降頻水就送不出去，葉輪只在泵殼裡空轉發熱。</p></div>
+<div class="lc" style="--c:var(--h)"><h4>THDi</h4><div class="dir">電流諧波失真</div><p>VFD 整流讓電流變形。6 脈波約 30–40%，12 脈波 10–15%，18 脈波 4–7%，AFE 低於 3–5%。</p></div>
+<div class="lc" style="--c:var(--cold)"><h4>dv/dt 與長線反射</h4><div class="dir">馬達端的電壓突波</div><p>電纜超過約 30–50 m，反射波會讓馬達端電壓疊到直流母線的兩倍，要加 dv/dt 或正弦波濾波器。</p></div>
+<div class="lc" style="--c:var(--ok)"><h4>軸電流</h4><div class="dir">軸承被電蝕</div><p>共模電壓耦合到轉軸，擊穿軸承油膜放電。小馬達加軸接地環，大馬達（約 75 kW 以上）用絕緣軸承加軸接地。</p></div>
+</div>
+<div class="call memo" style="margin-top:16px"><b>一句話記住</b>有靜揚程就省不到 N³；VFD 的發熱和諧波要算進電氣室和全廠；馬達要防長線突波和軸電流。</div>
+</div>
+<div class="sec">
+<h3>算一次給你看：75 kW 泵浦、靜揚程占 20%</h3>
+<p class="lead">用上方計算機的預設值，並把頻率往下拉比較。</p>
+<div class="doc">
+<ol class="flow">
+<li><b>48 Hz（轉速 80%）</b>流量只剩約 <b>76%</b>，實際功率約 37.5 kW。同樣 76% 的流量，在沒有靜揚程的系統只要約 32.7 kW，多花了約 4.9 kW。</li>
+<li><b>35 Hz（轉速 58%）</b>流量掉到約 47%，功率約 13.5 kW；純摩擦系統送 47% 的流量只要約 7.8 kW，差距接近一倍。</li>
+<li><b>失速頻率</b>靜揚程 20% 時約 <b>23.5 Hz</b>，低於這個頻率就打不出水。實務上最低頻率常設在 30–35 Hz。</li>
+</ol>
+<div class="call warn"><b>把靜揚程拉到 40% 看看</b>流量掉得更快，失速頻率升到約 33 Hz，能降頻的空間變很小。冷卻水塔泵浦就是這種情況，不要期待它照立方律省電。</div>
+<p><b>諧波和發熱（6 脈波＋電抗器、75 kW、載波 4 kHz、電纜 30 m）</b></p>
+<ol class="flow">
+<li><b>THDi</b>約 30–40%，單台問題不大，但大型資料中心多台並聯時，PCC 點常常過不了 IEEE 519。</li>
+<li><b>VFD 發熱</b>約 1.88 kW（2.5%），要算進電氣室的空調負荷。</li>
+</ol>
+<div class="call tip"><b>切到 18 脈波或 AFE 比較</b>THDi 降到 4–7% 或低於 3–5%，但 18 脈波要移相變壓器、占地大；AFE 本身發熱略高。拉高載波頻率可以降低馬達嘯叫，但 VFD 發熱和 dv/dt 都會增加。</div>
 </div>
 </div>
 
@@ -49,6 +86,27 @@ html:`<div class="band">
   <tr><td>載波頻率權衡</td><td>fc 調高可降低馬達電磁嘯叫（異音），但 IGBT 切換損失增加（VFD 需降容且電氣室發熱上升）、dv/dt 與漏電流也增加</td></tr>
   </tbody></table>
 </div>
+</div>
+</div>
+<div class="sec">
+<h3>這些觀念在工作裡用在哪</h3>
+<p class="lead">原理頁講為什麼，後面五個分頁講怎麼做。看完這頁，可以照你手上的工作直接跳過去。</p>
+<div class="doc">
+<div class="scroll"><table class="stack">
+<thead><tr><th>工作</th><th>會用到的觀念</th><th>去哪一頁</th></tr></thead>
+<tbody><tr><td><b>設計選型</b></td><td>長時間低頻用 Inverter-Duty 馬達；VFD 發熱算進電氣室；電纜過長加濾波；大馬達配絕緣軸承和軸接地</td><td><a href="#vfd/design">設計選型</a></td></tr><tr><td><b>送審審查</b></td><td>VFD 電流要乘降容係數；THDi 要報 50% 和 75% 負載；關鍵泵要有飛車啟動</td><td><a href="#vfd/review">送審審查</a></td></tr><tr><td><b>施工安裝</b></td><td>搖測絕緣前一定拆開 VFD 出力線；屏蔽 360° 壓接；動力和訊號線分槽</td><td><a href="#vfd/build">施工安裝</a></td></tr><tr><td><b>測試試車</b></td><td>低頻點動確認轉向；掃頻找共振設跳躍頻率；實測瞬斷飛車啟動</td><td><a href="#vfd/test">測試試車</a></td></tr><tr><td><b>維運故障</b></td><td>看散熱片溫度和直流母線電壓；保養前等電容放電歸零；長期庫存備品要先賦能</td><td><a href="#vfd/ops">維運故障</a></td></tr></tbody></table></div>
+<div class="recall"><p>冷卻水塔泵浦轉速降到 80%，耗電會剩約 51% 嗎？</p><div>不會。水塔有靜揚程，流量掉得比轉速快，送出同樣流量要的功率比立方律多。</div></div>
+<div class="recall"><p>為什麼搖測馬達絕緣前一定要拆開 VFD 輸出線？</p><div>高阻計的高電壓會打壞 VFD 的 IGBT 和電路板。</div></div>
+<div class="recall"><p>馬達用了幾個月軸承就出現異音，可能是什麼原因？</p><div>軸電流電蝕。檢查軸接地碳刷有沒有接觸好、絕緣軸承有沒有被外部元件跨接短路。</div></div>
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>有靜揚程或定壓差時，降頻省電少於立方律。</li>
+<li>靜揚程越大，失速頻率越高，最低頻率要設下限。</li>
+<li>VFD 會產生 2–4% 的發熱和諧波，要算進電氣室和全廠 PCC。</li>
+<li>長電纜要加濾波器；大馬達要防軸電流。</li>
+<li>搖測前拆 VFD、屏蔽 360° 接地、保養前等電容放電。</li>
+</ol>
+</section>
 </div>
 </div>
 </div>`,
@@ -126,13 +184,13 @@ init(){
     $('vf-res').innerHTML=
       '<div class="grp"><h4>'+freq+' Hz 運轉比較</h4>'+
       ro([['實際預估功率',f(cur.pActual,1),'kW'],['理想 N³ 功率',f(cur.pIdeal,1),'kW']])+
-      kv([['預估流量比',f(cur.q*100,0),'%'],['無載失速臨界頻率',f(60*Math.sqrt(hsPct/H0),1),'Hz']])+
+      kv([['預估流量比',f(cur.q*100,0),'%（轉速 '+f(cur.n*100,0)+'%）'],['同流量純摩擦系統只需',f(Math.pow(cur.q,3)*pDes,1),'kW'],['無載失速臨界頻率',f(60*Math.sqrt(hsPct/H0),1),'Hz']])+
       '</div>'+
       (cur.stall
         ? `<div class="alert bad"><b>流量歸零（Dead-head）：</b>此頻率下泵浦截止揚程已低於系統靜揚程（Hs = ${Math.round(hsPct*100)}%），水無法打出去，葉輪只會在泵殼內空轉發熱！</div>`
         : cur.q<0.4
           ? `<div class="alert mid"><b>極低流量區（${f(cur.q*100,0)}%）：</b>靜揚程占比高使流量急降，建議設定 VFD 最低頻率下限（常見 30–35 Hz）。</div>`
-          : `<div class="alert ok"><b>正常調速區間：</b>較理想 N³ 多耗電 ${f(Math.max(0,cur.pActual-cur.pIdeal),1)} kW（因靜揚程與低載效率衰減）。</div>`);
+          : `<div class="alert ok"><b>正常調速區間：</b>流量 ${f(cur.q*100,0)}% 掉得比轉速 ${f(cur.n*100,0)}% 快；要送出同樣流量，比純摩擦系統多耗電約 ${f(Math.max(0,cur.pActual-Math.pow(cur.q,3)*pDes),1)} kW（靜揚程造成的保底壓力）。</div>`);
 
     runTopo();
   }

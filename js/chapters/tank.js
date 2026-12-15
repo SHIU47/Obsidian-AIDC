@@ -10,6 +10,11 @@ html:`<div class="band">
 <div class="key">V<sub>net</sub> [m³] = Q [kW] · (t [min] / 60) / (1.163 · ΔT [K])　｜　V<sub>total</sub> = V<sub>net</sub> / (FOM · (1 − d))</div>
 </div>
 
+<div class="keys" style="margin-top:18px">
+  <div><b>水槽是斷電時的冷量存款</b>市電中斷、發電機併聯、冰機重新啟動到滿載，這段時間冰機不出力。泵浦靠 UPS 繼續轉，冷量全部從水槽拿。</div>
+  <div><b>槽子大不等於能用的多</b>冷熱水會在中間混合，上下封頭也有換不到的死水，所以實際能用的水只有幾何容積的七到八成。</div>
+  <div><b>分層要靠慢慢進出水</b>冷水重、熱水輕，只要進出水夠慢就會分成上熱下冷兩層。擴散器設計不好，水一攪就混了。</div>
+</div>
 <div class="work">
 <div class="chartbox">
 <div class="scroll"><svg id="tk-svg" class="chart" viewBox="0 0 640 400" role="img" aria-label="蓄冷水槽斜溫層分佈示意圖"></svg></div>
@@ -45,6 +50,36 @@ html:`<div class="band">
 </div>
 
 <div class="sec">
+<h3>先把幾個名詞講白話</h3>
+<p class="lead">這一章的計算只用到這幾個觀念。</p>
+<div class="grid3">
+<div class="lc" style="--c:var(--ok)"><h4>Ride-through</h4><div class="dir">斷電要撐多久</div><p>從市電中斷，到冰機重新啟動恢復滿載的時間，常見 8–15 分鐘。水槽的容量就是用這個時間算。</p></div>
+<div class="lc" style="--c:var(--cold)"><h4>斜溫層 Thermocline</h4><div class="dir">冷水和熱水之間的過渡帶</div><p>上面熱、下面冷，中間有一層溫度漸變的水。這層越薄越好；越厚，代表混合越多，能用的冷水越少。</p></div>
+<div class="lc" style="--c:var(--brand)"><h4>FOM</h4><div class="dir">實際能放出的冷量比例</div><p>實測能用的冷量 ÷ 理論上整槽都能用的冷量。設計良好約 0.80–0.90，擴散器不好可能掉到 0.65 以下。</p></div>
+<div class="lc" style="--c:var(--h)"><h4>死水區</h4><div class="dir">換不到的水</div><p>上下擴散器到封頭之間的水，放冷時置換不到，一般占總容積 5–12%。</p></div>
+<div class="lc" style="--c:var(--warn)"><h4>緩衝槽 vs 蓄冷槽</h4><div class="dir">用途不同</div><p><b>緩衝槽</b>是加大系統水量，避免低負載時冰機頻繁啟停，只要 2–5 分鐘熱容。<b>蓄冷槽</b>是撐過斷電，要算 Ride-through。</p></div>
+<div class="lc" style="--c:var(--wb)"><h4>串聯 vs 並聯</h4><div class="dir">水槽怎麼接</div><p><b>串聯</b>：水一直流過水槽，斷電不用切換，但槽要耐全系統壓力和全流量。<b>並聯</b>：靠閥或泵切換，可以獨立維修，但切換有延遲。</p></div>
+</div>
+<div class="call memo" style="margin-top:16px"><b>一句話記住</b>需要的冷量 ＝ 負載 × 時間；能用的水 ＝ 槽子總容積 × FOM × （1 − 死水區）。</div>
+</div>
+<div class="sec">
+<h3>算一次給你看：4,000 kW 撐 10 分鐘</h3>
+<p class="lead">用上方計算機的預設值（AIDC 10 分鐘）。</p>
+<div class="doc">
+<ol class="flow">
+<li><b>要存多少冷量</b>4,000 kW × 10/60 h ＝ <b>667 kWh</b>。</li>
+<li><b>理論上要多少水</b>ΔT 6 K，每 m³ 水每 K 可帶 1.163 kWh → 667 ÷（1.163 × 6）≈ <b>95.5 m³</b>。</li>
+<li><b>扣掉混合損失</b>FOM 0.82 → 95.5 ÷ 0.82 ≈ 116.5 m³。</li>
+<li><b>再扣死水區</b>死水 8% → 116.5 ÷ 0.92 ≈ <b>126.6 m³</b>。這才是槽子真正要做的大小，比理論值多三成多。</li>
+<li><b>槽子長什麼樣</b>H/D 2.2 時，直徑約 4.2 m、高約 9.2 m；光是水就重約 127 噸，結構要先確認。</li>
+<li><b>放冷時的流量</b>4,000 kW、ΔT 6 K → 約 573 m³/h，擴散器要用這個流量設計，出口流速要很低。</li>
+</ol>
+<div class="call warn"><b>FOM 掉下來會怎樣</b>同樣條件下，FOM 如果只有 0.65，槽子要做到約 160 m³ 才撐得住 10 分鐘。反過來說，蓋好的 126.6 m³ 槽子只撐得了約 8 分鐘。可以把上方 FOM 滑桿拉到 0.65 看看。</div>
+<div class="call tip"><b>按「短時防頻繁啟停」比較</b>只是當緩衝槽，1,500 kW 撐 4 分鐘，約 25.5 m³ 就夠，和斷電蓄冷槽差了一個數量級。</div>
+</div>
+</div>
+
+<div class="sec">
 <h3>斜溫層（Thermocline）與品質因數 FOM</h3>
 <p class="lead">水在 4°C 以上時密度隨溫度升高而降低，因此冷水天然沉在槽底、熱水浮在槽頂。維持清晰的斜溫層（Thermocline）是提高有效容積的關鍵。</p>
 <ul>
@@ -62,6 +97,27 @@ html:`<div class="band">
 <tr><td><b>串聯流經式<br>Flow-through</b></td><td>冰水總管直接串過水槽；正常時水持續流過槽體</td><td><b>斷電切換零延遲</b>（無切換閥動作時間、不中斷水路）；自動發揮緩衝功能</td><td>槽體必須承受全系統工作壓力（壓力容器）與全流量，管徑與擴散器需按全流量設計</td></tr>
 <tr><td><b>並聯旁通式<br>Parallel</b></td><td>水槽與冰機並聯於供/回水總管，靠電動切換閥或變頻泵控制充/放冷</td><td>可獨立隔離維修、可採開式大氣壓槽降低造價、適合大型削峰蓄冷</td><td>放冷瞬間需靠控制閥切換或泵浦啟停，若閥門慢或故障會造成短暫水溫波動</td></tr>
 </tbody></table></div>
+</div>
+<div class="sec">
+<h3>這些觀念在工作裡用在哪</h3>
+<p class="lead">原理頁講為什麼，後面五個分頁講怎麼做。看完這頁，可以照你手上的工作直接跳過去。</p>
+<div class="doc">
+<div class="scroll"><table class="stack">
+<thead><tr><th>工作</th><th>會用到的觀念</th><th>去哪一頁</th></tr></thead>
+<tbody><tr><td><b>設計選型</b></td><td>先定 Ride-through 時間和 ΔT；容積要扣 FOM 和死水區；擴散器流速要低；設計壓力要算到泵浦關斷揚程</td><td><a href="#tank/design">設計選型</a></td></tr><tr><td><b>送審審查</b></td><td>核對是分層槽還是混合槽；FOM 和死水區的依據；擴散器流速計算；有沒有真空破壞閥和垂直多點溫度計</td><td><a href="#tank/review">送審審查</a></td></tr><tr><td><b>施工安裝</b></td><td>人孔封閉前進槽檢查擴散器；主管沖洗要旁通水槽；洩水一定要開真空破壞閥</td><td><a href="#tank/build">施工安裝</a></td></tr><tr><td><b>測試試車</b></td><td>看垂直溫度剖面確認分層；放冷實測 FOM；L5 做全廠斷電整合測試</td><td><a href="#tank/test">測試試車</a></td></tr><tr><td><b>維運故障</b></td><td>看垂直剖面和分段 SOC，不要只看出口溫度；待機升溫異常先查閥內漏；每年演練一次放冷</td><td><a href="#tank/ops">維運故障</a></td></tr></tbody></table></div>
+<div class="recall"><p>槽子總容積 126.6 m³，為什麼不能說能撐 126.6 m³ 的冷量？</p><div>冷熱水混合和死水區會吃掉一部分。要乘 FOM 和（1 − 死水區），實際只有約 95.5 m³ 的水能用。</div></div>
+<div class="recall"><p>放冷時出口溫度一直很正常，代表水槽沒問題嗎？</p><div>不一定。斜溫層還沒穿破前，出口溫度都會正常。要看垂直溫度剖面，才知道剩多少冷水。</div></div>
+<div class="recall"><p>待機時水槽溫度上升很快，先查什麼？</p><div>先查切換閥有沒有內漏。保溫好的槽子靠得熱只會升溫約 0.17 K/日，遠大於這個就是有熱水漏進來。</div></div>
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>蓄冷槽是撐過斷電到冰機恢復滿載的冷量。</li>
+<li>總容積要扣 FOM 和死水區，通常比理論值多三成。</li>
+<li>分層靠低流速擴散器；擴散器不好，FOM 會大幅下降。</li>
+<li>設計壓力要算到泵浦關斷揚程，密閉大槽要有真空破壞閥。</li>
+<li>日常看垂直溫度剖面和 SOC，每年演練一次放冷。</li>
+</ol>
+</section>
+</div>
 </div>
 </div>`,
 init(){

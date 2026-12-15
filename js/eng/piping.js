@@ -5,9 +5,9 @@ HV.eng('piping',{
 /* ============================== 設計選型 ============================== */
 design:`
 <div class="keys">
-  <div><b>乙二醇禁用 Hazen-Williams</b>管路壓降預設用 Darcy-Weisbach，比摩阻目標 100–400 Pa/m。</div>
-  <div><b>Common Pipe 嚴禁裝閥</b>中心距 ≥ 3–5D、壓損 &lt; 3 kPa；T₂ &gt; T₁ 代表逆流須加開冰機。</div>
-  <div><b>調節閥不可盲選同口徑</b>算 Cv 與閥權度 N ≥ 0.4（常縮 1–2 號）；變流量禁用定流量閥。</div>
+  <div><b>乙二醇不能用 Hazen-Williams</b>管路壓降一律用 Darcy-Weisbach，比摩阻目標 100–400 Pa/m。</div>
+  <div><b>Common Pipe 不能裝閥</b>中心距 ≥ 3–5D、壓損 &lt; 3 kPa；T₂ &gt; T₁ 代表逆流，要加開冰機。</div>
+  <div><b>調節閥不能直接選同口徑</b>要算 Cv 和閥權度 N ≥ 0.4（常縮 1–2 號）；變流量系統不能用定流量閥。</div>
 </div>
 
 <div class="nums">
@@ -18,7 +18,7 @@ design:`
 </div>
 
 <section><h3>管材與接頭選用</h3>
-<p class="gist">FWS 與 TCS 管材要求截然不同：TCS 嚴禁鍍鋅管，不鏽鋼與碳鋼介面必設絕緣法蘭。</p>
+<p class="gist">FWS 和 TCS 的管材要求完全不同：TCS 不能用鍍鋅管，不鏽鋼和碳鋼交界一定要用絕緣法蘭。</p>
 <details class="more"><summary>展開：碳鋼、不鏽鋼、鍍鋅鋼管與 HDPE/PPR 選用對照表</summary>
 <p>管材選擇取決於流體潔淨度、腐蝕性、工作壓力、溫度及施工工期。資料中心 FWS（冰水/冷卻水）與 TCS（二次側液冷）對管材要求截然不同。</p>
 <div class="scroll"><table class="stack">
@@ -33,7 +33,7 @@ design:`
 </section>
 
 <section><h3>管徑配置、水力計算與同程式／異程式</h3>
-<p class="gist">採 Darcy-Weisbach 計算壓降，等壓降並聯末端宜用同程式，擴充介面採雙重隔離 DBB。</p>
+<p class="gist">用 Darcy-Weisbach 算壓降；壓降相近的並聯末端適合同程式；預留擴充處用雙重隔離 DBB。</p>
 <div class="chartbox" style="margin-top:14px"><div class="scroll"><svg viewBox="0 0 740 230" style="width:100%;min-width:540px;height:auto" role="img" aria-label="異程式與同程式管路配置比較">
   <defs><marker id="pp-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="currentColor"/></marker></defs>
   <rect x="8" y="10" width="352" height="210" rx="10" fill="none" stroke="var(--line)"/>
@@ -77,7 +77,7 @@ design:`
 </section>
 
 <section><h3>Common Pipe（一次／二次側解耦共管）設計準則</h3>
-<p class="gist">解耦共管須維持壓損 &lt; 3 kPa、間距 ≥ 3–5D 且嚴禁裝任何閥門，並監測流向防逆流。</p>
+<p class="gist">解耦共管壓損 &lt; 3 kPa、間距 ≥ 3–5D、不能裝任何閥，並監測流向防止逆流。</p>
 <div class="chartbox" style="margin-bottom:14px"><div class="scroll"><svg viewBox="0 0 740 265" style="width:100%;min-width:540px;height:auto" role="img" aria-label="Common Pipe 一次側與二次側解耦共管流向圖">
   <rect x="10" y="12" width="720" height="242" rx="10" fill="none" stroke="var(--line)"/>
   <text x="26" y="36" font-size="14" font-weight="700" fill="var(--ink)">一次定流量 ＋ 二次變流量：Common Pipe（解耦共管）水力架構與逆流判讀</text>
@@ -121,7 +121,7 @@ design:`
 </section>
 
 <section><h3>平衡閥全譜系與能量閥防低 ΔT</h3>
-<p class="gist">變流量末端首選 PICV 或能量閥，嚴禁將電動二通閥與動態定流量閥串接打架。</p>
+<p class="gist">變流量末端首選 PICV 或能量閥，不能把電動二通閥和動態定流量閥串在一起互相打架。</p>
 <div class="chartbox" style="margin-top:14px"><div class="scroll"><svg viewBox="0 0 740 235" style="width:100%;min-width:540px;height:auto" role="img" aria-label="平衡閥禁忌對比與能量閥裝設架構圖">
   <rect x="8" y="10" width="352" height="214" rx="10" fill="none" stroke="var(--line)"/>
   <text x="22" y="34" font-size="13.5" font-weight="700" fill="var(--bad)">❌ 錯誤禁忌：二通調節閥 ＋ 動態定流量閥</text>
@@ -169,7 +169,7 @@ design:`
 </section>
 
 <section><h3>調節閥權度與 Cv 計算及保溫選用</h3>
-<p class="gist">依設計流量與 30–50 kPa 目標壓降計算 Cv（常比管徑小 1–2 號），保溫厚度依最嚴苛露點。</p>
+<p class="gist">用設計流量和 30–50 kPa 目標壓降算 Cv（常比管徑小 1–2 號）；保溫厚度依最嚴苛的露點決定。</p>
 <details class="more"><summary>展開：調節閥 Cv 計算四步驟與三類保溫材比較表</summary>
 <p>調節閥若直接依管徑「等徑選型」，全開時壓降過小（閥權度 N &lt; 0.1），開度 15% 就已通過 80% 流量，造成水溫劇烈震盪。標準設計步驟如下：</p>
 <ol class="flow">
@@ -190,7 +190,7 @@ design:`
 </section>
 
 <section><h3>常見設計錯誤</h3>
-<p class="gist">五大設計地雷集中於 Common Pipe 裝閥、二通閥串定流量閥、乙二醇錯用公式與管架冷橋。</p>
+<p class="gist">五大設計錯誤：Common Pipe 裝閥、二通閥串定流量閥、乙二醇用錯公式、管架冷橋。</p>
 <div class="trap">
   <div><b>錯誤</b>在 Common Pipe 上裝設止回閥或隔斷閥，或兩三通中心距不足 3D。</div>
   <div><b>後果</b>一次側餘水無法旁通造成冰機低流量跳機，或動壓射流引起控制震盪。</div>
@@ -231,9 +231,9 @@ design:`
 /* ============================== 送審審查 ============================== */
 review:`
 <div class="keys">
-  <div><b>核對計算與最不利壓降</b>水力計算須含乙二醇修正，且不可漏計 PICV/能量閥的最低啟動壓差。</div>
-  <div><b>查閥件衝突與 Common Pipe</b>確認變流量支路無定流量閥、解耦共管無閥且長度 ≥ 3–5D。</div>
-  <div><b>保溫取極端環境露點</b>計算書須採非空調管道間最嚴苛溫濕度，且與 90.1 節能厚度取大值。</div>
+  <div><b>核對計算和最不利壓降</b>水力計算要有乙二醇修正，也不能漏算 PICV 或能量閥的最低啟動壓差。</div>
+  <div><b>查閥件衝突和 Common Pipe</b>確認變流量支路沒有定流量閥，解耦共管沒有閥、長度 ≥ 3–5D。</div>
+  <div><b>保溫用最極端的露點</b>計算書要用非空調管道間最嚴苛的溫濕度，並和 90.1 節能厚度取大值。</div>
 </div>
 
 <div class="nums">
@@ -242,7 +242,7 @@ review:`
 </div>
 
 <section><h3>送審文件清單</h3>
-<p class="gist">管材證明、閥件 Cv 與耐壓表、Darcy-Weisbach 水力計算、保溫防結露與 NDT 計畫缺一不可。</p>
+<p class="gist">管材證明、閥件 Cv 和耐壓表、Darcy-Weisbach 水力計算、保溫防結露和 NDT 計畫，缺一不可。</p>
 <ul class="chk">
 <li>管材與管件（彎頭、三通、法蘭）型錄、材質證明（Mill Certificate：ASTM/JIS/CNS 等級與壁厚 Sch）</li>
 <li>閥件完整清冊：隔離閥、止回閥、手動/動態平衡閥、DPCV、PICV、能量閥之規格書、Cv 表、耐壓等級與閥座洩漏等級（FCI 70-2）</li>
@@ -278,7 +278,7 @@ review:`
 </section>
 
 <section><h3>Common Pipe、平衡閥與能量閥審查重點</h3>
-<p class="gist">依序檢核解耦管無閥且夠長、平衡閥不打架、啟動壓差納入泵揚程及能量閥直管段。</p>
+<p class="gist">依序檢查解耦管沒有閥而且夠長、平衡閥不互相打架、啟動壓差有算進泵揚程、能量閥直管段足夠。</p>
 ${HV.fig.flow([
   {t:'解耦共管', sub:'無閥 · ≥ 3–5D · 測溫'},
   {t:'閥件配對', sub:'變流量禁串定流量閥'},
@@ -304,7 +304,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>管材、應力與保溫防結露審查</h3>
-<p class="gist">核對異種金屬絕緣法蘭、熱膨脹固定導向架、最嚴苛露點保溫厚度及可拆式保溫罩。</p>
+<p class="gist">核對異種金屬絕緣法蘭、熱膨脹的固定架和導向架、用最嚴苛露點算的保溫厚度，以及可拆式保溫罩。</p>
 <ul class="chk">
 <li>異種金屬（碳鋼接不鏽鋼或銅閥）介面處已標示設置<b>絕緣法蘭組（Dielectric Flange Kit）</b>；TCS 系統無任何鍍鋅管材</li>
 <li>立管底部、轉彎處與高溫管路已檢核熱膨脹位移，並標示固定點（Anchor）與導向架（Guide）</li>
@@ -321,7 +321,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>常見缺漏與審查意見範例</h3>
-<p class="gist">常見退件點為等徑選閥未算 Cv、誤串定流量閥、解耦管設閥及保溫環境過於樂觀。</p>
+<p class="gist">常見退件點：閥件選同口徑沒算 Cv、誤串定流量閥、解耦管裝閥、保溫環境條件抓得太樂觀。</p>
 ${HV.fig.compare(
   {ok:false, title:'退件高頻缺漏', lines:['調節閥依管徑選同口徑，未算 Cv','二通閥支路誤串動態定流量閥','Common Pipe 裝止回閥或不足 3D','保溫計算採用空調機房 24°C/60%RH']},
   {ok:true, title:'業主端意見寫法重點', lines:['要求補充設計流量、壓差與閥權度計算','指出兩閥控制衝突，要求改為 PICV','要求依解耦準則移除閥門並拉足 3–5D','要求改以非空調管道間極端露點重算']},
@@ -368,9 +368,9 @@ ${HV.fig.compare(
 /* ============================== 施工安裝 ============================== */
 build:`
 <div class="keys">
-  <div><b>不鏽鋼充氬且分區</b>TCS 管焊接必採背面充氬（Back Purging），且嚴禁與碳鋼共用砂輪片。</div>
-  <div><b>試壓合格前禁包保溫</b>保溫前必過靜水壓 Hold Point，防微漏滲水造成保溫層內隱蔽腐蝕。</div>
-  <div><b>Y 型濾網與能量閥避氣</b>過濾器水平網口朝下、垂直僅能向下流；能量閥避開管頂氣袋且留直管段。</div>
+  <div><b>不鏽鋼充氬、工具分開</b>TCS 管焊接一定要背面充氬（Back Purging），不能和碳鋼共用砂輪片。</div>
+  <div><b>試壓合格前不包保溫</b>包保溫前一定要通過靜水壓 Hold Point，避免微漏滲水在保溫層裡腐蝕。</div>
+  <div><b>過濾器和能量閥避開空氣</b>Y 型過濾器水平時網口朝下、垂直只能裝在向下流；能量閥避開管頂氣袋並留直管段。</div>
 </div>
 
 <div class="nums">
@@ -379,7 +379,7 @@ build:`
 </div>
 
 <section><h3>施工順序總覽</h3>
-<p class="gist">從放樣支撐、潔淨組對、NDT、靜水壓試壓 Hold Point，到隔離精密閥件沖洗後再保溫。</p>
+<p class="gist">從放樣支撐、潔淨組對、NDT、靜水壓試壓 Hold Point，到隔離精密閥件沖洗，最後才包保溫。</p>
 ${HV.fig.flow([
   {t:'放樣管架', sub:'主吊架·固定點·耐震'},
   {t:'組對 NDT', sub:'充氬·溝槽·RT/UT'},
@@ -401,7 +401,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>Common Pipe、能量閥與過濾器安裝要點</h3>
-<p class="gist">能量閥與感溫棒避開管頂氣袋並留足直管段，Y 型過濾器水平朝下、垂直僅裝向下流。</p>
+<p class="gist">能量閥和感溫棒避開管頂氣袋並留足直管段；Y 型過濾器水平時朝下，垂直只裝在向下流的管段。</p>
 <div class="chartbox" style="margin-top:12px"><div class="scroll"><svg viewBox="0 0 740 205" style="width:100%;min-width:520px;height:auto" role="img" aria-label="Y型過濾器安裝方向與流向對比圖">
   <rect x="8" y="10" width="352" height="185" rx="10" fill="none" stroke="var(--line)"/>
   <text x="22" y="34" font-size="13" font-weight="700" fill="var(--ink)">水平管：Y 型過濾器網口朝向</text>
@@ -441,7 +441,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>管路焊接、溝槽與清潔度控制</h3>
-<p class="gist">TCS 不鏽鋼管必用背面充氬防止氧化黑渣，溝槽墊圈塗專用潤滑劑，收工確實封蓋管口。</p>
+<p class="gist">TCS 不鏽鋼管一定要背面充氬，避免氧化黑渣；溝槽墊圈塗專用潤滑劑；收工時確實封住管口。</p>
 <details class="more"><summary>展開：不鏽鋼充氬、碳鋼滾槽、法蘭鎖固與開口封蓋規範</summary>
 <ul>
 <li><b>不鏽鋼（TCS / PCW）</b>：焊接必須採用<b>背面充氬氣保護（Back Purging）</b>，防止管內壁產生氧化黑渣（Sugaring），造成日後粒子污染與點蝕；所有清潔工具（鋼絲刷、砂輪）須為不鏽鋼專用，嚴禁沾染碳鋼鐵屑。</li>
@@ -453,7 +453,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>試壓與保溫前檢查（Hold Point）</h3>
-<p class="gist">靜水壓試驗隔離低耐壓元件並簽認合格後，方可塗防鏽漆、裝隔熱管托與施作保溫。</p>
+<p class="gist">靜水壓試驗時隔離低耐壓元件，簽認合格後才能塗防鏽漆、裝隔熱管托和包保溫。</p>
 <ul class="chk">
 <li>試壓壓力為工作壓力 1.5 倍（或依案場規範，常見不低於 10–12 bar <span class="tag">依案場</span>），持壓時間內壓降在允許範圍且無滲漏</li>
 <li>試壓時已將低耐壓元件（膨脹水箱、安全閥、低耐壓波紋管、壓力傳感器）隔離</li>
@@ -471,7 +471,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>常見施工缺失</h3>
-<p class="gist">最常見施工缺失包括能量閥裝在管頂積氣、不鏽鋼未充氬與冷水管架無隔熱管托。</p>
+<p class="gist">最常見的施工缺失：能量閥裝在管頂積氣處、不鏽鋼沒充氬、冷水管架沒有隔熱管托。</p>
 <div class="trap">
   <div><b>錯誤</b>能量閥或超音波流量計裝在倒 U 型管頂，或感溫棒朝上裝在氣袋位置。</div>
   <div><b>後果</b>氣泡干擾與流場偏斜，流量與熱功率讀數誤差超過 ±15%。</div>
@@ -515,9 +515,9 @@ ${HV.fig.flow([
 /* ============================== 試壓與測試 ============================== */
 test:`
 <div class="keys">
-  <div><b>雙錶試壓先排盡空氣</b>高低點各設校正壓力錶，緩慢注水排氣後才持壓，防氣體壓縮誤判。</div>
-  <div><b>高速沖洗須隔離精密閥</b>以 1.5–2.0 m/s 以上流速沖洗，能量閥與 PICV 閥芯先跨接隔離。</div>
-  <div><b>熱像儀驗收防結露冷橋</b>系統降至最低設計冰水溫且高濕時，以紅外線熱像儀掃描全區管架。</div>
+  <div><b>雙錶試壓、先排空氣</b>高低點各裝一個校正過的壓力錶，慢慢注水排氣後再持壓，避免空氣壓縮造成誤判。</div>
+  <div><b>高速沖洗要隔離精密閥</b>用 1.5–2.0 m/s 以上的流速沖洗，能量閥和 PICV 的閥芯先跨接隔離。</div>
+  <div><b>用熱像儀驗收冷橋</b>系統降到最低設計冰水溫度、而且濕度高的時候，用紅外線熱像儀掃全區管架。</div>
 </div>
 
 <div class="nums">
@@ -526,7 +526,7 @@ test:`
 </div>
 
 <section><h3>測試階段總覽（L1–L5）</h3>
-<p class="gist">從 L1 MTC 與標定證書、L3 試壓沖洗，一路驗證至 L4 TAB/能量閥功能與 L5 整合穩定。</p>
+<p class="gist">從 L1 材質證明和標定證書、L3 試壓沖洗，一路驗證到 L4 TAB 和能量閥功能、L5 整合穩定。</p>
 ${HV.fig.timeline([
   {t:'L1', d:'MTC 與流量標定'},
   {t:'L2', d:'壁厚銘牌與阻燃'},
@@ -548,7 +548,7 @@ ${HV.fig.timeline([
 </section>
 
 <section><h3>試壓與查漏（靜水壓測試）</h3>
-<p class="gist">高低點雙錶校正、排盡高點空氣後靜置穩壓 2–24 小時，巡檢所有接頭與填料函。</p>
+<p class="gist">高低點雙錶校正，排盡高點空氣後靜置穩壓 2–24 小時，巡檢所有接頭和填料函。</p>
 <ul class="chk">
 <li>使用經校正之雙壓力錶（分別設於低點與高點，量程約為試壓壓力的 1.5–2 倍）</li>
 <li>緩慢注水並徹底排除高點空氣（若殘留空氣，試壓時壓力下降難判斷是漏水還是氣體溶解/壓縮）</li>
@@ -574,7 +574,7 @@ ${HV.fig.timeline([
 </section>
 
 <section><h3>管路沖洗與水質清潔度驗收</h3>
-<p class="gist">先隔離冰機、CDU、板熱與精密閥芯，以 ≥ 1.5–2.0 m/s 分段高速沖洗至達標後加藥。</p>
+<p class="gist">先隔離冰機、CDU、板換和精密閥芯，再用 ≥ 1.5–2.0 m/s 分段高速沖洗，水質達標後才加藥。</p>
 ${HV.fig.flow([
   {t:'隔離設備', sub:'旁通主機與精密閥'},
   {t:'高速沖洗', sub:'≥ 1.5–2.0 m/s 帶渣'},
@@ -592,7 +592,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>平衡閥、能量閥與 Common Pipe 功能實測</h3>
-<p class="gist">變壓差測 PICV ±5% 穩定度、核對能量閥 ΔT 限制與配對精度，並實測 Common Pipe 零逆流。</p>
+<p class="gist">改變壓差測 PICV 的 ±5% 穩定度，核對能量閥 ΔT 限制和配對精度，並實測 Common Pipe 沒有逆流。</p>
 <ul class="chk">
 <li><b>手動與 PICV 驗證</b>：TAB 完成後以可調變壓差試驗（如關閉一半末端後，驗證已平衡之 PICV 支路流量仍維持在設計值 ±5% 內）</li>
 <li><b>能量閥雙重核對</b>：比對能量閥回傳流量與外部校正過之超音波流量計讀值；檢查供回水零負荷狀態下兩感溫棒溫差應 ≤ 0.1–0.2 K（配對精度）</li>
@@ -631,9 +631,9 @@ ${HV.fig.flow([
 /* ============================== 維運故障 ============================== */
 ops:`
 <div class="keys">
-  <div><b>T₂ &gt; T₁ + 0.5 K 抓逆流</b>日常比對一次與二次供水溫，二次偏高即代表 Common Pipe 逆流。</div>
-  <div><b>看能量閥 ΔT 趨勢</b>流量滿載但 ΔT 持續下降，優先查盤管積垢、濾網髒堵或感溫棒飄移。</div>
-  <div><b>調慢電動閥防的水錘</b>停泵或電動閥快關產生巨響，檢查止回閥彈簧並將行程調慢至 30–60 秒以上。</div>
+  <div><b>T₂ &gt; T₁ + 0.5 K 就是逆流</b>每天比對一次和二次供水溫度，二次偏高代表 Common Pipe 逆流。</div>
+  <div><b>看能量閥的 ΔT 趨勢</b>流量滿載但 ΔT 一直往下掉，先查盤管積垢、濾網堵塞或感溫棒飄移。</div>
+  <div><b>電動閥關慢一點防水錘</b>停泵或電動閥快關時有巨響，檢查止回閥彈簧，並把閥行程調慢到 30–60 秒以上。</div>
 </div>
 
 <div class="nums">
@@ -642,7 +642,7 @@ ops:`
 </div>
 
 <section><h3>日常巡檢重點</h3>
-<p class="gist">在 BMS 追蹤能量閥 ΔT 趨勢與 Common Pipe 兩端溫差，並定期記錄過濾器壓差與保溫完整性。</p>
+<p class="gist">在 BMS 追蹤能量閥 ΔT 趨勢和 Common Pipe 兩端溫差，定期記錄過濾器壓差和保溫是否完整。</p>
 ${HV.fig.compare(
   {ok:true, title:'Common Pipe 正常（Q₁ > Q₂）', lines:['二次供水溫度 T₂ ≈ 一次出水 T₁','餘量冰水經解耦管回一次側','末端控溫穩定、無低 ΔT 惡化']},
   {ok:false, title:'Common Pipe 逆流（Q₂ > Q₁）', lines:['T₂ 比 T₁ 高超過 0.5 K 即須警覺','二次高溫回水直接混入二次供水','立即檢查冰機加載門檻或一次泵跳脫']},
@@ -659,7 +659,7 @@ ${HV.fig.compare(
 </section>
 
 <section><h3>定期保養週期表</h3>
-<p class="gist">依月、季、半年、年執行保溫檢查、清濾網、活動手動閥、核對能量閥曲線與管壁測厚。</p>
+<p class="gist">依月、季、半年、年：檢查保溫、清濾網、活動手動閥、核對能量閥曲線、量管壁厚度。</p>
 ${HV.fig.timeline([
   {t:'每月', d:'保溫·軟管·解耦溫差'},
   {t:'每季', d:'清濾網·活動手動閥'},
@@ -683,7 +683,7 @@ ${HV.fig.timeline([
 </section>
 
 <section><h3>故障排查表</h3>
-<p class="gist">針對二次供水升溫、能量閥讀數跳動、PICV 卡滯與結露水錘快速定位根因。</p>
+<p class="gist">快速找出根因：二次供水升溫、能量閥讀數跳動、PICV 卡住、結露和水錘。</p>
 <div class="trap">
   <div><b>錯誤</b>清完 Y 型過濾器或檢修閥件後，未將可拆式保溫罩確實裝回密合。</div>
   <div><b>後果</b>閥體表面結露滴水，水氣滲入鄰近直管保溫層內部造成隱蔽腐蝕。</div>
@@ -703,7 +703,7 @@ ${HV.fig.timeline([
 </section>
 
 <section><h3>系統擴充與帶壓作業注意事項</h3>
-<p class="gist">優先利用預留的 DBB 雙重隔離閥不停機擴充，局部洩水復水後必徹底排氣並補藥。</p>
+<p class="gist">優先用預留的 DBB 雙重隔離閥不停機擴充；局部洩水後復水，一定要徹底排氣並補藥。</p>
 <details class="more"><summary>展開：不停機擴充（DBB / 冷凍封堵 / 帶壓開孔）與復水要點</summary>
 <ul>
 <li>運轉中資料中心若需局部新增支管而無法全區停機洩水，應優先利用設計預留的<b>雙重隔離閥（Double Block and Bleed）</b>安全接管；無預留閥門時才評估使用<b>管路冷凍封堵（Pipe Freezing）</b>或<b>帶壓開孔（Hot Tapping）</b>技術（須評估管壁強度與乙二醇冰點）。</li>

@@ -7,6 +7,11 @@ html:`<div class="band">
 <p>空調送出的冷風如果沒經過伺服器就回到空調，叫<b>旁通（bypass）</b>；伺服器排出的熱風又被吸回進風面，叫<b>回流（recirculation）</b>。旁通浪費風扇電力、壓低回風溫度；回流造成熱點、逼空調把供風溫度壓得更低。通道封閉就是用實體隔斷把兩股氣流分開。調整下方風量比與洩漏比例，看進風溫度、回風溫度與 RTI 怎麼變。</p></div>
 <div class="key">V [m³/s] = Q [kW] / (1.21 × ΔT [K])</div>
 </div>
+<div class="keys" style="margin-top:18px">
+  <div><b>冷風只該走過伺服器一次</b>冷風沒經過伺服器就回空調，叫旁通；熱風被吸回進風面，叫回流。通道封閉就是用實體隔斷把兩股氣流分開。</div>
+  <div><b>效果全靠細節封堵</b>盲板、導軌、櫃底、櫃間、線孔和櫃頂，只要漏一處，封閉就打折。每次 IT 異動都可能破壞它。</div>
+  <div><b>封閉後改用壓差控制</b>空調風扇改追冷熱側的微正壓差，供風溫度交給冰水閥控制；不能再只看回風溫度。</div>
+</div>
 <div class="work">
 <div class="chartbox">
 <div style="display:flex;justify-content:flex-end"><div class="seg" id="ct-mode"><button data-m="cac" aria-pressed="true">冷通道封閉 CAC</button><button data-m="hac" aria-pressed="false">熱通道封閉 HAC</button></div></div>
@@ -25,6 +30,22 @@ html:`<div class="band">
 </div></div>
 <div class="grp"><h4>結果</h4><div id="ct-ro"></div></div>
 <p class="note">模型：供風 V<sub>s</sub> 中洩漏部分直接回空調；其餘供給伺服器，不足的部分由排風補（回流），多出的部分也成為旁通。回風溫度 T<sub>r</sub> = T<sub>s</sub> + ΔT<sub>IT</sub> × V<sub>IT</sub> / V<sub>s</sub>，與洩漏位置無關。風扇功率以相似定律 ∝ Q³ 近似，未計靜壓。</p>
+</div>
+</div>
+
+<div class="sec">
+<h3>算一次給你看：400 kW 封閉通道</h3>
+<p class="lead">用上方計算機的預設值（封閉良好）。</p>
+<div class="doc">
+<ol class="flow">
+<li><b>IT 風量</b>400 kW、伺服器進排風溫差 12 K：400 ÷（1.21 × 12）＝ 27.5 m³/s，約 <b>99,000 m³/h</b>。</li>
+<li><b>空調供風</b>供風量是 IT 風量的 110%，約 109,000 m³/h；多出的 9% 是旁通，回流 0%。</li>
+<li><b>溫度</b>伺服器進風 24 °C、排風 36 °C；空調回風 <b>34.9 °C</b>，進出風溫差 10.9 K。</li>
+<li><b>RTI</b>空調溫差 ÷ 伺服器溫差 ＝ 10.9 ÷ 12 ＝ <b>91%</b>。接近 100% 代表氣流平衡良好。</li>
+<li><b>風扇</b>風量比 110% 時，風扇耗電約是剛好 100% 的 1.1³ ＝ <b>133%</b>。多送 10% 的風，要多花三成的風扇電。</li>
+</ol>
+<div class="call warn"><b>按「封閉破損 / 缺盲板」看看</b>洩漏比例 25% 時，伺服器只拿到約 82,000 m³/h，不夠的 18% 從排風吸回來，平均進風升到 26.5 °C，局部熱點還會更高。</div>
+<div class="call"><b>RTI 怎麼看</b>小於 100% 代表有旁通，供風量過多（「供風過量」是 50%）；大於 100% 代表有回流，供風不夠（「供風不足」是 111%）。</div>
 </div>
 </div>
 
@@ -98,6 +119,27 @@ html:`<div class="band">
 <li><b>回風溫度只做監視</b><br>封閉後回風溫度由 IT ΔT 決定，拿它控制風量會在負載變化時失準。</li>
 <li><b>最低風量與失效</b><br>壓差感測器故障時切換到備援感測器或以進風溫度為後備控制，並設最低風扇轉速。</li>
 </ol>
+</div>
+<div class="sec">
+<h3>這些觀念在工作裡用在哪</h3>
+<p class="lead">原理頁講為什麼，後面五個分頁講怎麼做。看完這頁，可以照你手上的工作直接跳過去。</p>
+<div class="doc">
+<div class="scroll"><table class="stack">
+<thead><tr><th>工作</th><th>會用到的觀念</th><th>去哪一頁</th></tr></thead>
+<tbody><tr><td><b>設計選型</b></td><td>先問 IT 風量、ΔT 和殘餘風冷負載；新建高密度多用 HAC，既有高架地板多用 CAC；頂板設計前先和消防定案</td><td><a href="#containment/design">設計選型</a></td></tr><tr><td><b>送審審查</b></td><td>風量比要扣掉備援機；要有氣流計算、防火證明和耐震吊掛；壓差控制和火警連鎖要寫清楚，消防另審</td><td><a href="#containment/review">送審審查</a></td></tr><tr><td><b>施工安裝</b></td><td>先做獨立吊掛框架再進機櫃；六處封堵逐櫃打勾；頂板釋放機構下方保持淨空</td><td><a href="#containment/build">施工安裝</a></td></tr><tr><td><b>測試試車</b></td><td>煙霧測試前先通報消防；每櫃量上中下三點算 RCI 和 RTI；假負載風量要接近真實伺服器</td><td><a href="#containment/test">測試試車</a></td></tr><tr><td><b>維運故障</b></td><td>IT 下架時同步補盲板；拆頂板要先辦許可；有熱點先查門、盲板和風量，不要先降供風溫度</td><td><a href="#containment/ops">維運故障</a></td></tr></tbody></table></div>
+<div class="recall"><p>RTI 量到 60%，代表什麼？</p><div>空調溫差只有伺服器溫差的六成，有大量旁通。供風太多或洩漏太多，風扇在白白耗電。</div></div>
+<div class="recall"><p>冷通道封閉後，為什麼不能再用回風溫度控制風扇？</p><div>回風溫度主要反映 IT 負載，不反映冷通道夠不夠風。要改追冷熱側壓差，確保冷通道微正壓。</div></div>
+<div class="recall"><p>列端機櫃上層進風偏高，先查什麼？</p><div>端門有沒有關緊、門縫和櫃頂有沒有回流，以及上層有沒有缺盲板。</div></div>
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>旁通浪費風扇電，回流造成熱點。</li>
+<li>RTI 小於 100% 是旁通，大於 100% 是回流。</li>
+<li>六處封堵缺一不可，IT 異動時要同步補。</li>
+<li>封閉後風扇追壓差，冰水閥控供風溫度。</li>
+<li>頂板和消防要在設計階段先協調好。</li>
+</ol>
+</section>
+</div>
 </div>
 </div>`,
 init(){

@@ -6,6 +6,11 @@ html:`<div class="band">
 <p>TCS（Technology Cooling System）是 CDU 二次側到冷板之間的閉式迴路：CDU → 二次側主管 → row manifold → rack manifold → 快接頭 → 軟管 → 冷板，再循原路回 CDU。這段迴路流道最細、接頭最多、離 IT 設備最近，所以<b>流量分配、清潔度、材料相容與洩漏</b>比一般冰水系統嚴格得多。調整下方條件，看流量、流速、壓降與各櫃流量分配怎麼變。</p></div>
 <div class="key">Q [kW] = ρ · c<sub>p</sub> · V̇ · ΔT（PG25 不可用 1.163）</div>
 </div>
+<div class="keys" style="margin-top:18px">
+  <div><b>TCS 是直接流過晶片的那一段</b>從 CDU 出來、經過 manifold、快接頭、軟管進到冷板再回來，這整段叫 TCS。它就在 IT 設備旁邊，乾淨、相容、不漏是第一要求。</div>
+  <div><b>最遠、最不利的那一櫃要顧到</b>流量和壓差要保證「分得最少的那一櫃」仍然高於 IT 要求的最小流量，所以壓差感測點要放在最不利的機櫃，不是 CDU 出口。</div>
+  <div><b>整個迴路只能有一套金屬</b>碳鋼、鍍鋅管、銅鋁混用都會腐蝕或溶出，堵住冷板微通道。所有接液材料都要列表審查。</div>
+</div>
 <div class="work">
 <div>
 <div class="chartbox"><div class="scroll"><svg id="tc-svg" class="lad" viewBox="0 0 680 440" role="img" aria-label="Row manifold 流量分配：直接回水與反向回水"></svg></div>
@@ -30,6 +35,28 @@ html:`<div class="band">
 </div>
 <div class="grp"><h4>計算結果</h4><div id="tc-res"></div>
 <p class="note">冷卻液物性為溫度內插的概略值，PG25 依 ASHRAE Handbook—Fundamentals 丙二醇水溶液表約 25% 濃度估讀 <span class="tag est">⚠ 推測</span>，正式設計請用冷卻液廠商資料（註明溫度與濃度）。壓降以 Darcy-Weisbach + Swamee-Jain、絕對粗糙度 0.015 mm 計算，header 每段另加三通直通 K = 0.4 <span class="tag">經驗值</span>；主管未含彎頭閥件。</p></div>
+</div>
+</div>
+
+<div class="sec">
+<h3>算一次給你看：一排 10 櫃、每櫃 120 kW</h3>
+<p class="lead">用上方兩個計算機的預設值。</p>
+<div class="doc">
+<p><b>Row 流量和壓降</b></p>
+<ol class="flow">
+<li><b>每櫃流量</b>120 kW、PG25、ΔT 10 K → 每櫃約 <b>181 L/min</b>，整排 1,810 L/min（108.6 m³/h）。</li>
+<li><b>主管流速和壓降</b>主管流速約 1.47 m/s，每公尺壓降約 110 Pa；40 m 單程，供回合計約 8.8 kPa（還沒算管件）。</li>
+<li><b>分配均不均</b>機櫃分支壓降 80 kPa，遠大於 header 的壓降，所以每櫃流量差不到 2%（99.5–101.3%），直接回水就夠用。</li>
+<li><b>CDU 要給多少外部壓差</b>約 <b>92 kPa</b>，另外還要加管件和閥的損失。</li>
+</ol>
+<p><b>冷板與晶片溫度</b></p>
+<ol class="flow">
+<li><b>每片冷板的溫升</b>每顆晶片 1,200 W、冷板流量 2 L/min → 冷卻液每經過一片升高約 <b>9.1 K</b>。</li>
+<li><b>晶片比冷卻液高多少</b>P × Rth ＝ 1,200 × 0.025 ＝ <b>30 K</b>。</li>
+<li><b>最熱的晶片</b>兩片串聯，第二片的入口已經是 49.1 °C，外殼溫度 49.1 ＋ 30 ≈ <b>79.1 °C</b>。所以供液溫度上限要用「最後一片」來回推。</li>
+</ol>
+<div class="call warn"><b>按「manifold 偏小」和「偏小 ＋ 低阻分支」看看</b>16 櫃配小管，直接回水的流量分配變成 90–125%；分支壓降又只有 20 kPa 時，最少的一櫃只剩約 72%。這時改反向回水，或加大 manifold，才能把最不利櫃拉回來。</div>
+<div class="call tip"><b>按「ΔT 只有 5 K」看看</b>溫升減半，流量就變兩倍，主管流速從 1.47 變成 2.95 m/s，壓降大約變成 3–4 倍。ΔT 是 IT 廠給的，但要知道它對管徑和泵浦的影響。</div>
 </div>
 </div>
 
@@ -124,6 +151,27 @@ html:`<div class="band">
 <p>冷板微流道比一般管路細很多，過濾等級由冷板最小流道決定，數值依 IT 廠商要求 <span class="tag">依案場</span>。常見做法：CDU 內建主過濾器（可線上切換或旁通）＋沖洗期間的臨時細濾；過濾器壓差要上 BMS 趨勢。</p></div>
 <div class="lc" style="--c:var(--ok)"><h4>清潔度</h4><div class="dir">施工決定一半，水質決定另一半</div>
 <p>焊渣、切屑、包裝材料、油脂在試車初期會集中到過濾器與冷板。清潔度通常以顆粒數 / 粒徑分布、目視、濁度、細菌數等項目驗收，標準依業主規範；沖洗要沖到連續取樣合格，不是沖固定時間。</p></div>
+</div>
+</div>
+<div class="sec">
+<h3>這些觀念在工作裡用在哪</h3>
+<p class="lead">原理頁講為什麼，後面五個分頁講怎麼做。看完這頁，可以照你手上的工作直接跳過去。</p>
+<div class="doc">
+<div class="scroll"><table class="stack">
+<thead><tr><th>工作</th><th>會用到的觀念</th><th>去哪一頁</th></tr></thead>
+<tbody><tr><td><b>設計選型</b></td><td>鎖定液冷熱量、供液溫度、流量和機櫃壓降；用 PG25 物性和 Darcy-Weisbach 算；壓差點放最不利櫃</td><td><a href="#tcs/design">設計選型</a></td></tr><tr><td><b>送審審查</b></td><td>要有 Row 內每櫃流量分配分析；濕潤材料清單包含 O-ring、軟管、快接頭；清潔和試壓標準要量化</td><td><a href="#tcs/review">送審審查</a></td></tr><tr><td><b>施工安裝</b></td><td>不鏽鋼工具專用、切管後封口；TIG 背面充氬；機櫃和 CDU 不參與初期沖洗</td><td><a href="#tcs/build">施工安裝</a></td></tr><tr><td><b>測試試車</b></td><td>連續取樣合格才建基準；用超音波流量計實測每櫃流量；L5 用液冷型假負載</td><td><a href="#tcs/test">測試試車</a></td></tr><tr><td><b>維運故障</b></td><td>熱負載沒變但 ΔT 變大或補液變多，就是濾網堵或慢漏；新機櫃上線時加密監視過濾器壓差</td><td><a href="#tcs/ops">維運故障</a></td></tr></tbody></table></div>
+<div class="recall"><p>CDU 的壓差感測點為什麼不放在 CDU 出口？</p><div>放在出口只能保證出口壓差，遠端機櫃可能分不到流量。放在最不利的機櫃或 Row 末端，才能確保每一櫃都夠。</div></div>
+<div class="recall"><p>兩片冷板串聯，供液溫度上限要用哪一片來算？</p><div>最後一片。它的入口已經被前一片加熱了約 9 K，晶片外殼溫度最高。</div></div>
+<div class="recall"><p>機櫃和 CDU 為什麼不能參與初期沖洗？</p><div>沖洗水裡有焊渣、粉屑，冷板微通道和 CDU 板熱很容易被堵死。要用跳管旁通，洗到連續取樣合格才接上。</div></div>
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>TCS 從 CDU 到冷板，乾淨、相容、不漏是第一要求。</li>
+<li>流量和壓降用 PG25 實際物性算，管材用不鏽鋼。</li>
+<li>壓差感測點放在最不利機櫃，確保最少那一櫃也夠流量。</li>
+<li>串聯冷板時，用最後一片的晶片溫度回推供液溫度上限。</li>
+<li>施工最怕髒東西進管：充氬焊、封口、跳管沖洗到合格才接機。</li>
+</ol>
+</section>
 </div>
 </div>
 </div>`,

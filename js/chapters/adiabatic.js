@@ -6,6 +6,11 @@ html:`<div class="band">
 <p>乾式冷卻器受限於外氣乾球溫度，夏季往往無法滿足液冷 FWS 或自然冷卻水溫。絕熱冷卻器在盤管進風側加裝<b>濕簾（Adiabatic Pad）</b>或<b>高壓噴霧（Mist / Spray）</b>，外氣低於切換點時純乾式運轉（零水耗）；只有夏季高溫時才通水預冷進風，沿等濕球線把進風乾球拉向濕球溫度。調整下方外氣條件、預冷模式與飽和效率，觀察進風預冷溫降、出水溫度與耗水量變化。</p></div>
 <div style="display:flex;justify-content:flex-end"><div class="seg" id="ad-mode"><button data-m="dry" aria-pressed="false">純乾式 (Dry)</button><button data-m="pad" aria-pressed="true">濕簾預冷 (Pad)</button><button data-m="mist" aria-pressed="false">高壓噴霧 (Mist)</button></div></div>
 </div>
+<div class="keys" style="margin-top:18px">
+  <div><b>平時乾式，熱天才用水</b>外氣不熱時純乾式運轉、零水耗；只有乾球超過切換點，才打開濕簾或噴霧，把進風乾球往濕球拉。</div>
+  <div><b>極限是外氣濕球，不是乾球</b>預冷後進風 ＝ 乾球 − η ×（乾球 − 濕球）。氣候越乾，降得越多；台灣夏天又濕又熱，乾濕球差小，效益有限。</div>
+  <div><b>選型要看兩種模式</b>選型報告要同時列純乾式和預冷兩組性能，以及什麼時候切換；氣象要用設計乾球配同時發生的濕球。</div>
+</div>
 <div class="work">
 <div>
 <div class="chartbox"><div class="scroll"><svg id="ad-pc" class="lad" viewBox="0 0 640 310" role="img" aria-label="純乾式與絕熱預冷出水溫度比較曲線"></svg></div>
@@ -32,6 +37,34 @@ html:`<div class="band">
 <p class="note">模型說明：進風預冷以等濕球過程計算 <code>T<sub>in</sub> = DB − η·(DB − WB)</code>；盤管採固定設計 Approach 與固定設計風量（每 1,000 kW 排熱假設空氣質量流率約 85 kg/s <span class="tag est">⚠ 推測</span>，對應進排風溫差約 11.7 K），蒸發耗水依 <code>ṁ<sub>air</sub> × (W<sub>in</sub> − W<sub>oa</sub>)</code> 計算，僅供趨勢與原理比較，實際性能與耗水依原廠選型軟體為準。</p>
 
 <div class="sec">
+<h3>先把幾個名詞講白話</h3>
+<p class="lead">這一章的計算只用到這幾個觀念。</p>
+<div class="grid3">
+<div class="lc" style="--c:var(--cold)"><h4>絕熱預冷</h4><div class="dir">用水蒸發讓進風變涼</div><p>水在進風側蒸發，吸走空氣的熱。空氣變涼、變濕，但濕球溫度不變。盤管還是靠顯熱散熱，流體不碰水。</p></div>
+<div class="lc" style="--c:var(--brand)"><h4>飽和效率 η</h4><div class="dir">實際降了最大可能的幾成</div><p>η ＝（外氣乾球 − 預冷後乾球）÷（外氣乾球 − 濕球）。濕簾常見 70–85%，噴霧常見 50–75%。</p></div>
+<div class="lc" style="--c:var(--warn)"><h4>同時發生濕球</h4><div class="dir">和設計乾球同一時間的濕球</div><p>Coincident WB。最高乾球和最高濕球通常不在同一天發生，不能拿兩個極值配在一起算。</p></div>
+<div class="lc" style="--c:var(--hot)"><h4>切換點</h4><div class="dir">從乾式改成預冷的外氣溫度</div><p>外氣乾球低於切換點就純乾式運轉、不用水。控制上先把風扇升到上限，還不夠才延時開水閥。</p></div>
+<div class="lc" style="--c:var(--ok)"><h4>直流排空</h4><div class="dir">水用過就排掉，不留儲水盆</div><p>Once-through。濕簾沒有積水的集水盆，就不容易孳生退伍軍人菌；停用後要用風扇吹乾。</p></div>
+</div>
+<div class="call memo" style="margin-top:16px"><b>一句話記住</b>預冷只能把進風拉到濕球附近；能拉多少，看乾濕球差和飽和效率。</div>
+</div>
+<div class="sec">
+<h3>算一次給你看：1,500 kW、W32、台灣夏季</h3>
+<p class="lead">用上方計算機的預設值（台灣夏季濕熱）。</p>
+<div class="doc">
+<ol class="flow">
+<li><b>外氣</b>乾球 35 °C、RH 50%，濕球約 <b>26.1 °C</b>，乾濕球差 8.9 K。</li>
+<li><b>預冷</b>濕簾 η 80%：35 − 0.8 × 8.9 ＝ <b>27.9 °C</b>，進風降了 7.1 K，相對濕度升到約 87%。</li>
+<li><b>出水</b>27.9 ＋ Approach 6 ＝ <b>33.9 °C</b>。純乾式要 41 °C，預冷已經幫忙降了 7 K。</li>
+<li><b>判斷</b>W32 的上限是 32 °C，還差 1.9 K。就算 η 拉到 100%，出水也要約 32.1 °C，所以只能縮小 Approach、補冰水機或提高供水溫度。</li>
+<li><b>耗水</b>預冷蒸發約 1,383 kg/h，計算機估比同負載冷卻水塔少用約 27% 的水。</li>
+</ol>
+<div class="call ok"><b>按「乾燥高溫氣候」看看</b>40 °C、RH 20% 時乾濕球差有 18 K，預冷可降 14.4 K，出水 31.6 °C 就能滿足 W32。絕熱冷卻器在乾燥氣候最有用。</div>
+<div class="call warn"><b>按「高濕暴雨」</b>RH 85% 時乾濕球差只剩約 2 K，預冷只降 1.9 K，出水 39.1 °C。台灣的午後雷陣雨和梅雨季，預冷幾乎幫不上忙，設計要以這種時段檢討。</div>
+</div>
+</div>
+
+<div class="sec">
 <h3>濕簾（Adiabatic Pad）與高壓噴霧（Mist / Spray）比較</h3>
 <div class="scroll"><table class="stack">
 <thead><tr><th>項目</th><th>濕簾式（Adiabatic Pad）</th><th>高壓噴霧式（Mist / Spray）</th></tr></thead>
@@ -54,6 +87,27 @@ html:`<div class="band">
 <div class="lc" style="--c:var(--cold)"><h4>切換溫度（Switchover）</h4><div class="dir">乾式與絕熱模式的分界</div><p>設定流體目標出水溫度 T<sub>sp</sub> 後，只有當外氣乾球高於「T<sub>sp</sub> − Approach（滿載）」或純乾式風扇已達 100% 仍無法維持水溫時，才開啟預冷水閥。</p><div class="eq">先升風扇轉速 → 達上限再開預冷，確保全年水耗最小化（降低 WUE）。</div></div>
 <div class="lc" style="--c:var(--ok)"><h4>耗水量與冷卻水塔的差異</h4><div class="dir">絕熱是「部分時間、部分蒸發」</div><p>開放式冷卻水塔全年 100% 靠蒸發帶走 80–90% 排熱；絕熱冷卻器僅在超過切換溫度的高溫時數啟動，且蒸發量只負責「將進風預冷」，多數年份總耗水量僅為傳統水塔的 10–30% <span class="tag">經驗值</span>（視氣候與水溫而定）。</p></div>
 </div></div>
+<div class="sec">
+<h3>這些觀念在工作裡用在哪</h3>
+<p class="lead">原理頁講為什麼，後面五個分頁講怎麼做。看完這頁，可以照你手上的工作直接跳過去。</p>
+<div class="doc">
+<div class="scroll"><table class="stack">
+<thead><tr><th>工作</th><th>會用到的觀念</th><th>去哪一頁</th></tr></thead>
+<tbody><tr><td><b>設計選型</b></td><td>用設計乾球配同時發生濕球；選濕簾或噴霧要比風阻和水質；給水儲槽依尖峰日連續時數估；規劃直流排空和防凍排空</td><td><a href="#adiabatic/design">設計選型</a></td></tr><tr><td><b>送審審查</b></td><td>選型報告要有乾式和預冷兩組性能與切換點；進水水質要寫具體上限；排空閥要低於室外管段；單顆風扇故障要有裕度</td><td><a href="#adiabatic/review">送審審查</a></td></tr><tr><td><b>施工安裝</b></td><td>預冷水路先沖洗再裝噴嘴；主迴路走臨時旁通保護盤管；濕簾最後裝，注意波紋方向和排水坡度</td><td><a href="#adiabatic/build">施工安裝</a></td></tr><tr><td><b>測試試車</b></td><td>試噴前先驗 RO 或軟水水質；實測飽和效率 η；L4 驗風扇先升速、再延時開水閥，以及停預冷後排空</td><td><a href="#adiabatic/test">測試試車</a></td></tr><tr><td><b>維運故障</b></td><td>每天抄補水錶和 RO 導電度；停預冷後風扇低速吹乾濕簾；鰭片只能低壓水洗或氣吹</td><td><a href="#adiabatic/ops">維運故障</a></td></tr></tbody></table></div>
+<div class="recall"><p>外氣 35 °C、濕球 26 °C、濕簾 η 80%，預冷後進風大約幾度？</p><div>35 − 0.8 ×（35 − 26）≈ 27.8 °C，大約降 7 K。</div></div>
+<div class="recall"><p>高壓噴霧可以直接接自來水嗎？</p><div>不行。噴嘴孔徑很細，要 RO 純水加精細過濾，否則噴嘴會堵，沒蒸發完的水滴打到鋁鰭片也會結垢。</div></div>
+<div class="recall"><p>乾季停用預冷時，為什麼要讓風扇繼續低速轉一段時間？</p><div>把濕簾吹乾，避免發霉和孳生細菌，一般約 15–30 分鐘。</div></div>
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>外氣低於切換點時純乾式運轉，不用水。</li>
+<li>預冷後進風 ＝ 乾球 − η ×（乾球 − 濕球）。</li>
+<li>氣候越乾，預冷效益越大；台灣高濕時效益很小。</li>
+<li>氣象要用設計乾球配同時發生的濕球。</li>
+<li>選型報告要列乾式和預冷兩組性能與切換邏輯。</li>
+</ol>
+</section>
+</div>
+</div>
 </div>`,
 init(){
 const modeEl=$('ad-mode');

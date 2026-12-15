@@ -12,6 +12,11 @@ html:`<div class="band">
 
 <div class="sec">
 <h3>互動一：冷卻水塔濃縮倍數（COC）與水平衡計算器</h3>
+<div class="keys" style="margin-top:18px">
+  <div><b>水塔一直蒸發，鹽分一直變濃</b>蒸發掉的是純水，礦物質留在循環水裡。所以要排掉一部分濃水（排放），再補新水，把濃度控制住。</div>
+  <div><b>濃縮倍數是在省水和安全之間取捨</b>COC 越高，排放越少、越省水；但太濃就會結垢、腐蝕。從 2 提到 4 省很多，從 5 提到 8 省得不多、風險卻變大。</div>
+  <div><b>開式和閉式要擔心的事不一樣</b>開式水塔怕結垢、生物膜和退伍軍人菌；閉式冰水和液冷 TCS 幾乎不耗水，重點是防腐蝕、除氧和抓漏。</div>
+</div>
 <div class="work">
 <div class="chartbox">
 <div class="scroll"><svg id="wt-coc-svg" class="chart" viewBox="0 0 640 310" role="img" aria-label="濃縮倍數與補水排放曲線"></svg></div>
@@ -35,6 +40,41 @@ html:`<div class="band">
 </div>
 
 <div class="sec">
+<h3>先把幾個名詞講白話</h3>
+<p class="lead">這一章的計算和判斷只用到這幾個觀念。</p>
+<div class="grid3">
+<div class="lc" style="--c:var(--brand)"><h4>COC 濃縮倍數</h4><div class="dir">循環水比補水濃幾倍</div><p>循環水導電度 ÷ 補水導電度。COC 4 就是循環水裡的礦物質是自來水的 4 倍。自動排放就是靠導電度來控制 COC。</p></div>
+<div class="lc" style="--c:var(--cold)"><h4>補水 / 蒸發 / 排放</h4><div class="dir">水的進出帳</div><p><b>補水</b> ＝ 蒸發 ＋ 排放 ＋ 飛濺。蒸發量由排熱量決定，改不了；能控制的只有排放。COC 越高，排放越少。</p></div>
+<div class="lc" style="--c:var(--warn)"><h4>LSI</h4><div class="dir">水會結垢還是會腐蝕</div><p>LSI ＝ 實際 pH − 飽和 pH。大於 0 偏結垢，小於 0 偏腐蝕。開式冷卻水一般控制在 0 到 +0.5 之間，讓管壁有一層很薄的保護垢。</p></div>
+<div class="lc" style="--c:var(--h)"><h4>RSI</h4><div class="dir">另一個結垢指標</div><p>Ryznar 指數，RSI ＝ 2 × 飽和 pH − 實際 pH。小於 6 結垢、6–7 穩定、大於 7 腐蝕。和 LSI 一起看比較準。</p></div>
+<div class="lc" style="--c:var(--hot)"><h4>生物膜</h4><div class="dir">管壁上的黏泥</div><p>只有 0.1 mm 的生物膜，隔熱效果就相當於好幾 mm 的水垢，還會讓細菌躲開殺菌劑。25–42 °C 的冷卻水正好適合它長。</p></div>
+<div class="lc" style="--c:var(--ok)"><h4>預清潔與鈍化</h4><div class="dir">新管子第一次加藥前</div><p>新管路有防鏽油，先用鹼性藥劑除油，再讓緩蝕劑在乾淨的金屬表面形成保護膜。跳過這步，藥劑附著不上去，很快就出紅水。</p></div>
+</div>
+<div class="call memo" style="margin-top:16px"><b>一句話記住</b>蒸發改不了，排放控制 COC；LSI 告訴你這水會結垢還是會腐蝕。</div>
+</div>
+<div class="sec">
+<h3>算一次給你看：4,000 kW 冷卻水塔</h3>
+<p class="lead">用上方兩個計算機的預設值。</p>
+<div class="doc">
+<p><b>水平衡（COC 4）</b></p>
+<ol class="flow">
+<li><b>循環水量</b>4,000 kW、溫差 5 K → 約 688 m³/h。</li>
+<li><b>蒸發量</b>約 <b>4.78 m³/h</b>，由排熱量決定。</li>
+<li><b>排放量</b>COC 4 時要排約 <b>1.56 m³/h</b>，飛濺只有 0.034 m³/h。</li>
+<li><b>補水量</b>加起來約 <b>6.37 m³/h</b>，一天約 153 m³。補水導電度 250 μS/cm，循環水會到約 1,000 μS/cm。</li>
+</ol>
+<div class="call tip"><b>按「高硬度低 COC 2.2」和「軟水高濃縮 COC 6」比較</b>COC 2.2 時一天要補約 210 m³，排掉的水占補水 45%；COC 6 時降到約 138 m³。原水硬度高就不能硬拉 COC，要先看水質化驗報告。</div>
+<p><b>結垢傾向（LSI）</b></p>
+<ol class="flow">
+<li><b>水質條件</b>水溫 35 °C、pH 7.5、鈣硬度 250、總鹼度 180、TDS 800 mg/L。</li>
+<li><b>飽和 pH</b>約 7.13。</li>
+<li><b>LSI</b>7.5 − 7.13 ≈ <b>+0.37</b>，落在 0 到 +0.5 的微結垢保護區；RSI 約 6.8，屬於穩定。</li>
+</ol>
+<div class="call warn"><b>pH 只升 0.5，結果就不一樣</b>把 pH 拉到 8.0，LSI 變成約 +0.87，已經是明顯結垢。按「高硬高鹼嚴重結垢」，LSI 超過 +2，一定要降 COC、加酸或換阻垢劑。</div>
+</div>
+</div>
+
+<div class="sec">
 <h3>互動二：Langelier 飽和指數（LSI）結垢 / 腐蝕傾向判斷</h3>
 <div class="work">
 <div class="chartbox">
@@ -44,12 +84,12 @@ html:`<div class="band">
 <div class="card">
 <div class="grp"><h4>循環水水質參數</h4>
 <label class="sl"><span class="r"><span>水溫 T</span><output id="lsi-o1"></output></span><input type="range" id="lsi-t" min="15" max="50" step="1" value="35"></label>
-<label class="sl"><span class="r"><span>水質 pH 值</span><output id="lsi-o2"></output></span><input type="range" id="lsi-ph" min="6.0" max="9.0" step="0.1" value="8.0"></label>
+<label class="sl"><span class="r"><span>水質 pH 值</span><output id="lsi-o2"></output></span><input type="range" id="lsi-ph" min="6.0" max="9.0" step="0.1" value="7.5"></label>
 <label class="sl"><span class="r"><span>鈣硬度 Ca（以 CaCO₃ 計）</span><output id="lsi-o3"></output></span><input type="range" id="lsi-ca" min="30" max="800" step="10" value="250"></label>
 <label class="sl"><span class="r"><span>總鹼度 M-Alk（以 CaCO₃ 計）</span><output id="lsi-o4"></output></span><input type="range" id="lsi-alk" min="20" max="600" step="10" value="180"></label>
 <label class="sl"><span class="r"><span>總溶解固體 TDS</span><output id="lsi-o5"></output></span><input type="range" id="lsi-tds" min="100" max="3000" step="50" value="800"></label>
 <div class="tg" style="margin:4px 0 0">
-<button class="chip" data-ls="35,8.0,250,180,800">理想微結垢保護</button>
+<button class="chip" data-ls="35,7.5,250,180,800">理想微結垢保護</button>
 <button class="chip" data-ls="35,6.8,60,40,200">軟水腐蝕傾向</button>
 <button class="chip" data-ls="40,8.6,550,380,1800">高硬高鹼嚴重結垢</button>
 </div></div>
@@ -79,6 +119,27 @@ html:`<div class="band">
 <tr><td><b>典型藥劑</b></td><td>阻垢分散劑、緩蝕劑、<b>氧化性 + 非氧化性殺菌劑交替</b></td><td>亞硝酸鹽（Nitrite）或鉬酸鹽（Molybdate）緩蝕劑、閉式殺菌劑</td><td>專用乙二醇抑制劑或含 Biocide 預混液（不可隨意混加一般空調藥劑）</td></tr>
 <tr><td><b>過濾要求</b></td><td>旁流砂濾 / 袋濾 / 離心除砂 + 板熱前細濾網</td><td>旁流微米級袋濾（5–20 μm <span class="tag">經驗值</span>）+ 除鐵除氣</td><td>機組內建精密過濾（25–50 μm 等級 <span class="tag">依案場</span>）</td></tr>
 </tbody></table></div>
+</div>
+<div class="sec">
+<h3>這些觀念在工作裡用在哪</h3>
+<p class="lead">原理頁講為什麼，後面五個分頁講怎麼做。看完這頁，可以照你手上的工作直接跳過去。</p>
+<div class="doc">
+<div class="scroll"><table class="stack">
+<thead><tr><th>工作</th><th>會用到的觀念</th><th>去哪一頁</th></tr></thead>
+<tbody><tr><td><b>設計選型</b></td><td>先驗原水再定 COC；導電度自動排放、補水比例加藥、兩種殺菌劑交替；閉式和液冷嚴控補水水質</td><td><a href="#watertreat/design">設計選型</a></td></tr><tr><td><b>送審審查</b></td><td>計算書要用本案的實際水源；要附預清潔鈍化計畫；採樣架和藥劑區的環安配置</td><td><a href="#watertreat/review">送審審查</a></td></tr><tr><td><b>施工安裝</b></td><td>新管路一定先除油和鈍化；鈍化後馬上滿水保護；計量泵出口裝防虹吸閥</td><td><a href="#watertreat/build">施工安裝</a></td></tr><tr><td><b>測試試車</b></td><td>電極和計量泵先校準；實測斷流停藥和高導電度排放；掛腐蝕試片 30–90 天驗 mpy</td><td><a href="#watertreat/test">測試試車</a></td></tr><tr><td><b>維運故障</b></td><td>在線電極每天用手提儀比對；閉式系統看補水表抓漏；停用時不留半滿死水</td><td><a href="#watertreat/ops">維運故障</a></td></tr></tbody></table></div>
+<div class="recall"><p>COC 從 4 提到 8，補水會少一半嗎？</p><div>不會。蒸發量不變，只有排放變少；COC 越高，再往上提省的水越少，結垢風險卻越大。</div></div>
+<div class="recall"><p>LSI ＝ +0.87，代表什麼？</p><div>偏向結垢，而且超過 +0.5 的保護區。要降 COC、加酸，或用能撐更高 LSI 的阻垢劑。</div></div>
+<div class="recall"><p>閉式冰水的補水表一直在走，代表什麼？</p><div>閉式系統幾乎不耗水，補水持續增加就是有地方漏，要馬上抓漏。</div></div>
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>水塔蒸發讓鹽分變濃，靠排放把 COC 控制住。</li>
+<li>COC 越高越省水，但邊際效益遞減、風險上升，要依原水水質決定。</li>
+<li>LSI 大於 0 偏結垢、小於 0 偏腐蝕；開式一般控在 0 到 +0.5。</li>
+<li>新管路一定先除油鈍化再加藥，鈍化後不能放乾。</li>
+<li>閉式系統的補水量就是漏水指標。</li>
+</ol>
+</section>
+</div>
 </div>
 </div>`,
 init(){

@@ -5,9 +5,9 @@ HV.eng('flowcert',{
 /* ============================== 驗收基準與三態 ============================== */
 design:`
 <div class="keys">
-  <div><b>合約寫死三態與粒徑</b>設計須明訂 As-Built / At-Rest / Operational 權責與考量粒徑，避免推諉。</div>
-  <div><b>2015 版取消 95% UCL</b>全面改採 Table A.1 及 ⌈27×(A/1,000)⌉，且「每一採樣點」皆不可超標。</div>
-  <div><b>預留氣膠與 C<sub>up</sub> 孔</b>FFU Plenum 須預留氣膠發煙口與上游濃度採樣口，ULPA 禁油性 PAO。</div>
+  <div><b>合約寫死狀態和粒徑</b>設計時就要寫清楚 As-Built、At-Rest、Operational 各由誰負責，以及要看哪些粒徑，避免互推責任。</div>
+  <div><b>2015 版取消 95% UCL</b>全面改用 Table A.1 和 ⌈27 × (A ÷ 1,000)⌉ 算點數，而且「每一個採樣點」都不能超標。</div>
+  <div><b>預留氣膠和上游採樣孔</b>FFU Plenum 要預留氣膠注入口和上游濃度採樣口；ULPA 不能用油性 PAO。</div>
 </div>
 
 <div class="nums">
@@ -18,7 +18,7 @@ design:`
 </div>
 
 <section><h3>驗證基準定義：ISO 等級、粒徑與合約鎖定</h3>
-<p class="gist">BOD 與招標規格書須鎖定佔用狀態、ISO 等級、考量粒徑與氣流型態，防止介面爭議。</p>
+<p class="gist">BOD 和招標規格書要寫死佔用狀態、ISO 等級、考量粒徑和氣流型態，避免交界處的爭議。</p>
 <details class="more"><summary>展開：目標 ISO 等級、考量粒徑、氣流型態與標準依據明細</summary>
 <p>無塵室設計基準（BOD）與招標規格書在設計階段即須鎖定「在哪一個佔用狀態下，由誰負責達到哪一個 ISO 等級與考量粒徑」。業主現場代表最常遇到統包商與製程設備商互相推諉，根源多半是合約未將三態切分與判定粒徑寫死。</p>
 <dl class="spec">
@@ -31,7 +31,7 @@ design:`
 </section>
 
 <section><h3>As-Built / At-Rest / Operational 三態權責切分與進場條件</h3>
-<p class="gist">三態決定 MEP 統包完工請款與業主接管分界，合約未註明狀態必生機台產塵推諉爭議。</p>
+<p class="gist">三種狀態決定機電統包什麼時候可以完工請款、什麼時候換業主接管；合約沒寫狀態，一定會為機台產塵吵起來。</p>
 ${HV.fig.timeline([
   {t:'As-Built',d:'空態 · MEP 完工'},
   {t:'At-Rest',d:'靜態 · 機台待機'},
@@ -51,7 +51,7 @@ ${HV.fig.timeline([
 </section>
 
 <section><h3>ISO 14644-1:2015 查表法、大面積公式與 1999 舊版 UCL 對比</h3>
-<p class="gist">2015 版大幅增加點數並取消 95% UCL，強制每個採樣點平均濃度皆須低於上限。</p>
+<p class="gist">2015 版大幅增加採樣點數，並取消 95% UCL，強制每一個採樣點的平均濃度都要低於上限。</p>
 ${HV.fig.compare(
   {ok:false, title:'1999 舊版（已廢止做法）', lines:['採 N_L = ⌈√A⌉（120 m² 僅 11 點）','2–9 點須計算 95% 上信賴限 (UCL)','允許少數單點偏高只要統計合格','大型廠房點數低估近半']},
   {ok:true, title:'2015 現版（強制單點合格）', lines:['A ≤ 1,000 m² 查 Table A.1（120 m²=19 點）','A > 1,000 m² 用 ⌈27×(A/1,000)⌉','全面取消 95% UCL 統計放水','每一個採樣點平均值皆不可超標']},
@@ -68,7 +68,7 @@ ${HV.fig.compare(
 </section>
 
 <section><h3>單點最小採樣體積 V<sub>s</sub> 與採樣時間設計檢核</h3>
-<p class="gist">V<sub>s</sub> 須依「所考量之最大粒徑」上限 C<sub>n,m</sub> 計算，低濃度區 1 分鐘往往不夠。</p>
+<p class="gist">V<sub>s</sub> 要依「最大考量粒徑」的上限計算；低濃度的區域，每點 1 分鐘往往不夠。</p>
 <div class="call memo"><b>V<sub>s</sub> 計算公式</b><code>Vs = (20 / Cn,m) × 1,000 [L]</code>（且 ≥ 2 L、≥ 1 分鐘）；如 ISO 4 (≥0.5 μm) Cn,m=352 須採 56.8 L，1 CFM 儀器須 ≥ 2.01 分鐘（實務取 3 分鐘）。</div>
 <details class="more"><summary>展開：V<sub>s</sub> 公式與 ISO 5 / ISO 4 / ISO 6（≥5.0 μm）三組算例</summary>
 <p>採樣體積不足會造成低濃度區間統計失真（抓不到偶發微粒）。ISO 14644-1:2015 規定每個採樣點之最小採樣體積 V<sub>s</sub> 須依該等級「所考量之最大粒徑」上限濃度 C<sub>n,m</sub> 計算：</p>
@@ -82,7 +82,7 @@ ${HV.fig.compare(
 </section>
 
 <section><h3>ISO 14644-3 六項核心物理性能與氣膠注入預留設計</h3>
-<p class="gist">壓差、風速流線、HEPA 掃描、微粒、100:1 自淨恢復與溫濕度，皆須在設計圖預留測試介面。</p>
+<p class="gist">壓差、風速和流線、HEPA 掃描、微粒、100:1 自淨恢復和溫濕度六項，都要在設計圖上預留測試介面。</p>
 <details class="more"><summary>展開：ISO 14644-3 六項核心測試項目、限值與設計預留表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>核心測試項目</th><th>單向流（ISO 3–5 常見）</th><th>非單向流（ISO 6–8 常見）</th><th>設計預留與業主把關</th></tr></thead>
@@ -98,7 +98,7 @@ ${HV.fig.compare(
 </section>
 
 <section><h3>常見設計與規劃錯誤</h3>
-<p class="gist">漏留 Plenum 發煙採樣口、ULPA 誤用油性 PAO 與忽略靜態排氣變動是最常見規劃失誤。</p>
+<p class="gist">最常見的規劃錯誤：沒留 Plenum 的發煙和採樣口、ULPA 用了油性 PAO、沒考慮排氣變動對靜態的影響。</p>
 <div class="trap">
   <div><b>錯誤</b>Plenum 未預留氣膠注入與上游 C<sub>up</sub> 採樣口，或 ULPA 案場未禁用油性 PAO。</div>
   <div><b>後果</b>掃描須拆天花板盲板破壞氣密，或油性氣膠殘留污染晶圓鏡片且無法清洗。</div>
@@ -138,9 +138,9 @@ ${HV.fig.compare(
 /* ============================== 驗證計畫審查 ============================== */
 review:`
 <div class="keys">
-  <div><b>核對點數與計算書</b>嚴禁人為拆小分區或合併不同等級，N<sub>L</sub> 與 V<sub>s</sub> 必須依 2015 版核實。</div>
-  <div><b>儀器校正與零計數</b>OPC 須含契約粒徑校正與現場 Zero Count，軟管 ≤ 1–1.5 m 防大微粒沉降。</div>
-  <div><b>鎖定修補與重測規</b>HEPA 修補面積上限（如 ≤ 3% 或零修補）與 OOS 重測擴及範圍須先明文核可。</div>
+  <div><b>核對點數和計算書</b>不能人為把分區拆小，也不能把不同等級合在一起；N<sub>L</sub> 和 V<sub>s</sub> 要照 2015 版核實。</div>
+  <div><b>儀器校正和零計數</b>粒子計數器要有合約粒徑的校正，現場要做 Zero Count；採樣軟管 ≤ 1–1.5 m，避免大微粒沉在管裡。</div>
+  <div><b>先講定修補和重測規則</b>HEPA 修補面積上限（例如 ≤ 3% 或零修補），以及超標時重測要擴大到哪裡，都要先寫進計畫書並核可。</div>
 </div>
 
 <div class="nums">
@@ -150,7 +150,7 @@ review:`
 </div>
 
 <section><h3>驗證計畫書（Validation Protocol）送審必備清單</h3>
-<p class="gist">第三方驗證機構進場前須交齊分區圖、N<sub>L</sub>/V<sub>s</sub> 計算、六大程序、儀器證書與 OOS 流程。</p>
+<p class="gist">第三方驗證進場前，要交齊分區圖、N<sub>L</sub> 和 V<sub>s</sub> 計算、六項測試程序、儀器證書和 OOS 處理流程。</p>
 <ul class="chk">
   <li>驗證範圍與分區平面圖：明確標示各室 ISO 等級、佔用狀態（As-Built / At-Rest / Operational）、淨面積與氣流型態</li>
   <li>採樣點位圖與 N<sub>L</sub> 計算表：逐室列出面積、查表/公式計算之 N<sub>L</sub>、網格編號與座標</li>
@@ -162,7 +162,7 @@ review:`
 </section>
 
 <section><h3>採樣點位、N<sub>L</sub> 與 V<sub>s</sub> 計算書審查要點</h3>
-<p class="gist">禁止拆小房間減點數與使用 1999 版 UCL，並須檢核採樣軟管長度與最大考量粒徑 V<sub>s</sub>。</p>
+<p class="gist">不能把房間拆小來減少點數，也不能用 1999 版的 UCL；要檢查採樣軟管長度和最大粒徑的 V<sub>s</sub>。</p>
 ${HV.fig.flow([
   {t:'核對獨立分區 A',sub:'禁拆小或合併等級'},
   {t:'核算點數 NL',sub:'Table A.1 或公式'},
@@ -182,7 +182,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>測試儀器規格、校正溯源與零計數核對</h3>
-<p class="gist">核對 OPC、光度計、氣膠發生器、熱線風速計與微壓差計之效期、解析度及 Zero Count 程序。</p>
+<p class="gist">核對粒子計數器、光度計、氣膠發生器、熱線風速計和微壓差計的校正效期、解析度和零計數程序。</p>
 <ul class="chk">
   <li><b>光學粒子計數器（OPC）</b>：校正報告在效期內（通常 1 年內 <span class="tag">經驗值</span>），校正粒徑涵蓋契約要求粒徑，並附「現場零計數測試（Zero Count）」標準程序</li>
   <li><b>氣膠光度計（Aerosol Photometer）</b>：效期內校正，具備上游 100% 基準設定與線性驗證，且氣膠種類（PAO/DEHS）設定正確</li>
@@ -193,7 +193,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>六項核心測試程序與修補上限審查</h3>
-<p class="gist">審查程序須明訂上游 C<sub>up</sub> ±15% 均勻度、掃速 ≤ 5 cm/s、濾網修補上限與 100:1 採樣間隔。</p>
+<p class="gist">程序要寫清楚上游濃度均勻度 ±15%、掃速 ≤ 5 cm/s、濾網修補上限，以及 100:1 的採樣間隔。</p>
 <ul class="chk">
   <li><b>HEPA 掃描程序</b>：明確規定上游濃度 C<sub>up</sub> 確認方式（均勻度 ±15% 以內）、探頭距濾網約 25 mm、掃描速度 ≤ 5 cm/s 且重疊掃描，並涵蓋濾框與靜壓箱接縫</li>
   <li><b>濾網修補上限</b>：明確寫出修補材料（低揮發性矽利康等）及上限規定（常見單片總修補面積 ≤ 3% 且單處修補長度/寬度受限；高階案場或業主規範禁止修補者須註明「零修補直接更換」<span class="tag">依案場</span>）</li>
@@ -203,7 +203,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>異常處理（OOS / Deviation）與重測邊界審查</h3>
-<p class="gist">計畫書須規定濾網更換、風壓調整與人員誤開門時之作廢及相鄰區重測擴及範圍。</p>
+<p class="gist">計畫書要規定：換濾網、調風壓、人員誤開門時，哪些數據作廢，以及相鄰區要重測到哪裡。</p>
 <ul class="chk">
   <li>明訂 HEPA 更換或修補後，除重測該片濾網洩漏外，須同步確認相鄰濾網與下游微粒濃度</li>
   <li>明訂壓差或風速調整後，因牽動風量平衡，須對同一支管或同一 Plenum 區域重新確認</li>
@@ -212,7 +212,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>常見送審缺漏與業主審查意見範例</h3>
-<p class="gist">沿用 1999 版 UCL、缺 V<sub>s</sub> 計算、未訂修補上限或缺 C<sub>up</sub> 量測位置圖皆須退審。</p>
+<p class="gist">還在用 1999 版 UCL、缺 V<sub>s</sub> 計算、沒訂修補上限，或缺上游濃度量測位置圖，都要退審。</p>
 ${HV.fig.compare(
   {ok:false, title:'退件：沿用舊版與缺項', lines:['引用 1999 版 √A 與 95% UCL','缺 ≥5.0 μm 之 Vs 計算與時間','僅寫矽利康修補無面積上限','缺 Plenum 上游 Cup 量測位置']},
   {ok:true, title:'核可：合規可執行計畫書', lines:['依 2015 版 Table A.1 與單點判定','逐粒徑核計 Vs 與採樣分鐘數','明訂 ≤ 3% 修補上限或零修補','附 1 年內校正、Zero Count 與 Cup 圖']},
@@ -248,9 +248,9 @@ ${HV.fig.compare(
 /* ============================== 預測與條件確認 ============================== */
 build:`
 <div class="keys">
-  <div><b>八成失敗源自未清潔</b>施工期建築氣密未封死與風管／Sub-fab 積塵被吹出，是驗證失敗主因。</div>
-  <div><b>過早裝 HEPA 必損</b>未完成風管吹淨與預濾網保護運轉前，嚴禁拆封安裝終端 HEPA/ULPA。</div>
-  <div><b>過 Hold Point 才拆封</b>庫板打膠、穿牆封堵與由上而下精密擦拭簽認後，始准安裝 HEPA 與驗證。</div>
+  <div><b>八成失敗是因為沒清乾淨</b>施工期間建築氣密沒封死、風管或 Sub-fab 的積塵被吹出來，是驗證失敗的主因。</div>
+  <div><b>太早裝 HEPA 一定受損</b>風管還沒吹淨、預濾網保護運轉還沒做，就不能拆封安裝終端 HEPA / ULPA。</div>
+  <div><b>過停檢點才拆封</b>庫板打膠、穿牆封堵和由上往下的精密擦拭都簽認後，才可以裝 HEPA 並開始驗證。</div>
 </div>
 
 <div class="nums">
@@ -259,7 +259,7 @@ build:`
 </div>
 
 <section><h3>潔淨施工分級管制流程（Clean Construction Protocol）</h3>
-<p class="gist">從濕式作業退場、風管吹淨、預濾網保護、氣密封堵到精密擦拭，依序落實潔淨管制。</p>
+<p class="gist">照順序落實潔淨管制：濕式作業退場、風管吹淨、預濾網保護運轉、氣密封堵，最後精密擦拭。</p>
 ${HV.fig.flow([
   {t:'濕式作業退場',sub:'地坪打膠養生完成'},
   {t:'吹淨與預濾運轉',sub:'排除鐵屑先用中效'},
@@ -280,7 +280,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>預濾網保護運轉、風管與 Plenum 吹淨標準</h3>
-<p class="gist">嚴禁過早裝上終端濾網，且高架地板下 Sub-fab 封閉前必須徹底吸塵並濕擦。</p>
+<p class="gist">絕對不能太早裝終端濾網；高架地板下的 Sub-fab 封閉前，一定要徹底吸塵並濕擦。</p>
 <details class="more"><summary>展開：預濾網保護、Sub-fab 死角清潔與進場 Wipe-down 規範</summary>
 <ul>
 <li><b>嚴禁過早裝上 HEPA/ULPA</b>：施工環境粉塵濃度極高，過早安裝終端濾網會導致初壓損暴增、壽命減半甚至破損。</li>
@@ -291,7 +291,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>建築氣密、庫板收邊與壓差隔離確認</h3>
-<p class="gist">穿牆管線橋架須雙面封堵，氣閘門底條與 Ceiling Grid 燈具盲板須氣密無漏。</p>
+<p class="gist">穿牆的管線和橋架要兩面封堵；氣閘門的門底條、天花板格柵、燈具和盲板都要氣密不漏。</p>
 <details class="more"><summary>展開：穿牆套管、門框互鎖與天花板氣密查核細節</summary>
 <ul>
 <li><b>穿牆套管與橋架密封</b>：冰水管、製程管線及電氣匯流排穿過庫板處是最大漏風源，須確認防火填塞與氣密矽利康雙面封堵完整，不可只封單面或表面敷衍。</li>
@@ -302,7 +302,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>HEPA/ULPA 進場檢驗與安裝氣密檢查</h3>
-<p class="gist">開箱核對出廠掃描報告，清潔刀口後均勻壓入 Gel-seal 或對角鎖固壓扣。</p>
+<p class="gist">開箱核對出廠掃描報告；清潔刀口後，均勻壓入 Gel-seal，或對角鎖緊壓扣。</p>
 <div class="call memo"><b>HEPA 拆封前 Hold Point</b>庫板打膠、穿牆封堵、風管吹淨與精密擦拭須經業主現場簽認，始准拆封安裝 HEPA，避免施工粉塵污染整批新濾網。</div>
 <details class="more"><summary>展開：HEPA 進場檢驗、刀口清潔、Gel-seal 安裝與 Hold Point 條文</summary>
 <ul>
@@ -315,7 +315,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>驗證進場前「業主預測（Pre-test Readiness）」條件確認</h3>
-<p class="gist">第三方進場前須完成 TAB 初版、連續自淨 24 小時以上、發煙孔就位與門禁清場。</p>
+<p class="gist">第三方進場前要完成：初版 TAB、連續自淨 24 小時以上、發煙孔就位，以及門禁清場。</p>
 <details class="more"><summary>展開：避免第三方空轉的 Pre-test Readiness 確認清單</summary>
 <p>業主在核准第三方驗證機構進場計費前，應先會同統包商逐項確認現場已具備「可驗證狀態」，避免驗證人員到場乾等產生空轉費用：</p>
 <ul>
@@ -327,7 +327,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>常見施工缺失與對驗證的致命影響</h3>
-<p class="gist">穿牆未填實、HEPA 壓扣未鎖緊、Sub-fab 積塵與發煙孔太近是驗證卡關主因。</p>
+<p class="gist">驗證最常卡關的原因：穿牆沒填實、HEPA 壓扣沒鎖緊、Sub-fab 積塵，以及發煙孔離濾網太近。</p>
 ${HV.fig.compare(
   {ok:false, title:'錯誤：未清場與不均勻發煙', lines:['高架地板下遺留剪屑與灰塵','穿牆橋架未填實致壓差失敗','發煙孔離第一排濾網太近','C_up 偏差 > ±15% 致掃描無效']},
   {ok:true, title:'正確：潔淨氣密與均勻挑戰', lines:['Sub-fab 封板前徹底吸塵濕擦','穿牆雙面氣密填塞與門封貼合','發煙孔留足混合距離達 ±15% 內','自淨運轉 24 小時後清場驗證']},
@@ -373,9 +373,9 @@ ${HV.fig.compare(
 /* ============================== 六項核心實測 ============================== */
 test:`
 <div class="keys">
-  <div><b>六項測試嚴禁倒置</b>須依「風速風量 → 壓差 → HEPA 檢漏 → 流線 → 100:1 恢復 → 微粒與溫濕度」順序執行。</div>
-  <div><b>HEPA 掃描抓重疊</b>上游 C<sub>up</sub> 均勻 ±15% 後，探頭距濾面 ~25 mm、掃速 ≤ 5 cm/s，限值 ≤ 0.01%。</div>
-  <div><b>嚴防現場作弊洗數據</b>膠帶貼門縫、探頭貼濾網、超長採樣管折彎或刪除超標點，業主應現場抓漏。</div>
+  <div><b>六項測試順序不能倒</b>照「風速風量 → 壓差 → HEPA 檢漏 → 流線 → 100:1 恢復 → 微粒和溫濕度」的順序做。</div>
+  <div><b>HEPA 掃描要重疊</b>上游濃度均勻度達 ±15% 後，探頭離濾面約 25 mm、掃速 ≤ 5 cm/s，漏點限值 ≤ 0.01%。</div>
+  <div><b>嚴防現場作弊</b>用膠帶貼門縫、探頭貼著濾網、採樣管太長又折彎，或刪掉超標的點，業主都要到場盯。</div>
 </div>
 
 <div class="nums">
@@ -385,7 +385,7 @@ test:`
 </div>
 
 <section><h3>實測進場前條件與測試順序鎖定</h3>
-<p class="gist">六項測試具嚴格物理因果順序，若先測微粒再檢漏或調風閥，先前微粒數據即失效。</p>
+<p class="gist">六項測試有嚴格的先後關係；如果先量微粒，再去檢漏或調風門，之前的微粒數據就失效了。</p>
 ${HV.fig.timeline([
   {t:'①②',d:'風速風量→壓差'},
   {t:'③',d:'HEPA 洩漏掃描'},
@@ -404,7 +404,7 @@ ${HV.fig.timeline([
 </section>
 
 <section><h3>核心實測（一）（二）：壓差梯度與氣流風速／流線測試</h3>
-<p class="gist">以 ≤ 1 Pa 微壓差計確認 10–15 Pa 階梯正壓，並於濾網下游 150–300 mm 測面風速與煙霧錄影。</p>
+<p class="gist">用解析度 ≤ 1 Pa 的微壓差計確認 10–15 Pa 的階梯正壓；在濾網下方 150–300 mm 量面風速，並做煙霧錄影。</p>
 <div class="chartbox" style="margin-top:12px"><div class="scroll"><svg viewBox="0 0 740 215" style="width:100%;min-width:520px;height:auto" role="img" aria-label="無塵室壓差階梯與 HEPA PAO 掃描檢漏示意圖">
   <rect x="8" y="10" width="352" height="195" rx="10" fill="none" stroke="var(--line)"/>
   <text x="22" y="34" font-size="13.5" font-weight="700" fill="var(--ink)">壓差階梯（高潔淨 → 低潔淨 正壓保護）</text>
@@ -449,7 +449,7 @@ ${HV.fig.timeline([
 </section>
 
 <section><h3>核心實測（三）：PAO/DOP HEPA 掃描檢漏與修補上限判定</h3>
-<p class="gist">上游濃度達 10–20 μg/L 且均勻度 ±15% 內後，全表面與邊框重疊掃描，超限須換新重測。</p>
+<p class="gist">上游濃度達 10–20 μg/L 且均勻度在 ±15% 以內後，整個表面和邊框都要重疊掃描；超過限值就換新重測。</p>
 <details class="more"><summary>展開：PAO/DOP 掃描三步驟與修補面積判定規則</summary>
 <ol class="flow">
 <li><b>上游挑戰濃度（C<sub>up</sub>）建立</b>於風機上游或 Plenum 注入 PAO/DEHS 氣膠（常見光度計目標濃度 10–20 μg/L 以上 <span class="tag">經驗值</span>），於濾網上游多點採樣確認均勻度在 ±15% 以內後，設定光度計 100% 基準</li>
@@ -460,7 +460,7 @@ ${HV.fig.timeline([
 </section>
 
 <section><h3>核心實測（四）：微粒潔淨度分級實測（ISO 14644-1:2015）</h3>
-<p class="gist">每日先做 Zero Count，單向流用等速探頭離地 0.8–1.2 m，且每一點平均值均須達標。</p>
+<p class="gist">每天先做 Zero Count；單向流區用等速探頭、離地 0.8–1.2 m，而且每一個點的平均值都要達標。</p>
 <ul class="chk">
 <li><b>零計數確認</b>：每日測試前及更換測試區域時，為 OPC 裝上零計數過濾器，確認各粒徑通道讀值歸零（或符合原廠規格）</li>
 <li><b>等速採樣與探頭定位</b>：單向流區採用等速採樣頭（Isokinetic Probe）朝上迎向氣流，高度位於工作面（離地約 0.8–1.2 m）；非單向流區探頭朝上均勻佈點</li>
@@ -470,7 +470,7 @@ ${HV.fig.timeline([
 </section>
 
 <section><h3>核心實測（五）（六）：自淨恢復時間（100:1）與溫濕度均勻度</h3>
-<p class="gist">非單向流區須驗證 100:1 自淨時間（≤ 15–20 分），溫濕度須多點同時記錄避開燈具風口。</p>
+<p class="gist">非單向流區要驗證 100:1 自淨時間（≤ 15–20 分鐘）；溫濕度要多點同時記錄，避開燈具和出風口。</p>
 <ul class="chk">
 <li><b>100:1 恢復時間測試</b>：僅適用於非單向流區。於室內人為發煙使目標粒徑（通常看 ≥0.5 μm）達到目標上限之 100 倍以上後立即停煙，記錄濃度下降至目標值（或起始高點 1%）所需時間，常見要求 ≤ 15–20 分鐘 <span class="tag">經驗值</span></li>
 <li><b>溫濕度均勻度測試</b>：空調連續穩定運轉後，於工作面高度依網格佈設經校正之溫濕度記錄器（避開照明燈具輻射與直接出風口），連續記錄一定時間（常見 30–60 分鐘或 24 小時穩定性測試 <span class="tag">依案場</span>），確認空間分佈偏差與時間漂移皆在規格內</li>
@@ -478,7 +478,7 @@ ${HV.fig.timeline([
 </section>
 
 <section><h3>六大測試常見作弊／誤判手法與業主抓漏對策</h3>
-<p class="gist">現場見證須防膠帶封門縫、快速掠過漏點、過長折彎採樣管或事後刪除超標點位。</p>
+<p class="gist">現場見證時要防：膠帶封門縫、快速掠過漏點、採樣管過長又折彎，或事後刪掉超標的點。</p>
 <div class="trap">
   <div><b>錯誤</b>測試前用膠帶貼門縫製造假正壓，或 OPC 採樣管過長折彎使 ≥5.0 μm 沉降。</div>
   <div><b>後果</b>交機後門縫壓差無法維持，且大微粒實際超標卻出現假性合格。</div>
@@ -515,9 +515,9 @@ ${HV.fig.timeline([
 /* ============================== 週期監測與異常 ============================== */
 ops:`
 <div class="keys">
-  <div><b>依 ISO 14644-2 定週期</b>ISO 5 微粒常見每 6 個月、ISO 6–8 每 12 個月再驗證，設有 FMS 可依風險調整。</div>
-  <div><b>設警戒限與行動限</b>FMS 須設低於法規上限之雙重門檻，並定期檢修採樣管氣密與輪替校正探頭。</div>
-  <div><b>變動即觸發復測</b>更換濾網、重打膠槽、機台 Move-in/out 或歲修停機後，須執行局部或復歸再驗證。</div>
+  <div><b>依 ISO 14644-2 定週期</b>ISO 5 的微粒常見每 6 個月、ISO 6–8 每 12 個月再驗證一次；有 FMS 連續監測可以依風險調整。</div>
+  <div><b>設警戒和行動兩個門檻</b>FMS 要設兩個比法規上限更低的門檻，並定期檢查採樣管氣密、輪流送校探頭。</div>
+  <div><b>有變動就要復測</b>換濾網、重打膠、機台進出（Move-in / out）或歲修停機後，都要做局部或全面的再驗證。</div>
 </div>
 
 <div class="nums">
@@ -526,7 +526,7 @@ ops:`
 </div>
 
 <section><h3>ISO 14644-2 風險評估與定期再驗證週期</h3>
-<p class="gist">依潔淨度等級與製程風險建立定期監測與再驗證週期，並結合 BMS 連續壓差追蹤。</p>
+<p class="gist">依潔淨等級和製程風險，訂出定期監測和再驗證的週期，並配合 BMS 連續追蹤壓差。</p>
 ${HV.fig.bars([
   ['ISO 5 微粒再驗證', 6, 'var(--hot)'],
   ['ISO 6–8 微粒再驗證', 12, 'var(--brand)'],
@@ -547,7 +547,7 @@ ${HV.fig.bars([
 </section>
 
 <section><h3>連續微粒監測（FMS）警報門檻與等速採樣管維護</h3>
-<p class="gist">FMS 須設 Alert 與 Action 雙門檻，定期檢查採樣管積塵氣密並留 10–20% 備品輪替送校。</p>
+<p class="gist">FMS 要設 Alert 和 Action 兩個門檻；定期檢查採樣管有沒有積塵、漏氣，並留 10–20% 備品輪流送校。</p>
 <details class="more"><summary>展開：FMS 警戒／行動限、採樣管路維護與感測器校正要點</summary>
 <ul>
 <li><b>警戒限（Alert Level）與行動限（Action Level）</b>：在關鍵製程區裝設固定式粒子監測系統（FMS），應設定低於 ISO 上限之「警戒限」（觀察趨勢偏移，如人員動線增加或濾網老化預兆）與「行動限」（立即停機調查與排查）。</li>
@@ -558,7 +558,7 @@ ${HV.fig.bars([
 </section>
 
 <section><h3>日常壓差、風速與濾網壓損趨勢管理</h3>
-<p class="gist">透過 BMS 追蹤 MAU 預濾網壓差與 FFU 群組轉速電流，提早於微粒超標前更換濾網。</p>
+<p class="gist">用 BMS 追蹤 MAU 預濾網的壓差和 FFU 群組的轉速電流，在微粒超標之前就換濾網。</p>
 <details class="more"><summary>展開：預濾網壓損與 FFU 轉速趨勢預警管理</summary>
 <ul>
 <li>不要等到微粒超標才換濾網！業主維運團隊應在 BMS 中追蹤「MAU 中效濾網壓差」與「FFU 群組運轉轉速（RPM）或電流」趨勢。</li>
@@ -568,7 +568,7 @@ ${HV.fig.bars([
 </section>
 
 <section><h3>跨系統異常與現場故障排查表</h3>
-<p class="gist">區分單點或全室微粒上升、壓差驟降與風速下降，快速定位濾網、MAU 或排氣異常。</p>
+<p class="gist">分清楚是單點還是全室微粒上升、壓差突然下降，或風速下降，就能快速找到是濾網、MAU 還是排氣出問題。</p>
 ${HV.fig.tree({
   q:'微粒濃度異常升高是全室還是單點？',
   yes:{q:'同時伴隨正壓壓差梯度下降？', yes:{t:'查 MAU 跳機 / 濾網 / 大門未關',sub:'檢查排氣閥位與庫板門封'}, no:{t:'查人員作業或大範圍發塵源',sub:'核對氣流流線與換氣次數'}},
@@ -588,7 +588,7 @@ ${HV.fig.tree({
 </section>
 
 <section><h3>觸發非計畫性再驗證之條件與局部復測邊界</h3>
-<p class="gist">動到濾網框架、機台 Move-in/out 或歲修全斷電重啟後，皆須依影響邊界執行復測。</p>
+<p class="gist">動到濾網框架、機台進出，或歲修全斷電後重新啟動，都要依影響範圍做復測。</p>
 <div class="trap">
   <div><b>錯誤</b>更換 HEPA 濾網或製程機台 Move-in 變更排氣量後，未做局部復測直接恢復量產。</div>
   <div><b>後果</b>濾框微漏或負壓倒灌未即時發現，造成整批晶圓或產品良率受微粒污染。</div>
@@ -604,7 +604,7 @@ ${HV.fig.tree({
 </section>
 
 <section><h3>業主接管後的驗證紀錄歸檔與稽核要點</h3>
-<p class="gist">初始交機報告須作為黃金基準並列歸檔於 CMMS，並保存原始數據、偏差單與校正證書。</p>
+<p class="gist">初次交機的驗證報告要當作基準，歸檔到 CMMS，並保存原始數據、偏差單和校正證書。</p>
 <details class="more"><summary>展開：驗證紀錄歸檔與稽核三大檢查要點</summary>
 <ul>
 <li>將歷次「初始交機驗證報告（As-Built / At-Rest）」作為黃金基準（Baseline），與日後每次定期再驗證報告並列歸檔於 CMMS 或品質系統中。</li>

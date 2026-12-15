@@ -5,9 +5,9 @@ HV.eng('flowhand',{
 /* ============================== 文件架構與分包 ============================== */
 design:`
 <div class="keys">
-  <div><b>雙層文件知識庫</b>依 ASHRAE Guideline 4 區分跨系統 Systems Manual 與單機 O&amp;M 手冊。</div>
-  <div><b>四方編碼一致連動</b>竣工圖、O&amp;M、設備清冊與 BMS 點表 Asset ID 須 100% 一致，並連動尾款。</div>
-  <div><b>備品區分耗材與核心</b>明訂 1–2 年耗材效期（≥80%）與 5–10% 長交期核心件，保固自正式移交起算。</div>
+  <div><b>文件分兩層</b>依 ASHRAE Guideline 4，分成跨系統的 Systems Manual，和單機的 O&amp;M 手冊。</div>
+  <div><b>四方編號一致並綁尾款</b>竣工圖、O&amp;M、設備清冊和 BMS 點表的 Asset ID 要 100% 一致，並和尾款綁在一起。</div>
+  <div><b>備品分耗材和核心件</b>耗材要寫明 1–2 年份和效期（至少剩 80%），長交期核心件備 5–10%；保固從正式移交起算。</div>
 </div>
 
 <div class="nums">
@@ -17,7 +17,7 @@ design:`
 </div>
 
 <section><h3>交機文件架構：Systems Manual 與 Turnover Package</h3>
-<p class="gist">招標規格須定義包含 Systems Manual、單機 O&amp;M、竣工圖與測試紀錄的知識庫架構。</p>
+<p class="gist">招標規格要定義文件知識庫的架構，包括 Systems Manual、單機 O&amp;M、竣工圖和測試紀錄。</p>
 ${HV.fig.flow([
   {t:'Systems Manual',sub:'OPR/BOD·SOO·SOP'},
   {t:'單機 O&M 手冊',sub:'本案型號·料號·保養'},
@@ -36,7 +36,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>合約防呆：杜絕廠商「拿一箱散裝 PDF 唬弄交機」</h3>
-<p class="gist">合約須明訂 OCR 可搜尋 PDF、完工前 30–60 天預審、四方編號對接與繁體中文 SOP。</p>
+<p class="gist">合約要寫明可搜尋的 PDF、完工前 30–60 天預審、四方編號對得上，以及繁體中文 SOP。</p>
 <div class="call memo"><b>防呆四鐵律</b>① 可搜尋文字 OCR PDF 附書籤、② 完工前 30–60 天預審連動尾款、③ 竣工圖/O&M/清冊/BMS 編號一致、④ 刪無關型號並交繁中 SOP。</div>
 <details class="more"><summary>展開：招標與分包合約交機文件四大交付門檻</summary>
 <p>實務上最常見的爛尾交機，就是廠商在請款前夕交出一個裝滿「未分類、掃描模糊、型號不符、檔名全是英文亂碼」的資料夾。業主方必須在招標與分包合約中寫死以下交付門檻：</p>
@@ -50,7 +50,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>交機文件清單與各自驗收重點</h3>
-<p class="gist">逐項鎖定圖檔格式、O&amp;M 精簡度、試車設定值回寫、保固起算與 PLC 原始碼歸屬。</p>
+<p class="gist">逐項定好圖檔格式、O&amp;M 要精簡、試車設定值要回寫、保固何時起算，以及 PLC 原始碼歸誰。</p>
 <details class="more"><summary>展開：八類交機文件業主驗收重點與常見唬弄手法表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>文件項目</th><th>業主驗收重點</th><th>常見唬弄手法</th></tr></thead>
@@ -68,7 +68,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>竣工圖（As-Built）與 BIM / COBie 交付規範</h3>
-<p class="gist">規定交付可編輯向量檔與統一資產編碼，並以 COBie 或標準模板匯入 CMMS。</p>
+<p class="gist">要求交可編輯的向量檔並統一資產編碼，用 COBie 或標準模板匯入 CMMS。</p>
 <details class="more"><summary>展開：圖資格式、Asset Tagging 與結構化資料匯入規範</summary>
 <ul>
 <li><b>圖資格式與圖層</b>：規定交付可編輯向量檔（DWG / RVT / IFC）與簽章 PDF，圖層命名與圖號索引須依業主圖資標準，避免日後改建無法套圖。</li>
@@ -79,7 +79,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>關鍵備品（耗材 vs 長交期核心件）與保固條款設計</h3>
-<p class="gist">備品清冊須明確切分消耗性備品與 5–10% 長交期核心件，並鎖定移交日起算保固。</p>
+<p class="gist">備品清冊要分清楚消耗性備品和 5–10% 的長交期核心件，並寫明保固從移交日起算。</p>
 ${HV.fig.compare(
   {ok:null, title:'消耗性備品（耗材）', lines:['明訂 1–2 年份用量（依案場）','交機時剩餘效期須 ≥ 80%','初/中效濾網、皮帶、墊片、O-ring','水處理藥劑初期用量、保險絲']},
   {ok:null, title:'長交期關鍵核心件', lines:['依安裝台數 5–10%（至少 1–2 組）','水泵機械軸封/軸承、VFD 主板','PLC CPU/I/O 模組、電動閥執行器','CDU 備機組、專用工具與通訊線']},
@@ -99,7 +99,7 @@ ${HV.fig.compare(
 </section>
 
 <section><h3>資料中心與無塵室特有交機項目與合約疏漏</h3>
-<p class="gist">未連動保留款與未鎖定 PLC/DDC 原始碼及最高權限密碼，將導致日後被原包商綁架。</p>
+<p class="gist">沒把文件和保留款連動、沒拿到 PLC/DDC 原始碼和最高權限密碼，之後就會被原包商綁住。</p>
 <div class="trap">
   <div><b>錯誤</b>交機文件未連動保留款或尾款，且控制系統只交付編譯後執行檔。</div>
   <div><b>後果</b>完工請款後包商消極補件，且日後系統擴充或改邏輯遭原包商天價綁架。</div>
@@ -139,9 +139,9 @@ ${HV.fig.compare(
 /* ============================== 竣工與 O&M 審查 ============================== */
 review:`
 <div class="keys">
-  <div><b>持紅線圖實地抽驗</b>隨機抽 10 顆閥門與 5 處隱蔽管線比對竣工圖，錯逾 1–2 處整套退回重繪。</div>
-  <div><b>四方序號 100% 吻合</b>設備清冊、現場銘牌照片、O&amp;M 手冊與 Cx 報告序號必須完全一致且回寫設定值。</div>
-  <div><b>訓練拒絕簽到拍照</b>教材須用本案真實圖面與 BMS 畫面，且須納現場實機操作與四大緊急演練考核。</div>
+  <div><b>帶紅線圖到現場抽驗</b>隨機抽 10 顆閥門和 5 處隱蔽管線比對竣工圖，錯超過 1–2 處就整套退回重畫。</div>
+  <div><b>四方序號要 100% 吻合</b>設備清冊、現場銘牌照片、O&amp;M 手冊和 Cx 報告的序號要完全一致，並回寫最終設定值。</div>
+  <div><b>訓練不能只簽到拍照</b>教材要用本案的真實圖面和 BMS 畫面，並包含現場實機操作和四大緊急演練考核。</div>
 </div>
 
 <div class="nums">
@@ -150,7 +150,7 @@ review:`
 </div>
 
 <section><h3>竣工圖（As-Built）審查與現場紅線圖抽驗方法</h3>
-<p class="gist">帶著 RFI/DCN 與現場紅線圖實地抽驗閥門與隱蔽管線，不可坐在辦公室只看圖框蓋章。</p>
+<p class="gist">帶著 RFI/DCN 和現場紅線圖實地抽驗閥門和隱蔽管線，不能坐在辦公室只看圖框蓋章。</p>
 ${HV.fig.flow([
   {t:'核對 RFI / DCN',sub:'確認 100% 繪入竣工圖'},
   {t:'現場實地抽驗',sub:'挑 10 閥門＋5 隱蔽處'},
@@ -166,7 +166,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>設備清冊、閥門標籤與 BMS 點表／設定值對接審查</h3>
-<p class="gist">抽查四方序號吻合度，並核對最終設定值表（Final Setpoints）已回寫試車調機值。</p>
+<p class="gist">抽查四方序號吻合度，並確認最終設定值表（Final Setpoints）已經回寫成試車調好的數值。</p>
 <ul class="chk">
 <li><b>四方一致性抽查</b>：隨機抽查 5 台核心設備，比對「設備清冊序號」、「現場設備銘牌照片」、「O&amp;M 手冊型號」與「L3/L4 Cx 報告序號」四者必須 100% 吻合</li>
 <li>核對閥門清冊與現場掛牌（Valve Tag）一致，標明常開（NO）/ 常閉（NC）狀態及資料中心「帶載禁關」標註</li>
@@ -177,7 +177,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>O&amp;M 手冊與必含「緊急應變 SOP」審查</h3>
-<p class="gist">單機資料須刪除無關型號頁次，Systems Manual 必含繁體中文四大緊急應變 SOP。</p>
+<p class="gist">單機資料要刪掉無關型號的頁面；Systems Manual 一定要有繁體中文的四大緊急應變 SOP。</p>
 ${HV.fig.compare(
   {ok:false, title:'退件：通用總型錄充數', lines:['整本英文多型號總型錄塞入','未標註本案實際馬力電壓選配','缺四大繁中緊急應變 SOP','控制軟體只給編譯執行檔']},
   {ok:true, title:'核可：本案專用維運知識庫', lines:['刪除無關型號或紅框標註本案','附日/週/月/季/年保養與料號','含停電/漏水/跳機/洩漏繁中 SOP','附 PLC/DDC 原始碼與密碼清冊']},
@@ -193,7 +193,7 @@ ${HV.fig.compare(
 </section>
 
 <section><h3>TAB / Cx 報告與水質／潔淨度驗證紀錄核對</h3>
-<p class="gist">核對平衡閥最終開度、L1–L5 親筆簽認、完整 Issues Log 與水質／無塵室驗證報告。</p>
+<p class="gist">核對平衡閥最終開度、L1–L5 的親筆簽認、完整的 Issues Log，以及水質和無塵室驗證報告。</p>
 <ul class="chk">
 <li><a href="#flowtab">TAB 報告</a>風量/水量實測值須在設計容許誤差內，附有效儀器校正證書，且明確記錄每顆平衡閥的最終設定開度/刻度</li>
 <li><a href="#flowcx">L1–L5 Cx 報告</a>與 BMS 點對點（P2P）測試表須有監造、CxA 與原廠技師親筆簽認</li>
@@ -203,7 +203,7 @@ ${HV.fig.compare(
 </section>
 
 <section><h3>教育訓練計畫與「實作考核」審查（拒絕簽到拍照）</h3>
-<p class="gist">須分級規劃操作員與工程師課程，採用本案真實圖面並明訂現場實機考核與補訓機制。</p>
+<p class="gist">課程要分操作員和工程師兩級，用本案真實圖面，並寫明現場實機考核和補訓方式。</p>
 <ul class="chk">
 <li>拒絕「只排 2 小時念簡報＋大合照簽到」的敷衍訓練計畫；須分級規劃課程（值班操作員 vs 維修工程師）</li>
 <li>教材必須使用本案實際系統架構圖、真實 BMS 畫面與現場設備照片，不可拿原廠通用簡報混充</li>
@@ -213,7 +213,7 @@ ${HV.fig.compare(
 </section>
 
 <section><h3>常見「散裝 PDF 唬弄」與業主審查意見範例</h3>
-<p class="gist">無書籤不可搜尋 PDF、通用型錄充數、紅線不符或訓練無實作考核皆應退審。</p>
+<p class="gist">沒書籤、不能搜尋的 PDF、拿通用型錄充數、紅線圖和現場不符，或訓練沒有實作考核，都應退審。</p>
 <details class="more"><summary>展開：五大常見交機審查缺失與業主意見範例表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>常見審查缺失</th><th>業主現場代表審查意見範例</th></tr></thead>
@@ -244,9 +244,9 @@ ${HV.fig.compare(
 /* ============================== 現場盤點與點交 ============================== */
 build:`
 <div class="keys">
-  <div><b>進場首日同步建檔</b>開箱即拍銘牌、封板前留隱蔽照、每週繪現場紅線圖，並列入月度估驗查核。</div>
-  <div><b>實體掛牌與帶載禁關</b>設備永久銘牌、不鏽鋼閥牌與「帶載禁關」紅標籤須於實質完工前點交。</div>
-  <div><b>備品依特性分儲點交</b>電子核心備品維持防靜電袋與溫濕度庫房，耗材核對近期出廠並貼標入帳。</div>
+  <div><b>進場第一天就開始建檔</b>開箱就拍銘牌、封板前拍隱蔽照、每週畫現場紅線圖，並列入每月估驗查核。</div>
+  <div><b>掛牌和帶載禁關標籤</b>設備永久銘牌、不鏽鋼閥牌和「帶載禁關」紅色標籤，要在實質完工前點交。</div>
+  <div><b>備品依特性分開存放</b>電子核心備品放防靜電袋並存在有溫濕度控制的庫房；耗材要核對是近期出廠，再貼標入帳。</div>
 </div>
 
 <div class="nums">
@@ -255,7 +255,7 @@ build:`
 </div>
 
 <section><h3>施工期間文件同步累積與月度稽核機制</h3>
-<p class="gist">從設備開箱建檔、封板前拍照留證到每週紅線更新，將交機文件分散至各月估驗管制。</p>
+<p class="gist">從設備開箱建檔、封板前拍照留證到每週更新紅線圖，把交機文件分散到每個月的估驗裡管控。</p>
 ${HV.fig.flow([
   {t:'開箱即建檔',sub:'拍銘牌掃 IOM'},
   {t:'封板前留證',sub:'隱蔽高程與閥位'},
@@ -276,7 +276,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>竣工資料夾結構、檔案命名與電子書籤檢核</h3>
-<p class="gist">開工即鎖定「總目錄 → 系統夾 → 文件類別」階層與固定檔名格式，杜絕亂碼檔。</p>
+<p class="gist">開工就定好「總目錄 → 系統資料夾 → 文件類別」的階層和固定檔名格式，避免亂碼檔名。</p>
 <details class="more"><summary>展開：竣工電子資料夾標準階層與檔名命名規則表</summary>
 <p>開工階段即須與承包商鎖定電子資料夾階層與檔名規則，避免完工時收到上千個「新建資料夾(2).pdf」：</p>
 <div class="scroll"><table class="stack">
@@ -291,7 +291,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>現場紅線圖（Red-line）與隱蔽工程抽驗實務</h3>
-<p class="gist">現場受控紅線圖須每週標註 RFI/DCN，封板前核實關斷閥已預留檢修口與操作空間。</p>
+<p class="gist">現場受控的紅線圖每週標註 RFI/DCN；封板前確認關斷閥有預留檢修口和操作空間。</p>
 <details class="more"><summary>展開：現場受控紅線圖與隱蔽區關斷閥查驗要點</summary>
 <ul>
 <li>現場必須擺放一套受控管之「現場紅線圖（Field Red-line Set）」，凡管徑變更、閥門增減、風管繞道或電氣迴路修改，當週須紅筆標記並註明 RFI/DCN 編號。</li>
@@ -301,7 +301,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>設備銘牌、閥門吊牌與「帶載禁關」現場盤點</h3>
-<p class="gist">所有設備銘牌、耐蝕閥牌、天花板指示標貼與帶載禁關紅標籤須於實質完工前全數完成。</p>
+<p class="gist">設備銘牌、耐蝕閥牌、天花板指示標貼和帶載禁關紅標籤，都要在實質完工前全部完成。</p>
 <div class="call memo"><b>實質完工盤點門檻</b>銘牌、不鏽鋼閥牌、流向貼紙、帶載禁關紅標籤與紅線圖更新未完成前，不得進行現場點交與實機訓練。</div>
 <details class="more"><summary>展開：永久銘牌、閥門吊牌、帶載禁關標示與 Hold Point 條文</summary>
 <ul>
@@ -314,7 +314,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>關鍵備品（耗材 vs 長交期核心件）進場盤點與儲放</h3>
-<p class="gist">逐項拆箱核對原廠料號與近期出廠日期，依電子防靜電或防潮防震條件分櫃入庫。</p>
+<p class="gist">逐項拆箱核對原廠料號和出廠日期，依防靜電或防潮防震的需求分櫃入庫。</p>
 ${HV.fig.compare(
   {ok:null, title:'日常耗材庫位管理', lines:['核對 P/N、效期與近期出廠日期','濾網離地架高防潮防壓損','藥劑膠條電池確認保存條件','貼業主條碼並建領用登記卡']},
   {ok:null, title:'核心電子／機械備品專櫃', lines:['PLC/VFD 主板維持原廠防靜電袋','儲放於溫濕度控制之乾燥庫房','機械軸封直立防震妥善存放','依現場銘牌序號核對相容料號']},
@@ -331,7 +331,7 @@ ${HV.fig.compare(
 </section>
 
 <section><h3>常見施工期文件與現場盤點缺失對策表</h3>
-<p class="gist">封板未留高程照、技師離場未備份程式與測試帳號未停用，皆須於施工期即時防範。</p>
+<p class="gist">封板沒留高程照片、技師離場沒備份程式、測試帳號沒停用，都要在施工期間就防範。</p>
 <div class="trap">
   <div><b>錯誤</b>原廠技師試車後直接離場未導出最新程式，且移交前未停用測試遠端帳號。</div>
   <div><b>後果</b>控制盤重灌無最新 PID 參數，且原廠商離職人員仍保有 BMS 修改權限。</div>
@@ -371,9 +371,9 @@ ${HV.fig.compare(
 /* ============================== 訓練與保固啟動 ============================== */
 test:`
 <div class="keys">
-  <div><b>實作考核才算訓練過</b>值班人員須通過 ≥ 80 分筆試、親自實機操作並演練四大緊急應變，全程錄影。</div>
-  <div><b>關鍵缺失清零才移交</b>Critical 缺失未 100% 清零絕不簽 TOC；Major 延後須扣 1.5–2 倍保留款。</div>
-  <div><b>暫行運轉先切分責任</b>帶載後難再全廠斷電，須於帶載前先測關鍵項目並書面切分操作、保養與保固。</div>
+  <div><b>實作考核過了才算訓練完</b>值班人員要筆試 80 分以上、親自實機操作，並演練四大緊急應變，全程錄影。</div>
+  <div><b>重大缺失清零才移交</b>Critical 缺失沒有 100% 清零就不簽 TOC；Major 缺失延後處理，要扣 1.5–2 倍保留款。</div>
+  <div><b>暫行運轉先切分責任</b>帶載以後很難再全廠斷電，所以帶載前先測完關鍵項目，並用書面切分操作、保養和保固責任。</div>
 </div>
 
 <div class="nums">
@@ -383,7 +383,7 @@ test:`
 </div>
 
 <section><h3>交機驗收前置條件與實質完工門檻</h3>
-<p class="gist">簽發移交證書（TOC/FAC）前，試車報告、交機文件、程式備份、備品與法檢須全數到位。</p>
+<p class="gist">簽移交證書（TOC/FAC）前，試車報告、交機文件、程式備份、備品和法定檢查都要到位。</p>
 <ul class="chk">
 <li>L1–L5 試車、BMS 點對點（P2P）測試與 <a href="#flowtab">TAB 報告</a>全部完成，且 Critical 等級缺失 100% 清零並複驗合格</li>
 <li>交機文件包（竣工圖、O&amp;M、Systems Manual、四大緊急 SOP、測試報告、保固書）審查意見已全數關閉定稿</li>
@@ -394,7 +394,7 @@ test:`
 </section>
 
 <section><h3>維運團隊教育訓練實作考核（非簽到拍照了事）</h3>
-<p class="gist">每位值班人員須通過筆試、親自操作泵浦與 CDU 切換，並實地走位演練四大緊急 SOP。</p>
+<p class="gist">每位值班人員都要通過筆試、親自操作泵浦和 CDU 切換，並實地走一遍四大緊急 SOP。</p>
 ${HV.fig.flow([
   {t:'筆試測驗',sub:'≥ 80 分及格'},
   {t:'實機 Hands-on',sub:'泵/CDU/過濾器操作'},
@@ -410,7 +410,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>關鍵備品、專用工具與軟體授權現場點交核對</h3>
-<p class="gist">拆封核對料號與效期、實測專用工具及軟體金鑰登入，並立即變更密碼貼標入庫。</p>
+<p class="gist">拆封核對料號和效期、實際試用專用工具並用軟體金鑰登入，然後馬上改密碼、貼標入庫。</p>
 <ul class="chk">
 <li>逐項拆封核對備品型號、料號、數量與合約備品清冊一致，確認耗材效期與核心件防靜電包裝完整</li>
 <li>專用工具（特殊拆裝板手、濾網工具、測試線材）現場試用確認規格吻合</li>
@@ -420,7 +420,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>缺失清單（Punch List）分級管理與保留款扣留實務</h3>
-<p class="gist">依 Critical、Major、Minor 三級控管缺失與保留款，防止廠商移交後消失不理。</p>
+<p class="gist">缺失和保留款依 Critical、Major、Minor 三級控管，避免廠商移交後就不見人影。</p>
 ${HV.fig.compare(
   {ok:false, title:'Critical（關鍵缺失）', lines:['影響安全、無法運轉或性能不達標','違反法規或核心交機文件缺漏','移交前必須 100% 清零並複驗','未清零絕不簽 TOC、不計保固、不放款']},
   {ok:true, title:'Major / Minor 分級控管', lines:['Major：影響備援/監控，原則移交前清','Major 特准延後須扣 1.5–2 倍保留款','Minor：外觀排版，限 14–30 天改善','依合約扣留尾款至複驗全部關閉']},
@@ -439,7 +439,7 @@ ${HV.fig.compare(
 </section>
 
 <section><h3>暫行運轉（Beneficial Occupancy）責任切分與延後測試</h3>
-<p class="gist">正式移交前若須先行帶載，必須書面切分操作權限、耗材保養、保固起算與延後測試。</p>
+<p class="gist">正式移交前如果要先帶載，一定要用書面切分操作權限、耗材保養、保固起算和延後測試。</p>
 <details class="more"><summary>展開：暫行運轉四大書面切分項目與帶載前檢核提醒</summary>
 <p>資料中心或廠房常因業務時程，在正式移交前即要求部分區域先行帶載（暫行運轉）。若未事先書面切分責任，極易發生設備損壞互推與保固爭議：</p>
 <div class="scroll"><table class="stack">
@@ -455,7 +455,7 @@ ${HV.fig.compare(
 </section>
 
 <section><h3>正式移交簽認與保固啟動流程</h3>
-<p class="gist">依序完成文件定稿、現場備品點交、訓練考核、簽發 TOC（載明保固與延後測試）及帳號切換。</p>
+<p class="gist">依序完成文件定稿、備品點交、訓練考核、簽發 TOC（寫明保固和延後測試），最後切換帳號。</p>
 <details class="more"><summary>展開：正式移交簽認與保固啟動五步驟</summary>
 <ol class="flow">
 <li><b>文件定稿與審查關閉</b>確認所有交機文件審查意見關閉，交付規定份數之紙本與可搜尋電子檔（含可編輯圖檔）</li>
@@ -484,9 +484,9 @@ ${HV.fig.compare(
 /* ============================== 維運移轉與接管 ============================== */
 ops:`
 <div class="keys">
-  <div><b>文件匯入 CMMS 與基準</b>將設備清冊與保養週期匯入 CMMS 建 PM 工單，封存試車數據為黃金 Baseline。</div>
-  <div><b>保固期防原廠拒保</b>依 O&amp;M 留存 CMMS 保養紀錄、追蹤報修 SLA，重複故障 ≥ 2 次要求書面 RCA。</div>
-  <div><b>期滿前 1–2 月總體檢</b>執行 End-of-Warranty Inspection 複驗全年趨勢與補測結案，始退還保留款。</div>
+  <div><b>文件匯入 CMMS 並建立基準</b>把設備清冊和保養週期匯入 CMMS 產生 PM 工單，並把試車數據封存成基準。</div>
+  <div><b>保固期間防原廠拒保</b>照 O&amp;M 在 CMMS 留保養紀錄、追蹤報修 SLA；同樣故障 2 次以上就要求書面 RCA。</div>
+  <div><b>期滿前 1–2 個月總體檢</b>做保固期滿檢驗，複查全年趨勢並把補測結案，全部通過才退還保留款。</div>
 </div>
 
 <div class="nums">
@@ -495,7 +495,7 @@ ops:`
 </div>
 
 <section><h3>交機文件匯入 CMMS 與設備黃金基準（Baseline）建立</h3>
-<p class="gist">移交後立即將清冊匯入 CMMS 產生 PM 工單，並以 TAB 與 L4/L5 數據封存為黃金基準線。</p>
+<p class="gist">移交後馬上把清冊匯入 CMMS 產生 PM 工單，並用 TAB 和 L4/L5 數據封存成基準。</p>
 ${HV.fig.flow([
   {t:'匯入 CMMS',sub:'清冊·料號·PM 週期'},
   {t:'封存黃金基準',sub:'TAB·Approach·壓損'},
@@ -519,7 +519,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>現場緊急應變 SOP 張貼與維運團隊定期演練</h3>
-<p class="gist">四大繁中緊急 SOP 與隔離閥位置圖須護貝張貼現場，並每季或半年結合輪班實地演練。</p>
+<p class="gist">四大繁中緊急 SOP 和隔離閥位置圖要護貝貼在現場，並每季或每半年配合輪班實地演練。</p>
 <details class="more"><summary>展開：中控室與機房張貼規範及定期應變演練建議</summary>
 <ul>
 <li>將 O&amp;M 手冊中經核可的繁體中文「四大緊急應變 SOP（停電、漏水、冰機跳機、冷媒/化學洩漏）」與「系統單線圖、主要隔離閥位置圖」護貝張貼於中控室及各機房現場，確保斷網或夜間人手不足時，值班人員仍可按圖索驥。</li>
@@ -529,7 +529,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>保固期（DLP）報修台帳、SLA 追蹤與原廠保固要件</h3>
-<p class="gist">CMMS 保養紀錄是保固前提；須追蹤到場完修 SLA，且重複故障 ≥ 2 次必追書面 RCA。</p>
+<p class="gist">CMMS 的保養紀錄是保固的前提；要追蹤到場完修的 SLA，同樣故障 2 次以上一定要追書面 RCA。</p>
 <details class="more"><summary>展開：保固期（DLP）五大業主維運管理重點表</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>保固期管理重點</th><th>業主維運團隊執行要點</th></tr></thead>
@@ -544,7 +544,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>延後測試、季節性測試與變更管理（MOC）</h3>
-<p class="gist">按時程召集包商補測季節性項目，接管後任何改管或改邏輯皆須執行 MOC 並回寫圖檔。</p>
+<p class="gist">依時程找包商補測季節性項目；接管後任何改管或改邏輯都要走 MOC，並回寫圖檔。</p>
 <details class="more"><summary>展開：延後測試追蹤與管理變更（MOC）執行要點</summary>
 <ul>
 <li><b>延後與季節性測試追蹤</b>：移交時因季節條件或 IT 負載不足而延後的測試（如冬季低濕球自然冷卻切換、夏季滿載排熱、機台進駐後之 At-Rest/Operational 驗證），須按預定時程通知原承包商會同補測，結果補入 Cx 報告並更新設定值表。</li>
@@ -554,7 +554,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>保固期滿前 1 個月總檢驗（End-of-Warranty Inspection）實務</h3>
-<p class="gist">保固期滿前 1–2 個月正式召集總檢驗，全年趨勢、性能、補測、報修與改圖全過才退保固款。</p>
+<p class="gist">保固期滿前 1–2 個月正式召集總檢驗，全年趨勢、性能、補測、報修和改圖都通過才退保固款。</p>
 <ul class="chk">
 <li><b>全年歷史趨勢與警報體檢</b>：調閱 BMS 過去一年運轉趨勢，排查有無潛在異常（如季節切換振盪、備援機切換失敗、水質惡化趨勢）</li>
 <li><b>全數性能對比 Baseline</b>：現場抽測主要水泵振動/電流、冰機/PHE 之 Approach 與溫差、濾網壓損，確認無異常提前衰退</li>
@@ -566,7 +566,7 @@ ${HV.fig.flow([
 </section>
 
 <section><h3>接管後常見交機遺留問題排查表</h3>
-<p class="gist">透過隱蔽照片、最終設定值表、銘牌核對與 CMMS 紀錄，解決接管初期的圖實不符與保固爭議。</p>
+<p class="gist">用隱蔽照片、最終設定值表、銘牌核對和 CMMS 紀錄，解決接管初期圖實不符和保固爭議。</p>
 ${HV.fig.tree({
   q:'接管後發生找閥不到、控制失控或拒保？',
   yes:{q:'是漏水找不到閥或重灌失控？', yes:{t:'調隱蔽照／最終設定值表',sub:'補掛閥牌或比對 MOC 匯入'}, no:{t:'備品裝不上或 BMS 名稱錯',sub:'依現場銘牌換貨·依 P2P 改名'}},

@@ -6,6 +6,11 @@ html:`<div class="band">
 <p>In-Row 空調和機櫃同高、並排安裝在機櫃列中，從熱通道吸熱風、往冷通道水平送冷風。氣流路徑短，不靠高架地板配風，搭配熱通道封閉時回風溫度高、盤管能力與效率都好。下方用一列的熱負載與送回風溫度，算出所需風量、台數與 N+1。</p></div>
 <div class="key">V [m³/s] = Q [kW] / (1.21 × ΔT [K])</div>
 </div>
+<div class="keys" style="margin-top:18px">
+  <div><b>台數常由風量決定</b>高進風溫度、小溫差時，所需風量會先碰到單台上限；冷量和風量兩個台數取大的那個。</div>
+  <div><b>均勻穿插、群組控制</b>In-Row 要平均穿插在機櫃列中，同一個通道的機台共用訊號群組控制，不能集中在列端或各自跑 PID。</div>
+  <div><b>高溫冰水要重算顯冷</b>型錄冷量常以 7/12 °C 冰水標示；改用 15–20 °C 冰水時，淨顯冷量可能只剩五到六成。</div>
+</div>
 <div class="work">
 <div class="chartbox">
 <div class="scroll"><svg id="ir-svg" viewBox="0 0 640 330" role="img" aria-label="列間空調平面配置"></svg></div>
@@ -27,6 +32,22 @@ html:`<div class="band">
 <button class="chip" data-ir="240,20,24,12,5,8000,40,15,6">熱通道封閉</button><button class="chip" data-ir="240,20,24,12,30,8000,40,15,6">未封閉（旁通 30%）</button><button class="chip" data-ir="240,20,21,12,30,8000,40,10,6">傳統低溫送風</button><button class="chip" data-ir="400,40,25,15,5,10000,60,18,6">高密度 40 kW/櫃</button>
 </div></div>
 <div class="grp"><h4>計算結果</h4><div id="ir-res"></div></div>
+</div>
+</div>
+
+<div class="sec">
+<h3>算一次給你看：一列 240 kW、熱通道封閉</h3>
+<p class="lead">用上方計算機的預設值（熱通道封閉）。</p>
+<div class="doc">
+<ol class="flow">
+<li><b>伺服器風量</b>240 kW、伺服器溫升 12 K：240 ÷（1.21 × 12）＝ 16.5 m³/s，約 <b>59,500 m³/h</b>。加上 5% 旁通，空調總風量約 62,600 m³/h。</li>
+<li><b>冷量算台數</b>回風 35.4 °C、冰水 15 °C 時，單台修正後約 40.8 kW，240 ÷ 40.8 → <b>6 台</b>。</li>
+<li><b>風量算台數</b>單台最大 8,000 m³/h，62,600 ÷ 8,000 → <b>8 台</b>。</li>
+<li><b>取大者</b>N ＝ 8 台，加 1 台備援，共裝 <b>9 台</b>。這一列是風量決定台數，不是冷量。</li>
+<li><b>N+1 一起跑</b>9 台平均分擔時每台約 87% 風量，總風扇耗電約是 8 台全速的 79%。</li>
+</ol>
+<div class="call warn"><b>按「未封閉（旁通 30%）」看看</b>伺服器風量一樣，但旁通 30% 讓總風量變成約 85,000 m³/h，回風降到 32.4 °C、單台能力降到 34.8 kW，台數從 9 台變成 <b>12 台</b>。</div>
+<div class="call"><b>預設結果的結露提醒</b>冰水 15 °C 比送風 24 °C 低很多，盤管表面可能低於機房露點。In-Row 應做顯熱冷卻，計算機建議提高冰水溫度，並核對機房露點。</div>
 </div>
 </div>
 
@@ -100,6 +121,27 @@ html:`<div class="band">
 <div class="lc" style="--c:var(--hot)"><h4>回風溫度</h4><div class="eq">T<sub>回風</sub> ≈ T<sub>送風</sub> + ΔT<sub>IT</sub> × (1 − 旁通比例)</div><p style="margin-top:8px">旁通越多，回風越低，In-Row 盤管進風溫度低，顯熱能力下降。</p></div>
 <div class="lc" style="--c:var(--ok)"><h4>台數與冰水量</h4><div class="eq">N = max(⌈Q / Q<sub>單台</sub>⌉, ⌈V<sub>空調</sub> / V<sub>單台</sub>⌉)<br>安裝 = N + 1；V<sub>水</sub> = Q / (1.163 × ΔT<sub>水</sub>)</div><p style="margin-top:8px">台數要同時滿足冷量與風量兩個條件，取大者再加備援。</p></div>
 </div></div>
+<div class="sec">
+<h3>這些觀念在工作裡用在哪</h3>
+<p class="lead">原理頁講為什麼，後面五個分頁講怎麼做。看完這頁，可以照你手上的工作直接跳過去。</p>
+<div class="doc">
+<div class="scroll"><table class="stack">
+<thead><tr><th>工作</th><th>會用到的觀念</th><th>去哪一頁</th></tr></thead>
+<tbody><tr><td><b>設計選型</b></td><td>以每個封閉通道為單位；冷量和風量台數取大者；平均穿插、群組控制；冰水溫度高於機房露點；上方配管要有防滴</td><td><a href="#inrow/design">設計選型</a></td></tr><tr><td><b>送審審查</b></td><td>不收 7/12 °C 標稱表，要用案場冰水溫度的淨顯冷量；要有單台停機時的 N+1 覆蓋分析；電氣與消防另審</td><td><a href="#inrow/review">送審審查</a></td></tr><tr><td><b>施工安裝</b></td><td>白區粉塵作業結束才進場；CW 沖洗走旁通、DX 焊接全程充氮；和鄰櫃拉線調平並裝齊封條</td><td><a href="#inrow/build">施工安裝</a></td></tr><tr><td><b>測試試車</b></td><td>開機前確認正式濾網、盲板、排氣或曲軸箱預熱；L4 驗群組同步和關一台的補償；L5 巡測全列進風溫度</td><td><a href="#inrow/test">測試試車</a></td></tr><tr><td><b>維運故障</b></td><td>比對同群組各台的閥開度和風扇轉速抓異常；清過濾器前先鋪防水布；全部健康機台一起低速運轉</td><td><a href="#inrow/ops">維運故障</a></td></tr></tbody></table></div>
+<div class="recall"><p>冷量算出 6 台、風量算出 8 台，N 要取多少？</p><div>取大的 8 台，再加 1 台備援，共 9 台。</div></div>
+<div class="recall"><p>同一通道的 In-Row 各自用自己的回風溫度跑 PID，會發生什麼？</p><div>相鄰機台互相搶風，有的拼命升速、有的降到最低，控溫振盪又浪費風扇電。要共用訊號群組控制。</div></div>
+<div class="recall"><p>型錄寫單台 60 kW（7/12 °C），案場用 18 °C 冰水，能直接用 60 kW 選型嗎？</p><div>不能。要用案場冰水溫度和回風溫度重算淨顯冷量，可能只剩五到六成。</div></div>
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>In-Row 從熱通道吸風、往冷通道送風，路徑短。</li>
+<li>台數取冷量和風量兩者的大值，再加 N+1。</li>
+<li>平均穿插、群組控制，不集中在列端。</li>
+<li>冰水溫度要高於機房露點，做乾盤管顯熱冷卻。</li>
+<li>N+1 全部一起低速跑最省電。</li>
+</ol>
+</section>
+</div>
+</div>
 </div>`,
 init(){
 const irIds=['ir-q','ir-rk','ir-ts','ir-dt','ir-by','ir-vu','ir-qu','ir-tw','ir-wd'];

@@ -6,6 +6,11 @@ html:`<div class="band">
 <p>CRAH（Computer Room Air Handler）內裝冰水盤管與 EC 風扇，冷量來自中央冰水機；CRAC（Computer Room Air Conditioner）自帶壓縮機直膨製冷，冷量靠風冷、水冷或乙二醇冷凝器排熱。兩者都必須處理極高顯熱比（SHF ≈ 0.95–1.0）的 IT 負載。調整下方負載、送回風溫差、露點與冰水溫度，觀察風量、風扇功耗（P ∝ Q³）與盤管結露檢核。</p></div>
 <div style="display:flex;justify-content:flex-end"><div class="seg" id="cr-type"><button data-t="crah" aria-pressed="true">CRAH（冰水式）</button><button data-t="crac" aria-pressed="false">CRAC（直膨 DX）</button></div></div>
 </div>
+<div class="keys" style="margin-top:18px">
+  <div><b>伺服器只產生顯熱</b>IT 設備的熱幾乎都是顯熱（SHF ≈ 1.0），機房空調不需要除濕。冰水溫度高於機房露點，盤管保持乾燥，冷量全部用在降溫。</div>
+  <div><b>送回風溫差越大越省電</b>同樣的熱，送回風溫差減半，風量就要加倍，風扇耗電變成 8 倍。冷熱風混在一起是最大的浪費。</div>
+  <div><b>通道封閉後，控制方式要改</b>水閥改成控制送風溫度、風扇轉速追地板下靜壓或通道壓差；不能再只看回風溫度。</div>
+</div>
 <div class="work">
 <div>
 <div class="chartbox"><div class="scroll"><svg id="cr-chart" class="lad" viewBox="0 0 640 300" role="img" aria-label="送回風溫差 ΔT 與風量及風扇功耗曲線"></svg></div>
@@ -31,6 +36,34 @@ html:`<div class="band">
 </div>
 
 <div class="sec">
+<h3>先把幾個名詞講白話</h3>
+<p class="lead">這一章的計算只用到這幾個觀念。</p>
+<div class="grid3">
+<div class="lc" style="--c:var(--cold)"><h4>CRAH</h4><div class="dir">冰水式機房空調</div><p>Computer Room Air Handler。裡面是冰水盤管和 EC 風扇，冷量來自中央冰水機。中大型資料中心的主流。</p></div>
+<div class="lc" style="--c:var(--warn)"><h4>CRAC</h4><div class="dir">直膨式機房空調</div><p>Computer Room Air Conditioner。自帶壓縮機，用冷媒直接製冷，室外要有冷凝器。適合小機房、電力室、UPS 室。</p></div>
+<div class="lc" style="--c:var(--brand)"><h4>SHF 顯熱比</h4><div class="dir">顯熱占總冷量的比例</div><p>SHF ＝ 顯熱 ÷ 總熱。IT 負載接近 1.0。如果盤管在除濕，SHF 會變小，冷量被潛熱吃掉。</p></div>
+<div class="lc" style="--c:var(--ok)"><h4>乾盤管</h4><div class="dir">盤管表面不結露</div><p>冰水供水溫度高於機房露點，盤管就不會凝水，也不會把機房越吹越乾、再用加濕器補水。</p></div>
+<div class="lc" style="--c:var(--hot)"><h4>送回風溫差 ΔT</h4><div class="dir">送風和回風差幾度</div><p>風量和 ΔT 成反比，風扇耗電和風量的三次方成正比。ΔT 從 12 K 降到 6 K，風扇耗電約變成 8 倍。</p></div>
+<div class="lc" style="--c:var(--h)"><h4>地板下靜壓</h4><div class="dir">高架地板下的壓力</div><p>CRAH 把冷風打進地板下，再從開孔地板送到冷通道。靜壓太高會從縫隙和線孔漏風，ΔT 跟著變小。</p></div>
+</div>
+<div class="call memo" style="margin-top:16px"><b>一句話記住</b>冰水高於露點、送回風溫差拉大、N+1 全部一起低速跑，就是機房空調省電的三件事。</div>
+</div>
+<div class="sec">
+<h3>算一次給你看：250 kW 機房、4 台 CRAH</h3>
+<p class="lead">用上方計算機的預設值（高顯熱乾盤管）。</p>
+<div class="doc">
+<ol class="flow">
+<li><b>溫差</b>送風 22 °C、回風 34 °C，ΔT ＝ <b>12 K</b>。</li>
+<li><b>風量</b>250 kW ÷（1.2 × 1.006 × 12）→ 約 <b>62,000 CMH</b>，4 台每台約 15,500 CMH。</li>
+<li><b>水量</b>冰水 12 °C 供、18 °C 回，總冰水量約 <b>35.8 m³/h</b>。</li>
+<li><b>結露檢核</b>機房露點 11 °C，冰水 12 °C 高於露點，盤管保持乾燥，沒有除濕浪費。</li>
+</ol>
+<div class="call warn"><b>按「低 ΔT 混風 ＋ 7 °C 水」看看</b>回風只有 24 °C，ΔT 變 6 K，風量暴增到約 124,000 CMH，風扇耗電約是原本的 8 倍；而且 7 °C 冰水低於露點 11 °C，盤管開始除濕，冷量被潛熱吃掉。</div>
+<div class="call tip"><b>按「通道封閉高 ΔT」比較</b>封閉通道後回風可以到 38 °C，400 kW 也只要約 85,000 CMH；冰水可以提高到 15 °C 供、23 °C 回，冰水機更省電。</div>
+</div>
+</div>
+
+<div class="sec">
 <h3>CRAH（冰水式）vs CRAC（直膨式）比較</h3>
 <div class="scroll"><table class="stack">
 <thead><tr><th>項目</th><th>CRAH（冰水式機房空調）</th><th>CRAC（直膨 DX 式機房空調）</th></tr></thead>
@@ -52,6 +85,27 @@ html:`<div class="band">
 <div class="lc" style="--c:var(--ok)"><h4>N+1 均勻降速運轉</h4><div class="dir">多台低速遠比少台全速省電</div><p>若有 5 台 CRAH（設計 4 用 1 備），平時不要只開 4 台讓第 5 台待機，而是 5 台全部開啟、各以 80% 風量運轉；依相似定律，總風扇耗電約降為 (4/5)² = 64%，現省 36%。</p></div>
 <div class="lc" style="--c:var(--hot)"><h4>高架地板靜壓管理</h4><div class="dir">漏風率是隱藏的風量殺手</div><p>地板下靜壓過高（常見 20–35 Pa <span class="tag">經驗值</span>）會從地板縫隙、線纜開孔大量漏風（Bypass），導致回風溫度被拉低、ΔT 縮小，風扇被迫高速空轉。</p></div>
 </div></div>
+<div class="sec">
+<h3>這些觀念在工作裡用在哪</h3>
+<p class="lead">原理頁講為什麼，後面五個分頁講怎麼做。看完這頁，可以照你手上的工作直接跳過去。</p>
+<div class="doc">
+<div class="scroll"><table class="stack">
+<thead><tr><th>工作</th><th>會用到的觀念</th><th>去哪一頁</th></tr></thead>
+<tbody><tr><td><b>設計選型</b></td><td>用淨顯熱選型；冰水溫度高於露點；N+1 全部降速運轉；通道封閉後控送風溫度和靜壓</td><td><a href="#crah/design">設計選型</a></td></tr><tr><td><b>送審審查</b></td><td>淨顯熱和濾網終阻要用案場工況；N 台要能扛 100% 負載；要寫群控防打架和漏水關閥</td><td><a href="#crah/review">送審審查</a></td></tr><tr><td><b>施工安裝</b></td><td>下吹式要有獨立鋼構底座；靜壓取樣不能放出風口正下方；盤管不參與沖洗</td><td><a href="#crah/build">施工安裝</a></td></tr><tr><td><b>測試試車</b></td><td>開機前完成沖洗、乾淨濾網和地板封堵；L4 測單台故障補償和漏水關閥；L5 假負載驗熱點</td><td><a href="#crah/test">測試試車</a></td></tr><tr><td><b>維運故障</b></td><td>負載沒變但 ΔT 變小或轉速升高，查地板、盲板和濾網；感測器每年校正</td><td><a href="#crah/ops">維運故障</a></td></tr></tbody></table></div>
+<div class="recall"><p>冰水供水 7 °C、機房露點 11 °C，會有什麼問題？</p><div>盤管表面低於露點會結露除濕，冷量被潛熱吃掉，機房變乾，還要另外加濕。</div></div>
+<div class="recall"><p>5 台 CRAH（4 用 1 備），為什麼建議 5 台一起跑？</p><div>每台降到 80% 風量，依相似定律總風扇耗電約降到 64%，省約 36%。</div></div>
+<div class="recall"><p>負載沒變，但 CRAH 風扇轉速一直往上爬，先查什麼？</p><div>地板有沒有被掀開沒蓋回、機櫃有沒有缺盲板、濾網是不是髒了。這些都會讓冷風走捷徑、ΔT 變小。</div></div>
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>IT 負載 SHF ≈ 1.0，選型要看淨顯熱冷量。</li>
+<li>冰水溫度高於機房露點，盤管保持乾燥。</li>
+<li>送回風 ΔT 減半，風扇耗電約變 8 倍。</li>
+<li>N+1 全部一起低速運轉最省電。</li>
+<li>通道封閉後，水閥控送風溫度，風扇追靜壓或壓差。</li>
+</ol>
+</section>
+</div>
+</div>
 </div>`,
 init(){
 const typeEl=$('cr-type');

@@ -10,6 +10,11 @@ html:`<div class="band">
 <p>CDU（Coolant Distribution Unit）一側接設施水 FWS（一次側），另一側用自己的泵浦推動 TCS（二次側）冷卻液進入冷板。TCS 供水溫度由 FWS 控制閥調節，TCS 流量 / 壓差由泵浦變頻控制。調整下方負載、水溫、流量與熱交換器大小，看 CDU 能不能守住 TCS 供水溫度。</p></div>
 <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px"><div class="seg" id="cdu-fl"><button data-c="pg" aria-pressed="true">TCS：PG25</button><button data-c="w" aria-pressed="false">TCS：處理水</button></div><div class="key">Q = ρ · cp · V · ΔT</div></div>
 </div>
+<div class="keys" style="margin-top:18px">
+  <div><b>CDU 的工作是隔開兩種水</b>一邊是廠務的設施水 FWS，一邊是流過晶片冷板的冷卻液 TCS。TCS 對清潔度、材料和溫度穩定的要求高很多，所以兩邊不能直接接通。</div>
+  <div><b>溫度要從晶片往回推</b>晶片允許溫度決定 TCS 供液溫度，減掉 CDU 的 Approach，才是 FWS 最高可以供幾度，最後才決定用乾式冷卻器、冷卻水塔還是冰水機。</div>
+  <div><b>PG25 不是水</b>PG25 比熱比水低約 4%、黏度約 2 倍。用水的公式算流量和壓降，泵浦和管徑都會選錯。</div>
+</div>
 <div class="work">
 <div class="chartbox"><div class="scroll"><svg id="cdu-sch" class="lad" viewBox="0 0 680 430" role="img" aria-label="CDU 一次側與二次側示意與熱交換器溫度分佈"></svg></div>
 <p class="hint">上：CDU 兩迴路示意（藍 = FWS 設施水，橘 = TCS 冷卻液）。下：逆流板式熱交換器沿板長的溫度分佈（示意直線）；右端 TCS 供水與 FWS 進水的溫差就是 CDU 的 approach（ATD）。紫色虛線為機房露點。</p></div>
@@ -28,6 +33,21 @@ html:`<div class="band">
 </div>
 <div class="grp"><h4>計算結果（逆流 ε-NTU 示意模型）</h4><div id="cdu-res"></div>
 <p class="note">模型假設 UA 固定、不隨流量變化；FWS 為水（Q = 1.163 × V × ΔT）。PG25 物性取 40 °C 附近 ρ ≈ 1,012 kg/m³、cp ≈ 3.93 kJ/kg·K <span class="tag est">⚠ 推測</span>（依二元醇水溶液物性表量級，實際以冷卻液廠商資料為準）；處理水取 ρ ≈ 992 kg/m³、cp ≈ 4.18 kJ/kg·K。</p></div>
+</div>
+</div>
+
+<div class="sec">
+<h3>算一次給你看：1 MW 的 AI 機房 CDU</h3>
+<p class="lead">用上方計算機的「設計點」。看完再按其他按鈕，比較 CDU 在什麼情況下守不住供液溫度。</p>
+<div class="doc">
+<ol class="flow">
+<li><b>TCS 要多少流量</b>1,000 kW、PG25、溫升 10 K → 約 <b>1,509 LPM（90.5 m³/h）</b>，每 kW 約 1.51 LPM。按上方「TCS：處理水」，同樣條件只要約 1,447 LPM，PG25 多出約 4%。</li>
+<li><b>Approach</b>TCS 供液 36 °C、FWS 進水 32 °C，Approach ＝ <b>4 K</b>。這個數字由板熱面積、兩側流量和積垢決定。</li>
+<li><b>FWS 要多少流量</b>FWS 溫差也是 10 K（32 → 42 °C），需要約 <b>86 m³/h</b>，只用了可用流量 150 m³/h 的 57%，控制閥還有空間。</li>
+<li><b>FWS 等級和露點</b>FWS 供 32 °C 屬於 ASHRAE <b>W32</b>；TCS 36 °C 比機房露點 15 °C 高 21 K，冷板和快接頭不會結露。</li>
+</ol>
+<div class="call warn"><b>按「FWS 進水偏高」「FWS 流量不足」「HX 積垢」看看</b>三種情況的結果都一樣：FWS 閥全開還是不夠，TCS 供液升到 37–38 °C。CDU 守不住溫度時，原因不一定在 CDU 本身，常常是一次側水溫、水量或板熱髒了。</div>
+<div class="call tip"><b>按「低負載」看看</b>負載只剩 200 kW 時，FWS 流量只要 8%，控制閥幾乎全關，PID 很容易震盪。這就是為什麼試車要測低負載控溫，選閥時也要看可調比。</div>
 </div>
 </div>
 
@@ -111,6 +131,27 @@ html:`<div class="band">
 <div class="lc" style="--c:var(--cold)"><h4>流量</h4><div class="eq">V [m³/s] = Q [kW] / (ρ [kg/m³] × cp [kJ/kg·K] × ΔT [K])<br>水：Q [kW] = 1.163 × V [m³/h] × ΔT</div><p style="margin-top:8px">PG25 不可用 1.163。以上方物性，1,000 kW、ΔT 10 K 約需 90.5 m³/h（約 1,510 LPM）。</p></div>
 <div class="lc" style="--c:var(--ok)"><h4>逆流熱交換器</h4><div class="eq">ε = (1 − e<sup>−NTU(1−Cr)</sup>) / (1 − Cr·e<sup>−NTU(1−Cr)</sup>)<br>NTU = UA / Cmin、Cr = Cmin / Cmax<br>Q = ε · Cmin · (T<sub>TCS,回</sub> − T<sub>FWS,進</sub>)</div><p style="margin-top:8px">C = ṁ·cp（kW/K）。FWS 流量加大可降低 approach，但效果遞減；UA 下降（積垢）時 approach 直接變大。</p></div>
 <div class="lc" style="--c:var(--hot)"><h4>PG25 與水</h4><div class="eq">PG25（約 40 °C）：ρ ≈ 1,012 kg/m³、cp ≈ 3.93 kJ/kg·K、黏度約為水的 2 倍、冰點約 −10 °C <span class="tag est">⚠ 推測</span></div><p style="margin-top:8px">同熱量同 ΔT 下 PG25 體積流量約多 4%，黏度高使壓降與泵浦功率增加、熱交換器傳熱係數降低。PG25 的價值在防凍與含抑制劑的配方（防腐、抑菌），不是熱性能。</p></div>
+</div>
+</div>
+<div class="sec">
+<h3>這些觀念在工作裡用在哪</h3>
+<p class="lead">原理頁講為什麼，後面五個分頁講怎麼做。看完這頁，可以照你手上的工作直接跳過去。</p>
+<div class="doc">
+<div class="scroll"><table class="stack">
+<thead><tr><th>工作</th><th>會用到的觀念</th><th>去哪一頁</th></tr></thead>
+<tbody><tr><td><b>設計選型</b></td><td>從晶片溫度往回推出 TCS 和 FWS 溫度；用 PG25 實際物性算流量；泵浦揚程用髒濾網壓差；泵浦和控制接 UPS</td><td><a href="#cdu/design">設計選型</a></td></tr><tr><td><b>送審審查</b></td><td>選型報告要用指定冷卻液和多個 Approach 點；泵浦曲線扣掉 CDU 內部損失；接液材料相容聲明</td><td><a href="#cdu/review">送審審查</a></td></tr><tr><td><b>施工安裝</b></td><td>TCS 管網洗乾淨才接 CDU 和冷板；只用原裝預混液充填；白區 FWS 管和閥要保溫</td><td><a href="#cdu/build">施工安裝</a></td></tr><tr><td><b>測試試車</b></td><td>FAT 錄連續趨勢看穩定時間和切換跌落；L4 / L5 測負載階躍、FWS 水溫擾動和 ATS 切換</td><td><a href="#cdu/test">測試試車</a></td></tr><tr><td><b>維運故障</b></td><td>追 Approach、過濾器壓差和補液次數；補液只用同配方預混液；漏液警報不能旁路</td><td><a href="#cdu/ops">維運故障</a></td></tr></tbody></table></div>
+<div class="recall"><p>CDU 守不住 TCS 供液溫度，一定是 CDU 太小嗎？</p><div>不一定。FWS 進水太熱、FWS 流量不夠或板熱積垢，都會讓閥全開還是不夠。先看一次側。</div></div>
+<div class="recall"><p>為什麼 CDU 泵浦和控制要接 UPS？</p><div>液冷晶片的熱容量很小，冷卻液停流幾秒鐘晶片就會過熱。FWS 側可以靠蓄冷水槽撐，TCS 泵浦不能停。</div></div>
+<div class="recall"><p>Approach 從 4 K 慢慢變成 6 K，代表什麼？</p><div>板熱開始積垢，或 FWS 過濾器堵了、流量不夠。要對照過濾器壓差和 FWS 流量一起判斷。</div></div>
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>CDU 用熱交換器把 FWS 和 TCS 隔開，TCS 要求高很多。</li>
+<li>溫度從晶片往回推：TCS 供液 − Approach ＝ FWS 最高供水溫度。</li>
+<li>PG25 的流量和壓降要用實際物性算，不能套水的公式。</li>
+<li>多櫃系統多用定壓差控制，泵浦和控制要接 UPS。</li>
+<li>維運看趨勢：Approach、過濾器壓差、補液次數和露點餘裕。</li>
+</ol>
+</section>
 </div>
 </div>
 </div>`,

@@ -6,6 +6,11 @@ html:`<div class="band">
 <p>冷卻水進水溫度決定冷凝壓力，冰水出水溫度決定蒸發壓力，兩者之差就是壓縮機的揚程。調整下方水溫、流量與結垢，看冷媒側溫度、電流與各項保護如何反應。</p></div>
 <div class="key">1 RT = 3.517 kW = 3,024 kcal/h</div>
 </div>
+<div class="keys" style="margin-top:18px">
+  <div><b>冷卻水決定高壓，冰水決定低壓</b>冷卻水進水越熱，冷凝壓力越高；冰水出水越冷，蒸發壓力越低。兩者的差距就是壓縮機要做的揚程，揚程越大越耗電。</div>
+  <div><b>水溫太高、太低都會跳機</b>冷卻水太熱會高壓跳機；冬天冷卻水太冷，高低壓差不夠，供油和供液不良，反而低壓跳機。冰水流量不足會觸發防凍。</div>
+  <div><b>跳機後先看原因，不要直接復歸</b>先記下跳機前的壓力、水溫、電流和導葉開度，找到原因再開。同一原因重複跳機會傷壓縮機。</div>
+</div>
 <div class="work">
 <div class="chartbox">
 <div class="scroll"><svg id="c-lad" class="lad" viewBox="0 0 640 440" role="img" aria-label="冰水機溫度階梯"></svg></div>
@@ -25,6 +30,22 @@ html:`<div class="band">
 <div class="grp"><h4>運轉狀態（示意模型，R-134a 離心機）</h4><div id="ch-ro"></div></div>
 <div class="grp"><h4>保護與跳機判斷</h4><div class="prot" id="ch-prot"></div>
 <p class="note">保護設定值為示意，實際依原廠控制器與冷媒（R-134a、R-513A、R-1233zd 低壓機差異很大）為準。</p></div>
+</div>
+</div>
+
+<div class="sec">
+<h3>算一次給你看：台灣夏季設計點</h3>
+<p class="lead">用上方計算機的預設值（冷卻水進水 32 °C、冰水出水 7 °C、負載 80%）。</p>
+<div class="doc">
+<ol class="flow">
+<li><b>冷凝側（高壓）</b>冷卻水 32 °C 進、36 °C 出，冷凝飽和溫度約 <b>37.1 °C</b>，壓力約 839 kPa(g)。</li>
+<li><b>蒸發側（低壓）</b>冰水 11 °C 回、7 °C 出，蒸發飽和溫度約 <b>5.7 °C</b>，壓力約 257 kPa(g)；蒸發器趨近 1.3 K。</li>
+<li><b>揚程</b>37.1 − 5.7 ≈ <b>31.4 K</b>，壓縮比 2.62。</li>
+<li><b>效率</b>COP 約 <b>5.79</b>（0.607 kW/RT），各項保護正常。</li>
+</ol>
+<div class="call warn"><b>按「塔散熱差 ＋ 結垢」看看</b>冷卻水進水 38 °C、冷凝器多 4 K 趨近，冷凝溫度衝到約 50.5 °C、揚程 45 K，COP 掉到 4.32，耗電是設計點的 131%，最後高壓和電流一起跳機。</div>
+<div class="call warn"><b>按「冬季冷卻水過冷」看看</b>冷卻水只有 13 °C，COP 看起來高達 10.5，但壓縮比只剩 1.35，高低壓差不夠，會「最小壓差」跳機。所以冬天要用水塔風扇變頻或旁通閥，維持最低冷卻水溫度。</div>
+<div class="call tip"><b>按「AIDC 高溫冰水」比較</b>冰水出水提高到 18 °C，蒸發溫度約 16.7 °C、揚程降到約 17 K，COP 約 9.5，耗電只有設計點的 47%。這就是液冷和高溫冰水省電的原因。</div>
 </div>
 </div>
 
@@ -130,6 +151,27 @@ html:`<div class="band">
 </div>
 </div>
 </div></div>
+<div class="sec">
+<h3>這些觀念在工作裡用在哪</h3>
+<p class="lead">原理頁講為什麼，後面五個分頁講怎麼做。看完這頁，可以照你手上的工作直接跳過去。</p>
+<div class="doc">
+<div class="scroll"><table class="stack">
+<thead><tr><th>工作</th><th>會用到的觀念</th><th>去哪一頁</th></tr></thead>
+<tbody><tr><td><b>設計選型</b></td><td>先定四個水溫和負載；用案場水溫重跑選型，不直接用 AHRI 額定值；看全年加權耗電；VPF 要設最小流量旁通</td><td><a href="#chiller/design">設計選型</a></td></tr><tr><td><b>送審審查</b></td><td>先核冷卻水 32 °C、積垢係數和流量；水側壓降回頭檢查泵浦；預留抽管空間</td><td><a href="#chiller/review">送審審查</a></td></tr><tr><td><b>施工安裝</b></td><td>沖洗時主機要旁通；避震不能重複疊加；管重不能壓在法蘭上</td><td><a href="#chiller/build">施工安裝</a></td></tr><tr><td><b>測試試車</b></td><td>Pre-start 條件沒完成不開機；單機試車的 Approach 留作基準；L4 / L5 驗證序控和斷電復電</td><td><a href="#chiller/test">測試試車</a></td></tr><tr><td><b>維運故障</b></td><td>每天看蒸發器和冷凝器 Approach 的趨勢；依 Approach 決定洗管時機；跳機先查原因再復歸</td><td><a href="#chiller/ops">維運故障</a></td></tr></tbody></table></div>
+<div class="recall"><p>冷凝器 Approach 從 1 K 慢慢升到 3 K，代表什麼？</p><div>冷凝器銅管結垢，或冷媒側有不凝結氣體。要洗管或執行排氣。</div></div>
+<div class="recall"><p>冬天冷卻水很冷，COP 很高，為什麼還會跳機？</p><div>高低壓差不夠，螺旋機供油、膨脹裝置供液都不足，會油壓差或低壓跳機。要維持最低冷卻水溫度。</div></div>
+<div class="recall"><p>冰水出水溫度從 7 °C 提高到 18 °C，主機耗電會怎樣？</p><div>蒸發溫度跟著提高，揚程變小，耗電大約降到一半。經驗上冰水每升 1 °C 省 2–4%。</div></div>
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>冷卻水決定高壓，冰水決定低壓，兩者之差就是揚程。</li>
+<li>揚程越大越耗電，也越接近高壓跳機和喘振。</li>
+<li>冷卻水太冷也會跳機，冬天要維持最低進水溫度。</li>
+<li>選型要用台灣 32 °C 和案場積垢重跑，不能只看 AHRI 額定值。</li>
+<li>日常看兩端 Approach 的趨勢，依趨勢洗管；跳機先查原因。</li>
+</ol>
+</section>
+</div>
+</div>
 </div>`,
 init(){
 /* ================= VIEW 6 SURGE ================= */

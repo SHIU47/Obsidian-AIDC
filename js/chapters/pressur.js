@@ -11,6 +11,11 @@ html:`<div class="band">
 <div class="key"><span><i style="background:var(--cold)"></i>靜壓基準</span><span><i style="background:var(--brand)"></i>運轉壓力線</span><span><i style="background:var(--hot)"></i>負壓 / 汽化警戒</span></div>
 </div>
 
+<div class="keys" style="margin-top:18px">
+  <div><b>泵浦只製造壓差，不決定系統壓力</b>密閉系統的絕對壓力由膨脹水箱接的那一點決定，這點叫零壓點（ZPP）。泵浦開或關，這一點的壓力幾乎不變。</div>
+  <div><b>膨脹水箱要接在泵浦吸入口</b>接在吸入口，泵浦的揚程往上加，全系統都是正壓。接在吐出口，揚程會往下扣，吸入口和最高點可能變負壓、吸進空氣。</div>
+  <div><b>水會熱脹，空氣會溶進水裡</b>水溫變化讓水的體積改變，膨脹水箱負責吸收；溶在水裡的空氣在高溫、低壓處會跑出來，要靠脫氣設備排掉。</div>
+</div>
 <div class="work">
 <div class="chartbox">
   <div class="seg" style="margin-bottom:10px">
@@ -25,6 +30,40 @@ html:`<div class="band">
   <label class="sl"><span class="r"><span>泵浦運轉揚程 Hp</span><output id="pr-hpo"></output></span><input type="range" id="pr-hp" min="10" max="50" step="1" value="30"></label>
   <label class="sl"><span class="r"><span>預充壓力 P0（相對靜水壓裕度）</span><output id="pr-mgo"></output></span><input type="range" id="pr-mg" min="10" max="100" step="5" value="35"></label>
   <div id="pr-zpp-res"></div>
+</div>
+</div>
+
+<div class="sec">
+<h3>先把幾個名詞講白話</h3>
+<p class="lead">這一章的計算只用到這幾個觀念。</p>
+<div class="grid3">
+<div class="lc" style="--c:var(--brand)"><h4>ZPP 零壓點</h4><div class="dir">壓力固定不動的那一點</div><p>Zero Pressure Point，不是指壓力為零，而是「泵浦啟停時壓力不變」的點，也就是膨脹水箱或定壓機組接管的位置。</p></div>
+<div class="lc" style="--c:var(--cold)"><h4>靜水壓 Pst</h4><div class="dir">水柱本身的重量</div><p>從水箱接點到系統最高點的高差造成的壓力。每 10 m 約 98 kPa。</p></div>
+<div class="lc" style="--c:var(--ok)"><h4>預充壓力 P₀</h4><div class="dir">氣囊裡先打進去的氮氣壓力</div><p>P₀ ＝ Pst ＋ 30–50 kPa，讓最高點在冷態也維持正壓。一定要在水箱還沒注水時量和充。</p></div>
+<div class="lc" style="--c:var(--warn)"><h4>膨脹量 Ve</h4><div class="dir">水溫升高多出來的水</div><p>從最低水溫到最高可能水溫（包括停機回溫）水會變多少。PG25 的膨脹比純水大。</p></div>
+<div class="lc" style="--c:var(--h)"><h4>接收係數</h4><div class="dir">氣囊能收多少水</div><p>水箱總容積裡，在 P₀ 到 Pmax 之間真的能接收水的比例。所以水箱總容積要比 Ve 大很多。</p></div>
+<div class="lc" style="--c:var(--hot)"><h4>亨利定律</h4><div class="dir">空氣溶在水裡的多寡</div><p>壓力越高、溫度越低，溶得越多。所以微氣泡脫氣器要裝在最熱、壓力最低的地方，讓氣泡先跑出來被抓走。</p></div>
+</div>
+<div class="call memo" style="margin-top:16px"><b>一句話記住</b>水箱接在泵浦吸入口；P₀ 比靜水壓高 30–50 kPa；水箱大小用膨脹量除以接收係數。</div>
+</div>
+<div class="sec">
+<h3>算一次給你看：高差 20 m、系統水量 40 m³</h3>
+<p class="lead">用上方兩個計算機的預設值。</p>
+<div class="doc">
+<p><b>壓力分布</b></p>
+<ol class="flow">
+<li><b>靜水壓</b>水箱到最高點 20 m → Pst 約 <b>196 kPa</b>。</li>
+<li><b>預充壓力</b>196 ＋ 35 kPa 裕度 → P₀ 約 <b>231 kPa(g)</b>，這也是泵浦吸入口的壓力。</li>
+<li><b>運轉時最高點</b>約 167 kPa(g)，全系統都是正壓，不會吸氣或汽化。</li>
+</ol>
+<div class="call warn"><b>按「水箱接於泵浦吐出口」看看</b>同樣的系統，泵浦吸入口變成約 −63 kPa(g)，計算出的最高點更低到 −127 kPa(g)。實際壓力不可能低於約 −101 kPa(g)，算出這種數字代表那裡的水會汽化、空氣會被吸進來，泵浦會氣蝕。</div>
+<p><b>膨脹水箱大小</b></p>
+<ol class="flow">
+<li><b>膨脹量</b>40 m³ 純水，從 7 °C 到 35 °C → Ve 約 <b>241 L</b>。</li>
+<li><b>接收係數</b>P₀ 231 kPa(g)、最高工作壓力 600 kPa(g) → 約 52.7%。</li>
+<li><b>水箱總容積</b>241 ÷ 0.527 ≈ <b>458 L</b>，選 500 L 的囊式水箱，未注水前充氮到 231 kPa(g)。</li>
+</ol>
+<div class="call tip"><b>切到 PG25 看看</b>膨脹量變成約 338 L，水箱要約 641 L，選 650 L。這裡 PG25 用約 1.4 倍純水膨脹率估算，正式設計要用流體廠商的物性表。</div>
 </div>
 </div>
 
@@ -55,6 +94,27 @@ html:`<div class="band">
   </tbody></table>
   <p class="note">PG25 乙二醇／丙二醇水溶液體膨脹係數大於純水，本計算器 PG25 模式採用約 1.4 倍純水膨脹率近似估算 <span class="tag est">⚠ 推測</span>，正式設計須依 ASHRAE Handbook—Fundamentals 二元醇章節或流體廠商物性表計算。</p>
 </div>
+</div>
+</div>
+<div class="sec">
+<h3>這些觀念在工作裡用在哪</h3>
+<p class="lead">原理頁講為什麼，後面五個分頁講怎麼做。看完這頁，可以照你手上的工作直接跳過去。</p>
+<div class="doc">
+<div class="scroll"><table class="stack">
+<thead><tr><th>工作</th><th>會用到的觀念</th><th>去哪一頁</th></tr></thead>
+<tbody><tr><td><b>設計選型</b></td><td>定壓點設在泵浦吸入口；P₀ ＝ Pst ＋ 30–50 kPa；水容積要含蓄冷槽和主機水室；依氣體型態選脫氣設備</td><td><a href="#pressur/design">設計選型</a></td></tr><tr><td><b>送審審查</b></td><td>核對水容積明細、P₀、Pmax 和接收係數；膨脹管不能有止回閥；補水要有 RPZ 和接 BMS 的水錶</td><td><a href="#pressur/review">送審審查</a></td></tr><tr><td><b>施工安裝</b></td><td>未注水前充氮設 P₀；試壓時隔離水箱；快速充水旁通閥試車後鎖關</td><td><a href="#pressur/build">施工安裝</a></td></tr><tr><td><b>測試試車</b></td><td>泵浦啟停時 ZPP 壓力要幾乎不動；最高點 ≥ 30 kPa(g)；初期脫氣機連續跑 1–2 週</td><td><a href="#pressur/test">測試試車</a></td></tr><tr><td><b>維運故障</b></td><td>密閉系統補水量異常就是有漏；每年隔離洩空實測 P₀；冬天防凍</td><td><a href="#pressur/ops">維運故障</a></td></tr></tbody></table></div>
+<div class="recall"><p>膨脹水箱注水後，用氣嘴量到的壓力是 P₀ 嗎？</p><div>不是。注水後量到的是水壓。要關隔離閥、把水側洩空，量到的才是氣囊真正的預充壓力。</div></div>
+<div class="recall"><p>為什麼膨脹管上不能裝止回閥？</p><div>水熱脹時要流進水箱、冷縮時要流回系統，兩個方向都要通。裝了止回閥，其中一邊就被擋住，壓力會失控。</div></div>
+<div class="recall"><p>密閉系統的補水錶一直在跑，有什麼問題？</p><div>代表系統在漏水。持續補生水還會帶進氧氣、稀釋藥劑，加速腐蝕。</div></div>
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>膨脹水箱接的點是零壓點，泵浦啟停時壓力不變。</li>
+<li>水箱要接在泵浦吸入口，讓全系統維持正壓。</li>
+<li>P₀ ＝ 靜水壓 ＋ 30–50 kPa，要在未注水時充氮設定。</li>
+<li>水箱總容積 ＝ 膨脹量 ÷ 接收係數，水容積要算進蓄冷槽。</li>
+<li>密閉系統幾乎不補水，補水量增加就是漏水。</li>
+</ol>
+</section>
 </div>
 </div>
 </div>`,

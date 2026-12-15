@@ -9,6 +9,11 @@ html:`<div class="band">
 <div style="display:flex;justify-content:flex-end"><div class="seg" id="exh-seg"><button data-t="gex" aria-pressed="true">一般 GEX</button><button data-t="aex" aria-pressed="false">酸性 AEX</button><button data-t="bex" aria-pressed="false">鹼性 BEX</button><button data-t="vex" aria-pressed="false">有機 VEX</button></div></div>
 </div>
 <div id="exh-cat" class="card" style="margin-bottom:14px;background:var(--bg)"></div>
+<div class="keys" style="margin-top:18px">
+  <div><b>不同的廢氣要在機台端就分開</b>一般、酸、鹼、有機溶劑四種排氣，要在機台出口就分開走。酸鹼混在一起會在管裡結晶，把管子堵死。</div>
+  <div><b>風速要夠快，但不能太快</b>支管約 8–12 m/s、主管 12–16 m/s。太慢，霧滴和粉塵會沉在管底；太快，壓損和噪音大增。</div>
+  <div><b>排氣風量要回報給 MAU</b>排氣排掉多少，MAU 就要補多少。排氣量一變，無塵室壓差就跟著變。</div>
+</div>
 <div class="work">
 <div class="chartbox"><div class="scroll"><svg id="c-exh" class="chart" viewBox="0 0 700 440" role="img" aria-label="排氣風管風速與壓損曲線"></svg></div><p class="hint">曲線依目前風量與管徑（隨風速反算）計算比摩阻（Darcy-Weisbach，管壁粗糙度 ε = 0.05 mm）與動壓 Pv。</p></div>
 <div class="card">
@@ -20,12 +25,61 @@ html:`<div class="band">
 </div>
 </div>
 <div class="sec">
+<h3>先把幾個名詞講白話</h3>
+<p class="lead">製程排氣的圖面上，這幾個縮寫和名詞一直出現。</p>
+<div class="grid3">
+<div class="lc" style="--c:var(--hot)"><h4>四種排氣</h4><div class="dir">GEX / AEX / BEX / VEX</div><p><b>GEX</b> 一般排氣（熱排）、<b>AEX</b> 酸性、<b>BEX</b> 鹼性、<b>VEX</b> 有機溶劑。各自接到不同的處理設備：酸鹼進洗滌塔（Scrubber），VEX 進 RTO 或沸石轉輪。</p></div>
+<div class="lc" style="--c:var(--cold)"><h4>POC</h4><div class="dir">機台排氣的接點</div><p>Point of Connection。機台廠商會規定這個點要多少風量、多少負壓。排氣系統的設計就是保證每個 POC 都拿得到。</p></div>
+<div class="lc" style="--c:var(--wb)"><h4>管徑與風速</h4><div class="dir">風量固定，管越細風越快</div><p>截面積 ＝ 風量 ÷ 風速。上方預設 10,800 CMH（3 m³/s）用 12 m/s，截面積 0.25 m²，圓管內徑約 564 mm。</p></div>
+<div class="lc" style="--c:var(--brand)"><h4>動壓與摩阻</h4><div class="dir">風速帶來的壓力和每公尺的損失</div><p><b>動壓</b> ½ρv²，12 m/s 約 86 Pa，彎頭和三通的損失都跟它成正比。<b>摩阻</b>是直管每公尺損失多少 Pa，一般在 1–4 Pa/m 左右。</p></div>
+<div class="lc" style="--c:var(--h)"><h4>系統總壓損</h4><div class="dir">風機要克服的全部阻力</div><p>包括所有風管、彎頭、洗滌塔、風門和 POC 要求的負壓。洗滌塔填料會結垢，要用變髒後的終期壓損來算。</p></div>
+<div class="lc" style="--c:var(--cold)"><h4>N+1 備援</h4><div class="dir">多一台待命</div><p>需要 N 台風機時裝 N+1 台，一台壞掉其他幾台能撐住。每台出口要有氣密隔離風門，不然停機那台會變成倒灌的缺口。</p></div>
+</div>
+<div class="call memo" style="margin-top:16px"><b>一句話記住</b>先依化學性質分流，再用風速定管徑，用總壓損和效率算風機功率；排氣量一變，就要回饋給 MAU 和壓差控制。</div>
+</div>
+<div class="sec">
+<h3>算一次給你看：10,800 CMH 的酸排主管</h3>
+<p class="lead">用上方計算機的預設值。</p>
+<div class="doc">
+<ol class="flow">
+<li><b>換算風量</b>10,800 CMH ÷ 3,600 ＝ <b>3 m³/s</b>。</li>
+<li><b>定管徑</b>選 12 m/s，截面積 3 ÷ 12 ＝ 0.25 m²，圓管內徑 √(4 × 0.25 ÷ π) ≈ <b>564 mm</b>。實務上選最接近的標準管徑。</li>
+<li><b>看動壓和摩阻</b>動壓約 <b>86 Pa</b>；直管摩阻約 <b>2.2 Pa/m</b>，100 m 長的主管就是約 220 Pa。</li>
+<li><b>算風機軸功率</b>3 m³/s × 總壓損 1,600 Pa ÷ 效率 0.72 ≈ <b>6.7 kW</b>。馬達再留 10–15% 餘裕。</li>
+</ol>
+<div class="call tip"><b>拉一下風速滑桿</b>把風速從 12 降到 8 m/s，管徑會變大到約 690 mm，摩阻降低；升到 16 m/s，管徑變小，但動壓和摩阻會大幅上升。支管含霧滴時，風速不要低於 8 m/s，不然液滴會沉在管底。</div>
+<div class="call warn"><b>洗滌塔變髒的影響</b>總壓損從 1,600 Pa 變成 2,000 Pa，軸功率就從 6.7 kW 變成約 8.3 kW。風機曲線上要確認這個終期操作點還遠離喘振區。</div>
+</div>
+</div>
+
+<div class="sec">
 <h3>核心設計公式與系統原則</h3>
 <div class="grid3">
 <div class="lc" style="--c:var(--cold)"><h4>風管管徑與當量直徑</h4><p>圓管內徑 <code>D = √(4Q / πv)</code>。受限夾層淨高改用矩形管時，依 Huebscher 等摩擦當量直徑公式換算：<code>De = 1.30 (a·b)<sup>0.625</sup> / (a+b)<sup>0.25</sup></code>，長寬比建議 ≤ 4:1。</p></div>
 <div class="lc" style="--c:var(--hot)"><h4>動壓與風機軸功率</h4><p>動壓 <code>Pv = 0.5 · ρ · v²</code>（標準空氣 ρ ≈ 1.2 kg/m³）。風機軸功率 <code>P [kW] = (Q [m³/s] · ΔPt [Pa]) / (1000 · η)</code>，高靜壓排氣系統的風機耗電佔無塵室總空調電耗極高比重。</p></div>
 <div class="lc" style="--c:var(--warn)"><h4>全廠風量平衡</h4><p>無塵室排氣量直接決定 MAU 外氣補充量：<code>Q_MAU = Q_exh + Q_pos + Q_leak</code>。製程機台切換待機/運轉排氣模式時，須由定靜壓與氣流閥補償，維持潔淨室正壓梯度。</p></div>
 </div></div>
+<div class="sec">
+<h3>這些觀念在工作裡用在哪</h3>
+<p class="lead">原理頁講為什麼，後面五個分頁講怎麼做。看完這頁，可以照你手上的工作直接跳過去。</p>
+<div class="doc">
+<div class="scroll"><table class="stack">
+<thead><tr><th>工作</th><th>會用到的觀念</th><th>去哪一頁</th></tr></thead>
+<tbody><tr><td><b>設計選型</b></td><td>在 POC 端分四類；支管 8–12 m/s、主管 12–16 m/s；總壓損用終期值；N+1 備援加隔離風門</td><td><a href="#exhaust/design">設計選型</a></td></tr><tr><td><b>送審審查</b></td><td>計算書含洗滌塔終期壓損和 POC 負壓；單機跳脫時其他風機不過載；材質阻燃耐蝕報告</td><td><a href="#exhaust/review">送審審查</a></td></tr><tr><td><b>施工安裝</b></td><td>對接前查內壁塗層；水平管要有坡度，低點水封高度大於最大負壓；漏風不能用矽利康補</td><td><a href="#exhaust/build">施工安裝</a></td></tr><tr><td><b>測試試車</b></td><td>首次送風前確認有一路風門是開的；水封先注水；TAB ±10%、靜壓 ±25 Pa</td><td><a href="#exhaust/test">測試試車</a></td></tr><tr><td><b>維運故障</b></td><td>機台數不變但頻率電流上升，就是洗滌塔或風管結垢；開管清洗前一定要 LOTO 和氣體檢測</td><td><a href="#exhaust/ops">維運故障</a></td></tr></tbody></table></div>
+<div class="recall"><p>為什麼酸排和鹼排不能在主管裡合在一起再處理？</p><div>酸鹼混合會生成像氯化銨這種鹽類結晶，慢慢把風管和風機堵死。所以要在 POC 端就分流。</div></div>
+<div class="recall"><p>含霧滴的支管風速為什麼不能低於 8 m/s？</p><div>風速太低，液滴會沉在管底積液、腐蝕管壁，嚴重時還會滴回機台。</div></div>
+<div class="recall"><p>機台開機數沒變，排氣風機頻率卻每週往上爬，代表什麼？</p><div>下游的洗滌塔填料堵塞，或風管內部有結晶積垢，阻力變大，風機要轉更快才能維持靜壓。</div></div>
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>四類排氣在機台端就分流，酸鹼絕對不能混排。</li>
+<li>支管 8–12 m/s、主管 12–16 m/s，含霧滴不低於 8 m/s。</li>
+<li>總壓損要用洗滌塔終期壓損，安全餘裕只加一次。</li>
+<li>N+1 風機每台要有氣密隔離風門，並檢查單機跳脫時其他台不過載。</li>
+<li>排氣量變化會直接影響 MAU 補風和無塵室壓差。</li>
+</ol>
+</section>
+</div>
+</div>
 </div>`,
 init(){
 const cats={

@@ -6,6 +6,11 @@ html:`<div class="band">
 <p>這張圖以真實公式逐點計算（ASHRAE Hyland-Wexler 飽和蒸氣壓、可修正海拔大氣壓）。拖曳紅點或調整右側輸入，看七族線如何同時鎖定同一個狀態。點下方的線族按鈕可單獨點亮該族線。</p></div>
 <div class="key"><span><i style="background:var(--rh)"></i>相對濕度 RH</span><span><i style="background:var(--wb)"></i>濕球 WB</span><span><i style="background:var(--h)"></i>比焓 h</span><span><i style="background:var(--v)"></i>比容 v</span><span><i style="background:var(--brand)"></i>飽和線</span></div>
 </div>
+<div class="keys" style="margin-top:18px">
+  <div><b>任兩個性質就能定一點</b>同一個大氣壓下，知道乾球加 RH、濕球、露點或含濕量其中一個，其他性質全部跟著決定。</div>
+  <div><b>沿著線走，某個量不變</b>顯熱加熱冷卻沿等 W 線、絕熱加濕沿等濕球線、混合沿兩點連線。讀圖就是知道走哪條線、什麼不變。</div>
+  <div><b>精密控濕看露點</b>RH 會隨溫度大幅變動；精密濕度控制和防結露，都要用露點或含濕量當基準。</div>
+</div>
 <div class="work">
 <div class="chartbox">
 <div class="tg" id="tg-read"></div>
@@ -32,6 +37,33 @@ html:`<div class="band">
 </div>
 
 <div class="sec">
+<h3>先把幾個名詞講白話</h3>
+<p class="lead">這一章的圖和計算只用到這幾個觀念。</p>
+<div class="grid3">
+<div class="lc" style="--c:var(--hot)"><h4>乾球 DB</h4><div class="dir">一般溫度計量到的溫度</div><p>圖上的橫軸。顯熱只改變乾球，不改變含濕量。</p></div>
+<div class="lc" style="--c:var(--cold)"><h4>含濕量 W</h4><div class="dir">每公斤乾空氣帶多少水</div><p>單位 g/kg′，圖上的縱軸。只有加濕或除濕才會改變它，所以最適合用來抓感測器漂移。</p></div>
+<div class="lc" style="--c:var(--brand)"><h4>露點 DP</h4><div class="dir">空氣開始結露的溫度</div><p>從狀態點水平往左碰到飽和線的溫度。表面溫度低於露點就會結露，和 RH 無關。</p></div>
+<div class="lc" style="--c:var(--ok)"><h4>濕球 WB</h4><div class="dir">水蒸發到飽和時的溫度</div><p>沿等濕球線往左上碰到飽和線的溫度。冷卻水塔和蒸發冷卻的極限就是它。</p></div>
+<div class="lc" style="--c:var(--warn)"><h4>比焓 h</h4><div class="dir">空氣帶的總熱量</div><p>單位 kJ/kg′，包含顯熱和水蒸氣的潛熱。有除濕或加濕時，負荷要用比焓差算。</p></div>
+<div class="lc" style="--c:var(--h)"><h4>相對濕度 RH</h4><div class="dir">離飽和還有多遠</div><p>同樣的水量，溫度升高 RH 就下降。好讀，但不適合拿來控制或比對。</p></div>
+</div>
+<div class="call memo" style="margin-top:16px"><b>一句話記住</b>溫度看乾球，水量看 W，會不會結露看露點，蒸發冷卻看濕球，負荷看比焓。</div>
+</div>
+<div class="sec">
+<h3>讀一次給你看：同一張圖上的四個點</h3>
+<p class="lead">按上方四個預設按鈕，比較這幾組數字。</p>
+<div class="doc">
+<ol class="flow">
+<li><b>室內 26 °C / 50%</b>濕球 18.7 °C、露點 14.8 °C、W 10.5 g/kg′、h 52.9 kJ/kg′。</li>
+<li><b>無塵室 22 °C / 45%</b>露點 9.5 °C。乾盤管冰水要高於 9.5 °C，DCC 常用 13–15 °C 冰水就是這個原因。</li>
+<li><b>台灣夏季外氣 34 °C / 65%</b>濕球 28.2 °C、露點 26.5 °C、W 22.0 g/kg′、h 90.6 kJ/kg′。含濕量是室內的兩倍，外氣處理大部分冷量花在除濕。</li>
+<li><b>冬季外氣 12 °C / 70%</b>RH 比室內高，但 W 只有 6.1 g/kg′，比室內 26 °C / 50% 少四成。RH 高不代表水多。</li>
+</ol>
+<div class="call"><b>試著把海拔調到 1,000 m</b>大氣壓變低，同樣的乾球和 RH，含濕量和比容都會變大，同樣體積的空氣質量少約 11%。高海拔案場要用當地大氣壓計算。</div>
+</div>
+</div>
+
+<div class="sec">
 <h3>八族線，各自代表一個不變的量</h3>
 <p class="lead">讀圖的關鍵在於知道「沿著哪條線走，什麼量保持不變」。處理過程線（第 2 頁）就是沿這些線移動：顯熱沿等 W 線、絕熱加濕沿等濕球線、混合沿兩點連線。</p>
 <div class="grid3" id="fam"></div>
@@ -46,6 +78,27 @@ html:`<div class="band">
 <tr><td><b>Carrier 圖</b></td><td>t 與 W 為直角座標（本頁採用）</td><td>垂直平行線</td><td>台灣、日本教科書與廠商選機軟體常見</td><td>焓尺標在飽和線外側，以等濕球線近似讀焓；需另外加「焓偏差 (enthalpy deviation)」修正</td></tr>
 <tr><td><b>Mollier h-x 圖（焓濕圖）</b></td><td>h 與 x 斜交、圖面旋轉 90°</td><td>近乎水平、略向上傾</td><td>歐洲、中國大陸（i-d 圖）</td><td>乾球軸在左側垂直；過程方向與 ASHRAE 圖相差 90°，看大陸資料時要先轉換方向感</td></tr>
 </tbody></table></div>
+</div>
+<div class="sec">
+<h3>這些觀念在工作裡用在哪</h3>
+<p class="lead">原理頁講為什麼，後面五個分頁講怎麼做。看完這頁，可以照你手上的工作直接跳過去。</p>
+<div class="doc">
+<div class="scroll"><table class="stack">
+<thead><tr><th>工作</th><th>會用到的觀念</th><th>去哪一頁</th></tr></thead>
+<tbody><tr><td><b>設計選型</b></td><td>室外、室內、海拔三組條件缺一不可；顯熱看 DB/MCWB、水塔看 WB/MCDB、除濕看 DP/HR；精密控濕用露點</td><td><a href="#read/design">設計選型</a></td></tr><tr><td><b>送審審查</b></td><td>先核氣象站版次、累積頻率和成對同時發生值；任取兩個性質反算其他值，差太多就退查</td><td><a href="#read/review">送審審查</a></td></tr><tr><td><b>施工安裝</b></td><td>油漆和粉塵作業結束才裝 RH 感測器；避開送風直吹、日照和靜滯角落；量程和 BMS 換算在點對點前核對</td><td><a href="#read/build">施工安裝</a></td></tr><tr><td><b>測試試車</b></td><td>參考儀器要 17025 追溯、精度約高 4 倍；穩定 15 分鐘後同時讀三次；近飽和改用冷鏡露點計</td><td><a href="#read/test">測試試車</a></td></tr><tr><td><b>維運故障</b></td><td>把 BMS 同一時刻各點畫回線圖抓漂移；調設備前先懷疑感測器；表面低於露點一定結露</td><td><a href="#read/ops">維運故障</a></td></tr></tbody></table></div>
+<div class="recall"><p>冬季外氣 12 °C / 70% 和室內 26 °C / 50%，哪個含水量多？</p><div>室內多。外氣 W 約 6.1 g/kg′，室內約 10.5 g/kg′；RH 高不代表水多。</div></div>
+<div class="recall"><p>設計條件直接拿 0.4% 乾球配 0.4% 濕球，有什麼問題？</p><div>兩者幾乎不會同時發生，拼在一起會做出不存在的極端點，負荷被放大。要用成對的同時發生值。</div></div>
+<div class="recall"><p>冰水管表面 18 °C、機房 24 °C / 60%，會結露嗎？</p><div>24 °C / 60% 的露點約 15.8 °C，表面 18 °C 高於露點，不會結露。</div></div>
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>同一大氣壓下，任兩個獨立性質就能定一點。</li>
+<li>顯熱沿等 W 線，絕熱加濕沿等濕球線。</li>
+<li>表面溫度低於露點就會結露。</li>
+<li>精密控濕用露點或含濕量，不用 RH。</li>
+<li>氣象條件要用成對的同時發生值。</li>
+</ol>
+</section>
+</div>
 </div>
 </div>`,
 init(){

@@ -9,6 +9,11 @@ html:`<div class="band">
 <p>FFU（Fan Filter Unit）把風機與高效濾網整合在天花板模組中，將回風夾道（plenum）的空氣加壓垂直送入無塵室，再經高架地板或側牆回風、通過 <a href="#dcc">DCC 乾盤管</a>降溫後循環使用。調整下方參數，觀察覆蓋率、換氣次數 ACH、總循環風量與 FFU 耗電（此耗電同時變成 DCC 的顯熱負荷）如何連動。</p></div>
 <div class="key">P [W] = Q [m³/s] × ΔP [Pa] / η</div>
 </div>
+<div class="keys" style="margin-top:18px">
+  <div><b>等級先決定覆蓋率</b>ISO 5 以下要單向流，天花板要鋪滿 FFU；ISO 6–8 靠換氣稀釋，可以少鋪一點。先定等級，台數和耗電才跟著出來。</div>
+  <div><b>靜壓要算到濾網變髒</b>濾網用久了壓損會變成新的 2 倍左右。只用新濾網的壓損選風機，幾年後風量就不夠。</div>
+  <div><b>FFU 的電最後都變成熱</b>每一台 FFU 吃進去的電，幾乎全部變成空氣裡的熱，要算進 DCC 的冷卻負荷。</div>
+</div>
 <div class="work">
 <div class="chartbox">
 <div class="scroll"><svg id="ffu-svg" viewBox="0 0 640 300" role="img" aria-label="FFU 與無塵室氣流循環剖面示意"></svg></div>
@@ -45,6 +50,34 @@ html:`<div class="band">
 </div>
 
 <div class="sec">
+<h3>先把幾個名詞講白話</h3>
+<p class="lead">讀 FFU 型錄和無塵室規格時，這幾個詞一直出現。先弄懂它們，上面的計算機就很好讀。</p>
+<div class="grid3">
+<div class="lc" style="--c:var(--cold)"><h4>FFU</h4><div class="dir">天花板上的「風扇＋濾網」模組</div><p>Fan Filter Unit。上方從回風夾道吸氣，經過 HEPA / ULPA 濾網往下吹進無塵室。一間 1,000 m² 的 ISO 5 無塵室，常常就要五、六百台。</p></div>
+<div class="lc" style="--c:var(--cold)"><h4>覆蓋率</h4><div class="dir">天花板有多少比例是 FFU</div><p>其他地方是盲板或燈具。覆蓋率越高，下吹的氣流越整齊，越能把微粒一路往下推走。ISO 5 單向流常見 60–100%，ISO 7–8 可能只要 10–25%。</p></div>
+<div class="lc" style="--c:var(--hot)"><h4>面風速 vs 斷面風速</h4><div class="dir">出風口的風速 vs 整個房間平均</div><p><b>面風速</b>是濾網表面的風速，常見 0.30–0.50 m/s。<b>斷面風速</b>是把總風量平均攤到整個房間面積，因為有盲板，所以一定比面風速小。上方預設：面風速 0.45 m/s × 覆蓋率 80%，房間平均約 0.33 m/s。</p></div>
+<div class="lc" style="--c:var(--wb)"><h4>換氣次數 ACH</h4><div class="dir">一小時把房間空氣換幾輪</div><p>總風量 ÷ 房間體積。ISO 6–8 這種亂流無塵室，主要看 ACH 稀釋微粒；ISO 5 以下單向流，看的是斷面風速夠不夠均勻，ACH 只是結果。</p></div>
+<div class="lc" style="--c:var(--brand)"><h4>靜壓與終壓損</h4><div class="dir">風機要克服的阻力</div><p>FFU 風機要推過濾網、回風路徑、DCC 盤管和 AMC 化學濾網。新濾網壓損常見 80–130 Pa，用到要換的時候約是新的 2 倍。選風機要用「變髒以後」的靜壓。</p></div>
+<div class="lc" style="--c:var(--h)"><h4>功耗＝顯熱</h4><div class="dir">電費和冷卻費要一起算</div><p>FFU 吃的電幾乎 100% 變成熱，留在無塵室的空氣裡。所以 FFU 越耗電，DCC 要帶走的熱越多，冰水機也越耗電，等於付兩次錢。</p></div>
+</div>
+<div class="call memo" style="margin-top:16px"><b>一句話記住</b>等級決定覆蓋率和風速，台數乘上每台風量就是總風量，總風量乘靜壓就是耗電，而耗電又全部變成要冷卻的熱。</div>
+</div>
+<div class="sec">
+<h3>算一次給你看：1,000 m² 的 ISO 5 無塵室</h3>
+<p class="lead">用上方計算機的預設值，一步一步算。你可以邊看邊拉滑桿對照。</p>
+<div class="doc">
+<ol class="flow">
+<li><b>算台數</b>面積 1,000 m²、覆蓋率 80% → 要鋪 FFU 的面積 800 m²。每台 1200 × 1200 mm 外框佔 1.44 m²，800 ÷ 1.44 ≈ <b>556 台</b>。</li>
+<li><b>算每台風量</b>注意要用「有效出風面積」1.30 m²，不是外框 1.44 m²：1.30 × 0.45 m/s × 3,600 ≈ <b>2,106 CMH</b>。用外框面積算會多算約 10% 的風量。</li>
+<li><b>算總風量和 ACH</b>556 × 2,106 ≈ <b>117 萬 CMH</b>。房間體積 1,000 × 3.5 = 3,500 m³，ACH ≈ 335 次/h。這個數字看起來很誇張，但對單向流無塵室是正常的。</li>
+<li><b>算每台耗電</b>每台風量 0.585 m³/s × 靜壓 150 Pa ÷ 效率 0.58 ≈ <b>151 W</b>。</li>
+<li><b>算總耗電，也就是 DCC 要多帶走的熱</b>556 × 151 W ≈ <b>84 kW</b>。這 84 kW 一年 8,760 小時不停，而且全部變成熱，DCC 和冰水機要再花電把它帶走。</li>
+</ol>
+<div class="call warn"><b>濾網變髒以後會怎樣</b>同樣的風量，靜壓從 150 Pa 變成約 250 Pa 時，每台耗電就變成約 1.7 倍。EC 恆風量 FFU 會自己升速補風量，所以你在 FMCS 上看到的是 % RPM 慢慢往上爬。選型時風機轉速要留餘裕，不能一開始就跑到 90% 以上。</div>
+</div>
+</div>
+
+<div class="sec">
 <h3>HEPA 與 ULPA 的核心物理與規格差異</h3>
 <p class="lead">高效濾網並非「篩子」，小粒徑靠擴散、大粒徑靠攔截與慣性撞擊，兩者之間存在一個最難攔截的粒徑低谷（MPPS）。</p>
 <div class="grid3">
@@ -55,6 +88,27 @@ html:`<div class="band">
 <div class="lc" style="--c:var(--brand)"><h4>EC vs AC 馬達</h4><div class="dir">低載效率與群控彈性</div><p>無塵室 FFU 動輒數千台，24 小時運轉。EC（電子換向直流無刷）馬達在降速運轉時效率遠高於 AC 馬達，且可透過 Modbus / 群控系統微調轉速、監測故障與壓損。</p><div class="eq">FFU 所有輸入電功率最終幾乎 100% 轉為空氣顯熱，必須計入 DCC 散熱負荷。</div></div>
 <div class="lc" style="--c:var(--warn)"><h4>壓損與更換週期</h4><div class="dir">初壓損 vs 2× 終壓損</div><p>新濾網在額定面風速下的初壓損常見 80–130 Pa（依濾材與褶深）。隨積塵壓損升高，若採恆風量運轉，耗電隨 ΔP 線性上升；通常壓損達初壓損約 2 倍時評估更換。</p></div>
 </div></div>
+<div class="sec">
+<h3>這些觀念在工作裡用在哪</h3>
+<p class="lead">原理頁講為什麼，後面五個分頁講怎麼做。看完這頁，可以照你手上的工作直接跳過去。</p>
+<div class="doc">
+<div class="scroll"><table class="stack">
+<thead><tr><th>工作</th><th>會用到的觀念</th><th>去哪一頁</th></tr></thead>
+<tbody><tr><td><b>設計選型</b></td><td>等級 → 覆蓋率 → 台數；用有效面積算風量；靜壓算到終壓損；功耗算進 DCC</td><td><a href="#ffu/design">設計選型</a></td></tr><tr><td><b>送審審查</b></td><td>型錄 Q–P 曲線有沒有標出濾網變髒後的操作點、有效面積、噪音和釋氣資料</td><td><a href="#ffu/review">送審審查</a></td></tr><tr><td><b>施工安裝</b></td><td>濾網一定要等現場清潔簽認後才拆封安裝；盲板和 Gel Seal 要密封，不讓空氣繞過濾網</td><td><a href="#ffu/build">施工安裝</a></td></tr><tr><td><b>測試試車</b></td><td>風速均勻度、PAO / DEHS 掃描找漏點、微粒計數</td><td><a href="#ffu/test">測試試車</a></td></tr><tr><td><b>維運故障</b></td><td>看 % RPM 和電流趨勢判斷積塵；壓損到新網約 2 倍時分批換網</td><td><a href="#ffu/ops">維運故障</a></td></tr></tbody></table></div>
+<div class="recall"><p>同樣 556 台 FFU，為什麼用外框 1.44 m² 算風量會出問題？</p><div>真正出風的只有約 1.30 m²。用外框算會多算約 10% 風量，現場實測風速就達不到設計值。</div></div>
+<div class="recall"><p>FFU 總耗電 84 kW，為什麼冷卻設計也要關心？</p><div>FFU 的電幾乎全部變成空氣中的顯熱，DCC 要多帶走這 84 kW，冰水機也跟著多耗電。</div></div>
+<div class="recall"><p>EC 恆風量 FFU 在 FMCS 上轉速慢慢上升，代表什麼？</p><div>多半是濾網正常積塵、阻力上升，風機自己升速補風量。如果是單台電流突然跳高，才要懷疑軸承或驅動板。</div></div>
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>ISO 等級先決定氣流型態（單向流或亂流）和覆蓋率，台數和風量都從這裡推出來。</li>
+<li>算風量用濾網的有效出風面積，不用外框面積。</li>
+<li>風機靜壓要用濾網變髒後（約新網 2 倍）的壓損來選，轉速留餘裕。</li>
+<li>FFU 的電幾乎全部變成熱，一定要算進 DCC 負荷。</li>
+<li>濾網最難攔的是 0.1–0.3 μm 的 MPPS，等級分類就是用它的效率來分。</li>
+</ol>
+</section>
+</div>
+</div>
 </div>`,
 init(){
   let modArea=1.44, effArea=1.30;

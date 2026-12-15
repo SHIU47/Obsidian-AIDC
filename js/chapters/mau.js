@@ -6,6 +6,11 @@ html:`<div class="band">
 <p>MAU 處理 100% 外氣，濕度由「盤管出口露點」決定，溫度由再熱決定，兩者分開控制。冬季則以預熱把空氣推到正確的焓值，再以水洗（絕熱）或蒸汽（近等溫）加濕到目標。</p></div>
 <div style="display:flex;justify-content:flex-end"><div class="seg" id="mau-seg"><button data-s="sum" aria-pressed="true">夏季 O→C→S</button><button data-s="win" aria-pressed="false">冬季 O→H→S</button></div></div>
 </div>
+<div class="keys" style="margin-top:18px">
+  <div><b>MAU 是整個廠的除濕機</b>MAU 處理 100% 外氣，把外氣的水氣拿掉，讓無塵室有正壓，也讓 DCC、RCU 可以只做乾的降溫。</div>
+  <div><b>除濕要看「最濕」不是「最熱」</b>台灣最熱的那天不一定最濕。MAU 的除濕能力要用露點或焓值最高的設計點來檢查。</div>
+  <div><b>先冷到露點，再加熱回來</b>要拿掉水氣，只能把空氣冷到露點以下讓它凝結。冷完太冷太濕，再加熱到送風溫度。</div>
+</div>
 <div class="work">
 <div class="chartbox"><div class="scroll"><svg id="c-mau" class="chart quiet" role="img" aria-label="MAU 處理軌跡"></svg></div><p class="hint" id="mau-hint"></p></div>
 <div class="card">
@@ -25,6 +30,35 @@ html:`<div class="band">
 </div>
 </div>
 <div class="sec">
+<h3>先把幾個名詞講白話</h3>
+<p class="lead">MAU 的選型報告滿是空氣線圖上的數字。先把這幾個詞弄懂，再看上方的線圖就順了。</p>
+<div class="grid3">
+<div class="lc" style="--c:var(--cold)"><h4>MAU 外氣空調箱</h4><div class="dir">把外面的空氣處理乾淨再送進來</div><p>Make-up Air Unit。補充排氣排掉的空氣、維持正壓，也供人員呼吸。因為全是外氣，每 1 CMH 的負荷比回風大很多。</p></div>
+<div class="lc" style="--c:var(--wb)"><h4>含濕量 W</h4><div class="dir">每公斤乾空氣裡有幾克水</div><p>單位 g/kg'。外氣 34 °C、65% RH 約 22 g/kg'；無塵室 22 °C、45% RH 只有約 7.4 g/kg'。MAU 的工作就是把這中間的水拿掉。</p></div>
+<div class="lc" style="--c:var(--hot)"><h4>焓值 h</h4><div class="dir">空氣裡溫度和水氣的熱加起來</div><p>盤管冷量 Q ＝ 質量流量 × 焓差 Δh。只用溫差算，會漏掉除濕那一大塊潛熱。</p></div>
+<div class="lc" style="--c:var(--h)"><h4>SHF 顯熱比</h4><div class="dir">顯熱佔總冷量的比例</div><p>上方預設 SHF 只有 0.41，代表盤管 59% 的冷量是在把水氣凝結。這就是為什麼 MAU 盤管要比同風量的 RCU 大很多。</p></div>
+<div class="lc" style="--c:var(--brand)"><h4>露點控制點</h4><div class="dir">盤管出口要冷到幾度</div><p>MAU 不是控制送風溫度，而是控制盤管出口的露點。露點對了，送進無塵室的濕度就對了，DCC 也才不會結露。</p></div>
+<div class="lc" style="--c:var(--cold)"><h4>再熱</h4><div class="dir">冷完再加熱</div><p>盤管出口約 11 °C、RH 接近飽和，直接送會太冷太濕，所以要加熱回 19–20 °C。再熱量很大，盡量用冷卻水或熱回收，不要用電熱。</p></div>
+</div>
+<div class="call memo" style="margin-top:16px"><b>一句話記住</b>MAU 先把外氣冷到露點以下拿掉水氣，再加熱到送風溫度，全程用焓差算冷量，用露點設計點檢查除濕能力。</div>
+</div>
+<div class="sec">
+<h3>算一次給你看：30,000 CMH 的夏季外氣</h3>
+<p class="lead">用上方計算機的預設值。</p>
+<div class="doc">
+<ol class="flow">
+<li><b>外氣有多濕</b>34 °C、65% RH，含濕量約 <b>22.0 g/kg'</b>。</li>
+<li><b>要冷到幾度</b>目標送風含濕量約 7.8 g/kg'，對應露點約 10–11 °C，所以盤管出口要冷到 <b>11 °C</b>。</li>
+<li><b>盤管冷量</b>用焓差算，總冷量約 <b>555 kW（約 158 RT）</b>。其中顯熱 225 kW、潛熱 329 kW，SHF 只有 0.41。</li>
+<li><b>冷凝水</b>每小時從空氣裡拿掉約 <b>474 kg</b> 的水，等於每天 11 噸多。凝水盤和排水要照這個量設計。</li>
+<li><b>再熱</b>從 11 °C 加熱到 19 °C，要 <b>75.5 kW</b>，送風變成 19 °C、57% RH。</li>
+</ol>
+<div class="call memo"><b>如果只用溫差算會差多少</b>只算 34 → 11 °C 的顯熱，大約只有 225 kW，不到實際冷量的一半。MAU 冷量不夠時，症狀不是溫度高，而是出口露點壓不下來、無塵室濕度慢慢往上爬、DCC 開始有結露警報。</div>
+<div class="call tip"><b>為什麼要分兩段冷卻</b>前段用中溫冰水先把空氣降溫（多半是顯熱），後段才用低溫冰水做除濕。這樣低溫冰水機只要承擔後半段，整體冰水機效率比較好。</div>
+</div>
+</div>
+
+<div class="sec">
 <h3>功能段與線圖狀態點的對應</h3>
 <p class="lead">亮起的功能段為目前季節會動作的設備。夏季 O→C 發生在冰水盤管、C→S 在再熱盤管；冬季 O→H 在預熱盤管、H→S 在加濕段。</p>
 <div class="chartbox"><div class="scroll"><svg id="mau-x" class="mx" viewBox="0 0 940 230" style="min-width:720px" role="img" aria-label="MAU 剖面圖"></svg></div></div>
@@ -34,6 +68,27 @@ html:`<div class="band">
 <div class="lc" style="--c:var(--wb)"><h4>冬季水洗 vs 蒸汽</h4><p>水洗 / 濕膜沿等焓線走，預熱必須加到 hS 對應的溫度，加濕本身幾乎不耗能但需高預熱量與水質管理；蒸汽加濕幾乎垂直上升，預熱只需到接近送風溫度，但蒸汽本身就是熱量。用 純水 / RO 水避免白粉與離子污染。</p></div>
 <div class="lc" style="--c:var(--warn)"><h4>防凍與帶水</h4><p>外氣低於 3–5°C 時，預熱盤管需放在冰水盤管之前並設防凍溫控（低溫開關、全開熱水閥）。冷卻盤管面風速建議 ≤ 2.5 m/s，過高會把冷凝水帶過擋水板，下游濾網與再熱盤管受潮。</p></div>
 </div></div>
+<div class="sec">
+<h3>這些觀念在工作裡用在哪</h3>
+<p class="lead">原理頁講為什麼，後面五個分頁講怎麼做。看完這頁，可以照你手上的工作直接跳過去。</p>
+<div class="doc">
+<div class="scroll"><table class="stack">
+<thead><tr><th>工作</th><th>會用到的觀念</th><th>去哪一頁</th></tr></thead>
+<tbody><tr><td><b>設計選型</b></td><td>用露點或焓值最高的設計點檢查除濕；盤管分段冷卻；再熱用熱回收；風機用終壓損選</td><td><a href="#mau/design">設計選型</a></td></tr><tr><td><b>送審審查</b></td><td>要有夏、冬、過渡季三季狀態點表；用 Q＝m×Δh 驗算盤管；風機曲線標新網和髒網點；濾網等級對 ISO 16890</td><td><a href="#mau/review">送審審查</a></td></tr><tr><td><b>施工安裝</b></td><td>組立完、保溫前先測箱體氣密；每個負壓段凝水盤要有獨立、夠深的存水彎；清潔後才裝 HEPA 和化學濾網</td><td><a href="#mau/build">施工安裝</a></td></tr><tr><td><b>測試試車</b></td><td>用風門模擬髒網驗風量；換季和模式切換時出口露點要穩在 ±0.5 K；HEPA 掃描測漏</td><td><a href="#mau/test">測試試車</a></td></tr><tr><td><b>維運故障</b></td><td>看出口露點和閥位、各段壓差上升速率；壓差異常偏低代表濾網破了或旁通；化學濾網看出口 AMC 決定更換</td><td><a href="#mau/ops">維運故障</a></td></tr></tbody></table></div>
+<div class="recall"><p>MAU 盤管冷量為什麼不能用溫差來算？</p><div>外氣的冷量有一大半是潛熱（凝結水氣）。預設例子裡潛熱 329 kW 比顯熱 225 kW 還大，只算溫差會少算一半以上。</div></div>
+<div class="recall"><p>盤管已經把空氣冷到 11 °C 了，為什麼還要再加熱？</p><div>11 °C 是為了讓水氣凝結出來；直接送出去太冷、RH 接近飽和。再熱到 19 °C，RH 就降到約 57%。</div></div>
+<div class="recall"><p>濾網壓差突然變得比平常低，是好事嗎？</p><div>不是。通常代表濾網破了、脫落，或空氣從旁邊繞過去，下游的 HEPA 或無塵室會被污染。</div></div>
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>MAU 處理 100% 外氣，負責整廠的除濕和正壓。</li>
+<li>除濕能力要用露點或焓值最高的設計點檢查，不是最高乾球溫度。</li>
+<li>盤管冷量用焓差算；台灣外氣的潛熱常常比顯熱還大。</li>
+<li>先冷到露點拿掉水氣，再加熱回送風溫度；再熱盡量用熱回收。</li>
+<li>控制的核心是盤管出口露點，它決定 DCC 會不會結露。</li>
+</ol>
+</section>
+</div>
+</div>
 </div>`,
 init(){
 /* ================= VIEW 4 MAU ================= */

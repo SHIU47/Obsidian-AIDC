@@ -6,6 +6,11 @@ html:`<div class="band">
 <p>背門熱交換器（Rear Door Heat Exchanger）把一片水冷盤管裝在機櫃後門，伺服器排出的熱風穿過盤管後直接降溫回到機房。設計目標通常是<b>出風溫度接近機房溫度（室溫中性）</b>；前提是盤管進水溫度一定要高於機房露點，門上不可以結露。</p></div>
 <div class="key">Q [kW] = 1.163 × V<sub>水</sub> [m³/h] × ΔT [K]</div>
 </div>
+<div class="keys" style="margin-top:18px">
+  <div><b>RDHx 是裝在機櫃後面的冷水盤管</b>伺服器排出的熱風先穿過背門的盤管被冷卻，再回到機房。目標是讓出風溫度接近室溫，機房空調幾乎不用再處理這櫃的熱。</div>
+  <div><b>水溫是在能力和結露之間取捨</b>進水越冷，排熱越多；但盤管表面低於機房露點就會滴水。所以進水溫度要跟著露點走，並留安全餘裕。</div>
+  <div><b>被動門靠伺服器自己的風扇</b>被動門沒有風扇，風量全靠伺服器；型錄能力是在特定風量下測的，一定要用伺服器廠的實際風量重查。</div>
+</div>
 <div class="work">
 <div class="chartbox">
 <div class="scroll"><svg id="rd-svg" viewBox="0 0 640 400" role="img" aria-label="RDHx 機櫃側視與溫度"></svg></div>
@@ -26,6 +31,23 @@ html:`<div class="band">
 <button class="chip" data-rd="p,20,4000,24,50,18,4">被動 20 kW</button><button class="chip" data-rd="a,45,8000,24,50,18,8">主動 45 kW</button><button class="chip" data-rd="p,30,6000,26,60,13,5">進水太冷（結露）</button><button class="chip" data-rd="p,30,6000,24,50,18,1.5">水量不足</button><button class="chip" data-rd="a,20,4500,25,45,20,4">DLC 殘熱 20 kW</button>
 </div></div>
 <div class="grp"><h4>計算結果</h4><div id="rd-res"></div></div>
+</div>
+</div>
+
+<div class="sec">
+<h3>算一次給你看：被動門、每櫃 30 kW</h3>
+<p class="lead">用上方計算機的預設值。</p>
+<div class="doc">
+<ol class="flow">
+<li><b>伺服器排氣多熱</b>機房進風 24 °C、伺服器風量 6,000 CMH → 排氣約 <b>38.9 °C</b>（溫升 14.9 K，約 118 CFM/kW）。</li>
+<li><b>背門能吸走多少</b>進水 18 °C、5 m³/h，盤管效能 ε 約 0.52 → 吸走約 <b>21.8 kW（73%）</b>，門出風約 28.1 °C。</li>
+<li><b>剩下的熱去哪</b>還有約 8.2 kW 回到機房，要由 CRAH 或其他空調處理。</li>
+<li><b>水側</b>出水 21.7 °C，水側 ΔT 3.7 K。</li>
+<li><b>會不會結露</b>機房露點約 12.9 °C，進水比露點高 <b>5.1 K</b>，有足夠餘裕。</li>
+<li><b>背壓</b>被動門約 22 Pa，要請伺服器廠確認風扇推得動。</li>
+</ol>
+<div class="call warn"><b>按「進水太冷」看看</b>進水降到 13 °C、機房 26 °C / 60% 時露點約 17.6 °C，進水比露點低 4.6 K，盤管會滴水。這就是為什麼要用 CDU 做露點追蹤，進水溫度跟著機房露點往上調。</div>
+<div class="call tip"><b>按「水量不足」和「主動 45 kW」比較</b>水量只剩 1.5 m³/h 時，只吸走 53%，水側 ΔT 拉到 9.1 K、出風 31 °C；主動門有自己的風扇，45 kW 仍能吸走 98%，出風回到 24 °C 左右。</div>
 </div>
 </div>
 
@@ -110,6 +132,27 @@ html:`<div class="band">
 <div class="lc" style="--c:var(--cold)"><h4>門的排熱量</h4><div class="eq">Q<sub>門</sub> = ε · C<sub>min</sub> · (T<sub>排氣</sub> − T<sub>進水</sub>)<br>T<sub>出風</sub> = T<sub>排氣</sub> − Q<sub>門</sub> / C<sub>空氣</sub></div><p style="margin-top:8px">驅動力是排氣溫度與進水溫度的差。提高進水溫度（為了露點）會降低能力，要靠加大水量或盤管補回。</p></div>
 <div class="lc" style="--c:var(--ok)"><h4>水量</h4><div class="eq">V<sub>水</sub> [m³/h] = Q<sub>門</sub> / (1.163 × ΔT<sub>水</sub>)</div><p style="margin-top:8px">例：30 kW、水 ΔT 5 K → 約 5.2 m³/h（約 86 LPM）。水量太小時出水溫度逼近排氣溫度，盤管後段沒有作用。</p></div>
 </div></div>
+<div class="sec">
+<h3>這些觀念在工作裡用在哪</h3>
+<p class="lead">原理頁講為什麼，後面五個分頁講怎麼做。看完這頁，可以照你手上的工作直接跳過去。</p>
+<div class="doc">
+<div class="scroll"><table class="stack">
+<thead><tr><th>工作</th><th>會用到的觀念</th><th>去哪一頁</th></tr></thead>
+<tbody><tr><td><b>設計選型</b></td><td>先定空氣側負載和機房露點；用伺服器實際風量查型錄；決定被動或主動；進水用 CDU 露點追蹤</td><td><a href="#rdhx/design">設計選型</a></td></tr><tr><td><b>送審審查</b></td><td>選型報告要用案場風量；要有露點控制邏輯和感測器故障時的動作；被動門背壓要伺服器廠確認</td><td><a href="#rdhx/review">送審審查</a></td></tr><tr><td><b>施工安裝</b></td><td>機櫃盲板和側封先做；門不參與沖洗；裝好後全行程開關門檢查軟管</td><td><a href="#rdhx/build">施工安裝</a></td></tr><tr><td><b>測試試車</b></td><td>用水側流量和進出水溫差算實際能力；量門出風上中下三點；模擬露點上升</td><td><a href="#rdhx/test">測試試車</a></td></tr><tr><td><b>維運故障</b></td><td>看水側 ΔT 和出風溫度分辨水量不足或髒污氣鎖；換伺服器要重算風量背壓</td><td><a href="#rdhx/ops">維運故障</a></td></tr></tbody></table></div>
+<div class="recall"><p>被動門的型錄能力為什麼不能直接用？</p><div>型錄是在特定風量下測的。被動門沒有風扇，實際風量由伺服器決定，要用伺服器廠的風量重查。</div></div>
+<div class="recall"><p>背門出風上段比較熱，最可能是什麼原因？</p><div>盤管上段氣鎖或水量不足。先檢查頂部排氣，再核對水量。</div></div>
+<div class="recall"><p>水側 ΔT 很小但出風還是很熱，代表什麼？</p><div>水有流過但沒帶走熱，通常是盤管鰭片髒污或氣鎖，不是水量不足。</div></div>
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>RDHx 讓伺服器熱風在背門就被冷卻，出風接近室溫。</li>
+<li>進水溫度越冷排熱越多，但要高於機房露點並留餘裕。</li>
+<li>被動門風量看伺服器，型錄能力要用實際風量重查。</li>
+<li>機櫃盲板和側封沒做好，熱風會繞過盤管。</li>
+<li>實際能力用水側流量和溫差算，不是看出風溫度。</li>
+</ol>
+</section>
+</div>
+</div>
 </div>`,
 init(){
 const rdP={p:{UA:1.7,dp:22,name:'被動式'},a:{UA:3.4,dp:0,name:'主動式'}};

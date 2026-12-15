@@ -18,6 +18,11 @@ html:`<div class="band">
 <button class="chip" data-fsstep="4">5. 澄清與閉環追蹤</button>
 <button class="chip" data-fsstep="5">6. 核定下單與進場比對</button>
 </div>
+<div class="keys" style="margin-top:18px">
+  <div><b>訂貨前把規格和界面鎖死</b>關鍵設備製造要好幾個月；送審的目的，是在下單前確認選型符合案場條件，並一次釐清跨專業界面。</div>
+  <div><b>沒拿到 A 或 B 不能下單</b>C 退回重送、D 拒絕，都不能採購或施工；B 級的修正條件沒閉環前，不能隱蔽或試車。</div>
+  <div><b>長交期從進場日往回推</b>用目標進場日扣掉製造、測試、運輸和兩輪審查的時間，算出最晚哪一天要第一次送審。</div>
+</div>
 <div class="work">
 <div class="card" id="flowsub-stepbox"></div>
 <div class="card">
@@ -31,6 +36,21 @@ html:`<div class="band">
 <div id="flowsub-grdbox"></div>
 </div>
 </div>
+</div>
+</div>
+
+<div class="sec">
+<h3>算一次給你看：冰水主機最晚哪天要送審</h3>
+<p class="lead">用上方長交期試算的預設值。</p>
+<div class="doc">
+<ol class="flow">
+<li><b>目標進場</b>開工後第 210 天設備要到場。</li>
+<li><b>製造、測試、運輸</b>18 週 ＝ <b>126 天</b>，從核定並付訂金後才開始算。</li>
+<li><b>審查往返</b>每次審查 14 天，假設退一次重送，共審兩次 ＝ 28 天，加上承商修正 10 天，共 <b>38 天</b>。</li>
+<li><b>總前置時間</b>126 ＋ 38 ＝ 164 天。</li>
+<li><b>最晚首次送審</b>210 − 164 ＝ 開工第 <b>46 天</b>。晚一天送，進場就晚一天，除非壓縮審查或製造時間。</li>
+</ol>
+<div class="call warn"><b>把退件次數調成 2 次看看</b>多一輪審查（14 天）和修正（10 天），首次送審要再提前約 24 天。招標時就要把這段時間排進去，不能假設一次就過。</div>
 </div>
 </div>
 
@@ -65,6 +85,27 @@ html:`<div class="band">
 <tr><td><b>施工與測試計畫</b></td><td>Method Statement / Test Plan</td><td>吊裝計畫、水壓試驗、化學沖洗、FAT/TAB/Cx 測試程序書與校正證明</td></tr>
 <tr><td><b>實物樣品</b></td><td>Sample</td><td>保溫包覆樣品、管路支吊架樣品、潔淨室庫板與密封膠樣品</td></tr>
 </tbody></table></div>
+</div>
+<div class="sec">
+<h3>這些觀念在工作裡用在哪</h3>
+<p class="lead">原理頁講為什麼，後面五個分頁講怎麼做。看完這頁，可以照你手上的工作直接跳過去。</p>
+<div class="doc">
+<div class="scroll"><table class="stack">
+<thead><tr><th>工作</th><th>會用到的觀念</th><th>去哪一頁</th></tr></thead>
+<tbody><tr><td><b>設計選型</b></td><td>招標就定好八大類送審的時機和門檻；長交期設備由進場日倒推；先鎖基礎荷重、接管座標和電氣容量</td><td><a href="#flowsub/design">設計選型</a></td></tr><tr><td><b>送審審查</b></td><td>收件先做五分鐘形式初篩；核對冷卻水溫、積垢係數、認證和壓降總和；空調只審熱工、壓降和控制</td><td><a href="#flowsub/review">送審審查</a></td></tr><tr><td><b>施工安裝</b></td><td>守住 A/B/C/D 的採購和施工權限；重送附 CRM 並雲狀標示；核定後把真實尺寸回填 CSD/SEM 才發 AFC</td><td><a href="#flowsub/build">施工安裝</a></td></tr><tr><td><b>測試試車</b></td><td>FAT 計畫測試前 21–30 天核定；FAT 沒過不簽放行；從核定送審抓壓降、Q-H 曲線和 Cv 當試車基準</td><td><a href="#flowsub/test">測試試車</a></td></tr><tr><td><b>維運故障</b></td><td>移交前收斂所有 RFI 和變更；O&amp;M 只收最新核定版；保固索賠靠送審、FAT 和維運紀錄形成證據鏈</td><td><a href="#flowsub/ops">維運故障</a></td></tr></tbody></table></div>
+<div class="recall"><p>B 級「修正後核定」可以先下單嗎？</p><div>可以下單，但修正條件要列管；條件沒閉環前不能隱蔽或試車。C、D 級不能下單也不能進場。</div></div>
+<div class="recall"><p>送審資料用的是型錄標準工況，不是案場條件，怎麼處理？</p><div>形式初篩就退件，不起算審查天數，要求用案場條件重新選型。</div></div>
+<div class="recall"><p>重送 Rev.1 時，複審要從頭全部再看一次嗎？</p><div>不用。承商要附意見回覆矩陣（CRM）並雲狀標示修改處，複審只核修正的地方。</div></div>
+<section class="recap"><h3>這頁要記住的 5 件事</h3>
+<ol>
+<li>送審要在下單前把規格和界面鎖死。</li>
+<li>A、B 級才能下單；C、D 級不能採購或施工。</li>
+<li>長交期設備由進場日倒推最晚送審日。</li>
+<li>重送要附 CRM，並雲狀標示修改處。</li>
+<li>核定後的真實尺寸要回填施工圖。</li>
+</ol>
+</section>
+</div>
 </div>
 </div>`,
 init(){
