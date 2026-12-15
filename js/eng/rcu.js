@@ -49,6 +49,54 @@ ${HV.fig.layers([
 </details>
 </section>
 
+<section><h3>完整選型算例：風機熱怎麼算、盤管要做多少冷量</h3>
+<p class="gist">把空氣走一圈的溫度畫出來就懂了：盤管降溫，風機和室內各把溫度拉回來一段；盤管要拿掉的熱 = 室內熱 + 風機熱。</p>
+<div class="chartbox"><div class="scroll"><svg viewBox="0 0 600 270" style="width:100%;min-width:500px;height:auto" role="img" aria-label="RCU 空氣循環一圈的溫度變化：回風 22 °C、盤管後 17.0 °C、風機後 18.3 °C、室內吸熱回到 22 °C">
+  <path d="M50 30V220H580" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+  <g font-size="11" fill="var(--mute)" text-anchor="end"><text x="44" y="223">16</text><text x="44" y="173">18</text><text x="44" y="123">20</text><text x="44" y="73">22 °C</text></g>
+  <path d="M50 70H580" stroke="var(--line)" stroke-dasharray="3 4"/>
+  <path d="M70 70H160" stroke="var(--mute)" stroke-width="3"/>
+  <path d="M160 70L250 195" stroke="var(--cold)" stroke-width="3"/>
+  <path d="M250 195H290" stroke="var(--mute)" stroke-width="3"/>
+  <path d="M290 195L350 162" stroke="var(--hot)" stroke-width="3"/>
+  <path d="M350 162H440" stroke="var(--mute)" stroke-width="3"/>
+  <path d="M440 162L560 70" stroke="var(--hot)" stroke-width="3"/>
+  <g fill="var(--panel)" stroke="var(--ink)" stroke-width="1.6"><circle cx="70" cy="70" r="4"/><circle cx="250" cy="195" r="4"/><circle cx="350" cy="162" r="4"/><circle cx="560" cy="70" r="4"/></g>
+  <text x="70" y="58" font-size="11" fill="var(--ink)">回風 22.0</text>
+  <text x="250" y="212" font-size="11" fill="var(--ink)" text-anchor="middle">盤管出 17.0</text>
+  <text x="356" y="178" font-size="11" fill="var(--ink)">送風 18.3</text>
+  <text x="212" y="120" font-size="11.5" font-weight="700" fill="var(--cold)">盤管 −5.0 K</text>
+  <text x="212" y="135" font-size="10.5" fill="var(--mute)">拿掉 121.7 kW</text>
+  <text x="300" y="212" font-size="11.5" font-weight="700" fill="var(--hot)">風機 +1.3 K（31.7 kW）</text>
+  <text x="508" y="128" font-size="11.5" font-weight="700" fill="var(--hot)">室內 +3.7 K</text>
+  <text x="508" y="143" font-size="10.5" fill="var(--mute)">90 kW</text>
+  <g font-size="11" fill="var(--mute)" text-anchor="middle"><text x="115" y="250">濾網段</text><text x="205" y="250">盤管</text><text x="320" y="250">風機</text><text x="395" y="250">風管 + HEPA</text><text x="500" y="250">無塵室</text></g>
+  <g stroke="var(--line)"><path d="M160 228V238M250 228V238M290 228V238M350 228V238M440 228V238"/></g>
+</svg></div></div>
+<div class="call memo"><b>風機溫升一行公式</b><code>ΔT_fan [K] = ΔP [Pa] ÷ (η × 1,210)</code>，1,210 是空氣的 ρ × cp（J/m³·K）。全壓 950 Pa、總效率 0.60 → 1.3 K；只要風管裡的風機和馬達都在氣流中，這 1.3 K 一定要由盤管拿掉。</div>
+<details class="more"><summary>展開：ISO 7 製程室 RCU 選型六步算例（含風機熱推導）</summary>
+<p>條件：ISO 7 製程室 400 m²、淨高 3 m，換氣 60 ACH，室內顯熱 90 kW（機台、照明、人員合計），室內 22 °C / 45% RH（露點約 9.6 °C）。混流式 RCU 直送末端 HEPA，EC 風機陣列（馬達在氣流中）。條件數值為示範值 <span class="tag est">⚠ 示範值</span>。</p>
+<ol>
+<li><b>循環風量</b>：<code>Q = 400 × 3 × 60 = 72,000 CMH = 20 m³/s</code>。</li>
+<li><b>送風溫差</b>：<code>ΔT_room = 90 ÷ (1.21 × 20) = 3.7 K</code> → 送風 18.3 °C。風量大、溫差小，這是無塵室的常態。</li>
+<li><b>系統全壓（全部用終阻）</b>：初效終阻 100 ＋ 中效終阻 200 ＋ 盤管 120 ＋ 箱體各段 80 ＋ 風管 150 ＋ 末端 HEPA 終阻 300 = <b>950 Pa</b> <span class="tag est">⚠ 依型錄</span>，落在本章混流式 600–1,000 Pa 範圍。</li>
+<li><b>風機熱</b>：輸入電功率 <code>P = 20 × 950 ÷ 0.60 = 31.7 kW</code>（EC 風機＋馬達總效率 0.60 <span class="tag est">⚠ 依型錄</span>）。換成溫升：<code>ΔT = P ÷ (1.21 × Q) = ΔP ÷ (η × 1,210) = 950 ÷ 726 = 1.3 K</code>。推導就是把 <code>P = Q × ΔP ÷ η</code> 代進 <code>Q_s = 1.21 × Q × ΔT</code>，風量會消掉，所以溫升只和全壓、效率有關。</li>
+<li><b>盤管冷量</b>：<code>Q_coil = 90 + 31.7 = 121.7 kW</code>，風機熱佔 26%（本章經驗範圍 15–35%）。抽風式（風機在盤管後）時，盤管出風要再低 1.3 K：<code>18.3 − 1.3 = 17.0 °C</code>，盤管進出 22.0 → 17.0 °C。</li>
+<li><b>盤管與冰水</b>：
+  <ul>
+  <li>迎面風速取 2.2 m/s → 迎風面積 <code>20 ÷ 2.2 = 9.1 m²</code>。</li>
+  <li>中溫冰水 14 / 19 °C：14 °C 比露點 9.6 °C 高 4.4 K，乾盤管不結露。</li>
+  <li>水量 <code>121.7 ÷ (1.163 × 5) = 20.9 m³/h</code>。</li>
+  <li>出風 17.0 °C 與進水 14 °C 只差 3 K，要用選型軟體確認排數夠 <span class="tag est">⚠ 依選型軟體</span>。</li>
+  </ul></li>
+</ol>
+<p><b>馬達不在氣流中時</b>：只有軸功率變成空氣的熱，馬達損失散在機房；EC 風機陣列的馬達通常在氣流中，以輸入電功率計。裕度只加一層：本例全壓已全部用終阻，冷量就不要再乘一次安全係數。</p>
+</details>
+</section>
+
+<div class="recall"><p>RCU 全壓 950 Pa、風機與馬達總效率 0.60，空氣經過風機溫度升多少？為什麼和風量無關？</p><div>ΔT = ΔP ÷ (η × 1,210) = 950 ÷ 726 ≈ 1.3 K。風機熱 P = Q × ΔP ÷ η，空氣溫升 = P ÷ (1.21 × Q)，風量 Q 上下相消。</div></div>
+<div class="recall"><p>上例室內顯熱 90 kW，盤管要做多少冷量？抽風式時盤管出風溫度要比送風低多少？</p><div>90 + 31.7 = 121.7 kW；風機在盤管後面會加熱 1.3 K，所以盤管出風要比 18.3 °C 送風再低 1.3 K，約 17.0 °C。</div></div>
+
 <section><h3>箱體功能段與盤管防結露設計</h3>
 <p class="gist">依潔淨度和夾層空間，選擇直接送風或 RCU 加 FFU 靜壓箱的配置；風機優先選直驅 EC 陣列。</p>
 ${HV.fig.tree({

@@ -105,7 +105,42 @@ ${HV.fig.bars([
   ['洗滌塔終期',1300,'var(--hot)'],
   ['煙囪＋出口',170]
 ],{unit:'Pa',label:'AEX 系統最不利路徑全壓組成（合計約 2,235 Pa）'})}
+<div class="chartbox"><div class="scroll"><svg viewBox="0 0 600 300" style="width:100%;min-width:500px;height:auto" role="img" aria-label="排氣系統沿程全壓：從機台 −250 Pa 一路往下到洗滌塔後 −2,064 Pa，風機拉回 +170 Pa，煙囪出口回到 0">
+${(()=>{const pts=[['機台',0],['POC',-250],['支管末',-360],['次主管末',-504],['主管末',-764],['洗滌塔後',-2064],['風機出口',171],['煙囪出口',0]];
+const X=i=>70+i*68,Y=p=>60-p/2300*190*1.0+0;
+let s='<path d="M60 '+Y(0)+'H580" stroke="var(--ink)" stroke-width="1.2"/><text x="584" y="'+(Y(0)+4)+'" font-size="10.5" fill="var(--mute)">0</text>';
+s+='<g font-size="10.5" fill="var(--mute)" text-anchor="end">'+[-500,-1000,-1500,-2000].map(p=>'<path d="M60 '+Y(p)+'H580" stroke="var(--line)" stroke-dasharray="3 4"/><text x="56" y="'+(Y(p)+4)+'">'+p+'</text>').join('')+'</g>';
+s+='<rect x="'+(X(4)+6)+'" y="'+(Y(-764)+4)+'" width="'+(68-12)+'" height="'+(Y(-2064)-Y(-764)-8)+'" fill="var(--hot)" fill-opacity=".10"/>';
+let d='';pts.forEach(([t,p],i)=>{d+=(i?'L':'M')+X(i)+' '+Y(p)});
+s+='<path d="'+d+'" fill="none" stroke="var(--brand)" stroke-width="2.6"/>';
+pts.forEach(([t,p],i)=>{s+='<circle cx="'+X(i)+'" cy="'+Y(p)+'" r="4" fill="var(--panel)" stroke="var(--brand)" stroke-width="2"/>';
+s+='<text x="'+X(i)+'" y="'+(p<-1000?Y(p)+20:Y(p)-10)+'" font-size="10.5" fill="var(--ink)" text-anchor="middle">'+p+'</text>';
+s+='<text x="'+X(i)+'" y="292" font-size="10.5" fill="var(--mute)" text-anchor="middle">'+t+'</text>'});
+s+='<text x="'+(X(4)+42)+'" y="'+Y(-1400)+'" font-size="11" font-weight="700" fill="var(--hot)">洗滌塔</text><text x="'+(X(4)+42)+'" y="'+(Y(-1400)+14)+'" font-size="10.5" fill="var(--hot)">−1,300</text>';
+s+='<text x="'+(X(5)+40)+'" y="'+Y(-1000)+'" font-size="11" font-weight="700" fill="var(--brand)">風機 +2,235</text>';
+s+='<text x="64" y="20" font-size="11" fill="var(--mute)">全壓（相對大氣，Pa）：風機前全部是負壓，酸氣不會往外漏</text>';
+return s})()}
+</svg></div></div>
 <div class="call memo"><b>N+1 的風機要用「少一台」來選</b>平常 3 台一起低速跑，跳一台時剩下 2 台必須在 100% 轉速內撐住全部風量和全壓，所以每台的額定點是「總風量 ÷ N、系統全壓」。</div>
+<div class="chartbox"><div class="scroll"><svg viewBox="0 0 600 340" style="width:100%;min-width:500px;height:auto" role="img" aria-label="N+1 並聯風機曲線：3 台 93% 與 2 台 100% 都交在 60,000 CMH；跳一台瞬間 2 台 93% 交在 56,000 CMH、1,948 Pa">
+${(()=>{const TP=2235,X=q=>60+q/80000*480,Y=h=>250-h/3200*210;
+const fan=(N,n)=>{let d='';for(let q=0;q<=80000;q+=1000){const x=q/N/30000,h=TP*(n*n*1.3-0.3*x*x);if(h<0)break;d+=(d?'L':'M')+X(q).toFixed(1)+' '+Y(h).toFixed(1)}return d};
+let sys='';for(let q=0;q<=80000;q+=1000){const h=TP*(q/60000)**2;if(h>3200)break;sys+=(sys?'L':'M')+X(q).toFixed(1)+' '+Y(h).toFixed(1)}
+let s='<path d="M60 40V250H540" fill="none" stroke="var(--ink)" stroke-width="1.2"/>';
+s+='<g font-size="10.5" fill="var(--mute)" text-anchor="end">'+[0,1000,2000,3000].map(h=>'<text x="54" y="'+(Y(h)+4)+'">'+h+'</text>').join('')+'</g>';
+s+='<g font-size="10.5" fill="var(--mute)" text-anchor="middle">'+[0,20000,40000,60000,80000].map(q=>'<text x="'+X(q)+'" y="266">'+q.toLocaleString()+'</text>').join('')+'</g>';
+s+='<text x="64" y="32" font-size="11" fill="var(--mute)">全壓 (Pa)</text><text x="540" y="284" font-size="11" fill="var(--mute)" text-anchor="end">總風量 (CMH)</text>';
+s+='<text x="60" y="308" font-size="11.5" fill="var(--ink)"><tspan font-weight="700">A</tspan>：平時 3 台 93%，或跳機後 2 台追回 100%，都交在 60,000 CMH、2,235 Pa</text>';
+s+='<text x="60" y="328" font-size="11.5" fill="var(--hot)"><tspan font-weight="700">B</tspan>：跳一台的瞬間，剩 2 台仍在 93%，掉到 56,000 CMH、1,948 Pa</text>';
+s+='<path d="'+sys+'" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 4"/>';
+s+='<path d="'+fan(2,1)+'" fill="none" stroke="var(--brand)" stroke-width="2.2"/>';
+s+='<path d="'+fan(3,0.934)+'" fill="none" stroke="var(--ok)" stroke-width="2.2"/>';
+s+='<path d="'+fan(2,0.934)+'" fill="none" stroke="var(--hot)" stroke-width="2.2"/>';
+s+='<circle cx="'+X(60000)+'" cy="'+Y(2235)+'" r="6" fill="var(--brand)"/><text x="'+(X(60000)-10)+'" y="'+(Y(2235)-12)+'" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="end">A</text>';
+s+='<circle cx="'+X(56022)+'" cy="'+Y(1948)+'" r="6" fill="var(--hot)"/><text x="'+(X(56022)+10)+'" y="'+(Y(1948)+22)+'" font-size="13" font-weight="700" fill="var(--hot)">B</text>';
+s+='<g font-size="10.5"><text x="544" y="'+(Y(1714)+4)+'" fill="var(--brand)">2 台 100%</text><text x="544" y="'+(Y(2003)+4)+'" fill="var(--ok)">3 台 93%</text><text x="544" y="'+(Y(1341)+4)+'" fill="var(--hot)">2 台 93%</text><text x="'+X(30000)+'" y="'+Y(450)+'" fill="var(--ink)">系統曲線 H ∝ Q²</text></g>';
+return s})()}
+</svg></div></div>
 <details class="more"><summary>展開：AEX 60,000 CMH 逐段算例、風機軸功率與 N+1 跳機後工作點</summary>
 <p>條件：AEX 系統總風量 <b>60,000 CMH</b>，40 台機台、每台 1,500 CMH；最不利路徑為「POC → 支管 15 m → 次主管 40 m（8 台合流）→ 主管 120 m → 洗滌塔 → 風機 → 煙囪 25 m」。</p>
 <p>PP / FRP 風管粗糙度取 0.03 mm、空氣 ρ = 1.2 kg/m³、ν = 1.5 × 10⁻⁵ m²/s，摩擦係數用 Swamee-Jain 式。機台台數、管長、ΣK 為示範值 <span class="tag est">⚠ 示範值</span>。</p>

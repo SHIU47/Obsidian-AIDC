@@ -96,6 +96,21 @@ ${HV.fig.compare(
   {label:'MAU 1 ACH 粗估與雙迴路精算對照'}
 )}
 <div class="call memo"><b>數門扇 30 秒快速公式</b><code>Q_MAU = max(總製程排氣 + 門扇數 × 每扇漏風量 + 10–15% 裕度, 人員新風 ASHRAE 62.1)</code>。單開氣密門抓 150–250 CMH/扇、雙開氣密門抓 300–500 CMH/扇（15 Pa 基準，經驗值；縫寬 2.5 mm 約 300、4 mm 約 490，見上節算例）。</div>
+<div class="chartbox"><div class="scroll"><svg viewBox="0 0 600 280" style="width:100%;min-width:500px;height:auto" role="img" aria-label="15 Pa 下門縫寬度與每扇漏風量：雙開門 2.5 mm 約 304 CMH、4 mm 約 487 CMH；單開門 2.5 mm 約 181 CMH">
+${(()=>{const X=w=>60+(w-1.5)/3*470,Y=q=>230-q/600*190,dbl=w=>3020*10.4*w/1000*Math.sqrt(15),sgl=w=>3020*6.2*w/1000*Math.sqrt(15);
+let s='<path d="M60 30V230H540" fill="none" stroke="var(--ink)" stroke-width="1.2"/>';
+s+='<rect x="60" y="'+Y(500)+'" width="470" height="'+(Y(300)-Y(500))+'" fill="var(--brand)" fill-opacity=".08"/><text x="66" y="'+(Y(500)+14)+'" font-size="10.5" fill="var(--brand)">雙開門快速值 300–500</text>';
+s+='<rect x="60" y="'+Y(250)+'" width="470" height="'+(Y(150)-Y(250))+'" fill="var(--ok)" fill-opacity=".10"/><text x="66" y="'+(Y(150)-6)+'" font-size="10.5" fill="var(--ok)">單開門快速值 150–250</text>';
+s+='<g font-size="10.5" fill="var(--mute)" text-anchor="end">'+[0,200,400,600].map(q=>'<text x="54" y="'+(Y(q)+4)+'">'+q+'</text>').join('')+'</g>';
+s+='<g font-size="10.5" fill="var(--mute)" text-anchor="middle">'+[1.5,2.5,3.5,4.5].map(w=>'<text x="'+X(w)+'" y="246">'+w+'</text>').join('')+'</g>';
+s+='<text x="64" y="22" font-size="11" fill="var(--mute)">每扇漏風量 (CMH, 15 Pa)</text><text x="530" y="266" font-size="11" fill="var(--mute)" text-anchor="end">平均縫寬 (mm)</text>';
+s+='<path d="M'+X(1.5)+' '+Y(dbl(1.5))+'L'+X(4.5)+' '+Y(dbl(4.5))+'" stroke="var(--brand)" stroke-width="2.6"/>';
+s+='<path d="M'+X(1.5)+' '+Y(sgl(1.5))+'L'+X(4.5)+' '+Y(sgl(4.5))+'" stroke="var(--ok)" stroke-width="2.6"/>';
+s+='<text x="'+X(3)+'" y="'+(Y(dbl(3))+22)+'" font-size="11" font-weight="700" fill="var(--brand)">雙開門（周長 10.4 m）</text>';
+s+='<text x="'+X(3)+'" y="'+(Y(sgl(3))+22)+'" font-size="11" font-weight="700" fill="var(--ok)">單開門（周長 6.2 m）</text>';
+[[2.5,dbl,'304'],[4,dbl,'487'],[2.5,sgl,'181']].forEach(([w,f,t])=>{s+='<circle cx="'+X(w)+'" cy="'+Y(f(w))+'" r="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><text x="'+(X(w)-8)+'" y="'+(Y(f(w))-10)+'" font-size="11" font-weight="700" fill="var(--ink)" text-anchor="end">'+t+'</text>'});
+return s})()}
+</svg></div></div>
 <details class="more"><summary>展開：三大 1 ACH 踩雷情境與雙迴路實務分工</summary>
 <div class="scroll"><table class="stack">
 <thead><tr><th>情境</th><th>無腦抓 1 ACH 會發生什麼事？</th><th>正確工程處理方式</th></tr></thead>

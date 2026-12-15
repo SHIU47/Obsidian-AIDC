@@ -27,7 +27,8 @@
 |:--|:--|:--|
 | 1 | A–E 補寫 | ✅ piping 風壓基礎、dcc 循環風量推冷量＋空氣線圖、ffu ISO/覆蓋率/ACH、pressure 人員新風；題庫各 +2～3 題；ffu/rcu/exhaust/mau 加連結 |
 | 2 | 6 章盤點 → 使用者挑選 → 補寫 | ✅ 使用者選 §5 第 1、2、4、3、8（滲漏矛盾）項：scrubber 塔徑/NTU×HTU/L/G/加藥/排放算例＋塔體示意圖；exhaust 60,000 CMH 逐段壓損→風機全壓＋N+1 跳機工作點；amc ppb→年負荷→壽命、旁通計算；pressure 雙開門快速值改 300–500 CMH 並補拆解；題庫 +7 |
-| 3 | §5 其餘項目 | ⏸ 未選：scrubber 沸石轉輪/RTO LEL、rcu 風機熱＋選型算例、ffu 靜壓加總/噪音/採樣點、pressure 風壓煙囪效應與 140 kW 焓差假設（Δh ≈ 60 kJ/kg 未寫明） |
+| 3 | RCU / FFU / RTO ＋ 教學 SVG | ✅ rcu 風機熱 ΔT=ΔP/(η·1210)＋ISO 7 選型算例（溫度階梯圖）；ffu 靜壓逐項（堆疊圖）、風機/系統曲線工作點、噪音疊加、ISO 14644-1:2015 表 A.1 採樣點（500 m² → 26 點）；scrubber 轉輪濃縮＋LEL＋RTO 自持燃燒（流程圖、LEL 刻度）；補 Phase 2 教學圖：exhaust 沿程全壓圖、N+1 風機曲線、amc 穿透曲線、pressure 縫寬–漏風圖；題庫 +6 |
+| 4 | 尚未處理 | ⏸ pressure 風壓／煙囪效應、1 ACH 案例 140 kW 焓差假設（反推 Δh ≈ 60 kJ/kg，未寫入）；amc 加速測試換算、exhaust 水封與 SMACNA 洩漏等級、rcu 水封、ffu LCC 換網 |
 
 ## 5. 6 章盤點結果（agent 2026-12-15，供使用者挑選）
 

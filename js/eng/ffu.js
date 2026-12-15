@@ -87,6 +87,67 @@ ${HV.fig.bars([
 </details>
 </section>
 
+<section><h3>靜壓逐項加總、風機工作點、噪音疊加與採樣點數</h3>
+<p class="gist">FFU 的靜壓是「濾網＋回風路徑」加起來；濾網會從新到舊變髒，所以要看工作點怎麼在風機曲線上移動，才知道轉速餘裕夠不夠。</p>
+<div class="chartbox"><div class="scroll"><svg viewBox="0 0 600 150" style="width:100%;min-width:500px;height:auto" role="img" aria-label="FFU 靜壓組成：新濾網 150 Pa、髒濾網 250 Pa">
+  <text x="10" y="48" font-size="12" font-weight="600" fill="var(--ink)">新濾網</text>
+  <text x="10" y="98" font-size="12" font-weight="600" fill="var(--ink)">終期（髒）</text>
+  <g transform="translate(90,30)">
+    <rect width="${100*1.8}" height="28" fill="var(--brand)"/><rect x="${100*1.8}" width="${30*1.8}" height="28" fill="var(--cold)"/><rect x="${130*1.8}" width="${10*1.8}" height="28" fill="var(--ok)"/><rect x="${140*1.8}" width="${10*1.8}" height="28" fill="var(--mute)"/>
+    <text x="${150*1.8+8}" y="19" font-size="12" font-weight="700" fill="var(--ink)">150 Pa</text>
+  </g>
+  <g transform="translate(90,80)">
+    <rect width="${200*1.8}" height="28" fill="var(--brand)"/><rect x="${200*1.8}" width="${30*1.8}" height="28" fill="var(--cold)"/><rect x="${230*1.8}" width="${10*1.8}" height="28" fill="var(--ok)"/><rect x="${240*1.8}" width="${10*1.8}" height="28" fill="var(--mute)"/>
+    <text x="${250*1.8+8}" y="19" font-size="12" font-weight="700" fill="var(--ink)">250 Pa</text>
+  </g>
+  <g font-size="11" fill="var(--ink)"><rect x="90" y="124" width="12" height="12" fill="var(--brand)"/><text x="106" y="134">HEPA / ULPA 濾網 100 → 200</text><rect x="290" y="124" width="12" height="12" fill="var(--cold)"/><text x="306" y="134">DCC 30</text><rect x="370" y="124" width="12" height="12" fill="var(--ok)"/><text x="386" y="134">回風夾道 10</text><rect x="470" y="124" width="12" height="12" fill="var(--mute)"/><text x="486" y="134">高架地板 10</text></g>
+</svg></div></div>
+<div class="chartbox"><div class="scroll"><svg viewBox="0 0 600 290" style="width:100%;min-width:500px;height:auto" role="img" aria-label="FFU 風機曲線與系統曲線：髒濾網在 75% 轉速、新濾網定風量時約 61% 轉速、新濾網定轉速時風量變多">
+${(()=>{const X=q=>60+q/0.8*480,Y=h=>240-h/500*200,H0=520,a=157.2;
+const fan=n=>{let d='';for(let q=0;q<=0.8;q+=0.02){const h=n*n*H0-a*q*q;if(h<0)break;d+=(d?'L':'M')+X(q).toFixed(1)+' '+Y(h).toFixed(1)}return d};
+const sys=fp=>{let d='';for(let q=0;q<=0.8;q+=0.02){const h=fp*q/0.52+50*(q/0.52)**2;if(h>500)break;d+=(d?'L':'M')+X(q).toFixed(1)+' '+Y(h).toFixed(1)}return d};
+let s='<path d="M60 40V240H540" fill="none" stroke="var(--ink)" stroke-width="1.2"/>';
+s+='<g font-size="11" fill="var(--mute)" text-anchor="end">'+[0,100,200,300,400,500].map(h=>'<text x="54" y="'+(Y(h)+4)+'">'+h+'</text>').join('')+'</g>';
+s+='<g font-size="11" fill="var(--mute)" text-anchor="middle">'+[0,0.2,0.4,0.6,0.8].map(q=>'<text x="'+X(q)+'" y="256">'+q+'</text>').join('')+'</g>';
+s+='<text x="64" y="32" font-size="11" fill="var(--mute)">靜壓 (Pa)</text><text x="540" y="274" font-size="11" fill="var(--mute)" text-anchor="end">單台風量 (m³/s)</text>';
+s+='<path d="'+fan(1)+'" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="'+fan(0.75)+'" fill="none" stroke="var(--brand)" stroke-width="2"/><path d="'+fan(0.61)+'" fill="none" stroke="var(--brand)" stroke-width="2" stroke-dasharray="6 4"/>';
+s+='<path d="'+sys(200)+'" fill="none" stroke="var(--hot)" stroke-width="2"/><path d="'+sys(100)+'" fill="none" stroke="var(--ok)" stroke-width="2"/>';
+const pt=(q,h,c,t,dx,dy,an)=>'<circle cx="'+X(q)+'" cy="'+Y(h)+'" r="5" fill="'+c+'"/><text x="'+(X(q)+dx)+'" y="'+(Y(h)+dy)+'" font-size="11" fill="var(--ink)" text-anchor="'+(an||'start')+'">'+t+'</text>';
+s+=pt(0.52,250,'var(--hot)','髒濾網 75% 轉速',8,-8);
+s+=pt(0.52,150,'var(--ok)','新濾網定風量 61%',8,16);
+s+=pt(0.685,219,'var(--warn)','定轉速：風量 +32%',8,-10);
+s+=pt(0.52,477,'var(--ink)','100% 轉速可到 477 Pa（餘裕）',8,-6);
+s+='<g font-size="10.5"><text x="'+X(0.34)+'" y="'+Y(55)+'" fill="var(--ok)">新濾網系統曲線</text><text x="'+X(0.22)+'" y="'+Y(150)+'" fill="var(--hot)">髒濾網系統曲線</text></g>';
+return s})()}
+</svg></div></div>
+<div class="call memo"><b>為什麼設計點要壓在 70–80% 轉速</b>濾網從新到髒，同樣風量要的靜壓從 150 Pa 升到 250 Pa；設計點放在 75% 轉速，100% 轉速時還能多撐到約 477 Pa，留給濾網更髒和鄰台故障補風。</div>
+${HV.fig.bars([
+  ['1 台',50,'var(--mute)'],
+  ['2 台',53],
+  ['4 台',56],
+  ['10 台',60,'var(--hot)']
+],{unit:'dBA',label:'同樣 50 dBA 的聲源疊加：台數加倍 +3 dB'})}
+<details class="more"><summary>展開：靜壓逐項、工作點移動、FFU 耗電變化、噪音疊加與採樣點數</summary>
+<p>延續上節 500 m² ISO 6 算例（105 台、單台 0.52 m³/s、總效率 0.55）。各項壓損與風機曲線為示範值 <span class="tag est">⚠ 示範值：實際依型錄與風機曲線</span>。</p>
+<ol>
+<li><b>靜壓逐項</b>：HEPA 新網 100 Pa、終期抓 2 倍 200 Pa；DCC 乾盤管 30 Pa、回風夾道 10 Pa、高架地板 10 Pa。新網合計 <b>150 Pa</b>，終期 <b>250 Pa</b>（上節耗電就是用 250 Pa 算）。</li>
+<li><b>工作點怎麼移動</b>：濾網壓損大致和風速成正比（濾材內是層流），回風路徑則和風速平方成正比，所以系統曲線是「一次項＋二次項」。
+  <ul>
+  <li>設計點：髒濾網、0.52 m³/s、250 Pa，放在 75% 轉速。</li>
+  <li>新濾網、<b>定風量模式</b>：EC 降轉速到約 <b>61%</b> 就夠，單台耗電 <code>0.52 × 150 ÷ 0.55 ≈ 142 W</code>（髒網 236 W）。</li>
+  <li>新濾網、<b>定轉速模式</b>：轉速留在 75%，工作點沿風機曲線往右，風量變成約 0.685 m³/s（<b>多 32%</b>），風速超出設計、浪費電，也會讓 DCC 負荷變大。</li>
+  </ul></li>
+<li><b>DCC 冷量要用哪一個</b>：105 台新網約 14.9 kW、終期 24.8 kW。DCC 要能處理 24.8 kW，否則濾網後期室溫會偏高。</li>
+<li><b>噪音疊加</b>：分貝要用能量相加，<code>L_total = 10 × log₁₀(Σ 10^(Lᵢ/10))</code>。兩台一樣大聲 +3 dB、四台 +6 dB、十台 +10 dB。人員位置若受最近 4 台各 48 dBA、外圍 8 台各 42 dBA 影響：<code>10 × log₁₀(4 × 10^4.8 + 8 × 10^4.2) ≈ 55.8 dBA</code> <span class="tag est">⚠ 示範值</span>。單台「1 m 處 ≤ 50–55 dBA」和「室內背景噪音」是兩個不同的規格，送審時兩個都要看。</li>
+<li><b>採樣點數（ISO 14644-1:2015 表 A.1）</b>：2015 版改用查表，不再用舊版的 √A。表中 436 m² 為 25 點、636 m² 為 26 點、1,000 m² 為 27 點；面積落在兩值之間取較大者，所以 500 m² 取 <b>26 點</b>。超過 1,000 m² 用 <code>N = 27 × (A ÷ 1,000)</code>。把房間分成 26 塊面積相近的區塊，每塊至少一點。</li>
+<li><b>每點採樣量</b>：<code>V_s = (20 ÷ C_n,m) × 1,000 L</code>，C_n,m 是最大關注粒徑的等級上限，且每點至少 2 L、至少 1 分鐘。ISO 5、0.5 µm（3,520 個/m³）→ <code>20 ÷ 3,520 × 1,000 ≈ 5.7 L</code>，也就是上限濃度下至少要數到 20 顆。</li>
+</ol>
+</details>
+</section>
+
+<div class="recall"><p>FFU 新濾網時，定轉速和定風量兩種控制，工作點各會怎樣？</p><div>定轉速：系統阻力變小，工作點沿風機曲線往右，風量變多（本例 +32%），浪費電且風速超出設計。定風量：EC 自動降轉速（本例約 61%）維持風量，耗電從 236 W 降到約 142 W。</div></div>
+<div class="recall"><p>500 m² 無塵室依 ISO 14644-1:2015 最少要幾個採樣點？為什麼不是 √500 ≈ 23？</p><div>26 點：2015 版用表 A.1 查表，500 m² 落在 436（25 點）和 636（26 點）之間，取較大者。√A 是 1999 舊版的算法。</div></div>
+
 <section><h3>HEPA / ULPA 濾網與濾材選型</h3>
 <p class="gist">玻璃纖維濾材便宜，但較脆、含微量硼；PTFE 濾材壓損低、不釋出硼，適合先進製程，長期看生命週期成本也可能比較划算。</p>
 ${HV.fig.compare(

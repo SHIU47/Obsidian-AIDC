@@ -141,6 +141,65 @@ ${HV.fig.flow([
 </details>
 </section>
 
+<section><h3>轉輪＋RTO 怎麼算：濃縮倍數、25% LEL、能不能自持燃燒</h3>
+<p class="gist">轉輪把大風量低濃度變成小風量高濃度；濃縮倍數越高，RTO 越省燃料，但越接近爆炸下限，所以倍數是「省燃料」和「LEL 安全」之間取平衡。</p>
+<div class="chartbox"><div class="scroll"><svg viewBox="0 0 600 300" style="width:100%;min-width:500px;height:auto" role="img" aria-label="沸石轉輪濃縮與 RTO 質量平衡：60,000 CMH、50 ppmv 進入，濃縮 10 倍成 6,000 CMH、475 ppmv 進 RTO">
+  <defs><marker id="rto-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="currentColor"/></marker></defs>
+  <circle cx="220" cy="120" r="70" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.6"/>
+  <path d="M220 120L220 50A70 70 0 1 1 159.4 155Z" fill="var(--brand)" fill-opacity=".14"/>
+  <path d="M220 120L159.4 155A70 70 0 0 1 151 110Z" fill="var(--hot)" fill-opacity=".3"/>
+  <path d="M220 120L151 110A70 70 0 0 1 220 50Z" fill="var(--cold)" fill-opacity=".25"/>
+  <text x="255" y="140" font-size="11" fill="var(--ink)" text-anchor="middle">吸附區</text>
+  <text x="172" y="140" font-size="10.5" fill="var(--hot)" text-anchor="middle">脫附</text>
+  <text x="185" y="88" font-size="10.5" fill="var(--cold)" text-anchor="middle">冷卻</text>
+  <path d="M20 120H148" stroke="var(--hot)" stroke-width="2.4" color="var(--hot)" marker-end="url(#rto-ar)"/>
+  <text x="20" y="104" font-size="11" fill="var(--ink)">VEX 60,000 CMH</text>
+  <text x="20" y="140" font-size="11" fill="var(--ink)">IPA 50 ppmv</text>
+  <path d="M292 120H440" stroke="var(--ok)" stroke-width="2.4" color="var(--ok)" marker-end="url(#rto-ar)"/>
+  <text x="300" y="110" font-size="11" fill="var(--ink)">淨化 60,000 CMH → 煙囪</text>
+  <text x="300" y="138" font-size="10.5" fill="var(--mute)">去除 95%，出口約 2.5 ppmv</text>
+  <path d="M100 240H160V160" fill="none" stroke="var(--hot)" stroke-width="2" color="var(--hot)" marker-end="url(#rto-ar)"/>
+  <text x="20" y="232" font-size="10.5" fill="var(--mute)">脫附熱風 180 °C</text>
+  <text x="20" y="258" font-size="10.5" fill="var(--mute)">6,000 CMH</text>
+  <path d="M195 185V250H330" fill="none" stroke="var(--warn)" stroke-width="2.6" color="var(--warn)" marker-end="url(#rto-ar)"/>
+  <text x="205" y="286" font-size="11" fill="var(--ink)">濃縮 6,000 CMH · 475 ppmv</text>
+  <rect x="334" y="232" width="56" height="36" rx="5" fill="var(--panel)" stroke="var(--hot)" stroke-width="1.6"/>
+  <text x="362" y="248" font-size="10.5" fill="var(--hot)" text-anchor="middle">LEL</text><text x="362" y="262" font-size="10.5" fill="var(--hot)" text-anchor="middle">2.4%</text>
+  <path d="M390 250H430" stroke="var(--warn)" stroke-width="2.6" color="var(--warn)" marker-end="url(#rto-ar)"/>
+  <rect x="434" y="215" width="140" height="70" rx="6" fill="var(--hot)" fill-opacity=".12" stroke="var(--hot)" stroke-width="1.6"/>
+  <text x="504" y="240" font-size="12" font-weight="700" fill="var(--ink)" text-anchor="middle">RTO 800 °C</text>
+  <text x="504" y="257" font-size="10.5" fill="var(--mute)" text-anchor="middle">蓄熱效率 95%</text>
+  <text x="504" y="273" font-size="10.5" fill="var(--mute)" text-anchor="middle">補燃料約 21 kW</text>
+  <text x="440" y="200" font-size="10.5" fill="var(--mute)">60,000 ÷ 6,000 = 濃縮 10 倍</text>
+</svg></div></div>
+<div class="chartbox"><div class="scroll"><svg viewBox="0 0 600 120" style="width:100%;min-width:500px;height:auto" role="img" aria-label="濃縮後濃度佔 LEL 百分比：正常 2.4%、自持約 3.3%、進氣突波 10 倍 23.8%、上限 25%">
+  <rect x="40" y="40" width="520" height="22" rx="4" fill="var(--line)"/>
+  <rect x="40" y="40" width="${2.4/30*520}" height="22" rx="4" fill="var(--ok)"/>
+  <path d="M${40+25/30*520} 30V72" stroke="var(--hot)" stroke-width="2.4"/>
+  <text x="${40+25/30*520}" y="24" font-size="11" font-weight="700" fill="var(--hot)" text-anchor="middle">上限 25% LEL</text>
+  <path d="M${40+3.3/30*520} 34V68" stroke="var(--brand)" stroke-width="1.6" stroke-dasharray="3 3"/>
+  <text x="${40+3.3/30*520}" y="86" font-size="10.5" fill="var(--brand)">自持燃燒約 3.3%</text>
+  <circle cx="${40+23.8/30*520}" cy="51" r="6" fill="var(--warn)"/>
+  <text x="${40+23.8/30*520}" y="86" font-size="10.5" fill="var(--warn)" text-anchor="end">進氣突波 10 倍 → 23.8%</text>
+  <text x="40" y="24" font-size="11" fill="var(--ink)">正常 2.4%</text>
+  <g font-size="10" fill="var(--mute)" text-anchor="middle"><text x="40" y="108">0</text><text x="${40+10/30*520}" y="108">10</text><text x="${40+20/30*520}" y="108">20</text><text x="560" y="108">30 % LEL</text></g>
+</svg></div></div>
+<div class="call memo"><b>濃縮倍數上限一行算</b><code>最大倍數 = 25% LEL 濃度 ÷ (進氣濃度 × 吸附效率)</code>。IPA 的 LEL 2.0% = 20,000 ppmv，25% 為 5,000 ppmv；進氣 50 ppmv、效率 95% → 最多約 105 倍。但要用<b>突波濃度</b>檢核，不是平均濃度。</div>
+<details class="more"><summary>展開：VEX 60,000 CMH 轉輪＋RTO 五步算例（濃縮、LEL、自持燃燒、補燃料、脫附熱）</summary>
+<p>條件：VEX 60,000 CMH，以 IPA 代表 VOC，進氣 50 ppmv，轉輪吸附效率 95%，濃縮 10 倍。濃度、效率、溫度為示範值 <span class="tag est">⚠ 示範值：實際依製程排放清單與原廠設計</span>。</p>
+<ol>
+<li><b>濃縮</b>：脫附風量 <code>60,000 ÷ 10 = 6,000 CMH</code>；濃縮後 <code>50 × 0.95 × 10 = 475 ppmv</code>，換算 <code>475 × 60.1 ÷ 24.45 ≈ 1,168 mg/m³</code>（IPA 分子量 60.1）。</li>
+<li><b>LEL 檢核</b>：IPA LEL 2.0%（20,000 ppmv）→ <code>475 ÷ 20,000 = 2.4% LEL</code>，正常時很安全。但若某機台異常讓進氣瞬間變 10 倍（500 ppmv）→ 濃縮後 4,750 ppmv = <b>23.8% LEL</b>，已貼近 25% 上限。這就是濃縮段一定要有快速 LEL 偵測、稀釋風門與緊急旁通的原因。混合溶劑要用各成分的 LEL 加權（Le Chatelier 法則）。</li>
+<li><b>能不能自持燃燒</b>：VOC 燒掉放出的熱，讓空氣溫度升高 <code>ΔT_ad = C × LHV ÷ (ρ × cp) = 1.168 g/m³ × 30 kJ/g ÷ 1.26 kJ/(m³·K) ≈ 28 K</code>（IPA 低位發熱量約 30 kJ/g <span class="tag est">⚠ 依物性表</span>）。RTO 蓄熱效率 95%、爐溫 800 °C、進氣 40 °C 時，排出去帶走的熱相當於 <code>(1 − 0.95) × (800 − 40) = 38 K</code>。28 K &lt; 38 K → <b>還不能自持</b>。</li>
+<li><b>補燃料</b>：差 10 K，脫附風量質量流量 <code>6,000 × 1.2 ÷ 3,600 = 2.0 kg/s</code> → <code>2.0 × 1.05 × 10 ≈ 21 kW</code>，另加爐殼散熱 <span class="tag est">⚠ 簡化：未計爐殼散熱</span>。濃度要到約 <code>1,168 × 38 ÷ 28 ≈ 1,600 mg/m³</code>（約 650 ppmv、3.3% LEL）才能自持；把濃縮倍數拉到約 14 倍就做得到，但突波時也更接近 LEL。</li>
+<li><b>脫附熱</b>：6,000 CMH 從 25 °C 加熱到 180 °C <span class="tag est">⚠ 依型錄</span>：<code>2.0 × 1.02 × 155 ≈ 316 kW</code>。通常從 RTO 排氣回收熱量供應，設計時要把這個熱交換器算進去，不然脫附加熱器會變成最大的耗能。</li>
+</ol>
+</details>
+</section>
+
+<div class="recall"><p>轉輪濃縮倍數拉高，對 RTO 有什麼好處和風險？</p><div>好處：濃度變高，VOC 燃燒放熱多，可減少甚至不用補燃料（本例約 3.3% LEL 可自持）。風險：進氣突波時濃縮後更接近 25% LEL（本例 10 倍濃縮遇 10 倍突波已達 23.8%），所以要用突波濃度檢核並設 LEL 偵測、稀釋與旁通。</div></div>
+<div class="recall"><p>RTO 能自持燃燒的條件怎麼判斷？</p><div>VOC 燃燒造成的絕熱溫升 C × LHV ÷ (ρ × cp)，要大於排氣帶走的熱 (1 − 蓄熱效率) × (爐溫 − 進氣溫度)；本例 28 K &lt; 38 K，不足的部分用補燃料。</div></div>
+
 <section><h3>常見設計錯誤</h3>
 <p class="gist">五大設計錯誤：HF 用到玻璃纖維、沒做電導度排鹽、轉輪前沒裝 F9 和冷卻、RTO 沒有旁通、塔內正壓造成外洩。</p>
 <div class="trap">

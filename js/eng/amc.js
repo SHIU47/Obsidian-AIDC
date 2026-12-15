@@ -81,6 +81,21 @@ ${HV.fig.flow([
   {t:'壽命', sub:'可用容量 ÷ 年負荷'},
   {t:'旁通修正', sub:'η_eff = (1−b)·η'}
 ],{label:'化學濾網壽命與旁通估算五步'})}
+<div class="chartbox"><div class="scroll"><svg viewBox="0 0 600 290" style="width:100%;min-width:500px;height:auto" role="img" aria-label="化學濾網穿透曲線示意：出口濃度比在 13.7 個月達 10% 需更換，27.4 個月約一半穿透；壓損整段幾乎不變">
+${(()=>{const X=t=>60+t/40*480,Y=y=>230-y*190,f=t=>0.02+0.98/(1+Math.exp(-(t-27.4)/5.66));
+let d='';for(let t=0;t<=40;t+=0.5)d+=(d?'L':'M')+X(t).toFixed(1)+' '+Y(f(t)).toFixed(1);
+let s='<path d="M60 30V230H540" fill="none" stroke="var(--ink)" stroke-width="1.2"/>';
+s+='<g font-size="10.5" fill="var(--mute)" text-anchor="end">'+[0,0.25,0.5,0.75,1].map(y=>'<text x="54" y="'+(Y(y)+4)+'">'+Math.round(y*100)+'%</text>').join('')+'</g>';
+s+='<g font-size="10.5" fill="var(--mute)" text-anchor="middle">'+[0,10,20,30,40].map(t=>'<text x="'+X(t)+'" y="246">'+t+'</text>').join('')+'</g>';
+s+='<text x="64" y="22" font-size="11" fill="var(--mute)">出口 ÷ 進口濃度</text><text x="540" y="270" font-size="11" fill="var(--mute)" text-anchor="end">運轉月數</text>';
+s+='<path d="M60 '+Y(0.1)+'H540" stroke="var(--hot)" stroke-dasharray="4 4"/><text x="66" y="'+(Y(0.1)-6)+'" font-size="10.5" fill="var(--hot)">更換門檻：出口 10%（去除率 90%）</text>';
+s+='<path d="M60 '+Y(0.93)+'H540" stroke="var(--mute)" stroke-width="2"/><text x="64" y="'+(Y(0.93)-6)+'" font-size="10.5" fill="var(--mute)">壓損：從新到穿透幾乎不變，壓差錶看不出來</text>';
+s+='<path d="'+d+'" fill="none" stroke="var(--brand)" stroke-width="2.6"/>';
+s+='<path d="M'+X(13.7)+' '+Y(0.1)+'V230" stroke="var(--hot)" stroke-width="1.4"/><circle cx="'+X(13.7)+'" cy="'+Y(0.1)+'" r="5" fill="var(--hot)"/><text x="'+(X(13.7)+6)+'" y="'+(Y(0.1)+30)+'" font-size="11" font-weight="700" fill="var(--hot)">13.7 個月換</text>';
+s+='<path d="M'+X(27.4)+' '+Y(0.5)+'V230" stroke="var(--brand)" stroke-width="1.2" stroke-dasharray="3 3"/><text x="'+(X(27.4)+6)+'" y="'+(Y(0.5)+4)+'" font-size="10.5" fill="var(--brand)">27.4 個月：容量用滿的理論時間</text>';
+s+='<text x="'+X(13.7)+'" y="'+(Y(0.1)+60)+'" font-size="10.5" fill="var(--mute)">13.7 ÷ 27.4 ≈ 50%：這就是「可用比例」</text>';
+return s})()}
+</svg></div></div>
 ${HV.fig.bars([
   ['旁通 0%',2.0,'var(--ok)'],
   ['旁通 2%',2.36],
